@@ -6,39 +6,7 @@
 
 - Você criará um aplicativo de treinamento de operações matemáticas
 
-## Menu Principal
-
-#### O programa deverá conter um menu principal onde se vê:
-
-- **Campo “Categoria por operação matemática” (ficará no centro)**
-    - esse campo mostrará as operações disponíveis para escolher
-- **Campo “Escolher o modo de jogo (dificuldade das operações)”**
-    - mostrará as diferentes opções de dificuldades, apresentando uma pré-visualização que com incógnitas, as diferenças entre os modos
-- **Um botão de iniciar o jogo a partir do momento em que o jogador escolheu a categoria e o modo de jogo.**
-
-#### No canto superior direito da tela haverá:
-
-- Campo “Configurações” (que abre para outra seção do programa)
-- Campo “Estatísticas” (abre para outra seção em que mostrará as estatísticas das melhores operações matemáticas)
-- Campo “Idioma” (mantém na tela e abre uma caixinha com duas opções):
-    - Português (PT-BR)
-    - English (EN-US)
-- Campo “Como funciona o jogo?”
-    - é o mesmo campo citado na parte “Regras de execução do jogo/Ao abrir o programa:”
-
-#### No canto inferior direito da tela haverá:
-
-- Marca da água escrito:
-    - Idealizador/programador do programa: Helvecio Resende Chaves
-    - Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial do Claude
-    - Versão do programa
-
-#### No canto superior esquerdo da tela haverá:
-
-- Um botão com símbolo que junte as quatro operações do jogo semelhante à um emoji
-    - esse botão terá função de home, ele voltará para o menu principal independente de onde você estiver no site
-
-## Organização lógica do jogo: Categorias de jogo/Modos de jogo
+## Organização lógica do jogo: Categorias de jogo/Modos de jogo/Quantidade de operações
 
 #### Categorias de jogo por operação:
 
@@ -55,6 +23,12 @@
 4. Especialista: operações entre números de duas casa e o outro tem três casas 
 5. Master: operações entre números em que ambos números têm três casas
 6. Especial: esse modo mistura todos os outros modos, alterna entre eles em cada nova operação
+
+#### Quantidade de operações
+
+- 10 operações
+- 20 operações
+- 30 operações
 
 ## Regras específicas para cada operação
 
@@ -96,6 +70,44 @@
     - devem ter como resultado, no máximo, três casas decimais no quociente
     - o divisor não deve passar de três casas e o dividendo não deve passar de 2 casas
 
+## Menu Principal
+
+#### O programa deverá conter um menu principal onde se vê:
+
+- **Campo “Categoria por operação matemática” (ficará no centro)**
+    - esse campo mostrará as operações disponíveis para escolher
+- **Campo “Escolher o modo de jogo (dificuldade das operações)”**
+    - mostrará as diferentes opções de dificuldades, apresentando uma pré-visualização que com incógnitas, as diferenças entre os modos
+- **Um botão de iniciar o jogo a partir do momento em que o jogador escolheu a categoria e o modo de jogo.**
+
+#### No canto superior direito da tela haverá:
+
+- Campo “Configurações” (que abre para outra seção do programa)
+    - nessa seção terá opção de mudar a fonte
+    - mudar o tema (escuro/claro)
+- Campo “Estatísticas” (abre para outra seção em que mostrará as estatísticas das melhores operações matemáticas), com os seguintes campos
+    - a seção de multiplicações terá os dados de cada operação da tabuada de 1 a 9.
+    - seção de porcentagens de acertos das operações com detalhamento dos números de 1 a 9, mostrando quais números são melhores em cada operação
+    - campo para reiniciar as estatísticas com verificação de 3 etapas para confirmar o reinício
+    - campo com o tempo médio de conclusão de cada operação e modo de dificuldade
+- Campo “Idioma” (mantém na tela e abre uma caixinha com duas opções):
+    - Português (PT-BR)
+    - English (EN-US)
+- Campo “Como funciona o jogo?”
+    - é o mesmo campo citado na parte “Regras de execução do jogo/Ao abrir o programa:”
+
+#### No canto inferior direito da tela haverá:
+
+- Marca da água escrito:
+    - Idealizador/programador do programa: Helvecio Resende Chaves
+    - Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial do Claude
+    - Versão do programa
+
+#### No canto superior esquerdo da tela haverá:
+
+- Um botão com símbolo que junte as quatro operações do jogo semelhante à um emoji
+    - esse botão terá função de home, ele voltará para o menu principal independente de onde você estiver no site
+
 ## Regras de execução do jogo
 
 ---
@@ -115,11 +127,51 @@
 - Mostra a tela principal do jogo
     - Mostrar tudo o que foi falado na seção “Menu Principal” deste prompt
 
+#### Durante a partida:
+
+- Exibir um contador de operações no topo da tela à esquerda
+- Ao registrar um acerto:
+    - pintar os números da operação de verde
+    - tocar um som de sino que remeta a um acerto
+    - logo depois, mudar para a próxima operação
+    - atualizar o contador de acertos no topo da tela à esquerda
+    - avançar para a próxima operação
+- Ao registrar um erro:
+    - pintar os números da operação de vermelho por 0,450 segundos
+    - tirar a cor vermelha e voltar à cor normal
+    - tocar um buzzsound para representar o erro
+    - manter a operação
+- A transição entre as operações deverão ser bem rápidas
+
+#### Esquema de pontuação:
+
+- Ganha-se 10 pontos a cada acerto.
+- Ganha-se um bônus de x pontos para a velocidade da resposta correta. Seguindo uma escala linear de correspondência entre o acerto numa quantidades de tempo. Quanto menor o tempo de resposta, maior o bônus. Quanto maior o tempo de resposta, menor o bônus.
+- Fórmula para calcular o bônus= 10 dividido pelo tempo em segundos desde o começo da operação atual até a resposta correta.
+- Se o valor do bônus ficar menor que 1, não contabilizar.
+- Calcular os pontos bônus baseado no valor do acerto.
+
+#### Ao fim da partida:
+
+- Ao fim da partida, apresentar o valor dos pontos de cada acerto somados aos cálculos de bônus
+    - mostrar uma pequena caixa dizendo “Pontuação total:”
+    - mostrar o valor abaixo do “Pontuação total”
+- Exibir uma tela que:
+    - ofereça repetir o modo jogado anteriormente (numa caixinha na esquerda)
+    - apresente a velocidade de resposta de cada operação das que foram feitas na partida atual (num retângulo à direita)
+    - ofereça uma escolha de outra partida com outros modos/dificuldades/quantidades de operações (abaixo da caixa de repetir)
+    - ofereça voltar para o menu (abaixo do retângulo à direita)
+
 ## Formato do Programa
+
+O programa deverá abrir com dois cliques, ser um programa simples
+
+Deverá ser executável
 
 ## Interface (UI): Referência
 
-- Deverá ser similar à interface do DuoLingo, por exemplo
+- Deverá usar para as caixinhas, bordas arredondadas
+- Escolha duas fontes para o programa, uma principal e bonita; outra alternativa para ser escolhida nas configurações
 
 ## Esquema de cores em HEX (Paleta de cores)
 
