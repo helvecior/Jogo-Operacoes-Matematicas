@@ -1,0 +1,136 @@
+# Jogo de treinamento matemático
+
+# Organização do projeto:
+
+## Papel da IA (usado para começar o prompt)
+
+- Você criará um aplicativo de treinamento de operações matemáticas
+
+## Menu Principal
+
+#### O programa deverá conter um menu principal onde se vê:
+
+- **Campo “Categoria por operação matemática” (ficará no centro)**
+    - esse campo mostrará as operações disponíveis para escolher
+- **Campo “Escolher o modo de jogo (dificuldade das operações)”**
+    - mostrará as diferentes opções de dificuldades, apresentando uma pré-visualização que com incógnitas, as diferenças entre os modos
+- **Um botão de iniciar o jogo a partir do momento em que o jogador escolheu a categoria e o modo de jogo.**
+
+#### No canto superior direito da tela haverá:
+
+- Campo “Configurações” (que abre para outra seção do programa)
+- Campo “Estatísticas” (abre para outra seção em que mostrará as estatísticas das melhores operações matemáticas)
+- Campo “Idioma” (mantém na tela e abre uma caixinha com duas opções):
+    - Português (PT-BR)
+    - English (EN-US)
+- Campo “Como funciona o jogo?”
+    - é o mesmo campo citado na parte “Regras de execução do jogo/Ao abrir o programa:”
+
+#### No canto inferior direito da tela haverá:
+
+- Marca da água escrito:
+    - Idealizador/programador do programa: Helvecio Resende Chaves
+    - Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial do Claude
+    - Versão do programa
+
+#### No canto superior esquerdo da tela haverá:
+
+- Um botão com símbolo que junte as quatro operações do jogo semelhante à um emoji
+    - esse botão terá função de home, ele voltará para o menu principal independente de onde você estiver no site
+
+## Organização lógica do jogo: Categorias de jogo/Modos de jogo
+
+#### Categorias de jogo por operação:
+
+- Adição
+- Subtração
+- Multiplicação
+- Divisão
+
+#### Modos de jogo (dificuldades da operação)
+
+1. Iniciante: operações entre números de uma casa 
+2. Intermediário: operações entre números de uma casa e o outros tem duas casas 
+3. Avançado: operações entre números de duas 
+4. Especialista: operações entre números de duas casa e o outro tem três casas 
+5. Master: operações entre números em que ambos números têm três casas
+6. Especial: esse modo mistura todos os outros modos, alterna entre eles em cada nova operação
+
+## Regras específicas para cada operação
+
+### ➕ Adição:
+
+1. Iniciante: operações entre números de uma casa 
+2. Intermediário: operações entre números de duas casas decimais
+3. Avançado: operações entre números de três casas decimais
+4. Especialista: operações entre números de quatro casas decimais
+5. Master: operações entre números de cinco casas decimais
+6. Especial: esse modo mistura todos os outros modos, alterna entre eles em cada nova operação
+
+### ➖ Subtração:
+
+1. Iniciante: operações entre números de uma casa 
+2. Intermediário: operações entre números de duas casas decimais
+3. Avançado: operações entre números de três casas decimais
+4. Especialista: operações entre números de quatro casas decimais
+5. Master: operações entre números de cinco casas decimais
+6. Especial: esse modo mistura todos os outros modos, alterna entre eles em cada nova operação
+
+### ✖️ Multiplicação:
+
+1. Iniciante: operações entre números de uma casa 
+2. Intermediário: operações entre números de uma casa e o outros tem duas casas 
+3. Avançado: operações entre números de duas 
+4. Especialista: operações entre números de duas casa e o outro tem três casas 
+5. Master: operações entre números em que ambos números têm três casas
+6. Especial: esse modo mistura todos os outros modos, alterna entre eles em cada nova operação
+
+### ➗ Divisão: (não devem haver números que sobrem resto para a operação, a não ser no modo especial)
+
+1. Iniciante: operações entre números de uma casa 
+2. Intermediário: operações entre números de duas casas decimais 
+3. Avançado: operações entre números de três casas decimais
+4. Especialista: operações entre números de quatro casas decimais
+5. Master: operações entre números de cinco casas decimais
+6. Especial: modo em que os números sobram resto 
+    - devem ter como resultado, no máximo, três casas decimais no quociente
+    - o divisor não deve passar de três casas e o dividendo não deve passar de 2 casas
+
+## Regras de execução do jogo
+
+---
+
+> —Aqui determinarei o que acontece em cada etapa
+> 
+
+#### Ao abrir o programa:
+
+- Visualmente, fazer uma breve transição de cores temas para dar um ar de polidez na construção do jogo
+- Abrir uma caixa de apresentação que ocupe 80 % da tela para fazer uma introdução ao jogador, explicando como funcionam as categorias e os modos de jogo
+    - Essa caixa deverá ter um botão de fechar
+    - Essa caixa não pode sobrepor ou impedir o jogador de acessar outras partes do programa
+    - Essa caixa deve ser fechada automaticamente caso o jogador clique fora do campo dela
+    - Essa caixa só deve aparecer na primeira vez que o jogador abrir o jogo não aparecendo mais
+    - Essa caixa só poderá ser visualizada novamente caso o jogador clique no campo “Como funciona o jogo?”
+- Mostra a tela principal do jogo
+    - Mostrar tudo o que foi falado na seção “Menu Principal” deste prompt
+
+## Formato do Programa
+
+## Interface (UI): Referência
+
+- Deverá ser similar à interface do DuoLingo, por exemplo
+
+## Esquema de cores em HEX (Paleta de cores)
+
+Aqui estão listadas as cores a serem utilizadas no programa:
+
+- 1B1F22 usado como o fundo da UI
+- 1A1B41 usado com contraste do realce
+- 6290C3 usado como realce
+- C2E7DA uso livre
+- 27FB6B (para respostas corretas)
+- EA371F (para respostas erradas
+- F5F5F5 (para o texto)
+
+![Cores.png](28e0e173-0149-40f3-a6e5-3f864314b2a4.png)
