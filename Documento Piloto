@@ -1,137 +1,79 @@
-# Especificação v.1.3
-
-Criado em: 7 de novembro de 2026 13:05
-Versão: 1.3
-Última edição: 9 de novembro de 2026 20:25
-
 # Especificação do Jogo de Treinamento Matemático
 
-# Mudanças realizadas
+**Versão da documentação:** 1.3 — reorganização modular da especificação recebida
 
-# Especificação do Projeto — Jogo de Treinamento Matemático
-
-**Versão da documentação:** 1.2
-
-**Documento de origem:** Especificação 1.1
+**Documento de origem:** Especificação v1.3, enviada em 7 de novembro de 2026
 
 **Idealizador/programador:** Helvecio Resende Chaves
 
 **Status:** Em planejamento — requisitos ainda sujeitos a revisão
 
+**Critério de organização:** cada requisito, regra, fluxo, elemento de interface, dado e teste é documentado no módulo a que pertence. As seções de planejamento e pendências abrangem o projeto inteiro. Os códigos RF/RNF originais foram preservados para rastreabilidade. A numeração antiga das seções foi substituída pela estrutura modular.
+
 ---
+
 
 # 01 — Visão geral do projeto
 
-## 1.1. Objetivo
+## 1.1. Objetivo e público
 
-Criar um aplicativo de treinamento de operações matemáticas para Windows, Linux e dispositivos móveis, permitindo que o jogador pratique adição, subtração, multiplicação e divisão em diferentes níveis de dificuldade.
+Criar um aplicativo de treinamento individual de operações matemáticas para Windows, Linux e dispositivos móveis. O jogador poderá praticar adição, subtração, multiplicação e divisão em dificuldades progressivas, com partidas de 10, 20 ou 30 operações, acompanhamento do desempenho e salvamento automático. O funcionamento deverá ser independente de conexão à internet.
 
-O programa deverá apresentar partidas com quantidades selecionáveis de operações, contabilizar desempenho e tempo de resposta, calcular pontuação e armazenar os dados automaticamente no computador.
-
-## 1.2. Público e finalidade
-
-O aplicativo destina-se ao treinamento individual de habilidades matemáticas. O foco é permitir a prática recorrente das quatro operações, com dificuldades progressivas e acompanhamento do desempenho.
-
-## 1.3. Escopo previsto
+## 1.2. Escopo
 
 - Quatro categorias de operações matemáticas.
-- Seis modos de dificuldade.
-- Seleção de partidas com 10, 20 ou 30 operações.
-- Registro de acertos, erros e tempos de resposta.
-- Sistema de pontuação com bônus por velocidade.
-- Estatísticas de desempenho.
-- Configurações de aparência e idioma.
-- Salvamento automático e persistente dos dados.
-- Aplicativo executável no Windows e Linux, com suporte também a dispositivos móveis.
-- Deverá funcionar sem conexão à internet
+- Modos de dificuldade definidos pelas regras específicas de cada categoria, incluindo variações extras na divisão.
+- Partidas de 10, 20 ou 30 operações.
+- Tentativas ilimitadas, acompanhamento de erros e tempos.
+- Pontuação por acerto e bônus por velocidade.
+- Estatísticas por operação, dificuldade e número.
+- Temas claro e escuro, quatro fontes selecionáveis e dois idiomas.
+- Salvamento local automático e persistente.
+- Aplicativos para Windows e Linux, suporte móvel e protótipos HTML para testes.
 
-## 1.4. Identificação exibida no programa
+## 1.3. Mapa dos módulos
 
-A interface deverá apresentar uma marca d’água com:
+| Módulo | Responsabilidade principal | Seção |
+| --- | --- | --- |
+| Geração das operações | Gerar problemas e validar suas restrições matemáticas | 02 |
+| Execução das partidas | Seleção, respostas, fluxo e encerramento | 03 |
+| Pontuação | Pontos e bônus por velocidade | 04 |
+| Estatísticas | Cálculo e exibição dos indicadores | 05 |
+| Armazenamento dos dados | Persistência de partidas e preferências | 06 |
+| Configurações | Tema, fontes, idioma e opções | 07 |
+| Interface e navegação | Telas, elementos visuais, sons e navegação | 08 |
 
-- Idealizador/programador do programa: Helvecio Resende Chaves.
-- Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial da Open AI
-- Versão do programa.
+**Convenção:** as regras gerais e os modos particulares de cada operação estão no módulo de geração. Quando um requisito envolve vários módulos, sua regra principal é definida uma vez e os demais módulos apenas a referenciam.
 
 ---
 
-# 02 — Requisitos funcionais e não funcionais
 
-## 2.1. Requisitos funcionais
+# 02 — Módulo de geração das operações
 
-Requisitos funcionais descrevem ações e recursos que o programa deverá oferecer.
+## 2.1. Responsabilidades e requisitos
+
+- Gerar operações conforme a categoria e dificuldade escolhidas.
+- Disponibilizar quatro categorias: adição, subtração, multiplicação e divisão.
+- Aplicar o número de algarismos determinado pelas regras da respectiva categoria.
+- Gerar uma nova operação depois de cada acerto, conforme o módulo de execução.
+
+
+### Requisitos associados
 
 | Código | Requisito |
 | --- | --- |
 | RF-001 | Permitir selecionar uma das quatro operações: adição, subtração, multiplicação ou divisão. |
 | RF-002 | Permitir selecionar um dos seis modos de dificuldade. |
-| RF-003 | Exibir uma pré-visualização com incógnitas que demonstre as diferenças entre os modos de dificuldade. |
-| RF-004 | Permitir selecionar partidas com 10, 20 ou 30 operações. |
-| RF-005 | Iniciar uma partida de acordo com a operação, a dificuldade e a quantidade selecionadas. |
 | RF-006 | Gerar operações matemáticas conforme as regras da categoria e do modo escolhidos. |
-| RF-007 | Permitir tentativas ilimitadas para responder cada operação. |
-| RF-008 | Registrar acertos e tentativas incorretas. |
-| RF-009 | Medir o tempo de resposta de cada operação. |
-| RF-010 | Calcular a pontuação por acerto e o eventual bônus por velocidade. |
-| RF-011 | Exibir os resultados ao término da partida. |
-| RF-012 | Permitir repetir a partida anterior, seguindo as mesmas configurações |
-| RF-013 | Permitir iniciar outra partida com novas opções de operação, dificuldade e quantidade. |
-| RF-014 | Apresentar estatísticas de desempenho. |
-| RF-015 | Permitir reiniciar as estatísticas, com confirmação em três etapas. |
-| RF-016 | Permitir alterar a fonte e o tema visual. |
-| RF-017 | Permitir alternar entre Português (PT-BR) e English (EN-US). |
-| RF-018 | Apresentar uma introdução ao jogo na primeira inicialização. |
-| RF-019 | Permitir abrir novamente a introdução pela opção “Como funciona o jogo?”. |
-| RF-020 | Salvar automaticamente os dados no computador e mantê-los após o encerramento do programa. |
-| RF-021 | Disponibilizar um botão de início/home que retorne ao menu principal a partir das demais seções. |
 
-## 2.2. Requisitos não funcionais
 
-Requisitos não funcionais descrevem características de qualidade, apresentação e funcionamento.
+## 2.2. Convenções e dificuldades
 
-| Código | Requisito |
-| --- | --- |
-| RNF-001 | O programa deverá funcionar no Windows, no Linux e em dispositivos móveis. |
-| RNF-002 | O programa deverá ser executável e abrir com dois cliques. |
-| RNF-003 | A interface deverá ter caixinhas com bordas arredondadas. |
-| RNF-004 | A interface deverá usar como referência visual o estilo do Duolingo, sem necessidade de reproduzir sua identidade visual. |
-| RNF-005 | Deverão ser escolhidas quatro fontes: uma principal e outras três alternativas selecionáveis nas configurações. |
-| RNF-006 | A transição entre operações deverá ser rápida. |
-| RNF-007 | A interface deverá apresentar uma transição visual com símbolos matemáticos ao abrir o programa e ao transicionar entre menu e partida.  |
-| RNF-008 | O salvamento deverá ocorrer automaticamente, sem exigir ação manual do jogador. |
-| RNF-009 | A interface deverá se adaptar às telas de dispositivos móveis e permitir interação por toque. |
+A expressão “quantidade de casas” aplicada aos operandos significa **quantidade de algarismos**, não casas decimais. Exceção: no resultado da divisão Especial, “casas decimais” refere-se à parte fracionária do quociente.
 
----
+Há cinco modos regulares em adição, subtração e multiplicação: Iniciante, Intermediário, Avançado, Especialista e Master; o sexto modo é Especial, que alterna os cinco anteriores. A divisão tem também Intermediário 2 e Especialista 2, além do modo Especial. A antiga classificação geral dos modos foi removida por repetir e conflitar com as tabelas específicas abaixo, que passam a ser a referência.
 
-# 03 — Regras de negócio e lógica matemática
-
-Esta seção reúne as regras que controlam a geração das operações, a resposta do jogador, a pontuação e as estatísticas.
-
-## 3.1. Categorias de operação
-
-1. Adição.
-2. Subtração.
-3. Multiplicação.
-4. Divisão.
-
-## 3.2. Modos de dificuldade
-
-A classificação geral dos modos é:
-
-1. **Iniciante:** operações entre números de um algarismo.
-2. **Intermediário:** operações entre números em que um tem um algarismo e o outro tem dois algarismos.
-3. **Avançado:** operações entre números de dois algarismos.
-4. **Especialista:** operações entre números em que um tem dois algarismos e o outro tem três algarismos.
-5. **Master:** operações entre números em que ambos têm três algarismos.
-6. **Especial:** mistura os outros modos e alterna entre eles em cada nova operação.
-
-**Definição de terminologia:** quando o documento menciona números de uma, duas ou três “casas” nessa classificação, refere-se à quantidade de algarismos do número, e não à quantidade de casas decimais.
-
-## 3.3. Quantidade de operações por partida
-
-O jogador poderá escolher 10, 20 ou 30 operações.
-
-## 3.4. Regras específicas de adição
+## 2.3. Adição
 
 | Modo | Quantidade de algarismos dos números |
 | --- | --- |
@@ -142,7 +84,7 @@ O jogador poderá escolher 10, 20 ou 30 operações.
 | Master | Pelo menos um do fatores da operação possui 5 algarismos, o outro pode ter OU (2,3,4,5) algarismos |
 | Especial | Alternância entre os demais modos |
 
-## 3.5. Regras específicas de subtração
+## 2.4. Subtração
 
 | Modo | Quantidade de algarismos dos números |
 | --- | --- |
@@ -153,7 +95,7 @@ O jogador poderá escolher 10, 20 ou 30 operações.
 | Master | Pelo menos um do fatores da operação possui 5 algarismos, o outro pode ter OU (2,3,4,5) algarismos |
 | Especial | Alternância entre os demais modos |
 
-## 3.6. Regras específicas de multiplicação
+## 2.5. Multiplicação
 
 | Modo | Quantidade de algarismos dos fatores |
 | --- | --- |
@@ -164,16 +106,10 @@ O jogador poderá escolher 10, 20 ou 30 operações.
 | Master | Ambos os fatores com três algarismos |
 | Especial | Alternância entre os demais modos |
 
-### 3.6.1. Estatísticas de multiplicação
+- O fator com mais algarismos deve aparecer primeiro. Se ambos tiverem a mesma quantidade de algarismos, o maior valor deve aparecer primeiro.
+- O agrupamento estatístico de pares de fatores é responsabilidade do módulo de estatísticas (seção 05).
 
-- As estatísticas deverão considerar o par de fatores como uma única operação, independentemente da ordem.
-- Exemplo: `7 × 8` e `8 × 7` deverão alimentar o mesmo registro estatístico.
-- O número com mais algarismos vem primeiro, na ordem da esquerda para a direita
-- O número maior vem primeiro, na ordem da esquerda para a direita
-
-## 3.7. Regras específicas de divisão
-
-### 3.7.1. Modos regulares
+## 2.6. Divisão — modos regulares
 
 Nos modos e suas variações: Iniciante, Intermediário, Avançado, Especialista e Master:
 
@@ -192,7 +128,9 @@ Nos modos e suas variações: Iniciante, Intermediário, Avançado, Especialista
 | Especialista 2 | Um fator com dois algarismos e o outro com quatro |
 | Master | Ambos os fatores com três algarismos |
 
-### 3.7.2. Modo Especial
+**Interpretação:** o quociente dos modos regulares deverá ser inteiro e a divisão não deverá produzir resto. Em pares de comprimentos diferentes, o dividendo é o operando com mais algarismos.
+
+## 2.7. Divisão — modo Especial
 
 - As operações poderão apresentar resto.
 - A diferença de algarismos entre o dividendo e o divisor deverá ser entre 1 e 2.
@@ -200,296 +138,10 @@ Nos modos e suas variações: Iniciante, Intermediário, Avançado, Especialista
 - Poderão ser gerados resultados com zero, uma, duas ou três casas decimais.
 - Não deverão ser utilizados resultados com mais de três casas decimais. Quando uma divisão produzir dízima ou resultado com mais de três casas decimais, ela não deverá ser utilizada.
 
-## 3.8. Regras de resposta
+## 2.8. Critérios de aceitação
 
-- O jogador poderá realizar tentativas ilimitadas até acertar a operação.
-- Quando a resposta estiver incorreta, a operação permanecerá na tela.
-- A quantidade de tentativas incorretas deverá ser contabilizada.
-- Os erros não deverão retirar pontos nem aplicar outra penalidade à pontuação.
-- O tempo da operação continuará sendo medido durante as tentativas incorretas.
 
-## 3.9. Regras de pontuação
-
-### 3.9.1. Pontuação por acerto
-
-Cada resposta correta valerá 10 pontos.
-
-### 3.9.2. Bônus por velocidade
-
-Será utilizado para o cálculo a seguinte fórmula:
-
-$$
-Bônus = \frac{10}{1 + \left(\frac{t}{5}\right)}
-$$
-
-Em que `t` representa o tempo de resposta em segundos, contado desde a apresentação da operação até o registro da resposta correta.
-
-| Tempo de resposta | Bônus aproximado |
-| --- | --- |
-| 1 segundo | 8,3 pontos |
-| 2 segundos | 7,1 pontos |
-| 5 segundos | 5,0 pontos |
-| 10 segundos | 3,3 pontos |
-| 15 segundos | 2,5 pontos |
-| 30 segundos | 1,4 pontos |
-| 45 segundos | 1,0 ponto |
-- O bônus deverá diminuir gradualmente à medida que o tempo de resposta aumentar.
-- O bônus será calculado quando o jogador informar a resposta correta.
-- Os erros não terão consequência na pontuação.
-- Foi sugerido manter uma casa decimal no valor do bônus.
-
-## 3.10. Regras das estatísticas
-
-A seção de estatísticas deverá apresentar:
-
-- Dados de cada operação da tabuada de 1 a 9.
-- Porcentagens de acertos das operações, com detalhamento dos números de 1 a 9, mostrando quais números apresentam melhor desempenho em cada operação.
-- Tempo médio de conclusão de partida de cada operação e modo de dificuldade.
-- Tempo médio de cálculo de cada tipo de operação baseado no modo de dificuldade
-- Quantidade de tentativas corretas.
-- Quantidade de tentativas incorretas.
-- Nas multiplicações, os pares de fatores deverão ser agrupados sem considerar diferenças na ordem dos fatores.
-
----
-
-# 04 — Fluxo de funcionamento
-
-## 4.1. Primeira inicialização
-
-1. O programa abre e apresenta uma breve transição visual gradual da cor contrária ao tema definido pelo usuário ou o padrão
-2. É exibida uma caixa de apresentação ocupando aproximadamente 80% da tela.
-3. A apresentação explica as categorias e os modos de jogo.
-4. A caixa possui um botão para fechar.
-5. A caixa também fecha quando o jogador clica fora dela.
-6. A apresentação automática aparece somente na primeira inicialização.
-7. Nas inicializações seguintes, a apresentação não aparece automaticamente.
-8. O jogador poderá consultar a apresentação novamente por meio do campo “Como funciona o jogo?”.
-9. Depois, o programa mostra o menu principal.
-10. Clicar fora da caixa de apresentação fecha a caixa
-
-## 4.2. Seleção e início de partida
-
-1. O jogador escolhe uma categoria de operação.
-2. O jogador escolhe um modo de dificuldade.
-3. O programa apresenta a pré-visualização do modo escolhido.
-4. O jogador escolhe a quantidade de operações: 10, 20 ou 30.
-5. O jogador aciona o botão “Iniciar jogo”.
-6. O programa gera a primeira operação de acordo com as regras selecionadas.
-
-## 4.3. Durante a partida
-
-1. O programa exibe o contador de operações e o contador de acertos no topo à esquerda.
-2. O programa apresenta uma operação matemática.
-3. O jogador informa uma resposta.
-4. Se a resposta estiver correta:
-    - Os números da operação ficam verdes.
-    - É reproduzido um som de sino que represente o acerto.
-    - O contador de acertos é atualizado.
-    - A operação seguinte é apresentada.
-5. Se a resposta estiver incorreta:
-    - Os números da operação ficam vermelhos por 0,450 segundos.
-    - Depois, voltam à cor normal.
-    - É reproduzido um som de buzz que represente o erro.
-    - A operação permanece na tela.
-    - A tentativa incorreta é contabilizada.
-6. O processo continua até que todas as operações da partida sejam concluídas.
-
-## 4.4. Encerramento da partida
-
-Ao concluir a quantidade de operações selecionada:
-
-1. O programa calcula a pontuação total, incluindo os bônus aplicáveis.
-2. Exibe uma caixa com o texto “Pontuação total:” e o valor abaixo.
-3. Apresenta a velocidade de resposta de cada operação da partida.
-4. Apresenta a quantidade de erros cometidos.
-5. Oferece a opção de repetir o modo jogado anteriormente, em uma caixa à esquerda.
-6. Oferece a escolha de outra partida com outros modos, dificuldades ou quantidades de operações, abaixo da caixa de repetição.
-7. Oferece a opção de voltar ao menu, abaixo do retângulo de resultados à direita.
-
-## 4.5. Navegação geral
-
-- Um botão no canto superior esquerdo, com um símbolo que reúna as quatro operações e a palavra Início escrita com símbolos matemáticos, funcionará como botão home.
-- Esse botão deverá retornar ao menu principal independentemente da seção em que o jogador estiver.
-- No canto superior direito ficarão as opções de tema, configurações, estatísticas, idioma e “Como funciona o jogo?”.
-
----
-
-# 05 — Interface e experiência do usuário
-
-## 5.1. Referência visual
-
-- A interface deverá usar o Duolingo como referência de estilo.
-- Não é necessário reproduzir a identidade visual do Duolingo.
-- As caixas e os painéis deverão ter bordas arredondadas.
-
-## 5.2. Menu principal
-
-### Área central
-
-- Campo “O**peração matemática**”, com as quatro operações disponíveis.
-- Campo “**Escolher o Modo de Jogo** (dificuldade das operações)”.
-- Pré-visualização com incógnitas para demonstrar as diferenças entre as dificuldades.
-    - Deverá ter um fundo contrastante para facilitar a pré-visualização
-    - Deverá ter um tamanho maior que chame a atenção para as diferenças entre a quantidade de algarismos
-- Campo para selecionar a quantidade de operações: 10, 20 ou 30.
-- Botão para iniciar o jogo.
-
-### Canto superior direito
-
-- **Configurações:** abre uma seção própria.
-- **Estatísticas:** abre uma seção própria.
-- **Idioma:** abre uma caixa com as opções Português (PT-BR) e English (EN-US).
-- **Como funciona o jogo?:** abre a apresentação explicativa em lista com marcadores
-
-### Canto superior esquerdo
-
-- Botão home com símbolo que reúna as quatro operações.
-
-### Canto inferior direito
-
-- Marca d’água com o nome do idealizador/programador, a ferramenta utilizada para criar o jogo e a versão do programa.
-
-## 5.3. Configurações visuais
-
-A seção de configurações deverá permitir:
-
-- Alterar a fonte do programa.
-- Alternar entre tema escuro e tema claro.
-
-Deverão ser escolhidas duas fontes:
-
-- Uma fonte principal.
-- Uma fonte alternativa, selecionável pelo jogador.
-
-## 5.4. Cores
-
-| Código HEX | Utilização indicada |
-| --- | --- |
-| `#1B1F22` | Fundo da interface. |
-| `#1A1B41` | Contraste do realce. |
-| `#6290C3` | Realce. |
-| `#C2E7DA` | Uso livre. |
-| `#27FB6B` | Respostas corretas. |
-| `#EA371F` | Respostas erradas. |
-| `#F5F5F5` | Texto. |
-
-## 5.5. Sons e efeitos visuais
-
-- Resposta correta: números da operação em verde e som de sino.
-- Resposta incorreta: números da operação em vermelho durante 0,450 segundos e som de buzz.
-- A transição entre operações deverá ser rápida.
-- Ao abrir o programa, deverá ocorrer uma breve transição visual de cores/temas.
-
-## 5.6. Idiomas
-
-O programa deverá oferecer:
-
-- Português (PT-BR).
-- English (EN-US).
-
----
-
-# 06 — Dados e estatísticas
-
-## 6.1. Dados a armazenar
-
-Com base nas funcionalidades especificadas, deverão ser registrados, no mínimo:
-
-- Resultados das partidas.
-- Operação e dificuldade utilizadas em cada partida.
-- Quantidade de operações da partida.
-- Respostas corretas e tentativas incorretas.
-- Tempo de resposta de cada operação.
-- Pontuação obtida e bônus calculado.
-- Dados necessários para compor as estatísticas de desempenho.
-- Preferências de configuração, como fonte, tema e idioma.
-- Informação de que a apresentação inicial já foi exibida.
-
-## 6.2. Persistência dos dados
-
-- O salvamento deverá ser automático.
-- Os dados deverão permanecer no computador depois que o programa for fechado.
-- O jogador não deverá precisar salvar manualmente.
-
-## 6.3. Estatísticas disponíveis
-
-1. Dados de cada operação da tabuada de 1 a 9.
-2. Porcentagens de acertos de cada operação, com detalhamento dos números de 1 a 9.
-3. Identificação dos números com melhor desempenho em cada operação.
-4. Tempo médio de conclusão por operação e por modo de dificuldade.
-5. Quantidade de tentativas corretas.
-6. Quantidade de tentativas incorretas.
-
-## 6.4. Estatísticas de multiplicação
-
-- Cada par de fatores deverá ser tratado como uma única operação estatística.
-- A ordem dos fatores não deverá criar registros separados.
-- Exemplo: os resultados de `7 × 8` e `8 × 7` serão reunidos no mesmo registro.
-
-## 6.5. Reinicialização das estatísticas
-
-- Deverá existir um campo “**Reiniciar as Estatísticas**”
-    - Ele reiniciará as estatísticas.
-- A ação deverá exigir uma confirmação em três etapas antes de ser concluída.
-
----
-
-# 07 — Planejamento técnico
-
-Esta seção registra as necessidades técnicas já identificadas e os pontos que ainda precisam ser decididos.
-
-## 7.1. Plataforma e distribuição
-
-- Sistema operacional de destino: Windows e Linux, com suporte também a dispositivos móveis.
-- O programa deverá ser executável.
-- O jogador deverá conseguir abri-lo com dois cliques.
-- O programa deverá ser simples de iniciar e utilizar.
-- Versões testes geradas deverão ser geradas em formato HTML para facilitar os testes
-
-## 7.2. Tecnologias de desenvolvimento
-
-**Ainda não definido.**
-
-Será necessário escolher:
-
-- Linguagem de programação.
-- Ferramenta ou framework para a interface gráfica.
-- Tecnologia para gerar o executável do Windows e Linux.
-- Tecnologia de distribuição e execução em dispositivos móveis.
-- Forma de armazenar os dados localmente.
-- Solução para reprodução dos sons.
-- Forma de disponibilizar fontes e demais recursos junto ao programa.
-
-## 7.3. Organização interna sugerida
-
-A implementação poderá ser dividida em módulos independentes:
-
-- Módulo de geração das operações.
-- Módulo de execução das partidas.
-- Módulo de pontuação.
-- Módulo de estatísticas.
-- Módulo de armazenamento dos dados.
-- Módulo de configurações.
-- Módulo de interface e navegação.
-
-Essa é uma proposta de organização técnica, não uma decisão definitiva sobre a arquitetura.
-
----
-
-# 08 — Testes e critérios de aceitação
-
-Esta seção define como verificar se o programa atende às regras documentadas. Os casos abaixo são critérios iniciais e poderão ser ampliados durante o desenvolvimento.
-
-## 8.1. Seleção de partida
-
-- [ ]  É possível selecionar as quatro operações.
-- [ ]  É possível selecionar os seis modos de dificuldade, incluindo os modos com variações específicas de divisão.
-- [ ]  É possível selecionar 10, 20 ou 30 operações.
-- [ ]  A pré-visualização corresponde à operação e ao modo selecionados.
-- [ ]  A pré-visualização apresenta incógnitas, possui fundo contrastante conforme o tema atual e destaca visualmente as diferenças na quantidade de algarismos.
-- [ ]  A partida começa com a operação, o modo e a quantidade de exercícios escolhidos.
-
-## 8.2. Geração matemática
+### Testes e critérios de aceitação
 
 - [ ]  As operações utilizam números com a quantidade de algarismos definida nas regras específicas de cada categoria e dificuldade.
 - [ ]  Na adição e na subtração, o modo Iniciante utiliza dois números de um algarismo.
@@ -506,33 +158,162 @@ Esta seção define como verificar se o programa atende às regras documentadas.
 - [ ]  O quociente no modo Especial de divisão é exato em sua representação decimal e possui zero, uma, duas ou três casas decimais, sem gerar dízimas ou resultados com mais de três casas decimais.
 - [ ]  Nos modos Especiais de adição, subtração e multiplicação, as operações alternam entre os cinco modos regulares, conforme as regras específicas de cada categoria.
 
-## 8.3. Respostas e pontuação
 
-- [ ]  Uma resposta correta é reconhecida, os números da operação ficam verdes, o som de acerto é reproduzido e o contador de acertos é atualizado.
-- [ ]  Após o acerto, a próxima operação é exibida com uma transição rápida.
-- [ ]  Uma resposta incorreta mantém a operação na tela, pinta os números de vermelho durante 0,450 segundos e reproduz o som de erro.
-- [ ]  Depois de 0,450 segundos, a cor dos números retorna ao normal.
+---
+
+# 03 — Módulo de execução das partidas
+
+## 3.1. Responsabilidades e requisitos
+
+- Manter o estado da partida, a quantidade de questões e os contadores de respostas.
+- Aceitar tentativas ilimitadas e só avançar após um acerto.
+- Medir o tempo de cada questão desde sua apresentação até a resposta correta, inclusive tentativas incorretas.
+- Ao final, apresentar resultado e opções de continuidade.
+
+
+### Requisitos associados
+
+| Código | Requisito |
+| --- | --- |
+| RF-004 | Permitir selecionar partidas com 10, 20 ou 30 operações. |
+| RF-005 | Iniciar uma partida de acordo com a operação, a dificuldade e a quantidade selecionadas. |
+| RF-007 | Permitir tentativas ilimitadas para responder cada operação. |
+| RF-008 | Registrar acertos e tentativas incorretas. |
+| RF-009 | Medir o tempo de resposta de cada operação. |
+| RF-011 | Exibir os resultados ao término da partida. |
+| RF-012 | Permitir repetir a partida anterior, seguindo as mesmas configurações |
+| RF-013 | Permitir iniciar outra partida com novas opções de operação, dificuldade e quantidade. |
+
+
+## 3.2. Seleção e início
+
+1. O jogador escolhe a categoria, a dificuldade e uma partida com 10, 20 ou 30 operações.
+2. A pré-visualização correspondente é apresentada pelo módulo de interface.
+3. Ao acionar “Iniciar jogo”, o módulo de geração fornece a primeira operação.
+
+## 3.3. Resposta e progresso
+
+1. Durante a partida, são exibidos os contadores de operações e acertos no topo à esquerda.
+2. O jogador informa a resposta.
+3. Em caso de acerto, o contador de acertos é atualizado, os dados de pontuação e estatísticas recebem o evento e a próxima operação é exibida.
+4. Em caso de erro, a tentativa incorreta é contabilizada, a operação permanece na tela e o cronômetro continua. O jogador pode tentar novamente sem limite.
+5. As cores e os sons de feedback são definidos exclusivamente na seção 08.
+
+## 3.4. Encerramento e opções
+
+Ao concluir todas as operações selecionadas, a tela de resultados apresenta: a pontuação total (calculada pelo módulo de pontuação), os tempos individuais de resposta e a quantidade de erros. Também oferece:
+
+- Repetir outra partida com a mesma categoria, dificuldade e quantidade de operações.
+- Escolher outra partida com opções diferentes.
+- Voltar ao menu principal.
+
+As posições dos controles são especificadas na seção 08.
+
+
+### Testes e critérios de aceitação
+
+- [ ]  É possível selecionar as quatro operações.
+- [ ]  É possível selecionar 10, 20 ou 30 operações.
+- [ ]  A pré-visualização apresenta incógnitas, possui fundo contrastante conforme o tema atual e destaca visualmente as diferenças na quantidade de algarismos.
 - [ ]  É possível tentar novamente sem limite de tentativas.
 - [ ]  Cada tentativa incorreta é contabilizada.
-- [ ]  O erro não reduz a pontuação nem aplica outra penalidade de pontos.
 - [ ]  O tempo da operação é medido desde sua apresentação até a resposta correta, incluindo o período gasto em tentativas incorretas.
-- [ ]  Cada acerto acrescenta 10 pontos à pontuação.
-- [ ]  O bônus por velocidade é calculado pela fórmula `Bônus = 10 / (1 + (t / 5))`, em que `t` é o tempo de resposta em segundos.
-- [ ]  O bônus diminui gradualmente conforme aumenta o tempo de resposta e é acrescentado apenas quando o jogador acerta.
-- [ ]  O contador de operações e o contador de acertos são exibidos no topo à esquerda durante a partida.
-
-## 8.4. Resultados da partida
-
 - [ ]  A partida termina após a quantidade selecionada de operações respondidas corretamente.
-- [ ]  A pontuação total, composta pelos pontos de acerto e pelos bônus de velocidade, é exibida abaixo do texto “Pontuação total:”.
 - [ ]  O tempo de resposta de cada operação realizada na partida é exibido.
 - [ ]  A quantidade de erros cometidos durante a partida é exibida.
 - [ ]  É possível repetir a partida anterior mantendo a categoria, o modo de dificuldade e a quantidade de operações selecionados.
 - [ ]  É possível escolher outra partida com diferentes categorias, dificuldades e quantidades de operações.
 - [ ]  É possível retornar ao menu principal.
-- [ ]  As opções de repetir, escolher outra partida e voltar ao menu aparecem nas posições descritas no fluxo de encerramento da partida.
 
-## 8.5. Estatísticas e armazenamento
+
+---
+
+# 04 — Módulo de pontuação
+
+## 4.1. Responsabilidades e requisitos
+
+
+### Requisito associado
+
+| Código | Requisito |
+| --- | --- |
+| RF-010 | Calcular a pontuação por acerto e o eventual bônus por velocidade. |
+
+
+## 4.2. Pontuação por acerto
+
+Cada resposta correta vale **10 pontos**. Tentativas incorretas não reduzem a pontuação nem causam penalidade de pontos.
+
+## 4.3. Bônus por velocidade
+
+O bônus por acerto é calculado pela fórmula:
+
+\[
+\text{Bônus} = \frac{10}{1 + (t / 5)}
+\]
+
+Onde `t` é o tempo, em segundos, contado da exibição da operação até a resposta correta.
+
+| Tempo de resposta | Bônus aproximado |
+| --- | --- |
+| 1 segundo | 8,3 pontos |
+| 2 segundos | 7,1 pontos |
+| 5 segundos | 5,0 pontos |
+| 10 segundos | 3,3 pontos |
+| 15 segundos | 2,5 pontos |
+| 30 segundos | 1,4 pontos |
+| 45 segundos | 1,0 ponto |
+
+- O bônus diminui gradualmente conforme o tempo aumenta.
+- É calculado somente após o acerto.
+- Foi sugerida a exibição do bônus com uma casa decimal; a política de arredondamento continua pendente.
+- O módulo entrega o total à tela de resultados e aos dados persistidos.
+
+
+### Testes e critérios de aceitação
+
+- [ ]  O erro não reduz a pontuação nem aplica outra penalidade de pontos.
+- [ ]  Cada acerto acrescenta 10 pontos à pontuação.
+- [ ]  O bônus por velocidade é calculado pela fórmula `Bônus = 10 / (1 + (t / 5))`, em que `t` é o tempo de resposta em segundos.
+- [ ]  O bônus diminui gradualmente conforme aumenta o tempo de resposta e é acrescentado apenas quando o jogador acerta.
+- [ ]  A pontuação total, composta pelos pontos de acerto e pelos bônus de velocidade, é exibida abaixo do texto “Pontuação total:”.
+
+
+---
+
+# 05 — Módulo de estatísticas
+
+## 5.1. Responsabilidades e requisitos
+
+
+### Requisitos associados
+
+| Código | Requisito |
+| --- | --- |
+| RF-014 | Apresentar estatísticas de desempenho. |
+| RF-015 | Permitir reiniciar as estatísticas, com confirmação em três etapas. |
+
+
+## 5.2. Indicadores
+
+A seção de estatísticas deverá apresentar:
+
+1. Dados de cada operação da tabuada de 1 a 9.
+2. Porcentagens de acertos das operações, com detalhamento dos números de 1 a 9 e identificação dos números com melhor desempenho.
+3. Tempo médio de conclusão de partida para cada categoria e dificuldade.
+4. Tempo médio para resolver cada tipo de operação, considerando o modo de dificuldade.
+5. Quantidades de tentativas corretas e incorretas.
+
+## 5.3. Agrupamento de multiplicações
+
+Cada par de fatores é um único registro estatístico, independentemente da ordem: `7 × 8` e `8 × 7` alimentam o mesmo registro.
+
+## 5.4. Reinicialização
+
+A seção disponibilizará “Reiniciar as Estatísticas”, exigindo **três etapas de confirmação** antes de apagar os registros estatísticos.
+
+
+### Testes e critérios de aceitação
 
 - [ ]  As estatísticas são atualizadas com os resultados das partidas.
 - [ ]  As estatísticas apresentam os dados de cada multiplicação da tabuada de 1 a 9.
@@ -542,140 +323,256 @@ Esta seção define como verificar se o programa atende às regras documentadas.
 - [ ]  O programa contabiliza a quantidade de tentativas corretas e incorretas.
 - [ ]  É calculado o tempo médio de conclusão de partidas por categoria de operação e modo de dificuldade.
 - [ ]  É calculado o tempo médio de resolução de cada tipo de operação, considerando o modo de dificuldade.
+- [ ]  O campo “Reiniciar as Estatísticas” exige confirmação em três etapas antes de apagar os registros estatísticos.
+
+
+---
+
+# 06 — Módulo de armazenamento dos dados
+
+## 6.1. Responsabilidades e requisitos
+
+
+### Requisitos associados
+
+| Código | Requisito |
+| --- | --- |
+| RF-020 | Salvar automaticamente os dados no computador e mantê-los após o encerramento do programa. |
+| RNF-008 | O salvamento deverá ocorrer automaticamente, sem exigir ação manual do jogador. |
+
+
+## 6.2. Dados persistidos
+
+- Resultados das partidas e identificação da categoria/dificuldade utilizadas.
+- Quantidade de operações por partida.
+- Acertos, tentativas incorretas, tempo por questão e pontuação com bônus.
+- Informações necessárias para as estatísticas por número, categoria e dificuldade.
+- Preferências de fonte, tema e idioma.
+- Indicador de que a apresentação inicial já foi exibida.
+
+## 6.3. Persistência
+
+O salvamento deverá ocorrer automaticamente, sem ação manual. Os dados deverão continuar disponíveis depois de fechar e reabrir o programa. A tecnologia de armazenamento e eventuais procedimentos de recuperação ainda não foram definidos.
+
+
+### Testes e critérios de aceitação
+
 - [ ]  O programa salva automaticamente os resultados, os tempos, a pontuação e os dados necessários às estatísticas, sem exigir salvamento manual.
 - [ ]  Os dados permanecem disponíveis após fechar e reabrir o programa.
 - [ ]  As preferências de fonte, tema, idioma e a informação de primeira apresentação são preservadas entre inicializações.
-- [ ]  O campo “Reiniciar as Estatísticas” exige confirmação em três etapas antes de apagar os registros estatísticos.
 
-## 8.6. Interface e configurações
 
-- [ ]  Na primeira inicialização, ocorre uma breve transição visual gradual a partir da cor contrária ao tema definido ou padrão.
+---
+
+# 07 — Módulo de configurações
+
+## 7.1. Responsabilidades e requisitos
+
+
+### Requisitos associados
+
+| Código | Requisito |
+| --- | --- |
+| RF-016 | Permitir alterar a fonte e o tema visual. |
+| RF-017 | Permitir alternar entre Português (PT-BR) e English (EN-US). |
+| RNF-005 | Deverão ser escolhidas quatro fontes: uma principal e outras três alternativas selecionáveis nas configurações. |
+
+
+## 7.2. Opções
+
+- Alternância entre tema escuro e tema claro.
+- Seleção entre **quatro fontes no total**: uma principal e três alternativas. A menção antiga a duas fontes foi removida por conflitar com o requisito RNF-005 atualizado.
+- Idiomas: Português (PT-BR) e English (EN-US).
+- As escolhas persistem por meio do módulo de armazenamento.
+
+## 7.3. Elementos ainda não especificados
+
+Os nomes das quatro fontes e os detalhes dos temas claro e escuro ainda precisam ser definidos.
+
+
+### Testes e critérios de aceitação
+
+- [ ]  É possível alternar entre os temas escuro e claro.
+- [ ]  É possível selecionar uma fonte principal e três alternativas.
+- [ ]  É possível alternar entre Português (PT-BR) e English (EN-US).
+
+
+---
+
+# 08 — Módulo de interface e navegação
+
+## 8.1. Responsabilidades e requisitos
+
+
+### Requisitos associados
+
+| Código | Requisito |
+| --- | --- |
+| RF-003 | Exibir uma pré-visualização com incógnitas que demonstre as diferenças entre os modos de dificuldade. |
+| RF-018 | Apresentar uma introdução ao jogo na primeira inicialização. |
+| RF-019 | Permitir abrir novamente a introdução pela opção “Como funciona o jogo?”. |
+| RF-021 | Disponibilizar um botão de início/home que retorne ao menu principal a partir das demais seções. |
+| RNF-003 | A interface deverá ter caixinhas com bordas arredondadas. |
+| RNF-004 | A interface deverá usar como referência visual o estilo do Duolingo, sem necessidade de reproduzir sua identidade visual. |
+| RNF-006 | A transição entre operações deverá ser rápida. |
+| RNF-007 | A interface deverá apresentar uma transição visual com símbolos matemáticos ao abrir o programa e ao transicionar entre menu e partida.  |
+| RNF-009 | A interface deverá se adaptar às telas de dispositivos móveis e permitir interação por toque. |
+
+
+## 8.2. Padrão visual
+
+- Referência ao estilo do Duolingo, sem reproduzir sua identidade visual.
+- Caixas e painéis com bordas arredondadas.
+- Adaptação a telas pequenas e interação por toque em dispositivos móveis.
+- Transições rápidas entre operações.
+- Transição visual com símbolos matemáticos ao abrir o programa e entre menu e partida. A redação antiga limitada a cores/temas foi substituída pelo requisito RNF-007 atualizado.
+
+## 8.3. Paleta de cores
+
+| Código HEX | Utilização indicada |
+| --- | --- |
+| `#1B1F22` | Fundo da interface. |
+| `#1A1B41` | Contraste do realce. |
+| `#6290C3` | Realce. |
+| `#C2E7DA` | Uso livre. |
+| `#27FB6B` | Respostas corretas. |
+| `#EA371F` | Respostas erradas. |
+| `#F5F5F5` | Texto. |
+
+## 8.4. Primeira inicialização e ajuda
+
+1. O programa apresenta uma transição visual de abertura, conforme o padrão especificado na seção 8.2.
+2. Na primeira inicialização, exibe uma caixa de apresentação ocupando aproximadamente 80% da tela, explicando categorias e modos.
+3. A caixa fecha por botão próprio ou clique fora dela.
+4. A apresentação não reaparece automaticamente nas inicializações seguintes.
+5. A opção “Como funciona o jogo?” permite reabri-la e apresenta explicações em lista com marcadores.
+
+## 8.5. Menu principal
+
+**Área central:** seletor de operação, seletor de dificuldade, pré-visualização com incógnitas e fundo contrastante, opções 10/20/30 e botão “Iniciar jogo”. A pré-visualização deve destacar a diferença de algarismos com tamanho visual maior.
+
+**Canto superior esquerdo:** botão Início/home reunindo as quatro operações e a palavra “Início” estilizada com símbolos matemáticos. Retorna ao menu a partir das demais seções.
+
+**Canto superior direito:** tema, configurações, estatísticas, idioma e “Como funciona o jogo?”.
+
+**Canto inferior direito:** marca d’água com o nome do idealizador/programador (Helvecio Resende Chaves), a informação “criado com Inteligência Artificial da OpenAI” e a versão do programa.
+
+## 8.6. Feedback durante a partida
+
+- Resposta correta: números da operação verdes e som de sino.
+- Resposta incorreta: números vermelhos por **0,450 segundo**, seguidos do retorno à cor normal, e som de buzz.
+- Contadores de operações e acertos no topo à esquerda.
+
+## 8.7. Tela de resultados
+
+- Caixa com “Pontuação total:” e valor abaixo.
+- Exibição da velocidade/tempo de resposta de cada operação e quantidade de erros.
+- Repetir a configuração anterior em caixa à esquerda.
+- Escolher outra partida abaixo da caixa de repetição.
+- Voltar ao menu abaixo do retângulo de resultados à direita.
+
+
+### Testes e critérios de aceitação
+
+- [ ]  É possível selecionar os seis modos de dificuldade, incluindo os modos com variações específicas de divisão.
+- [ ]  A pré-visualização corresponde à operação e ao modo selecionados.
+- [ ]  Uma resposta correta é reconhecida, os números da operação ficam verdes, o som de acerto é reproduzido e o contador de acertos é atualizado.
+- [ ]  Após o acerto, a próxima operação é exibida com uma transição rápida.
+- [ ]  Uma resposta incorreta mantém a operação na tela, pinta os números de vermelho durante 0,450 segundos e reproduz o som de erro.
+- [ ]  Depois de 0,450 segundos, a cor dos números retorna ao normal.
+- [ ]  O contador de operações e o contador de acertos são exibidos no topo à esquerda durante a partida.
 - [ ]  A apresentação inicial ocupa aproximadamente 80% da tela e explica as categorias e os modos de jogo.
 - [ ]  A apresentação inicial aparece automaticamente somente na primeira inicialização.
 - [ ]  A apresentação pode ser fechada pelo botão de fechar ou por clique fora da caixa.
 - [ ]  A apresentação pode ser aberta novamente pelo campo “Como funciona o jogo?”, com explicações em lista com marcadores.
 - [ ]  O botão home, no canto superior esquerdo, reúne as quatro operações e a palavra Início escrita com símbolos matemáticos, retornando ao menu principal a partir das demais seções.
 - [ ]  No canto superior direito estão disponíveis as opções de tema, configurações, estatísticas, idioma e “Como funciona o jogo?”.
-- [ ]  É possível alternar entre os temas escuro e claro.
-- [ ]  É possível selecionar a fonte alternativa.
-- [ ]  É possível alternar entre Português (PT-BR) e English (EN-US).
 - [ ]  A interface utiliza caixas e painéis com bordas arredondadas e respeita a paleta de cores especificada.
 - [ ]  A identificação no canto inferior direito apresenta o idealizador/programador, a menção à criação com Inteligência Artificial e a versão do programa.
-- [ ]  O programa funciona sem conexão à internet.
-- [ ]  O programa pode ser executado no Windows e no Linux, conforme os requisitos de distribuição.
-- [ ]  O programa também funciona em dispositivos móveis.
 - [ ]  A interface se adapta a telas menores, sem cortes de conteúdo ou perda de funcionalidades.
 - [ ]  Botões, campos e demais controles podem ser utilizados por toque em dispositivos móveis.
-- [ ]  As versões de teste são disponibilizadas em formato HTML.
+- [ ]  A abertura e a transição entre menu e partida exibem símbolos matemáticos.
+
 
 ---
 
-# 09 — Pendências e decisões
+# 09 — Planejamento técnico e distribuição
 
-Esta seção reúne questões que ainda precisam de confirmação. Uma proposta registrada aqui não deve ser considerada uma regra aprovada.
+## 9.1. Plataformas
 
-## 9.1. Fórmula definitiva do bônus por velocidade
+- Windows, Linux e dispositivos móveis; funcionamento sem internet.
+- O aplicativo deverá ser simples de iniciar e, no Windows e Linux, executável por dois cliques.
+- Versões experimentais devem ser disponibilizadas em HTML para facilitar os testes.
 
-**Situação:** pendente de aprovação.
+### Requisitos associados
 
-Fórmula proposta:
+| Código | Requisito |
+| --- | --- |
+| RNF-001 | O programa deverá funcionar no Windows, no Linux e em dispositivos móveis. |
+| RNF-002 | O programa deverá ser executável e abrir com dois cliques. |
 
-[
-Bônus = ]
-
-A fórmula busca reduzir o bônus gradualmente conforme o tempo aumenta. Ainda é necessário confirmar se ela será adotada e se os pontos bônus terão uma casa decimal.
-
-## 9.2. Diferenças entre a classificação geral e as regras específicas
-
-**Situação:** precisa de esclarecimento.
-
-A classificação geral dos modos descreve, por exemplo, o modo Iniciante como números de um algarismo, Intermediário como um número de um algarismo e outro de dois, e assim por diante.
-
-Entretanto, as regras específicas de adição e subtração descrevem uma progressão diferente: Iniciante com números de um algarismo, Intermediário com números de dois algarismos, Avançado com três, Especialista com quatro e Master com cinco.
-
-É necessário decidir se:
-
-- A classificação geral deverá ser ajustada para corresponder às regras específicas de cada operação; ou
-- As regras específicas deverão ser ajustadas para corresponder à classificação geral.
-
-Até essa decisão, as duas descrições foram preservadas neste documento, sem presumir qual delas deverá prevalecer.
-
-## 9.3. Critério de geração de números
-
-**Situação:** precisa de detalhamento técnico.
-
-Ainda será necessário definir se os números de cada faixa deverão ser sempre positivos e se números iguais a zero poderão aparecer. Essas condições não estão especificadas no documento de origem.
-
-## 9.4. Regras adicionais de subtração
-
-**Situação:** precisa de esclarecimento.
-
-Ainda não está definido se o resultado das subtrações poderá ser negativo ou se o programa deverá sempre gerar uma subtração cujo primeiro número seja maior ou igual ao segundo.
-
-## 9.5. Arredondamento e precisão da divisão Especial
-
-**Situação:** precisa de detalhamento.
-
-A regra atual determina que resultados com mais de três casas decimais ou dízimas não sejam utilizados. Falta definir tecnicamente como o programa verificará a quantidade de casas decimais e evitará erros de precisão numérica.
-
-## 9.6. Estatísticas por número
-
-**Situação:** precisa de detalhamento.
-
-A documentação solicita porcentagens de acertos com detalhamento dos números de 1 a 9 em cada operação. Ainda será necessário definir exatamente como atribuir acertos e erros a cada número nas operações que envolvam dois operandos, especialmente em adição, subtração e divisão.
-
-Para multiplicação, já está definido que o par de fatores será considerado uma única operação, independentemente da ordem.
-
-## 9.7. Persistência e recuperação de dados
-
-**Situação:** parcialmente definida.
-
-O salvamento automático e a manutenção dos dados após fechar o programa estão definidos. Ainda será necessário escolher a tecnologia de armazenamento e decidir se haverá mecanismo de cópia de segurança ou recuperação em caso de falha.
-
-## 9.8. Escolhas técnicas
-
-**Situação:** pendente.
-
-Ainda deverão ser escolhidos:
+## 9.2. Tecnologias a decidir
 
 - Linguagem de programação.
-- Framework da interface.
-- Tecnologia de armazenamento.
-- Processo de geração do executável.
-- Compatibilidade mínima de versão do Windows e Linux.
-- Sistemas móveis que serão suportados e forma de distribuição do aplicativo nesses dispositivos.
-- Necessidade ou não de funcionamento sem conexão com a internet.
+- Framework ou ferramenta de interface gráfica.
+- Empacotamento de executáveis Windows e Linux.
+- Plataforma e distribuição móvel.
+- Armazenamento local, reprodução dos sons e disponibilização de fontes.
 
-## 9.9. Critérios visuais e recursos
+## 9.3. Organização da implementação
 
-**Situação:** parcialmente definida.
+Os sete módulos descritos nas seções 02 a 08 constituem a estrutura lógica proposta. A implementação poderá separar esses componentes em arquivos ou pacotes próprios, conforme a tecnologia escolhida. A divisão em módulos não implica, por si só, sete executáveis ou projetos independentes.
 
-A paleta de cores, a referência visual, as bordas arredondadas e a existência de duas fontes estão especificadas. Ainda será necessário escolher as fontes concretas, os arquivos de áudio e os detalhes dos temas claro e escuro.
+## 9.4. Critérios de aceitação multiplataforma
+
+- [ ]  O programa funciona sem conexão à internet.
+- [ ]  O programa pode ser executado no Windows e no Linux.
+- [ ]  O programa funciona nos dispositivos móveis definidos para o projeto.
+- [ ]  Em dispositivos móveis, os controles aceitam toque e o conteúdo não sofre cortes.
+- [ ]  Versões experimentais são distribuídas em HTML.
 
 ---
 
-# Histórico de alterações
+
+# 10 — Pendências e decisões
+
+Uma pendência não constitui aprovação de uma nova regra. Os itens abaixo conservam questões não resolvidas da especificação de origem.
+
+| Item | Situação | Decisão necessária |
+| --- | --- | --- |
+| 10.1. Bônus por velocidade | Parcialmente definido | A fórmula já aparece como regra na seção 04; confirmar apresentação e arredondamento a uma casa decimal. A antiga pendência que dizia que a fórmula inteira aguardava aprovação conflita com a regra existente e foi substituída por esta ressalva. |
+| 10.2. Dificuldades | Estrutura consolidada, nomenclatura a conferir | As regras específicas substituíram a classificação geral conflitante. Confirmar se os nomes e a quantidade de modos devem ser mostrados por categoria, principalmente os oito modos de divisão. |
+| 10.3. Geração de números | Pendente | Definir se são permitidos operandos iguais a zero e se todos devem ser positivos. |
+| 10.4. Subtração | Pendente | Definir se são permitidos resultados negativos ou se o primeiro número deverá ser maior/igual ao segundo. |
+| 10.5. Divisão Especial | Pendente | Definir a verificação numérica exata da quantidade de casas decimais, evitando problemas de precisão. |
+| 10.6. Estatísticas por número | Pendente | Definir como associar acertos e erros aos números 1–9 em adição, subtração e divisão. |
+| 10.7. Recuperação de dados | Parcialmente definido | Escolher tecnologia de persistência e política de backup/recuperação. |
+| 10.8. Plataforma e tecnologias | Pendente | Definir linguagem, framework, versões mínimas dos sistemas, plataforma móvel e distribuição. O funcionamento offline já é requisito e não fica pendente. |
+| 10.9. Recursos visuais e sonoros | Parcialmente definido | Escolher quatro fontes concretas, arquivos de áudio e detalhamento dos temas. |
+
+---
+
+# 11 — Histórico de alterações
 
 | Versão | Descrição |
 | --- | --- |
-| Versão 1 | Documento inicial com a concepção do jogo, categorias, dificuldades, menu e regras gerais. |
-| Versão 2 | Inclusão da quantidade de operações, configurações, estatísticas detalhadas, pontuação, sons e fluxo de partida. |
-| Versão 3 | Esclarecimentos sobre quantidade de algarismos, divisão Especial, tentativas ilimitadas, estatísticas de multiplicação, ausência de penalidade por erros e salvamento automático. |
-| Especificação 1.0 | Reorganização do conteúdo em nove áreas de documentação, mantendo pendências explícitas para decisões futuras. |
-| Especificação 1.1 | 1. Seção 1.1 — Objetivo: inclusão de dispositivos móveis entre as plataformas de execução do aplicativo.
+| Versão 1 | Documento inicial com categorias, dificuldades, menu e regras gerais. |
+| Versão 2 | Quantidade de operações, configurações, estatísticas, pontuação, sons e fluxo da partida. |
+| Versão 3 | Algarismos, divisão Especial, tentativas ilimitadas, agrupamento estatístico de multiplicações, ausência de penalidades e salvamento. |
+| Especificação 1.0 | Organização inicial em nove áreas. |
+| Especificação 1.1 | Revisões das regras, critérios de aceitação e compatibilidade móvel. |
+| Especificação 1.3 (reorganização modular) | Migração das regras, fluxos, requisitos, dados e critérios de aceitação para sete módulos de responsabilidade; remoção das seções redundantes; consolidação de conflitos textuais identificados, sem definição de regras matemáticas pendentes. |
 
-2. Seção 1.3 — Escopo: inclusão do suporte a dispositivos móveis.
+## Registro da reorganização
 
-3. Seção 2.2 — Requisitos não funcionais: inclusão de dispositivos móveis no requisito RNF-001.
-
-4. Seção 7.1 — Plataforma e distribuição: inclusão de dispositivos móveis como plataformas de destino.
-
-5. Seção 7.2 — Tecnologias de desenvolvimento: inclusão da necessidade de definir uma tecnologia de distribuição e execução em dispositivos móveis.
-
-6. Seção 8 — Testes e critérios de aceitação: ampliação dos testes nas seis subseções (8.1 a 8.6), incluindo:
-
-7. Seção 9.8 — Escolhas técnicas: inclusão de pendências relacionadas aos sistemas operacionais móveis e à distribuição do aplicativo. |
+- O antigo item **7.3 — Organização interna sugerida** foi convertido no mapa de módulos da seção 1.3 e nas seções 02–08.
+- O antigo catálogo central de RF/RNF foi distribuído entre os respectivos módulos, mantendo os códigos originais.
+- O capítulo geral de testes foi extinto; os testes foram posicionados em seus módulos, com testes multiplataforma na seção 09.
+- As antigas listas de estatísticas, dados e fluxos repetidas em capítulos distintos foram concentradas nos módulos correspondentes.
+- Foram resolvidas as repetições textuais conflitantes: **quatro fontes** em vez de duas, transição com **símbolos matemáticos** e dificuldades de geração conforme tabelas específicas. Essas escolhas refletem os requisitos mais recentes do próprio documento de origem.
+- Questões que ainda dependem de decisão foram preservadas na seção 10.
 
 ---
 
 **Fim da especificação.**
+
