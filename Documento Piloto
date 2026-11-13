@@ -1,18 +1,25 @@
-# Especificação v.1.1
+# Especificação v.1.2
 
-Criado em: 1 de novembro de 2026 23:25
-Modificações: Acrescentado a implementação do jogo em dispositivos móveis
-Acrescentado mais testes, mantendo pendências explícitas para decisões futuras.
-Versão: 1.1
-Última edição: 2 de novembro de 2026 01:13
+Criado em: 6 de novembro de 2026 14:16
+Modificações: Correção da seção especial da divisão
+Prosseguindo com mais adições no projeto
+Versão: 1.2
+Última edição: 7 de novembro de 2026 13:05
 
 # Especificação do Jogo de Treinamento Matemático
 
+# Mudanças realizadas
+
+| Seção | Elemento atuailzado | Mudança realizada descrita | Elemento original |
+| --- | --- | --- | --- |
+| 2.2 | RNF-005: Deverão ser escolhidas quatro fontes: uma principal e outras três alternativas selecionáveis nas configurações. | Alterado de 2 fontes no total para 4 fontes |  |
+| 2.3 | RNF-007: A interface deverá apresentar uma transição visual com símbolos matemáticos ao abrir o programa e ao realizar a transição entre menu e partida | A transição foi mudada para apresentar símbolos matemáticos | A interface deverá apresentar uma breve transição visual de cores/temas ao abrir o programa. |
+
 # Especificação do Projeto — Jogo de Treinamento Matemático
 
-**Versão da documentação:** 1.0
+**Versão da documentação:** 1.2
 
-**Documento de origem:** *Jogo de treinamento matemático — Versão 3*
+**Documento de origem:** Especificação 1.1
 
 **Idealizador/programador:** Helvecio Resende Chaves
 
@@ -50,7 +57,7 @@ O aplicativo destina-se ao treinamento individual de habilidades matemáticas. O
 A interface deverá apresentar uma marca d’água com:
 
 - Idealizador/programador do programa: Helvecio Resende Chaves.
-- Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial
+- Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial da Open AI
 - Versão do programa.
 
 ---
@@ -95,9 +102,9 @@ Requisitos não funcionais descrevem características de qualidade, apresentaç�
 | RNF-002 | O programa deverá ser executável e abrir com dois cliques. |
 | RNF-003 | A interface deverá ter caixinhas com bordas arredondadas. |
 | RNF-004 | A interface deverá usar como referência visual o estilo do Duolingo, sem necessidade de reproduzir sua identidade visual. |
-| RNF-005 | Deverão ser escolhidas duas fontes: uma principal e uma alternativa selecionável nas configurações. |
+| RNF-005 | Deverão ser escolhidas quatro fontes: uma principal e outras três alternativas selecionáveis nas configurações. |
 | RNF-006 | A transição entre operações deverá ser rápida. |
-| RNF-007 | A interface deverá apresentar uma breve transição visual de cores/temas ao abrir o programa. |
+| RNF-007 | A interface deverá apresentar uma transição visual com símbolos matemáticos ao abrir o programa e ao transicionar entre menu e partida.  |
 | RNF-008 | O salvamento deverá ocorrer automaticamente, sem exigir ação manual do jogador. |
 | RNF-009 | A interface deverá se adaptar às telas de dispositivos móveis e permitir interação por toque. |
 
