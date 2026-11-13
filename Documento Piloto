@@ -1,4 +1,10 @@
-# Especificação v.1.0
+# Especificação v.1.1
+
+Criado em: 1 de novembro de 2026 23:25
+Modificações: Acrescentado a implementação do jogo em dispositivos móveis
+Acrescentado mais testes, mantendo pendências explícitas para decisões futuras.
+Versão: 1.1
+Última edição: 2 de novembro de 2026 01:13
 
 # Especificação do Jogo de Treinamento Matemático
 
@@ -18,7 +24,7 @@
 
 ## 1.1. Objetivo
 
-Criar um aplicativo de treinamento de operações matemáticas para Windows e Linux, permitindo que o jogador pratique adição, subtração, multiplicação e divisão em diferentes níveis de dificuldade.
+Criar um aplicativo de treinamento de operações matemáticas para Windows, Linux e dispositivos móveis, permitindo que o jogador pratique adição, subtração, multiplicação e divisão em diferentes níveis de dificuldade.
 
 O programa deverá apresentar partidas com quantidades selecionáveis de operações, contabilizar desempenho e tempo de resposta, calcular pontuação e armazenar os dados automaticamente no computador.
 
@@ -36,7 +42,7 @@ O aplicativo destina-se ao treinamento individual de habilidades matemáticas. O
 - Estatísticas de desempenho.
 - Configurações de aparência e idioma.
 - Salvamento automático e persistente dos dados.
-- Aplicativo executável no Windows e Linux
+- Aplicativo executável no Windows e Linux, com suporte também a dispositivos móveis.
 - Deverá funcionar sem conexão à internet
 
 ## 1.4. Identificação exibida no programa
@@ -85,7 +91,7 @@ Requisitos não funcionais descrevem características de qualidade, apresentaç�
 
 | Código | Requisito |
 | --- | --- |
-| RNF-001 | O programa deverá funcionar no Windows e no Linux |
+| RNF-001 | O programa deverá funcionar no Windows, no Linux e em dispositivos móveis. |
 | RNF-002 | O programa deverá ser executável e abrir com dois cliques. |
 | RNF-003 | A interface deverá ter caixinhas com bordas arredondadas. |
 | RNF-004 | A interface deverá usar como referência visual o estilo do Duolingo, sem necessidade de reproduzir sua identidade visual. |
@@ -130,7 +136,7 @@ O jogador poderá escolher 10, 20 ou 30 operações.
 | Modo | Quantidade de algarismos dos números |
 | --- | --- |
 | Iniciante | Ambos fatores da operação possuem um algarismo |
-| Intermediário | Pelo menos um do fatores da operação possui 2 algarismos, o outro pode ter OU (1,2) algarismos  |
+| Intermediário | Pelo menos um do fatores da operação possui 2 algarismos, o outro pode ter OU (1,2) algarismos |
 | Avançado | Pelo menos um do fatores da operação possui 3 algarismos, o outro pode ter OU (2,3) algarismos |
 | Especialista | Pelo menos um do fatores da operação possui 4 algarismos, o outro pode ter OU (2,3,4) algarismos |
 | Master | Pelo menos um do fatores da operação possui 5 algarismos, o outro pode ter OU (2,3,4,5) algarismos |
@@ -141,7 +147,7 @@ O jogador poderá escolher 10, 20 ou 30 operações.
 | Modo | Quantidade de algarismos dos números |
 | --- | --- |
 | Iniciante | Ambos fatores da operação possuem um algarismo |
-| Intermediário | Pelo menos um do fatores da operação possui 2 algarismos, o outro pode ter OU (1,2) algarismos  |
+| Intermediário | Pelo menos um do fatores da operação possui 2 algarismos, o outro pode ter OU (1,2) algarismos |
 | Avançado | Pelo menos um do fatores da operação possui 3 algarismos, o outro pode ter OU (2,3) algarismos |
 | Especialista | Pelo menos um do fatores da operação possui 4 algarismos, o outro pode ter OU (2,3,4) algarismos |
 | Master | Pelo menos um do fatores da operação possui 5 algarismos, o outro pode ter OU (2,3,4,5) algarismos |
@@ -434,7 +440,7 @@ Esta seção registra as necessidades técnicas já identificadas e os pontos qu
 
 ## 7.1. Plataforma e distribuição
 
-- Sistema operacional de destino: Windows e Linux
+- Sistema operacional de destino: Windows e Linux, com suporte também a dispositivos móveis.
 - O programa deverá ser executável.
 - O jogador deverá conseguir abri-lo com dois cliques.
 - O programa deverá ser simples de iniciar e utilizar.
@@ -448,7 +454,8 @@ Será necessário escolher:
 
 - Linguagem de programação.
 - Ferramenta ou framework para a interface gráfica.
-- Tecnologia para gerar o executável do Windows e Linux
+- Tecnologia para gerar o executável do Windows e Linux.
+- Tecnologia de distribuição e execução em dispositivos móveis.
 - Forma de armazenar os dados localmente.
 - Solução para reprodução dos sons.
 - Forma de disponibilizar fontes e demais recursos junto ao programa.
@@ -476,59 +483,90 @@ Esta seção define como verificar se o programa atende às regras documentadas.
 ## 8.1. Seleção de partida
 
 - [ ]  É possível selecionar as quatro operações.
-- [ ]  É possível selecionar os seis modos de dificuldade.
+- [ ]  É possível selecionar os seis modos de dificuldade, incluindo os modos com variações específicas de divisão.
 - [ ]  É possível selecionar 10, 20 ou 30 operações.
-- [ ]  A pré-visualização corresponde ao modo selecionado.
-- [ ]  A partida começa com as opções escolhidas.
-- [ ]  A pré-visualização possui um fundo contrastante baseado no tema atual
+- [ ]  A pré-visualização corresponde à operação e ao modo selecionados.
+- [ ]  A pré-visualização apresenta incógnitas, possui fundo contrastante conforme o tema atual e destaca visualmente as diferenças na quantidade de algarismos.
+- [ ]  A partida começa com a operação, o modo e a quantidade de exercícios escolhidos.
 
 ## 8.2. Geração matemática
 
-- [ ]  Os números gerados respeitam a quantidade de algarismos definida para a operação e dificuldade.
-- [ ]  As divisões dos modos regulares são exatas.
-- [ ]  O modo Especial de divisão respeita os limites de algarismos do dividendo e divisor.
-- [ ]  O resultado das divisões do modo Especial não ultrapassa três casas decimais.
-- [ ]  O modo Especial alterna entre os modos aplicáveis, conforme a regra definida para cada operação.
+- [ ]  As operações utilizam números com a quantidade de algarismos definida nas regras específicas de cada categoria e dificuldade.
+- [ ]  Na adição e na subtração, o modo Iniciante utiliza dois números de um algarismo.
+- [ ]  Na adição e na subtração, o modo Intermediário utiliza pelo menos um número de dois algarismos e outro de um ou dois algarismos.
+- [ ]  Na adição e na subtração, o modo Avançado utiliza pelo menos um número de três algarismos e outro de dois ou três algarismos.
+- [ ]  Na adição e na subtração, o modo Especialista utiliza pelo menos um número de quatro algarismos e outro de dois, três ou quatro algarismos.
+- [ ]  Na adição e na subtração, o modo Master utiliza pelo menos um número de cinco algarismos e outro de dois, três, quatro ou cinco algarismos.
+- [ ]  Na multiplicação, os modos Iniciante, Intermediário, Avançado, Especialista e Master respeitam, respectivamente, os pares de quantidades de algarismos (1,1), (1,2), (2,2), (2,3) e (3,3).
+- [ ]  Na multiplicação, o fator com mais algarismos é apresentado primeiro; quando os fatores têm a mesma quantidade de algarismos, o maior número é apresentado primeiro.
+- [ ]  Nos modos regulares de divisão, as operações não apresentam resto e possuem quociente inteiro.
+- [ ]  Os modos regulares de divisão respeitam os pares de quantidades de algarismos: Iniciante (1,1), Intermediário (1,2), Intermediário 2 (1,3), Avançado (2,2), Especialista (2,3), Especialista 2 (2,4) e Master (3,3).
+- [ ]  Nas divisões regulares com quantidades diferentes de algarismos, o número com mais algarismos é utilizado como dividendo e o de menos algarismos como divisor.
+- [ ]  No modo Especial de divisão, a diferença entre a quantidade de algarismos do dividendo e a do divisor é de um ou dois algarismos.
+- [ ]  O quociente no modo Especial de divisão é exato em sua representação decimal e possui zero, uma, duas ou três casas decimais, sem gerar dízimas ou resultados com mais de três casas decimais.
+- [ ]  Nos modos Especiais de adição, subtração e multiplicação, as operações alternam entre os cinco modos regulares, conforme as regras específicas de cada categoria.
 
 ## 8.3. Respostas e pontuação
 
-- [ ]  Uma resposta correta é reconhecida.
-- [ ]  Uma resposta incorreta mantém a operação na tela.
+- [ ]  Uma resposta correta é reconhecida, os números da operação ficam verdes, o som de acerto é reproduzido e o contador de acertos é atualizado.
+- [ ]  Após o acerto, a próxima operação é exibida com uma transição rápida.
+- [ ]  Uma resposta incorreta mantém a operação na tela, pinta os números de vermelho durante 0,450 segundos e reproduz o som de erro.
+- [ ]  Depois de 0,450 segundos, a cor dos números retorna ao normal.
 - [ ]  É possível tentar novamente sem limite de tentativas.
 - [ ]  Cada tentativa incorreta é contabilizada.
-- [ ]  O erro não reduz a pontuação.
-- [ ]  O tempo da operação inclui o período gasto em tentativas incorretas.
-- [ ]  A pontuação por acerto é contabilizada.
-- [ ]  O bônus por velocidade é calculado conforme a fórmula que vier a ser aprovada.
+- [ ]  O erro não reduz a pontuação nem aplica outra penalidade de pontos.
+- [ ]  O tempo da operação é medido desde sua apresentação até a resposta correta, incluindo o período gasto em tentativas incorretas.
+- [ ]  Cada acerto acrescenta 10 pontos à pontuação.
+- [ ]  O bônus por velocidade é calculado pela fórmula `Bônus = 10 / (1 + (t / 5))`, em que `t` é o tempo de resposta em segundos.
+- [ ]  O bônus diminui gradualmente conforme aumenta o tempo de resposta e é acrescentado apenas quando o jogador acerta.
+- [ ]  O contador de operações e o contador de acertos são exibidos no topo à esquerda durante a partida.
 
 ## 8.4. Resultados da partida
 
-- [ ]  A partida termina após a quantidade selecionada de operações corretas.
-- [ ]  A pontuação total é exibida.
-- [ ]  O tempo de resposta de cada operação é exibido.
-- [ ]  A quantidade de erros é exibida.
-- [ ]  É possível repetir a partida anterior.
-- [ ]  É possível iniciar outra partida.
+- [ ]  A partida termina após a quantidade selecionada de operações respondidas corretamente.
+- [ ]  A pontuação total, composta pelos pontos de acerto e pelos bônus de velocidade, é exibida abaixo do texto “Pontuação total:”.
+- [ ]  O tempo de resposta de cada operação realizada na partida é exibido.
+- [ ]  A quantidade de erros cometidos durante a partida é exibida.
+- [ ]  É possível repetir a partida anterior mantendo a categoria, o modo de dificuldade e a quantidade de operações selecionados.
+- [ ]  É possível escolher outra partida com diferentes categorias, dificuldades e quantidades de operações.
 - [ ]  É possível retornar ao menu principal.
+- [ ]  As opções de repetir, escolher outra partida e voltar ao menu aparecem nas posições descritas no fluxo de encerramento da partida.
 
 ## 8.5. Estatísticas e armazenamento
 
-- [ ]  As estatísticas são atualizadas durante ou após as partidas.
-- [ ]  `7 × 8` e `8 × 7` alimentam o mesmo registro.
-- [ ]  O tempo médio é calculado por operação e dificuldade.
-- [ ]  O programa salva os dados automaticamente.
-- [ ]  Os dados permanecem disponíveis após fechar e abrir o programa.
-- [ ]  O reinício das estatísticas exige confirmação em três etapas.
+- [ ]  As estatísticas são atualizadas com os resultados das partidas.
+- [ ]  As estatísticas apresentam os dados de cada multiplicação da tabuada de 1 a 9.
+- [ ]  As multiplicações `7 × 8` e `8 × 7` alimentam um mesmo registro estatístico, independentemente da ordem dos fatores.
+- [ ]  São apresentadas as porcentagens de acertos com detalhamento dos números de 1 a 9, conforme as regras de estatística definidas.
+- [ ]  As estatísticas identificam os números de 1 a 9 com melhor desempenho em cada operação.
+- [ ]  O programa contabiliza a quantidade de tentativas corretas e incorretas.
+- [ ]  É calculado o tempo médio de conclusão de partidas por categoria de operação e modo de dificuldade.
+- [ ]  É calculado o tempo médio de resolução de cada tipo de operação, considerando o modo de dificuldade.
+- [ ]  O programa salva automaticamente os resultados, os tempos, a pontuação e os dados necessários às estatísticas, sem exigir salvamento manual.
+- [ ]  Os dados permanecem disponíveis após fechar e reabrir o programa.
+- [ ]  As preferências de fonte, tema, idioma e a informação de primeira apresentação são preservadas entre inicializações.
+- [ ]  O campo “Reiniciar as Estatísticas” exige confirmação em três etapas antes de apagar os registros estatísticos.
 
 ## 8.6. Interface e configurações
 
-- [ ]  A apresentação inicial aparece na primeira inicialização.
-- [ ]  A apresentação pode ser fechada pelo botão e por clique fora da caixa.
-- [ ]  A apresentação pode ser aberta novamente pelo menu.
-- [ ]  O botão home retorna ao menu principal.
-- [ ]  É possível alternar entre tema escuro e claro.
+- [ ]  Na primeira inicialização, ocorre uma breve transição visual gradual a partir da cor contrária ao tema definido ou padrão.
+- [ ]  A apresentação inicial ocupa aproximadamente 80% da tela e explica as categorias e os modos de jogo.
+- [ ]  A apresentação inicial aparece automaticamente somente na primeira inicialização.
+- [ ]  A apresentação pode ser fechada pelo botão de fechar ou por clique fora da caixa.
+- [ ]  A apresentação pode ser aberta novamente pelo campo “Como funciona o jogo?”, com explicações em lista com marcadores.
+- [ ]  O botão home, no canto superior esquerdo, reúne as quatro operações e a palavra Início escrita com símbolos matemáticos, retornando ao menu principal a partir das demais seções.
+- [ ]  No canto superior direito estão disponíveis as opções de tema, configurações, estatísticas, idioma e “Como funciona o jogo?”.
+- [ ]  É possível alternar entre os temas escuro e claro.
 - [ ]  É possível selecionar a fonte alternativa.
-- [ ]  É possível alternar entre os dois idiomas.
+- [ ]  É possível alternar entre Português (PT-BR) e English (EN-US).
+- [ ]  A interface utiliza caixas e painéis com bordas arredondadas e respeita a paleta de cores especificada.
+- [ ]  A identificação no canto inferior direito apresenta o idealizador/programador, a menção à criação com Inteligência Artificial e a versão do programa.
+- [ ]  O programa funciona sem conexão à internet.
+- [ ]  O programa pode ser executado no Windows e no Linux, conforme os requisitos de distribuição.
+- [ ]  O programa também funciona em dispositivos móveis.
+- [ ]  A interface se adapta a telas menores, sem cortes de conteúdo ou perda de funcionalidades.
+- [ ]  Botões, campos e demais controles podem ser utilizados por toque em dispositivos móveis.
+- [ ]  As versões de teste são disponibilizadas em formato HTML.
 
 ---
 
@@ -543,8 +581,7 @@ Esta seção reúne questões que ainda precisam de confirmação. Uma proposta 
 Fórmula proposta:
 
 [
-Bônus = 
-]
+Bônus = ]
 
 A fórmula busca reduzir o bônus gradualmente conforme o tempo aumenta. Ainda é necessário confirmar se ela será adotada e se os pontos bônus terão uma casa decimal.
 
@@ -605,7 +642,8 @@ Ainda deverão ser escolhidos:
 - Framework da interface.
 - Tecnologia de armazenamento.
 - Processo de geração do executável.
-- Compatibilidade mínima de versão do Windows e Linux
+- Compatibilidade mínima de versão do Windows e Linux.
+- Sistemas móveis que serão suportados e forma de distribuição do aplicativo nesses dispositivos.
 - Necessidade ou não de funcionamento sem conexão com a internet.
 
 ## 9.9. Critérios visuais e recursos
@@ -624,6 +662,19 @@ A paleta de cores, a referência visual, as bordas arredondadas e a existência 
 | Versão 2 | Inclusão da quantidade de operações, configurações, estatísticas detalhadas, pontuação, sons e fluxo de partida. |
 | Versão 3 | Esclarecimentos sobre quantidade de algarismos, divisão Especial, tentativas ilimitadas, estatísticas de multiplicação, ausência de penalidade por erros e salvamento automático. |
 | Especificação 1.0 | Reorganização do conteúdo em nove áreas de documentação, mantendo pendências explícitas para decisões futuras. |
+| Especificação 1.1 | 1. Seção 1.1 — Objetivo: inclusão de dispositivos móveis entre as plataformas de execução do aplicativo.
+
+2. Seção 1.3 — Escopo: inclusão do suporte a dispositivos móveis.
+
+3. Seção 2.2 — Requisitos não funcionais: inclusão de dispositivos móveis no requisito RNF-001.
+
+4. Seção 7.1 — Plataforma e distribuição: inclusão de dispositivos móveis como plataformas de destino.
+
+5. Seção 7.2 — Tecnologias de desenvolvimento: inclusão da necessidade de definir uma tecnologia de distribuição e execução em dispositivos móveis.
+
+6. Seção 8 — Testes e critérios de aceitação: ampliação dos testes nas seis subseções (8.1 a 8.6), incluindo:
+
+7. Seção 9.8 — Escolhas técnicas: inclusão de pendências relacionadas aos sistemas operacionais móveis e à distribuição do aplicativo. |
 
 ---
 
