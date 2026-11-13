@@ -1,19 +1,12 @@
-# Especificação v.1.2
+# Especificação v.1.3
 
-Criado em: 6 de novembro de 2026 14:16
-Modificações: Correção da seção especial da divisão
-Prosseguindo com mais adições no projeto
-Versão: 1.2
-Última edição: 7 de novembro de 2026 13:05
+Criado em: 7 de novembro de 2026 13:05
+Versão: 1.3
+Última edição: 9 de novembro de 2026 20:25
 
 # Especificação do Jogo de Treinamento Matemático
 
 # Mudanças realizadas
-
-| Seção | Elemento atuailzado | Mudança realizada descrita | Elemento original |
-| --- | --- | --- | --- |
-| 2.2 | RNF-005: Deverão ser escolhidas quatro fontes: uma principal e outras três alternativas selecionáveis nas configurações. | Alterado de 2 fontes no total para 4 fontes |  |
-| 2.3 | RNF-007: A interface deverá apresentar uma transição visual com símbolos matemáticos ao abrir o programa e ao realizar a transição entre menu e partida | A transição foi mudada para apresentar símbolos matemáticos | A interface deverá apresentar uma breve transição visual de cores/temas ao abrir o programa. |
 
 # Especificação do Projeto — Jogo de Treinamento Matemático
 
