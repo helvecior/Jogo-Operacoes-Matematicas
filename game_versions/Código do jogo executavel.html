@@ -1,90 +1,428 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Treinamento Matemático — Teste 2</title><style>
-:root{--bg:#1B1F22;--panel:#262d35;--ink:#F5F5F5;--accent:#6290C3;--soft:#C2E7DA;--ok:#27FB6B;--bad:#EA371F;--muted:#9daebc}body.light{--bg:#edf4f6;--panel:#fff;--ink:#1B1F22;--muted:#53616c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px 'Segoe UI',Arial,sans-serif;transition:background .3s,color .3s}body.alt{font-family:Georgia,serif}header{display:flex;justify-content:space-between;align-items:center;padding:18px max(20px,5vw);gap:16px;flex-wrap:wrap}button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:12px 17px;background:var(--panel);color:var(--ink);font-weight:700}button:hover{filter:brightness(1.13)}button.active{outline:2px solid var(--accent);background:#1A1B41;color:white}.primary{background:var(--accent);color:#101c2a}.brand{font-size:28px;color:var(--soft)}nav{display:flex;gap:8px;flex-wrap:wrap}main{max-width:1020px;margin:25px auto;padding:0 20px}.card{background:var(--panel);padding:25px;border-radius:24px;margin:20px 0;box-shadow:0 8px 24px #0002;border:1px solid #6290c320}h1{font-size:clamp(29px,4vw,44px);margin:5px 0 10px}h2{font-size:22px;margin:0 0 15px}.muted{color:var(--muted)}.choices{display:flex;gap:10px;flex-wrap:wrap}.choices button{border:1px solid #6290c355}.preview{color:var(--soft);margin-top:14px;min-height:70px;padding:18px;border-radius:16px;background:#1A1B41;font-size:clamp(22px,4vw,34px);font-weight:800;text-align:center;letter-spacing:1px}.hidden{display:none!important}.statsbar{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.problem{font-size:clamp(38px,7vw,75px);font-weight:800;text-align:center;margin:35px 0;color:var(--ink)}.problem.good{color:var(--ok)}.problem.bad{color:var(--bad)}.answer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}input{background:var(--bg);border:2px solid var(--accent);color:var(--ink);padding:14px;border-radius:14px;max-width:250px;width:100%;text-align:center;font-size:25px}footer{text-align:right;padding:25px 5vw;font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.metric{padding:15px;background:var(--bg);border-radius:15px}.metric strong{font-size:25px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}.overlay{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:20px;z-index:5}.modal{width:min(80vw,800px);max-height:85vh;overflow:auto;background:var(--panel);border-radius:25px;padding:28px}.small{font-size:13px}.history{max-height:360px;overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #6290c333}select{padding:10px;background:var(--panel);color:var(--ink);border:1px solid var(--accent);border-radius:10px}@media(max-width:600px){.modal{width:95vw}.card{padding:17px}header{padding:15px}main{padding:0 12px;margin:12px auto}nav{width:100%}nav button,nav select{font-size:12px;padding:10px}button{min-height:44px}.choices button{flex:1 1 42%}.problem{word-break:break-word}.preview{min-height:80px}}
-</style></head><body><header><button class="brand" onclick="home()" title="Menu principal">＋ − × ÷</button><nav><button onclick="page('settings')" data-i="settings">Configurações</button><button onclick="page('statistics')" data-i="statistics">Estatísticas</button><select id="lang" onchange="setLang(this.value)"><option value="pt">Português</option><option value="en">English</option></select><button onclick="showIntro()" data-i="help">Como funciona?</button></nav></header>
-<main>
-<section id="home"><p class="muted">VERSÃO DE TESTE 2 · WINDOWS · LINUX · MOBILE</p><h1 data-i="title">Treinamento matemático</h1><p class="muted" data-i="subtitle">Escolha a operação, a dificuldade e a duração da partida.</p><div class="card"><h2 data-i="category">Categoria por operação matemática</h2><div class="choices" id="categories"></div></div><div class="card"><h2 data-i="difficulty">Modo de jogo</h2><div class="choices" id="modes"></div><div class="preview" id="preview"></div></div><div class="card"><h2 data-i="amount">Quantidade de operações</h2><div class="choices" id="amounts"></div></div><button class="primary" style="width:100%;font-size:20px" onclick="start()" data-i="start">Iniciar jogo</button></section>
-<section id="game" class="hidden"><div class="statsbar"><span id="counter"></span><span id="hits"></span><span id="scoreNow"></span></div><div class="card"><div id="problem" class="problem"></div><form class="answer" onsubmit="submitAnswer(event)"><input id="response" inputmode="decimal" autocomplete="off" aria-label="Resposta" placeholder="Sua resposta" enterkeyhint="done"><button class="primary" type="submit" data-i="check">Responder</button></form><p class="muted" id="feedback" style="text-align:center;min-height:22px"></p></div></section>
-<section id="results" class="hidden"><h1 data-i="finished">Partida concluída!</h1><div class="card" style="text-align:center"><h2 data-i="total">Pontuação total:</h2><h1 id="finalScore"></h1><p id="finalErrors"></p></div><div class="grid"><div class="card"><button class="primary" onclick="start()" data-i="again">Repetir partida</button><p><button onclick="home()" data-i="newgame">Escolher outra partida</button></p></div><div class="card"><h2 data-i="times">Tempo de cada operação</h2><div id="times" class="history"></div><button onclick="home()" data-i="back">Voltar ao menu</button></div></div></section>
-<section id="settings" class="hidden"><h1 data-i="settings">Configurações</h1><div class="card"><h2 data-i="theme">Tema</h2><div class="choices"><button onclick="setTheme('dark')" data-i="dark">Escuro</button><button onclick="setTheme('light')" data-i="light">Claro</button></div></div><div class="card"><h2 data-i="font">Fonte</h2><div class="choices"><button onclick="setFont('main')">Segoe UI</button><button onclick="setFont('alt')">Georgia</button></div></div></section>
-<section id="statistics" class="hidden"><h1 data-i="statistics">Estatísticas</h1><div class="grid" id="statSummary"></div><div class="card"><h2 data-i="byMode">Tempo médio por operação e dificuldade</h2><div id="modeStats"></div></div><div class="card"><h2 data-i="tables">Tabuada de 1 a 9 — pares sem ordem</h2><div id="tableStats" class="history"></div></div><div class="card"><h2 data-i="numbers">Desempenho por número de 1 a 9</h2><div id="numberStats"></div></div><div class="card"><button onclick="resetStats()" data-i="reset">Reiniciar estatísticas (3 confirmações)</button></div></section>
-</main><footer>Idealizador/programador: Helvecio Resende Chaves<br>Ferramenta utilizada para criar o jogo: criado com Inteligência Artificial do Claude<br>Versão de teste HTML 2.0 (nova iteração)</footer>
-<div id="intro" class="overlay hidden" onclick="if(event.target===this)closeIntro()"><div class="modal"><div class="row"><h2 data-i="welcome">Bem-vindo ao treinamento matemático</h2><button onclick="closeIntro()">✕</button></div><p data-i="introText">Escolha adição, subtração, multiplicação ou divisão. Selecione uma das seis dificuldades e uma partida de 10, 20 ou 30 operações. Cada acerto vale 10 pontos, com bônus por velocidade. Você pode tentar quantas vezes quiser. Erros são registrados, mas não retiram pontos. Acompanhe seu progresso em Estatísticas.</p><button class="primary" onclick="closeIntro()" data-i="understood">Entendi</button></div></div>
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1f22">
+<title>Treino matemático</title>
+<style>
+:root{color-scheme:dark;--page:#1b1f22;--panel:#23292d;--panel2:#2a3136;--border:#414a50;--line:#353e43;--text:#f5f5f5;--muted:#bdc6c9;--soft:#99a8af;--accent:#c2e7da;--onaccent:#17382e;--sel:#283d38;--selborder:#96c8b4;--blue:#6290c3;--danger:#ff9b8d;--good:#27fb6b;--bad:#ea371f;--preview:#22364a;--previewline:rgba(150,190,224,.12);--previewink:#f3f7fb;--previewmuted:#bed4ea;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--shadow:rgba(0,0,0,.22)}
+:root[data-theme=light]{color-scheme:light;--page:#f1f5f3;--panel:#fff;--panel2:#f0f4f2;--border:#bbc8c3;--line:#d7e0dc;--text:#192621;--muted:#45594f;--soft:#52625b;--accent:#b2dfcd;--onaccent:#10372a;--sel:#e1f4eb;--selborder:#48856c;--danger:#ab2917;--preview:#e4effb;--previewline:rgba(53,98,149,.12);--previewink:#1a1b41;--previewmuted:#345474;--shadow:rgba(22,46,35,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:1rem/1.48 var(--font);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}button,input,select{font:inherit}button,select{cursor:pointer;touch-action:manipulation}button{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #80b6ec;outline-offset:3px}button:disabled{cursor:default}button{-webkit-tap-highlight-color:transparent}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2.1rem,4.8vw,3.6rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}button svg,.sicon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}button{border:0;background:none}nav,.navButtons,.brand,.logo,.row,.linehead,.previewHead,.cardfoot,.actions,.icontext,.metaitem{display:flex;align-items:center}header{border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}nav{justify-content:space-between;max-width:1100px;margin:auto;min-height:72px;gap:8px}.brand{gap:10px;padding:0;min-height:44px;font-weight:750;font-size:1.12rem;letter-spacing:-.04em}.logo{width:36px;height:36px;padding:5px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;line-height:.85;background:var(--accent);color:var(--onaccent);border-radius:10px;transform:rotate(-4deg);font-family:Arial,sans-serif;font-weight:750;font-size:15px}.brandword{font-style:normal}.brandword i{color:var(--selborder);font-style:normal}.navButtons{gap:5px}.iconbtn{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:11px;color:var(--muted);font-weight:700;line-height:1}.iconbtn:hover,.ghost:hover,.key:hover{background:var(--panel2);color:var(--text)}.navButtons .active{color:var(--text);background:var(--panel2)}main{width:min(100%,1050px);margin:0 auto;padding:clamp(27px,5.5vh,64px) 25px 28px;flex:1}.titleblock{margin-bottom:24px}.titleblock p{margin-top:8px;font-size:1.04rem;color:var(--muted)}.homegrid,.resultgrid{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.95fr);align-items:start;gap:20px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:clamp(18px,2.3vw,29px);min-width:0}.sectionlabel{font-size:.78rem;letter-spacing:.1em;font-weight:750;text-transform:uppercase;line-height:1.2}.configGroup+.configGroup{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.linehead,.previewHead,.cardfoot,.row.between{justify-content:space-between;gap:10px}.linehead{margin-bottom:12px}.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.optile{display:grid;justify-items:center;align-content:center;gap:4px;min-height:85px;border:1px solid var(--border);border-radius:13px;background:var(--panel2);font-size:.8rem;font-weight:600;padding:8px 2px;overflow-wrap:anywhere}.optile strong{line-height:1.05;font:600 1.9rem/1 Arial,sans-serif}.optile[aria-pressed=true],.seg [aria-pressed=true]{border-color:var(--selborder);background:var(--sel);color:var(--text);box-shadow:inset 0 0 0 1px var(--selborder)}.optile[aria-pressed=true] strong{color:var(--selborder)}.seg{display:flex;gap:8px}.seg button{flex:1;min-height:45px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);font-weight:700}.pick{position:relative}.pick svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}.pick select{width:100%;appearance:none;-webkit-appearance:none;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:11px;min-height:47px;padding:9px 40px 9px 14px}.preview{background-color:var(--preview);background-image:linear-gradient(var(--previewline) 1px,transparent 1px),linear-gradient(90deg,var(--previewline) 1px,transparent 1px);background-size:22px 22px;color:var(--previewink);padding:23px;border:1px solid var(--blue);border-radius:16px;overflow:hidden;position:relative}.previewHead,.cardfoot{position:relative;z-index:1}.previewHead,.cardfoot,.previewText{color:var(--previewmuted)}.icontext{gap:8px}.previewHead .sicon{width:18px;height:18px}.equation{display:flex;justify-content:center;align-items:baseline;gap:.16em;white-space:nowrap;font-family:var(--font);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.04em;line-height:1.3}.unknown{border-bottom:2px solid var(--blue);padding:0 .03em .02em}.equation .opSym{font-size:.64em;align-self:center;color:var(--previewmuted);font-weight:500}.equation .answerMark{color:var(--previewmuted)}.preview .eqbox{display:grid;align-items:center;min-height:119px}.previewText{font-size:.89rem;min-height:2.8em;line-height:1.4;max-width:85%;position:relative}.ruler{position:absolute;width:72%;height:7px;background:repeating-linear-gradient(90deg,var(--blue) 0 1px,transparent 1px 9px);bottom:0;left:23px;opacity:.6}.startcard{margin-top:17px}.primary,.secondary,.ghost,.warn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;font-weight:720;min-height:48px;padding:10px 18px}.primary{background:var(--accent);color:var(--onaccent);border:1px solid transparent;box-shadow:0 3px 0 #719d89}.primary:hover{filter:brightness(1.045)}.primary:active,.key:active{transform:translateY(2px);box-shadow:none}.secondary,.ghost,.warn{border:1px solid var(--border);background:var(--panel2);color:var(--text)}.ghost{background:transparent}.warn{color:var(--danger)}.full{width:100%}.startcard .primary{margin-top:15px}.summaryLine{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;align-items:center}.summaryLine span+span:before{content:'·';padding-right:8px}.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;background:var(--sel)}.resume small,.fine{color:var(--muted);font-size:.875rem}.footer{width:min(100%,1100px);margin:auto;display:flex;gap:10px;justify-content:flex-end;text-align:right;align-items:center;padding:12px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom));font-size:.77rem;color:var(--soft);line-height:1.45}.footer strong{font-weight:650;color:var(--muted)}.footer .ver{font:600 .77rem/1.2 ui-monospace,monospace;border:1px solid var(--border);border-radius:6px;padding:4px 6px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.notice{background:var(--sel);color:var(--text);padding:8px 16px;text-align:center;font-size:.9rem}
+.shade{position:fixed;inset:0;z-index:5;background:rgba(8,13,17,.72);display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.dialog{width:min(84vw,480px);max-height:90vh;max-height:90svh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);box-shadow:0 24px 80px rgba(0,0,0,.35);border-radius:22px;background:var(--panel)}.dialogContent{padding:clamp(18px,3.3vw,28px)}.dialogContent h2{font-size:clamp(1.5rem,6vw,2.25rem)}.dialogContent p{margin:10px 0;color:var(--muted)}.dialogContent ul{padding-left:1.24em;margin:16px 0 21px}.dialogContent li{margin:8px 0}.dialogContent li::marker{color:var(--selborder)}.closeTop{position:absolute;top:8px;right:8px;background:rgba(13,30,43,.72);color:white;z-index:2}.introArt{position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(100px,18vh,154px);overflow:hidden;background-color:#263f56;background-image:linear-gradient(#91afcf24 1px,transparent 1px),linear-gradient(90deg,#91afcf24 1px,transparent 1px);background-size:19px 19px;border-bottom:1px solid var(--blue)}.introArt:before{content:'';position:absolute;width:206px;height:206px;border:1px dashed #9fbbd374;border-radius:50%;transform:rotate(-15deg) scaleX(1.65);z-index:-1}.mathkeys{display:flex;gap:9px;transform:rotate(-6deg)}.mathkeys b{display:grid;place-items:center;width:clamp(38px,9vw,57px);aspect-ratio:1;font:700 clamp(1.5rem,5vw,2.3rem)/1 ui-monospace,monospace;color:#1a1b41;background:#c2e7da;border-radius:12px;border:1px solid #ddf5ed;box-shadow:0 5px #729a8e,0 8px 12px #0004}.mathkeys b:nth-child(2n){background:#99bce1;border-color:#c0dafa;box-shadow:0 5px #607f9e,0 8px 12px #0004;transform:translateY(9px)}.mathkeys b:nth-child(3){transform:translateY(-5px)}.dialogActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.transition{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:9;background:var(--page);color:var(--accent);font-size:clamp(2rem,7vw,4rem);font-weight:750;letter-spacing:.18em;pointer-events:none;animation:swipe .34s both}@keyframes swipe{0%{opacity:1}50%{opacity:1}100%{opacity:0}}
+.gamewrap{max-width:540px;margin:0 auto}.gamebar{display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--muted);align-items:center;font-size:.92rem}.gamebar strong{color:var(--text)}.gamebar .time{margin-left:auto}.track{height:7px;background:var(--line);border-radius:9px;margin:11px 0 17px;overflow:hidden}.track b{display:block;height:100%;background:var(--selborder);border-radius:inherit}.gameBox{padding:18px 24px}.gameBox .equation{min-height:1.55em;align-items:center;justify-content:center;gap:.18em;letter-spacing:-.045em}.gameBox.correct .equation,.gameBox.wrong .equation{color:var(--good);text-shadow:0 1px #142b1e}.gameBox.wrong .equation{color:var(--bad);text-shadow:0 1px #39121b}:root[data-theme=light] .gameBox:is(.wrong,.correct){background-color:#22364a}.answer{width:100%;margin:12px 0 0;padding:10px 15px;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:12px;text-align:center;font-size:1.38rem;font-weight:650;min-height:46px;letter-spacing:.03em}.answer::placeholder{font-size:1rem;font-weight:500;color:var(--soft);letter-spacing:0}.gameFeedback{min-height:25px;line-height:1.4;text-align:center;margin:5px 0;color:var(--muted);font-size:.9rem}.gameFeedback.ok{color:var(--selborder)}.gameFeedback.err{color:var(--danger)}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.key{font-size:1.27rem;min-height:45px;font-weight:650;border:1px solid var(--border);background:var(--panel);border-radius:10px;box-shadow:0 2px 0 var(--shadow)}.key.action{background:var(--panel2);color:var(--muted)}.playSubmit{margin-top:11px}.gamewrap .titleblock{margin-bottom:15px}.gamewrap h1{font-size:2rem}.gamewrap .titleblock p{font-size:.95rem;margin-top:4px}
+.stack>*+*{margin-top:15px}.settings,.stats{max-width:860px;margin:auto}.settings .panel,.stats .panel{margin-bottom:14px}.fieldrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.fieldrow+.fieldrow{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.fieldrow .pick{min-width:min(180px,100%)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields label{font-size:.88rem;font-weight:640;display:block;margin-bottom:5px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{padding:15px;border-radius:13px;background:var(--panel2);border:1px solid var(--line)}.metric b{display:block;font-size:1.55rem;line-height:1.2;letter-spacing:-.035em}.metric small{overflow-wrap:anywhere;font-size:.78rem;color:var(--muted)}.stats h2,.resultgrid h2{margin-bottom:12px}.scoreValue{font-size:clamp(3.2rem,8vw,5rem);line-height:1.05;font-weight:750;letter-spacing:-.07em;margin:12px 0}.subtle{color:var(--muted)}.tablewrap{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.4;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line)}th{font-weight:650;color:var(--muted)}th:first-child,td:first-child{text-align:left}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}.best{margin:11px 0;color:var(--muted)}.resultgrid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.resultActions{display:grid;gap:10px;margin-top:15px}.rightAction{display:flex;justify-content:flex-end;margin-top:13px}.prefsnote{margin-top:13px;color:var(--muted);font-size:.88rem;line-height:1.5}.statdrop{margin-top:8px}.statdrop summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--muted);font-weight:650}.zero{margin:8px 0 15px;background:var(--sel);border-radius:10px;color:var(--text);padding:10px 12px}.inlineSelect{max-width:110px;min-width:80px}.stats [data-action=reset]{margin:2px 0}.settings .seg{min-width:min(205px,100%)}.offline{min-height:1.4em}
+@media(max-width:740px){nav{min-height:58px}.homegrid,.resultgrid{grid-template-columns:1fr}.homegrid,.resultgrid{gap:14px}.titleblock{margin-bottom:18px}.startcard{margin-top:13px}.preview .eqbox{min-height:93px}.previewText{min-height:1.4em}.configGroup+.configGroup{margin-top:15px;padding-top:15px}main{max-width:570px;padding:22px max(15px,env(safe-area-inset-left)) 20px}.optile{min-height:68px}.resultLeft{display:contents}.resultLeft .score{order:0}.resultRight{display:contents}.resultRight>.panel{order:1}.resultRight>.rightAction{order:3}.resultActions{order:2;margin-top:0}.rightAction{justify-content:stretch}.rightAction button{width:100%}.footer{font-size:.75rem}}
+@media(max-width:430px){.navButtons{gap:0}.navButtons .iconbtn{min-width:44px}.brand{gap:6px;font-size:1rem}.logo{width:30px;height:30px;font-size:12px}.preview{padding:16px}.ops{gap:5px}.optile{font-size:.75rem}.panel{padding:15px}.configGroup+.configGroup{margin-top:13px;padding-top:12px}.titleblock p{font-size:.94rem}.linehead{margin-bottom:8px}.fields{gap:8px}.metrics{gap:6px}.metric{padding:9px 7px}.metric b{font-size:1.23rem}.metric small{font-size:.74rem}.dialog{width:min(88vw,480px)}.gameBox{padding:13px}.gamewrap .titleblock{margin-bottom:10px}.gamewrap h1{font-size:1.55rem}.brandword{letter-spacing:-.06em}}
+@media(max-width:359px){header{padding-left:5px;padding-right:5px}.brand{gap:3px}.panel{padding:12px}main{padding-inline:9px}.optile{font-size:.7rem}.dialog{width:94vw}.gamebar{font-size:.84rem}.fields{grid-template-columns:1fr}}@media(max-height:690px){.introArt{height:88px}.dialogContent li{margin:5px 0}.dialogContent{padding:16px}.gamewrap .titleblock p{margin:0}.gamewrap .track{margin:7px 0 9px}.gamewrap .key{min-height:44px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.transition{display:none}}
+.mixsample{font-size:clamp(1.3rem,4.4vw,2rem);color:var(--previewmuted);margin-bottom:10px}.optile[aria-pressed=true] strong{color:var(--text)}
+@media(max-width:359px){.brand{flex-direction:column;gap:1px;justify-content:center;font-size:.76rem;line-height:1}.brand .logo{width:25px;height:25px;font-size:10px;padding:3px}nav{gap:3px}}
+/* The same disclosure is used for every choice, including on touch screens. */
+[hidden]{display:none!important}
+.choice{position:relative;min-width:0}
+.choice-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:47px;padding:9px 14px;text-align:left;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:11px}
+.choice-toggle svg{width:17px;transition:transform .15s}
+.choice-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.choice-list{position:relative;margin-top:5px;padding:4px;display:grid;gap:2px;max-height:clamp(9rem,36svh,19rem);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.choice-list button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:9px 12px;border-radius:8px;text-align:left}
+.choice-list button[aria-pressed=true]{background:var(--sel);font-weight:700}
+@media(hover:hover){.choice-list button:hover{background:var(--panel2)}}
+.fieldrow .choice{min-width:min(180px,100%)}
+body{isolation:isolate}
+.math-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;color:var(--selborder);background:radial-gradient(ellipse at 78% 14%,var(--sky-glow),transparent 56%)}
+:root{--sky-glow:rgba(98,144,195,.09);--chalk:rgba(194,231,218,.13)}
+:root[data-theme=light]{--sky-glow:rgba(98,144,195,.13);--chalk:rgba(47,104,83,.15)}
+.math-sky span{position:absolute;top:var(--y);left:var(--x);font:500 var(--size)/1 Georgia,serif;color:var(--chalk);transform:rotate(var(--angle))}
+header{background:var(--page)}
+.optile strong{color:var(--muted)}
+.optile[aria-pressed=true] strong{color:var(--accent)}
+:root[data-theme=light] .optile[aria-pressed=true] strong{color:#306a55}
+.preview:not(.gameBox):not(.score){box-shadow:inset 0 1px 0 #ffffff12}
+@media(prefers-reduced-motion:no-preference){
+ .math-sky span{top:0;animation:drift var(--period) linear var(--delay) infinite}
+ @keyframes drift{
+  from{transform:translate3d(-4vw,-1.35em,0) rotate(var(--angle))}
+  to{transform:translate3d(4vw,calc(100vh + .25em),0) rotate(calc(var(--angle) + 38deg))}
+ }
+ .theme-changing body,.theme-changing :where(header,button,input,.panel,.preview,.choice-list,.metric,.track,.track b,.logo,.ver,.dialog,.answerMark,.opSym,.unknown,.previewHead,.previewText,.configGroup,.fieldrow,.fine,.subtle,.best,th,td,.math-sky span){
+  transition:background-color 320ms ease-in-out,color 320ms ease-in-out,border-color 320ms ease-in-out,box-shadow 320ms ease-in-out
+ }
+}
+@media(prefers-reduced-motion:reduce){.choice-toggle svg{transition:none}}
+@media(max-width:390px){
+ .ops{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .optile{grid-template-columns:1.3em 1fr;align-items:center;justify-items:start;gap:6px;min-height:46px;padding:6px 10px;text-align:left;font-size:.875rem;overflow-wrap:normal}
+ .optile strong{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+<div class="math-sky" aria-hidden="true">
+  <span style="--x:3%;--y:11%;--size:clamp(76px,9vw,150px);--angle:-16deg;--period:119s;--delay:-23s">÷</span>
+  <span style="--x:79%;--y:5%;--size:clamp(90px,11vw,176px);--angle:-8deg;--period:96s;--delay:-12s">×</span>
+  <span style="--x:12%;--y:58%;--size:clamp(85px,12vw,185px);--angle:10deg;--period:132s;--delay:-74s">∑</span>
+  <span style="--x:38%;--y:80%;--size:clamp(95px,10vw,170px);--angle:-11deg;--period:114s;--delay:-103s">+</span>
+  <span style="--x:62%;--y:56%;--size:clamp(74px,9vw,142px);--angle:4deg;--period:100s;--delay:-53s">√</span>
+  <span style="--x:90%;--y:78%;--size:clamp(102px,14vw,210px);--angle:-13deg;--period:146s;--delay:-121s">π</span>
+  <span style="--x:47%;--y:12%;--size:clamp(73px,8vw,130px);--angle:-24deg;--period:120s;--delay:-44s">=</span>
+  <span style="--x:-4%;--y:87%;--size:clamp(84px,10vw,165px);--angle:18deg;--period:129s;--delay:-91s">−</span>
+</div>
+<header id="header"></header>
+<div id="notice" role="status" hidden class="notice"></div>
+<main id="screen" tabindex="-1"></main>
+<footer class="footer" id="footer"></footer>
+<div id="overlay"></div>
+<div id="announcer" class="sr" role="status" aria-live="polite"></div>
+<noscript>Este jogo precisa de JavaScript. Abra o link do jogo no Safari e habilite o JavaScript para jogar.</noscript>
 <script>
-const KEY='mathTrainerV2_2026';const defaults={lang:'pt',theme:'dark',font:'main',introSeen:false,records:[]};let saved;try{saved={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{saved={...defaults}};function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
-const names={pt:['Adição','Subtração','Multiplicação','Divisão'],en:['Addition','Subtraction','Multiplication','Division']},levels={pt:['Iniciante','Intermediário','Avançado','Especialista','Master','Especial'],en:['Beginner','Intermediate','Advanced','Expert','Master','Special']};
-const strings={pt:{settings:'Configurações',statistics:'Estatísticas',help:'Como funciona?',title:'Treinamento matemático',subtitle:'Escolha a operação, a dificuldade e a duração da partida.',category:'Categoria por operação matemática',difficulty:'Modo de jogo',amount:'Quantidade de operações',start:'Iniciar jogo',check:'Responder',finished:'Partida concluída!',total:'Pontuação total:',again:'Repetir partida',newgame:'Escolher outra partida',times:'Tempo de cada operação',back:'Voltar ao menu',theme:'Tema',dark:'Escuro',light:'Claro',font:'Fonte',byMode:'Tempo médio por operação e dificuldade',tables:'Tabuada de 1 a 9 — pares sem ordem',numbers:'Desempenho por número de 1 a 9',reset:'Reiniciar estatísticas (3 confirmações)',welcome:'Bem-vindo ao treinamento matemático',introText:'Escolha uma das quatro operações, uma dificuldade e 10, 20 ou 30 exercícios. Cada acerto vale 10 pontos, com bônus por velocidade. As tentativas são ilimitadas; os erros são registrados, mas não retiram pontos. Seu progresso é salvo neste navegador.',understood:'Entendi'},en:{settings:'Settings',statistics:'Statistics',help:'How to play',title:'Math trainer',subtitle:'Choose an operation, difficulty, and game length.',category:'Mathematical operation',difficulty:'Difficulty',amount:'Number of problems',start:'Start game',check:'Submit',finished:'Game completed!',total:'Total score:',again:'Play again',newgame:'Choose another game',times:'Time per problem',back:'Back to menu',theme:'Theme',dark:'Dark',light:'Light',font:'Font',byMode:'Average time by operation and difficulty',tables:'Multiplication 1 to 9 — unordered pairs',numbers:'Performance by number 1 to 9',reset:'Reset statistics (3 confirmations)',welcome:'Welcome to math trainer',introText:'Choose one of four operations, a difficulty and 10, 20, or 30 problems. Each correct answer earns 10 points plus a speed bonus. Attempts are unlimited; errors are recorded but do not subtract points. Progress is saved in this browser.',understood:'Got it'}};
-let selection={cat:0,mode:0,amount:10},game=null,busy=false;const $=id=>document.getElementById(id),fmt=n=>Number(n.toFixed(1)).toLocaleString(saved.lang==='pt'?'pt-BR':'en-US');
-function setLang(v){saved.lang=v;persist();render();if(game)drawGame()}function setTheme(v){saved.theme=v;document.body.classList.toggle('light',v==='light');persist()}function setFont(v){saved.font=v;document.body.classList.toggle('alt',v==='alt');persist()}
-function render(){
- document.documentElement.lang=saved.lang==='pt'?'pt-BR':'en';
- document.querySelectorAll('[data-i]').forEach(e=>e.textContent=strings[saved.lang][e.dataset.i]);
- $('lang').value=saved.lang;setTheme(saved.theme);setFont(saved.font);
- const cats=['+','−','×','÷'];
- $('categories').innerHTML=cats.map((symbol,i)=>`<button class="${i===selection.cat?'active':''}" onclick="pick('cat',${i})">${symbol} ${names[saved.lang][i]}</button>`).join('');
- let lev=selection.cat===3 ? (saved.lang==='pt'?['Iniciante','Intermediário','Intermediário 2','Avançado','Especialista','Especialista 2','Master','Especial']:['Beginner','Intermediate','Intermediate 2','Advanced','Expert','Expert 2','Master','Special']):levels[saved.lang];
- $('modes').innerHTML=lev.map((label,i)=>`<button class="${i===selection.mode?'active':''}" onclick="pick('mode',${i})">${label}</button>`).join('');
- $('amounts').innerHTML=[10,20,30].map(n=>`<button class="${selection.amount===n?'active':''}" onclick="pick('amount',${n})">${n}</button>`).join('');
- $('preview').textContent=preview();
- if(!$('statistics').classList.contains('hidden'))drawStats();
+'use strict';
+const VERSION='1.2', STORAGE='treino-matematico.iphone.v1';
+const $=id=>document.getElementById(id);
+const OPERATIONS=['add','sub','mul','div'], SYMBOL={add:'+',sub:'−',mul:'×',div:'÷'};
+const OP_NAMES={add:['Adição','Addition'],sub:['Subtração','Subtraction'],mul:['Multiplicação','Multiplication'],div:['Divisão','Division']};
+const NAMES={begin:['Iniciante','Beginner'],mid:['Intermediário','Intermediate'],mid2:['Intermediário 2','Intermediate 2'],adv:['Avançado','Advanced'],expert:['Especialista','Expert'],expert2:['Especialista 2','Expert 2'],master:['Master','Master'],special:['Especial','Special']};
+const REG=['begin','mid','adv','expert','master'], DIVREG=['begin','mid','mid2','adv','expert','expert2','master'];
+const MUL_DIMS=[[1,1],[2,1],[2,2],[3,2],[3,3]];
+const DIV_DIMS=[[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[3,3]];
+const FONTS={system:['Sistema','System','-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif'],verdana:['Verdana','Verdana','Verdana,"DejaVu Sans",sans-serif'],georgia:['Georgia','Georgia','Georgia,"DejaVu Serif",serif'],courier:['Courier New','Courier New','"Courier New","Liberation Mono",monospace']};
+const defaults=()=>({version:1,seen:false,prefs:{lang:'pt',theme:'dark',font:'system',sound:true},setup:{op:'add',mode:'begin',count:10},active:null,history:[]});
+let storeIssue=false;
+function readState(){try{const raw=localStorage.getItem(STORAGE);if(!raw)return defaults();const s=JSON.parse(raw);if(s.version!==1||!Array.isArray(s.history)||!s.prefs||!s.setup)throw Error();return s}catch{storeIssue=true;return defaults()}}
+let state=readState(), view='home', modal='', modalOpener=null, returnFocusId='', clockStart=null, feedTimer=0, nextTimer=0, locked=false, resultId=null, audioCtx=null, offlineReady=false;
+const filters={op:'add',mode:'all',factor:1};
+const t=(pt,en)=>state.prefs.lang==='en'?en:pt, nameOp=o=>t(...OP_NAMES[o]), nameMode=m=>t(...NAMES[m]);
+const modes=op=>[...(op==='div'?DIVREG:REG),'special'];
+const num=(n,places=1)=>n.toLocaleString(t('pt-BR','en-US'),{minimumFractionDigits:places,maximumFractionDigits:places});
+const seconds=ms=>num(ms/1000)+' s', scoreFor=ms=>10+10/(1+ms/5000);
+const earned=q=>q.points??scoreFor(q.ms);
+const duration=ms=>ms<60000?seconds(ms):Math.floor(ms/60000)+' min '+Math.floor(ms%60000/1000)+' s';
+const countLabel=n=>n+' '+t('operações','questions');
+function captureTime(){if(clockStart!==null&&state.active?.question){const now=performance.now();state.active.question.ms+=Math.max(0,now-clockStart);clockStart=now}}
+function elapsed(){return (state.active?.question?.ms||0)+(clockStart===null?0:Math.max(0,performance.now()-clockStart))}
+function startClock(){if(view==='game'&&!modal&&!document.hidden&&!locked&&state.active?.question&&clockStart===null)clockStart=performance.now()}
+function pauseClock(){captureTime();clockStart=null}
+function persist(){captureTime();try{localStorage.setItem(STORAGE,JSON.stringify(state));storeIssue=false}catch{storeIssue=true}storageNotice()}
+function storageNotice(){const n=$('notice');n.hidden=!storeIssue;if(storeIssue)n.textContent=t('O armazenamento está indisponível. O progresso desta sessão pode se perder ao fechar.','Storage is unavailable. Progress from this session may be lost when you close the game.')}
+const randint=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const digitRange=d=>[10**(d-1),10**d-1], digits=d=>randint(...digitRange(d));
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function specialDiv(){
+ const places=randint(0,3), options=[[1],[2,5,10],[4,20,25,50,100],[8,40,125,200]][places];
+ const den=options[randint(0,options.length-1)], mult=randint(1,9), b=den*mult;
+ const [lo,hi]=digitRange(String(b).length+randint(1,2));
+ const low=Math.ceil(lo/mult), high=Math.floor(hi/mult);let n=randint(low,high);
+ while(gcd(n,den)!==1)n=n===high?low:n+1;
+ return [n*mult,b]
 }
-function pick(k,v){selection[k]=v;if(k==='cat')selection.mode=0;render()}function page(id){if(game&&id!=='game'&&id!=='results'&&!confirm(saved.lang==='pt'?'Sair da partida atual?':'Leave current game?'))return;if(id!=='game'&&id!=='results')game=null;document.querySelectorAll('main section').forEach(e=>e.classList.toggle('hidden',e.id!==id));if(id==='statistics')drawStats()}function home(){page('home')}function showIntro(){$('intro').classList.remove('hidden')}function closeIntro(){$('intro').classList.add('hidden');saved.introSeen=true;persist()}
-function digits(d){let lo=d===1?1:10**(d-1),hi=10**d-1;return lo+Math.floor(Math.random()*(hi-lo+1))}function randint(a,b){return a+Math.floor(Math.random()*(b-a+1))}function choose(a){return a[randint(0,a.length-1)]}
-const DIVSIZES=[[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[3,3]];
-function preview(){
- let m=selection.mode,c=selection.cat;
- if((c===3&&m===7)||(c!==3&&m===5))return saved.lang==='pt'?'Dificuldades variadas':'Mixed difficulties';
- let a,b;
- if(c===0||c===1){a=m===0?1:m+1;b=m===0?1:([1,2,2,2,2][m]);}
- else if(c===2){[a,b]=[[1,1],[2,1],[2,2],[3,2],[3,3]][m];}
- else [a,b]=DIVSIZES[m];
- return `${'X'.repeat(a)} ${['+','−','×','÷'][c]} ${'X'.repeat(b)} = ?`;
+function generate(config,index){
+ const {op,mode}=config, level=mode==='special'&&op!=='div'?REG[index%REG.length]:mode;let a,b;
+ if(op==='div'){
+  if(level==='special')[a,b]=specialDiv();
+  else{const [da,db]=DIV_DIMS[DIVREG.indexOf(level)],[lo,hi]=digitRange(da);b=digits(db);a=b*randint(Math.ceil(lo/b),Math.floor(hi/b))}
+ }else if(op==='mul'){
+  const [da,db]=MUL_DIMS[REG.indexOf(level)];a=digits(da);b=digits(db);if(b>a)[a,b]=[b,a]
+ }else{
+  const d=REG.indexOf(level)+1;a=digits(d);b=digits(randint(d<3?1:2,d));
+  if((op==='sub'&&b>a)||(op==='add'&&Math.random()<.5))[a,b]=[b,a]
+ }
+ return {op,level,a,b,wrong:0,ms:0}
 }
-function makeProblem(cat,mode){
- if(cat===0||cat===1){
-  let size=mode+1,otherSizes=[[1],[1,2],[2,3],[2,3,4],[2,3,4,5]][mode];
-  let a=digits(size),b=digits(choose(otherSizes));
-  if(Math.random()<.5)[a,b]=[b,a];
-  return {a,b,answer:cat===0?a+b:a-b,mode};
+function nextQuestion(config,index,last){let q=generate(config,index);for(let k=0;last&&k<8&&last.a===q.a&&last.b===q.b;k++)q=generate(config,index);return q}
+function expected(q){return q.op==='div'?q.a*1000/q.b:1000*(q.op==='add'?q.a+q.b:q.op==='sub'?q.a-q.b:q.a*q.b)}
+function parseAnswer(raw){const m=/^([+-]?)(\d+)(?:[.,](\d+))?$/.exec(raw.trim());if(!m)return null;const frac=m[3]||'';if(/[1-9]/.test(frac.slice(3)))return Infinity;const n=Number(m[2])*1000+Number((frac+'000').slice(0,3));return m[1]==='-'?-n:n}
+function expression(q){return q.a+' '+SYMBOL[q.op]+' '+q.b}
+const paths={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>',moon:'<path d="M21 14a8.5 8.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z"/>',settings:'<path d="M3 6h6m4 0h8M3 12h10m4 0h4M3 18h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>',stats:'<path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 5 .3c0 1.9-2.5 2-2.5 4m0 3h.01"/>',down:'<path d="m6 9 6 6 6-6"/>',play:'<path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none"/>',eye:'<path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.6"/>',close:'<path d="m6 6 12 12m0-12L6 18"/>',backspace:'<path d="M9 5h12v14H9l-7-7zM12 9l6 6m0-6-6 6"/>',check:'<path d="m4 12 5 5L20 6"/>',repeat:'<path d="M3 11a8 8 0 1 1 1 6m-1-7v-6m0 6h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>'};
+const icon=k=>'<svg aria-hidden="true" focusable="false" class="sicon" viewBox="0 0 24 24">'+paths[k]+'</svg>';
+const labelButton=(action,label,body,active=false)=>'<button type="button" id="nav-'+action+'" data-action="'+action+'" class="iconbtn '+(active?'active':'')+'" title="'+label+'" aria-label="'+label+'">'+body+'</button>';
+const button=(action,label,cls='secondary',ico='')=>'<button type="button" data-action="'+action+'" class="'+cls+'">'+(ico?icon(ico):'')+label+'</button>';
+const opt=(value,label,selected)=>({value,label,selected:value===selected});
+function pick(id,options,label){
+ const current=options.find(option=>option.selected);
+ const choices=options.map(option=>`<button type="button" data-choice="${option.value}" aria-pressed="${option.selected}">${option.label}${option.selected?icon('check'):''}</button>`).join('');
+ return `<div class="choice"><button type="button" class="choice-toggle" id="${id}" data-picker="${id}" aria-expanded="false" aria-controls="${id}-list" aria-label="${label}, ${current.label}"><span>${current.label}</span>${icon('down')}</button><div class="choice-list" id="${id}-list" role="group" aria-label="${label}" hidden>${choices}</div></div>`
+}
+const title=(h,sub='')=>'<div class="titleblock"><h1>'+h+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>';
+function previewData(s){
+ const {op,mode}=s;if(mode==='special'&&op==='div')return [3,1,t('Um ou dois algarismos a mais no dividendo. Quociente com até três casas decimais.','The dividend has one or two extra digits. Quotients have up to three decimal places.')];
+ const sample=mode==='special'?'begin':mode, i=REG.indexOf(sample);
+ let a,b,text;
+ if(op==='add'||op==='sub'){
+  a=i+1;b=a<=2?1:2;
+  text=a===1?t('Dois números de um algarismo.','Two single-digit numbers.'):t('Um número de '+a+' algarismos e outro de '+b+' a '+a+'.','One '+a+'-digit number and another with '+b+' to '+a+' digits.');
+ }else{
+  [a,b]=op==='mul'?MUL_DIMS[i]:DIV_DIMS[DIVREG.indexOf(sample)];
+  const dg=n=>n+' '+(n===1?t('algarismo','digit'):t('algarismos','digits'));
+  text=(op==='div'?t('Divisão exata','Exact division'):t('Fatores','Factors'))+' · '+dg(a)+' '+t('e','and')+' '+dg(b)+'.'
  }
- if(cat===2){
-  const sizes=[[1,1],[2,1],[2,2],[3,2],[3,3]][mode];
-  let a=digits(sizes[0]),b=digits(sizes[1]);
-  if(a<b)[a,b]=[b,a];
-  return {a,b,answer:a*b,mode};
- }
- if(mode===7){
-  // Exact 0–3 digit decimal results and a 1–2 digit-length gap.
-  // Construct divisor from 2, 4, 5, 8, 10, 20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500, 625, 800.
-  const divisors=[2,4,5,8,10,16,20,25,40,50,80,100,125,200,250,400,500,625,800];
-  for(let i=0;i<2500;i++){
-   const b=choose(divisors), numerator=randint(1,999);
-   // quotient constructed from numerator/1000, with exact thousandth precision
-   const a=b*numerator/1000;
-   if(!Number.isInteger(a)||a<1)continue;
-   let delta=String(a).length-String(b).length;
-   if(delta===1||delta===2) return {a,b,answer:a/b,mode};
+ if(mode==='special')text=t('Alterna entre os cinco níveis, do Iniciante ao Master.','Cycles through all five levels, from Beginner to Master.');
+ return [a,b,text]
+}
+function applyPrefs(){const p=state.prefs;document.documentElement.lang=t('pt-BR','en-US');document.documentElement.dataset.theme=p.theme;document.documentElement.style.setProperty('--font',FONTS[p.font][2]);document.querySelector('meta[name=theme-color]').content=p.theme==='dark'?'#1b1f22':'#f1f5f3';document.title=t('Treino matemático','Math practice')}
+function themeLabel(){return state.prefs.theme==='dark'?t('Ativar tema claro','Use light theme'):t('Ativar tema escuro','Use dark theme')}
+function themeIcon(){return icon(state.prefs.theme==='dark'?'sun':'moon')}
+function chrome(){const help=t('Como funciona o jogo?','How does the game work?'),home=t('Início','Home');
+ $('header').innerHTML='<nav aria-label="'+t('Navegação principal','Main navigation')+'"><button class="brand" id="nav-home" data-action="home" aria-label="'+home+'" title="'+home+'"><span class="logo" aria-hidden="true"><b>+</b><b>−</b><b>×</b><b>÷</b></span><span class="brandword">'+(state.prefs.lang==='pt'?'Iníci<i>⊙</i>':'H<i>⊙</i>me')+'</span></button><div class="navButtons">'+labelButton('theme',themeLabel(),themeIcon())+labelButton('settings',t('Configurações','Settings'),icon('settings'),view==='settings')+labelButton('stats',t('Estatísticas','Statistics'),icon('stats'),view==='stats')+labelButton('language',t('Idioma: Português','Language: English'),t('PT','EN'))+labelButton('help',help,icon('help'))+'</div></nav>';
+ $('footer').innerHTML='<div><strong>Helvecio Resende Chaves</strong><br>'+t('Criado com Inteligência Artificial da OpenAI','Created with OpenAI artificial intelligence')+'</div><span class="ver">v'+VERSION+'</span>';storageNotice()
+}
+function preview(s){const [a,b,desc]=previewData(s),big=Math.max(a,b), eq='<span class="unknown">'+ '?'.repeat(a)+'</span><span class="opSym">'+SYMBOL[s.op]+'</span><span class="unknown">'+'?'.repeat(b)+'</span><span class="opSym">=</span><span class="answerMark">?</span>';
+ const mixed=s.mode==='special'&&s.op!=='div',last=mixed?(s.op==='mul'?[3,3]:[5,2]):null;
+ const sample=mixed?'<div class="equation mixsample" aria-hidden="true"><span class="unknown">'+ '?'.repeat(last[0])+'</span><span class="opSym">'+SYMBOL[s.op]+'</span><span class="unknown">'+ '?'.repeat(last[1])+'</span><span class="opSym">=</span><span class="answerMark">?</span></div>':'';
+ return '<div class="preview"><div class="previewHead"><span class="icontext sectionlabel">'+icon('eye')+t('Pré-visualização','Preview')+'</span></div><div class="eqbox"><div aria-hidden="true" class="equation" style="font-size:clamp(1.5rem,'+(big>3?'6vw,2.85rem':'8vw,3.6rem')+')">'+eq+'</div>'+sample+'</div><p class="previewText">'+desc+'</p><span class="ruler" aria-hidden="true"></span></div>'
+}
+function difficultyPicker(s){
+ return pick('mode',modes(s.op).map(m=>opt(m,nameMode(m),s.mode)),t('Dificuldade','Difficulty'))
+}
+function home(){
+ const s=state.setup,game=state.active;
+ const ops=OPERATIONS.map(o=>'<button type="button" class="optile" data-op="'+o+'" aria-pressed="'+(s.op===o)+'"><strong aria-hidden="true">'+SYMBOL[o]+'</strong>'+nameOp(o)+'</button>').join('');
+ const resume=game?'<div class="panel resume"><div><h3>'+t('Partida em andamento','Game in progress')+'</h3><small>'+nameOp(game.config.op)+' · '+game.rows.length+'/'+game.config.count+'</small></div>'+button('resume',t('Continuar partida','Resume game'),'secondary','play')+'</div>':'';
+ return title(t('Treino matemático','Math practice'),t('Escolha uma operação e monte sua partida.','Choose an operation and set up your game.'))+resume+'<div class="homegrid"><section class="panel"><div class="configGroup"><div class="linehead"><h2 class="sectionlabel">'+t('Operação','Operation')+'</h2></div><div class="ops">'+ops+'</div></div><div class="configGroup"><div class="linehead"><h2 class="sectionlabel" id="mode-label">'+t('Dificuldade','Difficulty')+'</h2></div>'+difficultyPicker(s)+'</div><div class="configGroup"><div class="linehead"><h2 class="sectionlabel">'+t('Quantidade de operações','Number of questions')+'</h2></div><div class="seg">'+[10,20,30].map(n=>'<button type="button" data-count="'+n+'" aria-pressed="'+(n===s.count)+'">'+n+'</button>').join('')+'</div></div></section><section><div id="mode-preview">'+preview(s)+'</div><div class="startcard"><div class="summaryLine"><span>'+nameOp(s.op)+'</span><span id="summary-mode">'+nameMode(s.mode)+'</span><span>'+countLabel(s.count)+'</span></div>'+button('start',t('Iniciar jogo','Start game'),'primary full','play')+'</div></section></div>'
+}
+function intro(){return '<div class="introArt"><div class="mathkeys" aria-hidden="true"><b>+</b><b>−</b><b>×</b><b>÷</b></div>'+button('close',icon('close'),'iconbtn closeTop')+'</div><div class="dialogContent"><h2 id="dialogTitle">'+t('Como funciona o jogo?','How does the game work?')+'</h2><ul><li>'+t('Escolha adição, subtração, multiplicação ou divisão e resolva 10, 20 ou 30 operações.','Choose addition, subtraction, multiplication or division and solve 10, 20 or 30 questions.')+'</li><li>'+t('Os níveis mudam o número de algarismos. O Especial alterna os níveis ou, na divisão, inclui decimais.','Levels change the number of digits. Special cycles through the levels or, in division, includes decimals.')+'</li><li>'+t('Ao digitar a resposta certa, você avança automaticamente. Cada acerto vale 10 pontos, mais um bônus por velocidade.','Type the correct answer to advance automatically. Each correct answer earns 10 points plus a speed bonus.')+'</li><li>'+t('Use Conferir resposta para testar uma tentativa. Se errar, tente de novo. Você mantém seus pontos.','Use Check answer to test a guess. If it is incorrect, try again. You keep your points.')+'</li></ul>'+button('close',t('Entendi','Got it'),'primary full')+'</div>'}
+function settings(){const p=state.prefs,yn=(yes,no,cur,attr)=>'<div class="seg">'+[true,false].map((v,i)=>'<button data-'+attr+'="'+v+'" aria-pressed="'+(v===cur)+'">'+(i?no:yes)+'</button>').join('')+'</div>';
+ return '<div class="settings">'+title(t('Configurações','Settings'))+'<section class="panel"><div class="fieldrow"><h2 class="sectionlabel">'+t('Tema','Theme')+'</h2>'+yn(t('Escuro','Dark'),t('Claro','Light'),p.theme==='dark','dark')+'</div><div class="fieldrow"><label for="font">'+t('Fonte do jogo','Game font')+'</label>'+pick('font',Object.keys(FONTS).map(f=>opt(f,t(FONTS[f][0],FONTS[f][1]),p.font)),t('Fonte','Font'))+'</div><div class="fieldrow"><label for="lang">'+t('Idioma','Language')+'</label>'+pick('lang',[opt('pt','Português (BR)',p.lang),opt('en','English (US)',p.lang)],t('Idioma','Language'))+'</div><div class="fieldrow"><h2 class="sectionlabel">'+t('Sons','Sounds')+'</h2>'+yn(t('Ligados','On'),t('Desligados','Off'),p.sound,'sound')+'</div></section><section class="panel"><h2>'+t('Dados neste dispositivo','Data on this device')+'</h2><p class="prefsnote">'+t('Partidas e preferências são salvas automaticamente neste navegador. Limpar os dados do site apaga esse histórico.','Games and preferences are automatically saved in this browser. Clearing site data erases this history.')+'</p><p class="prefsnote offline" id="offline">'+offlineText()+'</p></section></div>'
+}
+function offlineText(){return location.protocol==='file:'?t('Arquivo HTML autônomo · disponível offline.','Standalone HTML file · available offline.'):offlineReady?t('Jogo disponível offline neste navegador.','Game available offline in this browser.'):t('Para jogar offline, você também pode usar o arquivo HTML em um navegador que execute arquivos locais.','To play offline, you can also use the HTML file in a browser that runs local files.')}
+function game(){
+ const g=state.active,q=g.question,k=g.rows.length+1,decimal=t(',','.');
+ return '<div class="gamewrap">'+title(nameOp(g.config.op),nameMode(g.config.mode)+(g.config.mode==='special'&&g.config.op!=='div'?' · '+nameMode(q.level):''))+'<div class="gamebar"><strong>'+t('Operação','Question')+' '+k+' / '+g.config.count+'</strong><span id="hits">'+t('Acertos','Correct')+' '+g.rows.length+'</span><span class="time" id="time">'+seconds(elapsed())+'</span></div><div class="track"><b id="progressFill" style="width:'+100*g.rows.length/g.config.count+'%"></b></div><form id="answerForm" autocomplete="off"><div class="preview gameBox" id="gameBox"><div class="equation" id="question" style="font-size:clamp(1.6rem,'+(Math.max(String(q.a).length,String(q.b).length)>=4?'7.6vw,3rem':'9vw,3.5rem')+')">'+expression(q)+'</div><span class="ruler"></span></div><label for="answer" class="sr">'+t('Sua resposta','Your answer')+'</label><input class="answer" id="answer" type="text" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="18" placeholder="'+t('Sua resposta','Your answer')+'"><div class="gameFeedback" id="feedback" role="status">'+t('Digite o resultado. O acerto avança sozinho.','Enter the result. Correct answers advance automatically.')+'</div><div class="keypad">'+['1','2','3','4','5','6','7','8','9',decimal,'0','del'].map(v=>'<button type="button" data-key="'+v+'" class="key '+(v===decimal||v==='del'?'action':'')+'" '+(v==='del'?'aria-label="'+t('Apagar último algarismo','Delete last digit')+'"':v===decimal?'aria-label="'+t('Separador decimal','Decimal separator')+'"':'')+'>'+(v==='del'?icon('backspace'):v)+'</button>').join('')+'</div><button type="submit" class="primary full playSubmit">'+icon('check')+t('Conferir resposta','Check answer')+'</button></form></div>'
+}
+function result(){
+ const g=state.history.find(h=>h.id===resultId)||state.history[state.history.length-1];if(!g)return home();
+ const base=g.rows.length*10,total=g.rows.reduce((sum,q)=>sum+earned(q),0),ms=g.rows.reduce((sum,q)=>sum+q.ms,0),wrong=g.rows.reduce((sum,q)=>sum+q.wrong,0);
+ return title(t('Partida concluída!','Game complete!'),nameOp(g.config.op)+' · '+nameMode(g.config.mode)+' · '+countLabel(g.config.count))+'<div class="resultgrid"><div class="resultLeft"><div class="preview score"><h2 class="sectionlabel">'+t('Pontuação total:','Total score:')+'</h2><div class="scoreValue">'+num(total)+'</div><p>'+base+' '+t('por acertos','base points')+' + '+num(total-base)+' '+t('de bônus','bonus')+'</p><div class="ruler"></div></div><div class="resultActions">'+button('repeat',t('Repetir partida','Play again'),'primary','repeat')+button('choose',t('Escolher outra partida','Choose another game'))+'</div></div><div class="resultRight"><section class="panel"><h2>'+t('Resumo da partida','Game summary')+'</h2><div class="metrics">'+metric(g.rows.length,t('Acertos','Correct'))+metric(wrong,t('Erros','Errors'))+metric(duration(ms),t('Tempo total','Total time'))+'</div><div class="tablewrap"><table><thead><tr><th>'+t('Operação','Question')+'</th><th>'+t('Tempo','Time')+'</th><th>'+t('Erros','Errors')+'</th><th>'+t('Bônus','Bonus')+'</th></tr></thead><tbody>'+g.rows.map(q=>'<tr><th scope="row">'+expression(q)+' = '+num(expected(q)/1000,decimalPlaces(q))+'</th><td>'+seconds(q.ms)+'</td><td>'+q.wrong+'</td><td>+'+num(earned(q)-10)+'</td></tr>').join('')+'</tbody></table></div></section><div class="rightAction">'+button('home',t('Voltar ao menu','Back to menu'),'ghost')+'</div></div></div>'
+}
+function decimalPlaces(q){let v=expected(q),places=3;while(places>0&&v%10===0){v/=10;places--}return places}
+function metric(v,label){return '<div class="metric"><b>'+v+'</b><small>'+label+'</small></div>'}
+function table(headers,rows){return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cols=>'<tr>'+cols.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const blankBin=()=>({right:0,wrong:0,ms:0,rounds:0});
+function tally(bin,q){bin.right++;bin.wrong+=q.wrong;bin.ms+=q.ms}
+function pairKey(a,b){return Math.min(a,b)+'x'+Math.max(a,b)}
+function collectStats(){
+ const f=filters,all=blankBin(),numbers=Array.from({length:10},blankBin),pairs=new Map(),byLevel=new Map();
+ for(const g of state.history){
+  if(g.config.op!==f.op||(f.mode!=='all'&&g.config.mode!==f.mode))continue;
+  let level=byLevel.get(g.config.mode);if(!level){level=blankBin();byLevel.set(g.config.mode,level)}all.rounds++;level.rounds++;
+  for(const q of g.rows){
+   tally(all,q);tally(level,q);
+   for(const n of new Set([q.a,q.b]))if(n>=1&&n<=9)tally(numbers[n],q);
+   if(q.op==='mul'&&q.a<=9&&q.b<=9){const key=pairKey(q.a,q.b);if(!pairs.has(key))pairs.set(key,blankBin());tally(pairs.get(key),q)}
   }
-  // mathematically valid fallback: 120 ÷ 8 = 15 (digit difference 2)
-  return {a:120,b:8,answer:15,mode};
  }
- let [da,db]=DIVSIZES[mode],amin=da===1?1:10**(da-1),amax=10**da-1;
- // select only pairs that satisfy the digit constraints and exact divisibility
- for(let i=0;i<12000;i++){
-  let b=digits(db),minQ=Math.max(1,Math.ceil(amin/b)),maxQ=Math.floor(amax/b);
-  if(minQ>maxQ)continue;
-  let q=randint(minQ,maxQ),a=q*b;
-  if(String(a).length===da)return {a,b,answer:q,mode};
- }
- throw new Error('Could not construct an exact division');
+ return {all,numbers,pairs,byLevel}
 }
-function nextProblem(){if(game.index>=game.amount){finish();return}let mode=game.cat===3 ? game.mode : (game.mode===5?game.index%5:game.mode);game.current=makeProblem(game.cat,mode);game.started=performance.now();busy=false;drawGame();$('response').value='';$('response').focus()}
-function start(){game={...selection,index:0,score:0,errors:0,entries:[]};page('game');nextProblem()}
-function drawGame(){if(!game)return;let p=game.current;if(!p)return;$('counter').textContent=`${game.index+1} / ${game.amount}`;$('hits').textContent=(saved.lang==='pt'?'Acertos: ':'Correct: ')+game.index;$('scoreNow').textContent=(saved.lang==='pt'?'Pontos: ':'Points: ')+fmt(game.score);$('problem').textContent=`${p.a} ${['+','−','×','÷'][game.cat]} ${p.b} = ?`;$('problem').className='problem';$('feedback').textContent=''}
-function parseNumber(v){v=v.trim().replace(/\s/g,'').replace(',','.');return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(v)?Number(v):NaN}
-function beep(ok){try{let ac=new(window.AudioContext||window.webkitAudioContext)(),osc=ac.createOscillator(),gain=ac.createGain();osc.type=ok?'sine':'sawtooth';osc.frequency.value=ok?740:180;gain.gain.value=.065;osc.connect(gain);gain.connect(ac.destination);osc.start();osc.stop(ac.currentTime+(ok?.16:.22));osc.onended=()=>ac.close()}catch{}}
-function submitAnswer(e){e.preventDefault();if(!game||busy)return;let v=parseNumber($('response').value),p=game.current;if(!Number.isFinite(v))return;if(Math.abs(v-p.answer)<1e-9){busy=true;let t=Math.max(.001,(performance.now()-game.started)/1000),bonus=10/(1+t/5),points=10+bonus;game.score+=points;game.entries.push({cat:game.cat,mode:p.mode,a:p.a,b:p.b,time:t,errors:p.errors||0,points});$('problem').classList.add('good');$('feedback').textContent='✓ +'+fmt(points);beep(true);setTimeout(()=>{game.index++;nextProblem()},280)}else{game.errors++;p.errors=(p.errors||0)+1;$('problem').classList.add('bad');$('feedback').textContent=saved.lang==='pt'?'Tente novamente':'Try again';beep(false);$('response').select();setTimeout(()=>$('problem').classList.remove('bad'),450)}}
-function finish(){saved.records.push(...game.entries);persist();$('finalScore').textContent=fmt(game.score);$('finalErrors').textContent=(saved.lang==='pt'?'Tentativas incorretas: ':'Incorrect attempts: ')+game.errors;$('times').innerHTML='<table><tr><th>#</th><th>'+ (saved.lang==='pt'?'Operação':'Problem')+'</th><th>s</th><th>'+ (saved.lang==='pt'?'Erros':'Errors')+'</th></tr>'+game.entries.map((r,i)=>`<tr><td>${i+1}</td><td>${r.a} ${['+','−','×','÷'][r.cat]} ${r.b}</td><td>${fmt(r.time)}</td><td>${r.errors}</td></tr>`).join('')+'</table>';page('results')}
-function drawStats(){let rs=saved.records,errors=rs.reduce((s,r)=>s+r.errors,0),avg=rs.length?rs.reduce((s,r)=>s+r.time,0)/rs.length:0;$('statSummary').innerHTML=[[saved.lang==='pt'?'Operações concluídas':'Problems completed',rs.length],[saved.lang==='pt'?'Tentativas incorretas':'Incorrect attempts',errors],[saved.lang==='pt'?'Tempo médio':'Average time',fmt(avg)+' s'],[saved.lang==='pt'?'Pontuação acumulada':'Total points',fmt(rs.reduce((s,r)=>s+r.points,0))]].map(([a,b])=>`<div class="metric">${a}<br><strong>${b}</strong></div>`).join('');let groups={};rs.forEach(r=>{let k=names[saved.lang][r.cat]+' — '+(r.cat===3?((saved.lang==='pt'?['Iniciante','Intermediário','Intermediário 2','Avançado','Especialista','Especialista 2','Master','Especial']:['Beginner','Intermediate','Intermediate 2','Advanced','Expert','Expert 2','Master','Special'])[r.mode]):levels[saved.lang][r.mode]);(groups[k]??=[]).push(r.time)});$('modeStats').innerHTML=Object.entries(groups).map(([k,v])=>`<div class="row"><span>${k}</span><strong>${fmt(v.reduce((a,b)=>a+b,0)/v.length)} s (${v.length})</strong></div>`).join('')||'—';let pairs={};rs.filter(r=>r.cat===2&&r.a>=1&&r.a<=9&&r.b>=1&&r.b<=9).forEach(r=>{let k=[r.a,r.b].sort((a,b)=>a-b).join(' × ');(pairs[k]??=[]).push(r)});$('tableStats').innerHTML='<table><tr><th>Par</th><th>Acertos</th><th>Erros</th><th>%</th></tr>'+Object.entries(pairs).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([k,v])=>{let er=v.reduce((s,r)=>s+r.errors,0);return `<tr><td>${k}</td><td>${v.length}</td><td>${er}</td><td>${fmt(100*v.length/(v.length+er))}%</td></tr>`}).join('')+'</table>';let rows=[];for(let n=1;n<=9;n++){let rr=rs.filter(r=>r.a===n||r.b===n),er=rr.reduce((s,r)=>s+r.errors,0);rows.push(`<tr><td>${n}</td><td>${rr.length}</td><td>${er}</td><td>${rr.length?fmt(100*rr.length/(rr.length+er))+'%':'—'}</td></tr>`)}$('numberStats').innerHTML='<table><tr><th>Número</th><th>Acertos</th><th>Erros</th><th>%</th></tr>'+rows.join('')+'</table>'}
-function resetStats(){for(let i=1;i<=3;i++)if(!confirm((saved.lang==='pt'?'Confirmação ':'Confirmation ')+i+'/3: '+(saved.lang==='pt'?'apagar estatísticas?':'delete statistics?')))return;saved.records=[];persist();drawStats()}
-render();if(!saved.introSeen)showIntro();
-</script></body></html>
+const ratio=b=>b.right/(b.right+b.wrong), pct=b=>b.right?num(100*ratio(b))+'%':'—';
+function stats(){
+ const {all,numbers,pairs,byLevel}=collectStats(),f=filters,ns=[1,2,3,4,5,6,7,8,9];
+ const best=Math.max(-1,...ns.filter(n=>numbers[n].right).map(n=>ratio(numbers[n]))),bestNums=ns.filter(n=>numbers[n].right&&ratio(numbers[n])===best);
+ const question=t('Operação','Operation'),mode=t('Dificuldade','Difficulty'),hit=t('Acertos','Correct'),err=t('Erros','Errors'),rate=t('Aproveitamento','Accuracy');
+ const hdr=[t('Número','Number'),hit,err,rate],vals=b=>[b.right,b.wrong,pct(b)];
+ const modeRows=modes(f.op).filter(m=>f.mode==='all'||m===f.mode).map(m=>{const b=byLevel.get(m);return [nameMode(m),b?.rounds||0,b?duration(b.ms/b.rounds):'—',b?seconds(b.ms/b.right):'—']});
+ return '<div class="stats">'+title(t('Estatísticas','Statistics'),t('Acompanhe os resultados das partidas concluídas.','Track the results of your completed games.'))+'<section class="panel stack"><div class="fields"><div><label for="statOp">'+question+'</label>'+pick('statOp',OPERATIONS.map(o=>opt(o,nameOp(o),f.op)),question)+'</div><div><label for="statMode">'+mode+'</label>'+pick('statMode',[opt('all',t('Todas','All levels'),f.mode),...modes(f.op).map(m=>opt(m,nameMode(m),f.mode))],mode)+'</div></div><div class="metrics">'+metric(all.right,hit)+metric(all.wrong,err)+metric(pct(all),rate)+'</div>'+(!all.rounds?'<p class="zero">'+t('Conclua uma partida com estas opções para ver seus resultados aqui.','Finish a game with these settings to see your results here.')+'</p>':'')+'</section><section class="panel"><h2>'+t('Tempo por dificuldade','Time by difficulty')+'</h2>'+table([mode,t('Partidas','Games'),t('Média por partida','Avg. game'),t('Média por questão','Avg. question')],modeRows)+'</section><section class="panel"><h2>'+t('Desempenho por número','Performance by number')+'</h2><p class="fine">'+t('Cada operando de 1 a 9 recebe as tentativas da questão. Um número repetido conta uma vez.','Each operand from 1 to 9 receives the attempts for that question. A repeated number counts once.')+'</p><p class="best"><strong>'+t('Melhor desempenho','Highest accuracy')+'</strong> · '+(bestNums.length?bestNums.join(', ')+' ('+num(100*best)+'%)':'—')+'</p>'+table(hdr,ns.map(n=>[n,...vals(numbers[n])]))+'</section>'+(f.op==='mul'?'<section class="panel"><div class="fieldrow"><h2>'+t('Tabuada de 1 a 9','Times tables 1–9')+'</h2><div class="inlineSelect">'+pick('factor',ns.map(n=>opt(n,'× '+n,f.factor)),t('Tabuada do número','Times table for'))+'</div></div><p class="fine">'+t('A ordem dos fatores é indiferente.','Both factor orders share one record.')+'</p>'+table([question,hit,err,rate],ns.map(n=>[f.factor+' × '+n,...vals(pairs.get(pairKey(n,f.factor))||blankBin())]))+'</section>':'')+button('reset',t('Reiniciar as estatísticas','Reset statistics'),'warn')+'</div>'
+}
+function render(focus=false){applyPrefs();chrome();$('screen').innerHTML=({home,game,result,stats,settings})[view]();if(focus){$('screen').focus({preventScroll:true});window.scrollTo(0,0)}}
+function transition(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=document.createElement('div');el.className='transition';el.setAttribute('aria-hidden','true');el.textContent='+ − × ÷';document.body.append(el);setTimeout(()=>el.remove(),350)}
+function announce(s){$('announcer').textContent=s}
+function gameTimersOff(){clearTimeout(nextTimer);clearTimeout(feedTimer);locked=false}
+function navigate(to){
+ const from=view;if(from==='game'){pauseClock();gameTimersOff();persist()}
+ view=to;render(true);if(to==='game')startClock();if((from==='home'&&to==='game')||(from==='game'&&to==='home'))transition()
+}
+// Resume audio within a player's gesture, before automatic answer checking.
+function enableAudio(){
+ if(!state.prefs.sound)return null;
+ try{
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context)return null;
+  if(!audioCtx||audioCtx.state==='closed'){
+   audioCtx=new Context();
+   const prime=audioCtx.createBufferSource();
+   prime.buffer=audioCtx.createBuffer(1,1,audioCtx.sampleRate);
+   prime.connect(audioCtx.destination);prime.start();
+   prime.onended=()=>prime.disconnect()
+  }
+  if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{});
+  return audioCtx
+ }catch{return null}
+}
+function ring(correct){
+ const ctx=enableAudio();
+ if(!ctx)return;
+ // A bell with a soft overtone, or a short descending buzz.
+ const tones=correct?[[784,.0,.41,.105],[1568,.0,.19,.035],[1175,.085,.38,.068]]:[[135,0,.18,.066]];
+ for(const [hz,delay,length,volume] of tones){
+  const oscillator=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+delay;
+  oscillator.type=correct?'sine':'sawtooth';
+  oscillator.frequency.setValueAtTime(hz,start);
+  if(!correct)oscillator.frequency.exponentialRampToValueAtTime(82,start+length);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+length);
+  oscillator.connect(gain);gain.connect(ctx.destination);
+  oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+  oscillator.start(start);oscillator.stop(start+length+.015)
+ }
+}
+function startGame(config){gameTimersOff();clockStart=null;const s={...config};state.setup=s;state.active={id:(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)),config:s,rows:[],question:nextQuestion(s,0)};persist();navigate('game')}
+function renderAnswer(focusInput){render();startClock();if(focusInput)$('answer')?.focus({preventScroll:true});announce(expression(state.active.question))}
+function submitAnswer(automatic=false){
+ if(locked||modal||view!=='game'||!state.active)return;const input=$('answer'),value=parseAnswer(input.value);
+ const g=state.active,q=g.question,correct=value===expected(q),keyboard=document.activeElement===input;
+ if(automatic&&!correct)return;
+ if(value===null){$('feedback').textContent=t('Digite um número para conferir.','Enter a number to check your answer.');return}
+ clearTimeout(feedTimer);const box=$('gameBox'),fb=$('feedback');box.classList.remove('wrong','correct');
+ ring(correct);input.value='';
+ if(!correct){
+  q.wrong++;box.classList.add('wrong');fb.className='gameFeedback err';fb.textContent=t('Tente novamente.','Try again.');persist();
+  feedTimer=setTimeout(()=>box.classList.remove('wrong'),450);return
+ }
+ pauseClock();q.points=scoreFor(q.ms);q.bonus=q.points-10;locked=true;input.readOnly=true;box.classList.add('correct');fb.className='gameFeedback ok';fb.textContent=t('Resposta correta!','Correct answer!')+' +'+num(scoreFor(q.ms));g.rows.push(q);const n=g.rows.length;
+ $('hits').textContent=t('Acertos','Correct')+' '+n;$('progressFill').style.width=(100*n/g.config.count)+'%';
+ if(n===g.config.count){
+  state.history.push({id:g.id,config:{...g.config},rows:g.rows,points:g.rows.reduce((sum,row)=>sum+earned(row),0),completedAt:Date.now()});resultId=g.id;state.active=null;
+ }else{g.question=nextQuestion(g.config,n,q)}
+ persist();
+ nextTimer=setTimeout(()=>{locked=false;if(!state.active)navigate('result');else if(view==='game')renderAnswer(keyboard)},260)
+}
+function keyPress(key){if(locked||modal||view!=='game')return;const input=$('answer');if(!input)return;
+ let a=input.selectionStart??input.value.length,b=input.selectionEnd??a;
+ if(key==='del'){if(a===b)a=Math.max(0,a-1);key=''}
+ if(input.value.length-(b-a)+key.length>18)return;
+ input.setRangeText(key,a,b,'end');
+ submitAnswer(true)
+}
+function modalContent(){
+ if(modal==='help')return intro();
+ if(modal==='language')return '<div class="dialogContent"><h2 id="dialogTitle">'+t('Idioma','Language')+'</h2><div class="dialogActions">'+['pt','en'].map(l=>'<button class="'+(state.prefs.lang===l?'primary':'secondary')+'" data-language="'+l+'">'+(l==='pt'?'Português (BR)':'English (US)')+'</button>').join('')+button('close',t('Fechar','Close'),'ghost')+'</div></div>';
+ const replace=modal==='replace',stage=Number(modal.slice(-1));const head=replace?t('Iniciar nova partida?','Start a new game?'):t('Reiniciar estatísticas?','Reset statistics?');
+ const copy=replace?t('A partida em andamento será substituída. Os resultados das partidas concluídas serão mantidos.','Your current game will be replaced. Completed game results will be kept.'):[
+ t('Etapa 1 de 3. Deseja iniciar a limpeza do histórico de partidas concluídas?','Step 1 of 3. Start clearing your completed game history?'),
+ t('Etapa 2 de 3. Isso remove os resultados, tempos e dados por número de todas as operações.','Step 2 of 3. This removes results, times and per-number records for all operations.'),
+ t('Etapa 3 de 3. Ao confirmar, o histórico será apagado deste navegador. Esta ação é definitiva.','Step 3 of 3. Confirming permanently erases the history from this browser.')][stage-1];
+ return '<div class="dialogContent"><h2 id="dialogTitle">'+head+'</h2><p>'+copy+'</p><div class="dialogActions">'+button('close',t('Cancelar','Cancel'),'secondary')+button(replace?'replaceYes':'resetNext',replace?t('Substituir partida','Replace game'):stage===3?t('Apagar histórico','Erase history'):t('Continuar','Continue'),'warn')+'</div></div>'
+}
+function showModal(key){
+ if(!modal){modalOpener=document.activeElement;returnFocusId=modalOpener?.id||'';pauseClock()}
+ modal=key;const el=$('overlay');el.innerHTML='<div class="shade"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">'+modalContent()+'</div></div>';
+ for(const id of ['screen','header','footer'])$(id).inert=true;
+ document.body.style.overflow='hidden';const close=el.querySelector('.closeTop');if(close){close.setAttribute('aria-label',t('Fechar','Close'));close.title=t('Fechar','Close')}
+ (el.querySelector('.primary')||el.querySelector('button'))?.focus({preventScroll:true})
+}
+function closeModal(){modal='';$('overlay').replaceChildren();for(const id of ['screen','header','footer'])$(id).inert=false;document.body.style.overflow='';const prev=modalOpener?.isConnected?modalOpener:$(returnFocusId);(prev&&prev!==document.body?prev:$('screen')).focus({preventScroll:true});modalOpener=null;startClock()}
+let themeTimer;
+function setTheme(theme){
+ if(theme===state.prefs.theme)return;
+ const root=document.documentElement;
+ clearTimeout(themeTimer);
+ root.classList.add('theme-changing');
+ // Commit the old palette before starting the transition on iOS.
+ void document.body.offsetWidth;
+ state.prefs.theme=theme;
+ applyPrefs();
+ const toggle=$('nav-theme');
+ toggle.title=themeLabel();
+ toggle.setAttribute('aria-label',toggle.title);
+ toggle.innerHTML=themeIcon();
+ for(const button of document.querySelectorAll('[data-dark]')){
+  button.setAttribute('aria-pressed',String((button.dataset.dark==='true')===(theme==='dark')))
+ }
+ persist();
+ themeTimer=setTimeout(()=>root.classList.remove('theme-changing'),360)
+}
+function setPickerOpen(toggle,open){
+ toggle.setAttribute('aria-expanded',String(open));
+ $(toggle.getAttribute('aria-controls')).hidden=!open
+}
+function closeOtherPickers(inside){
+ for(const toggle of document.querySelectorAll('[data-picker][aria-expanded="true"]')){
+  if(!toggle.closest('.choice').contains(inside))setPickerOpen(toggle,false)
+ }
+}
+function selectChoice(option,keyboard){
+ const toggle=option.closest('.choice').querySelector('[data-picker]');
+ const id=toggle.id,value=option.dataset.choice;
+ setPickerOpen(toggle,false);
+ if(id==='mode')state.setup.mode=value;
+ else if(id==='font'||id==='lang')state.prefs[id]=value;
+ else if(id==='statOp'){filters.op=value;filters.mode='all'}
+ else if(id==='statMode')filters.mode=value;
+ else if(id==='factor')filters.factor=Number(value);
+ if(id==='mode'||id==='font'||id==='lang')persist();
+ render();
+ if(keyboard)$(id).focus({preventScroll:true})
+}
+function updatePrefs(patch){Object.assign(state.prefs,patch);persist();render()}
+function act(action){
+ if(locked&&view==='game')return;
+ switch(action){
+ case 'theme':setTheme(state.prefs.theme==='dark'?'light':'dark');break;
+ case 'language':case 'help':showModal(action);break;
+ case 'settings':case 'stats':case 'home':navigate(action);break;
+ case 'close':closeModal();break;
+ case 'start':enableAudio();if(state.active)showModal('replace');else startGame(state.setup);break;
+ case 'replaceYes':closeModal();startGame(state.setup);break;
+ case 'resume':enableAudio();if(state.active)navigate('game');break;
+ case 'repeat':{enableAudio();const g=state.history.find(h=>h.id===resultId);if(g)startGame(g.config);break}
+ case 'choose':navigate('home');document.querySelector('[data-op][aria-pressed=true]')?.focus({preventScroll:true});break;
+ case 'reset':showModal('reset1');break;
+ case 'resetNext':{const n=Number(modal.slice(-1));if(n<3)showModal('reset'+(n+1));else{state.history=[];persist();closeModal();render(true);announce(t('Estatísticas reiniciadas.','Statistics reset.'))}break}
+ }
+}
+document.addEventListener('click',e=>{
+ closeOtherPickers(e.target);
+ if(e.target.classList.contains('shade')){closeModal();return}
+ const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ if(d.picker){setPickerOpen(el,el.getAttribute('aria-expanded')!=='true');return}
+ if(d.choice!==undefined){e.preventDefault();selectChoice(el,e.detail===0);return}
+ if(d.action){act(d.action);return}
+ if(d.language){updatePrefs({lang:d.language});closeModal();return}
+ if(d.key){keyPress(d.key);return}
+ if(d.dark){setTheme(d.dark==='true'?'dark':'light');return}
+ if(d.sound){updatePrefs({sound:d.sound==='true'});enableAudio();document.querySelector('[data-sound="'+d.sound+'"]')?.focus({preventScroll:true});return}
+ if(d.op){state.setup.op=d.op;if(!modes(d.op).includes(state.setup.mode))state.setup.mode='begin'}
+ if(d.count)state.setup.count=Number(d.count);
+ if(d.op||d.count){persist();render();document.querySelector(d.op?'[data-op="'+d.op+'"]':'[data-count="'+d.count+'"]')?.focus({preventScroll:true})}
+});
+document.addEventListener('focusin',e=>closeOtherPickers(e.target));
+function checkTypedAnswer(e){
+ if(e.target.id==='answer'&&!e.isComposing)submitAnswer(true)
+}
+document.addEventListener('input',checkTypedAnswer);
+document.addEventListener('compositionend',checkTypedAnswer);
+document.addEventListener('submit',e=>{if(e.target.id==='answerForm'){e.preventDefault();submitAnswer()}});
+document.addEventListener('keydown',e=>{
+ if(modal){if(e.key==='Escape'){e.preventDefault();closeModal()}else if(e.key==='Tab'){const b=Array.from($('overlay').querySelectorAll('button'));if(e.shiftKey&&document.activeElement===b[0]){e.preventDefault();b.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===b.at(-1)){e.preventDefault();b[0].focus()}}return}
+ const picker=e.target.closest('.choice');
+ if(picker){
+  const toggle=picker.querySelector('[data-picker]');
+  if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){
+   e.preventDefault();setPickerOpen(toggle,false);toggle.focus({preventScroll:true});return
+  }
+  if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+   e.preventDefault();setPickerOpen(toggle,true);
+   const choices=Array.from(picker.querySelectorAll('[data-choice]'));
+   let i=choices.indexOf(e.target);
+   if(e.key==='Home')i=0;
+   else if(e.key==='End')i=choices.length-1;
+   else if(i<0)i=choices.findIndex(choice=>choice.getAttribute('aria-pressed')==='true');
+   else i=(i+(e.key==='ArrowDown'?1:-1)+choices.length)%choices.length;
+   choices[i].focus()
+  }
+  return
+ }
+ if(view!=='game'||locked||e.altKey||e.ctrlKey||e.metaKey||e.target.id==='answer')return;
+ if(/^\d$|^[.,]$/.test(e.key)){e.preventDefault();keyPress(e.key)}
+ else if(e.key==='Backspace'){e.preventDefault();keyPress('del')}
+ else if(e.key==='Enter'&&(!e.target.closest('button')||e.target.closest('[data-key]'))){e.preventDefault();submitAnswer()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseClock();persist()}else startClock()});
+window.addEventListener('pagehide',()=>{pauseClock();persist()});window.addEventListener('pageshow',startClock);
+setInterval(()=>{if(view==='game'&&!modal&&!locked&&state.active){const el=$('time');if(el)el.textContent=seconds(elapsed())}},180);
+setInterval(()=>{if(clockStart!==null)persist()},5000);
+function initOffline(){if(!window.isSecureContext||location.protocol==='file:'||!('serviceWorker' in navigator))return;
+ navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).then(()=>{offlineReady=true;if($('offline'))$('offline').textContent=offlineText()}).catch(()=>{})
+}
+render();transition();if(!state.seen){showModal('help');state.seen=true;persist()}initOffline();
+</script>
+</body>
+</html>
