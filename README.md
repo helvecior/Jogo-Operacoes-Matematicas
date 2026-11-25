@@ -1,0 +1,45 @@
+# Jogo de Treinamento Matemático
+
+Jogo individual para praticar as quatro operações matemáticas. O jogador escolhe uma operação, uma dificuldade e uma partida de 10, 20 ou 30 questões. Pode tentar cada questão quantas vezes precisar, acompanhar os tempos e consultar seu desempenho em outras partidas.
+
+**Idealização e programação** · Helvecio Resende Chaves  
+**Plataformas previstas** · Windows, Linux e dispositivos móveis, com funcionamento offline. O projeto dispõe de um protótipo em HTML para experimentar o fluxo do jogo.
+
+## Mapa dos módulos
+
+A partida coordena as questões. Ao concluir uma delas, reúne o resultado e os pontos para o histórico. As estatísticas consultam esse histórico. A interface apresenta esses dados de acordo com as preferências do jogador e a direção de arte.
+
+```mermaid
+flowchart TD
+    Arte["Arte gráfica"] -->|orienta| UI["Interface e navegação"]
+    Config["Configurações"] -->|personalizam| UI
+    UI -->|inicia e apresenta| Partida["Partida"]
+    Partida -->|solicita questões| Geracao["Geração de operações"]
+    Partida -->|envia o tempo do acerto| Pontos["Pontuação"]
+    Pontos -->|devolve os pontos| Partida
+    Partida -->|registra o resultado| Dados["Armazenamento local"]
+    Config -->|salva preferências| Dados
+    Dados -->|fornece histórico| Estat["Estatísticas"]
+    Estat -->|fornece indicadores| UI
+```
+
+## Onde fazer cada alteração
+
+| Se a mudança envolve… | Consulte |
+| --- | --- |
+| Quantidade de algarismos, ordem dos fatores, níveis ou divisão decimal | [Geração de operações](docs/modulos/geracao-de-operacoes.md) |
+| Início, digitação, tentativas, cronômetro, avanço ou encerramento | [Partida](docs/modulos/partida.md) |
+| Pontos por acerto, bônus de velocidade ou arredondamento | [Pontuação](docs/modulos/pontuacao.md) |
+| Tabuada, porcentagens, médias ou reinicialização do histórico estatístico | [Estatísticas](docs/modulos/estatisticas.md) |
+| Dados locais, salvamento automático ou recuperação | [Armazenamento local](docs/modulos/armazenamento.md) |
+| Preferências de tema, fonte ou idioma | [Configurações](docs/modulos/configuracoes.md) |
+| Telas, posição dos controles, listas por toque ou navegação | [Interface e navegação](docs/modulos/interface.md) |
+| Paleta, ilustrações, tipografia, movimento ou sinais de acerto e erro | [Arte gráfica do jogo](docs/arte/README.md) |
+
+## Trabalhar no projeto
+
+- **Experimentar o jogo.** No repositório, abra `game_versions/Código do jogo executavel.html` em um navegador com JavaScript.
+- **Planejar uma entrega.** Consulte as plataformas, as decisões técnicas em aberto e os critérios de distribuição. [Distribuição e plataformas](docs/distribuicao.md)
+- **Descrever uma mudança.** Use o módulo responsável, um exemplo de entrada e o resultado esperado. Há um modelo de pedido e um exemplo preenchido. [Guia para tarefas com IA](docs/tarefas-com-ia.md)
+
+Os módulos descrevem o comportamento previsto para o produto. As caixas de verificação indicam como testá-lo. O título **Em aberto** identifica decisões de produto ou implementação que ainda dependem de escolha. Os exemplos identificados como **No protótipo** descrevem escolhas já experimentadas no HTML.
