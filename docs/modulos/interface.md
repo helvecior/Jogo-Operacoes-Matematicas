@@ -10,10 +10,10 @@ Na abertura, apresente a transição com símbolos matemáticos. No primeiro ace
 
 | Área | Conteúdo e ação |
 | --- | --- |
-| Canto superior esquerdo | **Início**, com os símbolos das quatro operações e a palavra estilizada. Retorna ao menu a partir das demais seções. |
+| Canto superior esquerdo | **Início**, com os símbolos das quatro operações e a palavra estilizada com símbolos matemáticos. Retorna ao menu a partir das demais seções. |
 | Canto superior direito | Atalhos de tema, configurações, estatísticas, idioma e **Como funciona o jogo?** |
 | Centro | Operação, dificuldade e eventual variação, pré-visualização, quantidade de questões e botão **Iniciar jogo**. |
-| Canto inferior direito | Marca d’água com **Helvecio Resende Chaves**, a frase **“criado com Inteligência Artificial da OpenAI”** e a versão do programa. |
+| Canto inferior direito | Marca d’água com **Helvecio Resende Chaves** a versão do programa. |
 
 ### Dificuldades e variações
 
