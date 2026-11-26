@@ -1,4 +1,4 @@
-# Jogo de Treinamento Matemático
+# Jogo Operações Matemáticas
 
 Jogo individual para praticar as quatro operações matemáticas. O jogador escolhe uma operação, uma dificuldade e uma partida de 10, 20 ou 30 questões. Pode tentar cada questão quantas vezes precisar, acompanhar os tempos e consultar seu desempenho em outras partidas.
 
