@@ -7,10 +7,12 @@ O gerador recebe a operação e a dificuldade escolhidas e fornece os dois opera
 - A divisão nem a soma vão aceitar operações que envolvam resultados com números negativos.
 - Nas partidas de multiplicação, as operações com resultados negativos não poderão exceder o total de 20% de taxa de incidência.
 - Nas partidas de subtração, as operações com resultados negativos não poderão exceder o total de 40% de taxa de incidência.
+- Não gerar operações com o valor 0 como fator da operação.
+- Não gerar operações que tenha valor 1 como segundo fator caso a operação seja gerada no modo acima do iniciante. O valor 1 só poderá ser gerado como segundo fator na operação de adição e subtração no modo Iniciante.
 
 ## Adição e subtração
 
-As duas operações compartilham a mesma distribuição de algarismos. As colunas da tabela indicam os tamanhos permitidos. A subtração admite resultados negativos em todas as dificuldades. O segundo operando pode ser maior que o primeiro. Tanto 8 − 3 = 5 quanto 3 − 8 = −5 são questões válidas.
+As duas operações compartilham a mesma distribuição de algarismos. As colunas da tabela indicam os tamanhos permitidos.
 
 | Dificuldade | Algarismos de um operando | Algarismos do outro | Exemplo de adição |
 | --- | --- | --- | --- |
@@ -20,8 +22,6 @@ As duas operações compartilham a mesma distribuição de algarismos. As coluna
 | Especialista | 4 | 2, 3 ou 4 | 1 245 + 67 |
 | Master | 5 | 2, 3, 4 ou 5 | 12 345 + 678 |
 | Especial | Alterna entre os cinco modos regulares | Conforme o modo da questão | Uma partida combina diferentes tamanhos |
-
-**No protótipo.** O HTML ordena os operandos da subtração para produzir resultados maiores ou iguais a zero. Gerar também resultados negativos é uma mudança prevista para o jogo.
 
 ## Multiplicação
 
