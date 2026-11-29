@@ -32,7 +32,7 @@ As duas amostras vetoriais representam o componente de pré-visualização do pr
 
 - **Tipografia.** O jogo oferece quatro opções. No protótipo, os rótulos são Sistema, Verdana, Georgia e Courier New. Ao comparar as famílias, observe a distinção entre `1` e `7`, a vírgula decimal e o sinal de menos, inclusive em uma operação longa.
 - **Abertura e navegação.** Símbolos matemáticos acompanham a abertura do jogo e a passagem entre o menu e a partida. A troca de questão é rápida para manter o ritmo do treino.
-- **Troca de tema.** Fundo, texto, painéis e contornos passam suavemente entre as cores dos temas claro e escuro.
+- **Troca de tema.** Fundo, texto, painéis e contornos passam suavemente entre as cores dos temas claro e escuro. As letras mantém suas cores na troca
 - **Fundo da página.** Símbolos matemáticos grandes atravessam lentamente o fundo, com baixa opacidade. Ficam atrás das questões e dos controles. No protótipo, a preferência do sistema por movimento reduzido preserva os símbolos em posições fixas.
 
 ## Sinais durante a partida
@@ -40,7 +40,7 @@ As duas amostras vetoriais representam o componente de pré-visualização do pr
 | Evento | Sinal visual | Sinal sonoro |
 | --- | --- | --- |
 | Acerto | Os números da operação ficam verdes antes do avanço | Sino |
-| Tentativa incorreta confirmada | Os números ficam vermelhos por **450 ms** e voltam à cor normal | Buzz |
+| Tentativa incorreta confirmada | Os números ficam vermelhos por **450 ms** e voltam à cor normal | Onda quadrada à 295 Hz |
 
 A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
 
