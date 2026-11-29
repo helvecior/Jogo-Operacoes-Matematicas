@@ -1,37 +1,120 @@
 # Estatísticas
 
-O histórico permite acompanhar como o jogador evolui em cada operação e dificuldade. Para distinguir uma questão resolvida de uma tentativa, conte todas as respostas numéricas conferidas. Uma questão pode produzir vários erros e termina com um único acerto.
+O painel **Estatísticas** do Jogo de Treinamento Matemático deve permitir que o jogador responda a três perguntas: em quais operações e dificuldades costuma errar, quais contas da tabuada precisa revisar e com que frequência treina. Ele usa o histórico local das partidas de 10, 20 ou 30 questões e deve funcionar sem conexão.
 
-## Indicadores
+A referência é o painel de progresso do TabuadaPro. As regras abaixo já incorporam as dificuldades, as tentativas ilimitadas e a pontuação do nosso jogo. No site, abrir **Ver Meu Progresso & Conquistas** pelo menu inicial. [TabuadaPro](https://tabuadapro.com.br/) · [Regras de cálculo no código público do site](https://tabuadapro.com.br/script.js?v=4.6.0)
 
-| Indicador | O que apresentar |
+## O que entra no histórico
+
+- **Tentativa** é uma resposta numérica conferida. Um erro confirmado acrescenta uma tentativa incorreta e mantém a questão aberta. Digitar um valor parcial, apagar um caractere ou tocar em conferir com o campo vazio acrescenta zero tentativas.
+- **Questão resolvida** é uma questão encerrada pelo acerto. O reconhecimento automático registra esse acerto uma vez, inclusive quando o jogador também toca em conferir durante o avanço. Dois erros seguidos de um acerto produzem **três tentativas, dois erros e uma questão resolvida**.
+- **Partida concluída** é a que chega ao último acerto da quantidade escolhida. Durante o treino, a partida mantém os contadores. Ao concluí-la, incorpora seu resultado ao histórico uma única vez. Sair antes do fim descarta essa sessão dos cinco painéis. Reabrir o resumo conserva os totais.
+- **Tempo da questão** vai da apresentação ao acerto, incluindo as novas tentativas. **Duração da partida** vai da apresentação da primeira questão ao último acerto. Usar o tempo de cada questão para calcular a média por questão e a duração registrada da partida para a média por partida.
+- Cada partida fornece operação, dificuldade escolhida, variação efetiva, quantidade de questões, duração, pontos finais e data local de conclusão. Para cada questão, guardar dados suficientes para recuperar operandos na ordem exibida, acerto, quantidade de erros e tempo até o acerto. Os pontos vêm do módulo de pontuação. [Partida](partida.md) · [Pontuação](pontuacao.md) · [Armazenamento](armazenamento.md)
+
+## 1. Estatísticas gerais
+
+Ao abrir o painel pelo menu, apresentar o histórico das quatro operações.
+
+| Indicador | Cálculo no grupo consultado |
 | --- | --- |
-| Tentativas | Quantidades de respostas corretas e incorretas. |
-| Porcentagem de acertos | Acertos divididos pelo total de tentativas do grupo, multiplicados por 100. Sem tentativas, indicar ausência de dados. |
-| Desempenho dos números de 1 a 9 | Porcentagem de acerto de cada número e identificação dos que apresentam melhor desempenho em cada operação. |
-| Tabuada de 1 a 9 | Registro de cada par de fatores, reunindo as duas ordens da multiplicação. |
-| Tempo médio por partida | Média dos tempos de conclusão das partidas da mesma operação e dificuldade. |
-| Tempo médio por questão | Média dos tempos de resolução das questões da mesma operação e dificuldade, incluindo o tempo gasto nas tentativas incorretas. |
+| Partidas concluídas | Contagem das partidas finalizadas. |
+| Questões resolvidas | Soma das questões encerradas com acerto. Uma questão contribui uma vez, independentemente dos erros anteriores. |
+| Acertos, erros e tentativas | Somar os acertos e os erros confirmados. O total de tentativas é a soma dos dois. |
+| Precisão | `100 × acertos / tentativas`. Somar os contadores antes de dividir, inclusive quando as partidas têm tamanhos diferentes. |
+| Tempo médio por partida | Soma das durações das partidas dividida pelo número de partidas com duração registrada. |
+| Pontuação acumulada | Soma das pontuações finais, já com o bônus de velocidade atribuído pelo jogo. |
 
-Na divisão, o registro da dificuldade identifica a variação efetivamente jogada. Isso permite distinguir o desempenho em Intermediário e Intermediário 2.
+Contadores e pontos acumulados começam em zero. Exibir **Sem dados** para precisão e médias sem observações e um traço para recordes ainda inexistentes. Mostrar o tamanho da amostra junto ao percentual quando ele se refere a um número ou fato. Comparar proporções antes de arredondar para exibição.
 
-## Um registro por par na tabuada
+## 2. Estatísticas por categoria
 
-As expressões **7 × 8** e **8 × 7** alimentam o mesmo registro. Por exemplo, se o jogador resolver uma delas na primeira tentativa e a outra depois de um erro, o par terá dois acertos e um erro. Seu aproveitamento será de aproximadamente 66,7%.
+Exibir um cartão para **Adição**, **Subtração**, **Multiplicação** e **Divisão**. Cada cartão reúne todas as dificuldades daquela operação. Os quatro indicadores correspondem aos dos cartões do TabuadaPro, com um rótulo adaptado ao nosso sistema de novas tentativas.
+
+| Campo do cartão | Valor |
+| --- | --- |
+| Precisão | Percentual de acertos entre todas as tentativas da operação. |
+| Melhor tempo | Menor duração de uma partida concluída da operação. Exibir a quantidade de questões da partida ao lado do tempo. |
+| Recorde de pontos | Maior pontuação final de uma única partida da operação. Identificar também a quantidade de questões. |
+| Questões resolvidas | Total de questões finalizadas. O detalhe do cartão apresenta também tentativas e erros. |
+
+Os recordes abrangem os três tamanhos de partida. Um tempo de 50 s em 10 questões aparece como **00:50 · 10 questões**. Essa identificação permite interpretar o resultado ao lado de uma partida com 30.
+
+## 3. Estatísticas por operação e dificuldade
+
+Ao selecionar um cartão, abrir o detalhe daquela operação. Mostrar por dificuldade as partidas concluídas, as questões resolvidas, as tentativas corretas e incorretas, a precisão, o melhor tempo, o recorde de pontos e os dois tempos médios. O **tempo médio por questão** é a soma dos tempos das questões resolvidas dividida pela quantidade de questões com tempo registrado.
+
+| Operações | Dificuldades principais | Identificação no histórico |
+| --- | --- | --- |
+| Adição, subtração e multiplicação | Iniciante, Intermediário, Avançado, Especialista, Master e Especial | Uma partida no Especial pertence ao Especial, mesmo quando as questões alternam entre regras de outras dificuldades. |
+| Divisão | Iniciante, Intermediário, Avançado, Especialista, Master e Especial | Dentro de Intermediário, distinguir **Intermediário** e **Intermediário 2**. Dentro de Especialista, distinguir **Especialista** e **Especialista 2**. Cada partida pertence a uma única linha efetiva. |
+
+Preservar a dificuldade escolhida, inclusive quando os operandos poderiam ter sido sorteados em outro modo. Os subtotais de uma dificuldade com variações reúnem suas linhas efetivas uma única vez. Calcular as médias e a precisão do subtotal a partir dos dados que o compõem. [Dificuldades e exemplos de cada operação](geracao-de-operacoes.md)
+
+## 4. Domínio por operação e tabuada
+
+O jogador abre uma operação, escolhe uma tabuada de **1 a 9** e vê as nove contas daquela família. No cabeçalho da operação, mostrar o percentual de fatos dominados. No da tabuada, mostrar quantos dos nove estão dominados. Em cada conta, exibir a expressão com o resultado, o estado e, quando houver histórico, a precisão e as contagens. Permitir abrir e recolher os detalhes por toque ou teclado.
+
+### Quais contas formam cada tabuada
+
+Na tabela, tanto `n` (a tabuada aberta) quanto `k` (a posição na tabuada) variam de 1 a 9.
+
+| Operação | Fato da tabuada de n | Exemplo na tabuada do 4 | Identidade do fato |
+| --- | --- | --- | --- |
+| Adição | `n + k` | `4 + 3 = 7` | As duas ordens das parcelas consultam o mesmo par. |
+| Subtração | `(n + k) − n = k` | `7 − 4 = 3` | A chave contém o subtraendo e a diferença, nessa ordem. |
+| Multiplicação | `n × k` | `4 × 3 = 12` | As duas ordens dos fatores consultam o mesmo par. |
+| Divisão | `(n × k) ÷ n = k` | `12 ÷ 4 = 3` | A chave contém o divisor e o quociente, nessa ordem. |
+
+Uma tentativa atualiza o fato uma vez. Em multiplicação, **7 × 8** e **8 × 7** apontam para o mesmo registro, visível nas tabuadas do 7 e do 8. Em **7 × 7**, há uma única atualização. Aplicar a mesma convenção às parcelas da adição.
+
+### Quando uma conta está dominada
+
+| Estado | Regra | Apresentação |
+| --- | --- | --- |
+| Não estudada | Nenhuma tentativa registrada para o fato. | Exibir o estado e deixar a precisão sem valor. |
+| Revisar | Há tentativas e a precisão é inferior a 80%. | Exibir o percentual e os acertos sobre o total. |
+| Dominada | Há pelo menos uma tentativa e a precisão é maior ou igual a 80%. | Exibir o percentual e os acertos sobre o total. |
+
+Recalcular o estado após incorporar cada partida. **4 acertos em 5 tentativas** atingem o limiar. **2 em 3** dão 66,7% e indicam revisão. O histórico também pode fazer um fato voltar à revisão. Usar texto junto à cor.
+
+A barra da operação mede **cobertura**: fatos distintos dominados divididos pelo total de fatos distintos do mapa. São **45** na adição e na multiplicação, pois os pares invertidos compartilham registro, e **81** na subtração e na divisão. Uma única ocorrência correta de `7 × 8` dá 100% de precisão àquele par, **1 de 9** em cada uma das duas tabuadas e **1 de 45** no domínio da multiplicação. Na ausência de treino, a cobertura é 0% porque o conjunto de fatos possíveis já é conhecido.
+
+### Desempenho dos números de 1 a 9
+
+Além do mapa fixo, calcular a precisão dos números usando **todas as tentativas da operação**, inclusive as questões com mais algarismos. Em adição e multiplicação, atribuir a tentativa a cada operando inteiro entre 1 e 9, uma vez por valor distinto. Em subtração, usar o subtraendo. Em divisão, usar o divisor. Para destacar os números de melhor e pior precisão de cada operação, exigir ao menos cinco tentativas por número. Exibir todos os empatados e informar quando a amostra ainda for insuficiente.
+
+| Questão do jogo | Efeito no histórico |
+| --- | --- |
+| `12 + 3` e `3 + 3` | Cada questão contribui uma vez para o número 3. A segunda também pertence ao mapa da adição. |
+| `3 − 8 = −5` | Conta para subtração, sua dificuldade e o número 8. O mapa básico contém diferenças de 1 a 9. |
+| `25 ÷ 8 = 3,125` | Conta para Divisão Especial e para o divisor 8. O mapa básico contém quocientes inteiros de 1 a 9. |
+| `48 × 32` | Conta para multiplicação, sua dificuldade, tempos e pontos. Ambos os fatores estão fora da faixa do mapa e do painel por número. |
+
+Os totais da operação vêm das tentativas originais. Somar os totais por número duplicaria uma tentativa que envolvesse dois números distintos da faixa.
+
+## 5. Frequência de estudo
+
+Exibir um calendário móvel de aproximadamente um ano, em semanas de domingo a sábado. Começar na semana que contém o dia de 364 dias atrás e terminar na semana atual. Abrir na parte mais recente. Ao selecionar um dia passado ou o dia atual, mostrar a data e se houve treino. Usar uma marca por dia, mesmo quando o jogador concluir várias partidas. Os espaços de dias futuros apenas completam a grade.
+
+- **Dia treinado.** Registrar a data civil local em que a partida terminou. Se ela começou antes da meia-noite e terminou depois, vale o dia da conclusão.
+- **Dias treinados.** Contar as datas distintas de todo o histórico, inclusive as anteriores à janela visível.
+- **Sequência atual.** Se há treino hoje, contar para trás a partir de hoje. Se o último treino foi ontem, a sequência continua válida enquanto o dia de hoje está em curso. Se o último treino foi antes de ontem, mostrar zero.
+- **Maior sequência.** Maior quantidade de datas consecutivas em todo o histórico. Uma lacuna encerra a sequência atual daquele período e preserva o recorde.
+
+As datas devem continuar corretas após reabrir o jogo. Se um registro antigo carecer de data, preservar seus demais dados e deixar essa partida fora do calendário. Aplicar o mesmo princípio a tempos ou variações ausentes: aproveitar os campos conhecidos e identificar como **Sem informação** o que não puder ser recuperado. No caso de dados antigos, calcular cada taxa ou média apenas com registros que tenham os campos necessários para aquele cálculo.
 
 ## Reiniciar as estatísticas
 
-A ação **Reiniciar as Estatísticas** exige três confirmações sucessivas. O histórico estatístico só é apagado após a terceira. Se o jogador cancelar em qualquer etapa, os registros continuam disponíveis.
+A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Cancelar em qualquer etapa preserva o histórico inteiro. Após a terceira confirmação, limpar em conjunto os resultados usados pelo painel, os recordes, o domínio e as datas de treino. As preferências de tema, fonte, idioma e a informação de primeira abertura continuam disponíveis.
 
-## Como verificar
+## Critérios de aceitação
 
-- [ ] Realizar o exemplo de 7 × 8 e 8 × 7 e conferir uma única linha de dados para o par. Incluir também um par com fatores iguais, como 7 × 7.
-- [ ] Em duas partidas de 10 questões do mesmo grupo, usar tempos totais de 50 s e 70 s. Esperar 60 s por partida e 6 s por questão. Conferir outro grupo de dificuldade separadamente.
-- [ ] Consultar os números de 1 a 9 e a tabuada. Verificar o melhor desempenho e distinguir um grupo sem tentativas de um grupo com dados.
-- [ ] Iniciar a reinicialização e cancelar na terceira etapa. Conferir os registros. Repetir o fluxo, confirmar as três etapas e verificar a limpeza.
-
-## Em aberto
-
-Definir como atribuir tentativas aos números de 1 a 9 na adição, na subtração e na divisão. Por exemplo, em **12 + 3**, quais números recebem o registro? No protótipo, apenas o operando inteiro 3 participa. Em **3 + 3**, o número 3 recebe um único registro por tentativa. Esse comportamento é uma opção para avaliação.
+- [ ] Concluir duas partidas de 10 questões na mesma dificuldade, com 0 e 5 erros. O detalhe deve mostrar 20 resolvidas, 25 tentativas e 80% de precisão. Se as partidas duraram 50 s e 70 s, a média é 60 s e o melhor tempo é 50 s. Se os tempos das 20 questões também somam 120 s, a média por questão é 6 s.
+- [ ] Concluir uma divisão em Intermediário e outra em Intermediário 2. O subtotal contém duas partidas e cada variação contém uma. Repetir com Especialista e Especialista 2. Uma partida Especial acrescenta uma partida apenas ao Especial.
+- [ ] Registrar um acerto de primeira em `7 × 8` e um acerto após um erro em `8 × 7`. Ambas as vistas exibem o mesmo fato em revisão, com 2/3. Registrar também `7 × 7` e confirmar uma tentativa para o par. Verificar a classificação de um fato com 4/5 e a distinção entre precisão e cobertura.
+- [ ] Conferir as quatro linhas da tabela de exemplos por número. Uma conta válida fora do mapa atualiza a operação e sua dificuldade. Um número só participa do destaque de desempenho a partir da quinta tentativa.
+- [ ] Concluir duas partidas no domingo e uma na segunda. Na terça, antes de treinar, esperar 2 dias treinados, sequência atual 2 e máxima 2. Na quarta, ainda sem novo treino, esperar 2, 0 e 2. Reabrir o painel deve produzir os mesmos valores para a mesma data.
+- [ ] Cancelar na terceira confirmação e conferir os dados ao reabrir o jogo sem internet. Depois, confirmar as três etapas e verificar os cinco painéis no estado inicial, com as preferências preservadas.
 
 [Voltar ao mapa dos módulos](../../README.md)
