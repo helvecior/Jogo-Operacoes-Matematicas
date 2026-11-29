@@ -4,6 +4,10 @@ O gerador recebe a operação e a dificuldade escolhidas e fornece os dois opera
 
 **Algarismos** medem o comprimento de um operando. O número 128 tem três algarismos. **Casas decimais** medem a parte fracionária de um resultado. O quociente 3,125 tem três casas decimais.
 
+- A divisão nem a soma vão aceitar operações que envolvam resultados com números negativos.
+- Nas partidas de multiplicação, as operações com resultados negativos não poderão exceder o total de 20% de taxa de incidência.
+- Nas partidas de subtração, as operações com resultados negativos não poderão exceder o total de 40% de taxa de incidência.
+
 ## Adição e subtração
 
 As duas operações compartilham a mesma distribuição de algarismos. As colunas da tabela indicam os tamanhos permitidos. A subtração admite resultados negativos em todas as dificuldades. O segundo operando pode ser maior que o primeiro. Tanto 8 − 3 = 5 quanto 3 − 8 = −5 são questões válidas.
@@ -21,7 +25,7 @@ As duas operações compartilham a mesma distribuição de algarismos. As coluna
 
 ## Multiplicação
 
-Apresente primeiro o fator com mais algarismos. Quando os comprimentos coincidirem, apresente primeiro o maior valor.
+Apresente primeiro o fator com mais algarismos. A ordem para quando os fatores tiverem a mesma quantidade de algarismos pode ser decidida aleatóriamente.
 
 | Dificuldade | Algarismos do primeiro fator | Algarismos do segundo | Exemplo |
 | --- | --- | --- | --- |
