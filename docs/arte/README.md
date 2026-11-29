@@ -12,7 +12,7 @@ Desenho vetorial editável da ilustração de apresentação, com as formas e co
 
 ![A mesma divisão, com três incógnitas no dividendo e uma no divisor, nos painéis escuro e claro do protótipo.](../../assets/arte/previa-nos-dois-temas.svg)
 
-As duas amostras vetoriais representam o componente de pré-visualização do protótipo na divisão Intermediário 2. A grade, a régua inferior e os sublinhados identificam a área da conta nos dois temas. A contagem de incógnitas permite comparar as dificuldades antes de começar. O segundo grupo de incógnitas dever mostrar a quantidade possível de algarismos do número máximo do modo atual com a opacidade menor na menor quantidade de algarismos possível do segundo grupo.
+As duas amostras vetoriais representam o componente de pré-visualização do protótipo na divisão Intermediário 2. A grade, a régua inferior e os sublinhados identificam a área da conta nos dois temas. A contagem de incógnitas permite comparar as dificuldades antes de começar. O segundo grupo de incógnitas dever mostrar a quantidade máxima possível de algarismos do número máximo do modo atual com a opacidade maior do que a quantidade mínima de algarismos possível do segundo fator da operação..
 
 ## Paleta
 
@@ -30,17 +30,17 @@ As duas amostras vetoriais representam o componente de pré-visualização do pr
 
 ## Tipografia e movimento
 
-- **Tipografia.** O jogo oferece quatro opções. No protótipo, os rótulos são Sistema, Verdana, Georgia e Courier New. Ao comparar as famílias, observe a distinção entre `1` e `7`, a vírgula decimal e o sinal de menos, inclusive em uma operação longa.
+- **Tipografia.** O jogo oferece quatro opções. No protótipo, os rótulos são Sistema, DM Sans, Source Sans 3, Playfair Display. Ao comparar as famílias, observe a distinção entre `1` e `7`, a vírgula decimal e o sinal de menos, inclusive em uma operação longa.
 - **Abertura e navegação.** Símbolos matemáticos acompanham a abertura do jogo e a passagem entre o menu e a partida. A troca de questão é rápida para manter o ritmo do treino.
-- **Troca de tema.** Fundo, texto, painéis e contornos passam suavemente entre as cores dos temas claro e escuro. As letras mantém suas cores na troca
-- **Fundo da página.** Símbolos matemáticos grandes atravessam lentamente o fundo, com baixa opacidade. Ficam atrás das questões e dos controles. No protótipo, a preferência do sistema por movimento reduzido preserva os símbolos em posições fixas.
+- **Troca de tema.** Fundo, texto, painéis e contornos passam suavemente entre as cores dos temas claro e escuro. As letras trocam de cor juntas e ficam em contraste com o fundo de cor enquanto trocam de fundo. As palavras não podem se misturar com a cor de fundo ao fazer a troca, para não desaparecem.
+- **Fundo da página.** Símbolos matemáticos grandes atravessam lentamente o fundo, com baixa opacidade. Ficam atrás das questões e dos controles.
 
 ## Sinais durante a partida
 
 | Evento | Sinal visual | Sinal sonoro |
 | --- | --- | --- |
 | Acerto | Os números da operação ficam verdes antes do avanço | Sino |
-| Tentativa incorreta confirmada | Os números ficam vermelhos por **450 ms** e voltam à cor normal | Onda quadrada à 295 Hz |
+| Tentativa incorreta confirmada | Os números ficam vermelhos por **350 ms** e voltam à cor normal | Onda quadrada à 295 Hz |
 
 A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
 
@@ -48,10 +48,11 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 
 - [ ] Comparar a mesma operação nos dois temas. As incógnitas e os sinais devem continuar distinguíveis da grade e dos símbolos ao fundo.
 - [ ] Alternar o tema e acompanhar a mudança suave de cores. Observar os símbolos na abertura e na passagem entre o menu e a partida.
-- [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 450 ms e o retorno à cor normal.
+- [ ] Trocar de tema e verificar se as cores não são iguais ao fundo enquanto troca o fundo .
+- [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
 ## Em aberto
 
-Escolher as quatro famílias tipográficas definitivas, completar as cores de cada tema e selecionar os recursos de áudio finais para o sino e o buzz. Os sinais e suas funções já estão definidos.
+Não há nada em aberto
 
 [Voltar ao mapa dos módulos](../../README.md)
