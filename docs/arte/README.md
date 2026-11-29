@@ -53,6 +53,6 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 
 ## Em aberto
 
-Não há nada em aberto
+Não há nada em aberto na seção de Arte
 
 [Voltar ao mapa dos módulos](../../README.md)
