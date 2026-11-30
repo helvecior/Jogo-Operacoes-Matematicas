@@ -69,6 +69,48 @@ header{background:var(--page)}
 .motion-code-fields input{min-width:0;width:13em;max-width:100%;padding:9px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:9px}
 #motion-code-status:not(:empty){margin-top:10px;color:var(--muted)}
 @media(max-width:480px){.menu-heading{gap:10px}.menu-drawing{flex-basis:clamp(78px,23vw,110px);border-radius:9px}.menu-heading h1{font-size:clamp(1.65rem,7vw,2.1rem)}}
+/* Completed-game dashboard */
+.stats {max-width:940px}
+.stat-values {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:12px 0}
+.stat-values>div,.op-record {min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.stat-values>div {padding:10px 12px}
+.stat-values dt,.stat-pair>span,.stat-detail small {font-size:.82rem;color:var(--muted)}
+.stat-values dd {margin:3px 0 0;font-size:1.16rem;font-weight:700;font-variant-numeric:tabular-nums}
+.op-records {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op-record {padding:14px;text-align:left}
+.op-record[aria-pressed=true] {background:var(--sel);border-color:var(--selborder);box-shadow:inset 0 0 0 1px var(--selborder)}
+.op-record-title,.stat-pair {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.op-record-title {justify-content:flex-start;align-items:center;margin-bottom:8px;font-weight:730}
+.op-mark {display:grid;place-items:center;background:var(--panel);border:1px solid var(--border);border-radius:8px;width:30px;height:30px;font-size:1.25rem}
+.stat-pair {padding:3px 0}.stat-pair strong {font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums}
+.stat-detail,.mastery-op {border-top:1px solid var(--line)}
+.stats summary {padding:12px 2px;min-height:44px;cursor:pointer;color:var(--text);font-weight:650}
+.stats summary:focus-visible {outline:3px solid var(--blue);outline-offset:1px;border-radius:5px}
+.stats summary small,.mastery-op>summary>span {float:right;font-weight:500}
+.mastery-op progress {display:block;width:100%;height:7px;margin-top:8px;accent-color:var(--selborder)}
+.mastery-inner,.variants {margin:0 0 8px 8px;padding-left:10px;border-left:2px solid var(--line)}
+.fact-status {font-size:.85rem;color:var(--muted)}
+.fact-status.mastered {color:var(--text);background:var(--sel);padding:2px 6px;border-radius:5px}
+.fact-status.review {color:var(--danger)}
+#frequency {--cell:25px;--gap:3px}
+.calendar-layout {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:16px 0 9px}
+.calendar-scroll {min-width:0;overflow-x:auto;padding:2px 2px 7px;overscroll-behavior-x:contain}
+.week-labels {display:grid;grid-template-rows:repeat(7,var(--cell));gap:var(--gap);align-content:start;align-items:center;padding-top:24px}
+.week-labels,.calendar-months {font-size:.72rem;color:var(--muted)}
+.calendar-months,.calendar-grid {display:grid;width:max-content;grid-auto-columns:var(--cell);column-gap:var(--gap)}
+.calendar-months {height:22px}.calendar-grid {grid-auto-flow:column;grid-template-rows:repeat(7,var(--cell));row-gap:var(--gap)}
+.calendar-day,.calendar-pad {border-radius:5px}
+.calendar-day {padding:0;width:100%;height:100%;background:var(--panel2);border:1px solid var(--border)}
+.calendar-day.trained {background:var(--selborder);color:var(--onaccent)}
+.calendar-day.trained::after {content:'✓';font-size:.85rem;font-weight:700}
+.calendar-day[aria-pressed=true] {outline:2px solid var(--text);outline-offset:-3px}
+.calendar-day:focus-visible {outline:3px solid var(--blue);outline-offset:-3px}
+@media(max-width:600px) {
+  .op-records {grid-template-columns:1fr 1fr;gap:6px}
+  .op-record {padding:9px}.stat-pair {display:block}.stat-pair>span,.stat-pair strong {display:block;text-align:left}
+  .stat-values {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -133,9 +175,71 @@ const DIV_DIMS=[[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[3,3]];
 const FONTS={system:['Sistema','System','-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif'],verdana:['Verdana','Verdana','Verdana,"DejaVu Sans",sans-serif'],georgia:['Georgia','Georgia','Georgia,"DejaVu Serif",serif'],courier:['Courier New','Courier New','"Courier New","Liberation Mono",monospace']};
 const defaults=()=>({version:1,seen:false,prefs:{lang:'pt',theme:'dark',font:'system',sound:true},setup:{op:'add',mode:'begin',count:10},active:null,history:[]});
 let storeIssue=false;
-function readState(){try{const raw=localStorage.getItem(STORAGE);if(!raw)return defaults();const s=JSON.parse(raw);if(s.version!==1||!Array.isArray(s.history)||!s.prefs||!s.setup)throw Error();return s}catch{storeIssue=true;return defaults()}}
+// Append each completed game under its own key. Simultaneous finishes in two tabs
+// cannot overwrite each other. The v1 history remains readable as a legacy base.
+const archiveKey=STORAGE+'.archive';
+const archiveRoot=STORAGE+'.games/';
+const firstArchive='v1';
+let legacyHistory=[];
+let archivedReset=false;
+const pendingGames=new Map();
+function archiveName(){return localStorage.getItem(archiveKey)||firstArchive}
+function archivePrefix(name){return archiveRoot+name+'/'}
+function archiveKeys(prefix){
+  const keys=[];
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(key && key.startsWith(prefix))keys.push(key);
+  }
+  return keys;
+}
+function loadCompletedGames(base){
+  const name=archiveName();
+  const history=name===firstArchive ? [...base] : [];
+  const ids=new Set(history.map(game=>game?.id));
+  const recent=[];
+  for(const key of archiveKeys(archivePrefix(name))){
+    let game;
+    try{game=JSON.parse(localStorage.getItem(key))}catch{continue}
+    if(!game?.id || ids.has(game.id))continue;
+    ids.add(game.id);recent.push(game);
+  }
+  recent.sort((a,b)=>a.completedAt-b.completedAt);
+  return history.concat(recent);
+}
+function readState(){
+  const initial=defaults();
+  try{
+    const raw=localStorage.getItem(STORAGE);
+    if(raw){
+      const saved=JSON.parse(raw);
+      if(saved.version!==1||!Array.isArray(saved.history)||!saved.prefs||!saved.setup)throw Error();
+      Object.assign(initial,saved);
+      legacyHistory=saved.history;
+    }
+    initial.history=loadCompletedGames(legacyHistory);
+  }catch{storeIssue=true}
+  return initial;
+}
+function saveCompletedGames(){
+  let name=archiveName();
+  if(archivedReset){
+    const previous=archivePrefix(name);
+    name=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+    localStorage.setItem(archiveKey,name);
+    archivedReset=false;legacyHistory=[];
+    for(const key of archiveKeys(previous))localStorage.removeItem(key);
+  }
+  for(const game of pendingGames.values()){
+    const key=archivePrefix(name)+game.id;
+    localStorage.setItem(key,JSON.stringify(game));
+    if(archiveName()!==name)localStorage.removeItem(key);
+    pendingGames.delete(game.id);
+  }
+  if(name!==firstArchive)legacyHistory=[];
+}
 let state=readState(), view='home', modal='', modalOpener=null, returnFocusId='', clockStart=null, feedTimer=0, nextTimer=0, locked=false, resultId=null, audioCtx=null, offlineReady=false;
-const filters={op:'add',mode:'all',factor:1};
+let gameClockStart=null;
 const t=(pt,en)=>state.prefs.lang==='en'?en:pt, nameOp=o=>t(...OP_NAMES[o]), nameMode=m=>t(...NAMES[m]);
 const modes=op=>[...(op==='div'?DIVREG:REG),'special'];
 const num=(n,places=1)=>n.toLocaleString(t('pt-BR','en-US'),{minimumFractionDigits:places,maximumFractionDigits:places});
@@ -143,11 +247,41 @@ const seconds=ms=>num(ms/1000)+' s', scoreFor=ms=>10+10/(1+ms/5000);
 const earned=q=>q.points??scoreFor(q.ms);
 const duration=ms=>ms<60000?seconds(ms):Math.floor(ms/60000)+' min '+Math.floor(ms%60000/1000)+' s';
 const countLabel=n=>n+' '+t('operações','questions');
-function captureTime(){if(clockStart!==null&&state.active?.question){const now=performance.now();state.active.question.ms+=Math.max(0,now-clockStart);clockStart=now}}
+function captureTime(){
+ const now=performance.now(),g=state.active;
+ if(clockStart!==null && g?.question){g.question.ms+=Math.max(0,now-clockStart);clockStart=now}
+ if(gameClockStart!==null && g){g.durationMs+=Math.max(0,now-gameClockStart);gameClockStart=now}
+}
 function elapsed(){return (state.active?.question?.ms||0)+(clockStart===null?0:Math.max(0,performance.now()-clockStart))}
-function startClock(){if(view==='game'&&!menuFlight&&!modal&&!document.hidden&&!locked&&state.active?.question&&clockStart===null)clockStart=performance.now()}
-function pauseClock(){captureTime();clockStart=null}
-function persist(){captureTime();try{localStorage.setItem(STORAGE,JSON.stringify(state));storeIssue=false}catch{storeIssue=true}storageNotice()}
+function startClock(){
+ const g=state.active;
+ if(view!=='game'||menuFlight||modal||document.hidden||!g?.question)return;
+ if(gameClockStart===null){
+   // Resume a game saved before the match timer was introduced.
+   if(!Number.isFinite(g.durationMs))g.durationMs=g.rows.reduce((ms,q)=>ms+q.ms,0)+g.question.ms;
+   gameClockStart=performance.now();
+ }
+ if(!locked && clockStart===null)clockStart=performance.now();
+}
+function pauseClock(){captureTime();clockStart=null;gameClockStart=null}
+function persist(){
+ captureTime();
+ try{
+   saveCompletedGames();
+   localStorage.setItem(STORAGE,JSON.stringify({...state,history:legacyHistory}));
+   storeIssue=false;
+ }catch{storeIssue=true}
+ storageNotice()
+}
+window.addEventListener('storage',event=>{
+ if(pendingGames.size || archivedReset || (event.key!==archiveKey && !event.key?.startsWith(archiveRoot)))return;
+ try{
+   const history=loadCompletedGames(legacyHistory);
+   const changed=history.length!==state.history.length || history.some((game,index)=>game?.id!==state.history[index]?.id);
+   state.history=history;
+   if(changed && view==='stats'&&!modal)render();
+ }catch{storeIssue=true;storageNotice()}
+});
 function storageNotice(){const n=$('notice');n.hidden=!storeIssue;if(storeIssue)n.textContent=t('O armazenamento está indisponível. O progresso desta sessão pode se perder ao fechar.','Storage is unavailable. Progress from this session may be lost when you close the game.')}
 const randint=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 const digitRange=d=>[10**(d-1),10**d-1], digits=d=>randint(...digitRange(d));
@@ -169,7 +303,7 @@ function generate(config,index){
   const [da,db]=MUL_DIMS[REG.indexOf(level)];a=digits(da);b=digits(db);if(b>a)[a,b]=[b,a]
  }else{
   const d=REG.indexOf(level)+1;a=digits(d);b=digits(randint(d<3?1:2,d));
-  if((op==='sub'&&b>a)||(op==='add'&&Math.random()<.5))[a,b]=[b,a]
+  if(Math.random()<.5)[a,b]=[b,a]
  }
  return {op,level,a,b,wrong:0,ms:0}
 }
@@ -216,7 +350,12 @@ function preview(s){const [a,b,desc]=previewData(s),big=Math.max(a,b), eq='<span
  return '<div class="preview"><div class="previewHead"><span class="icontext sectionlabel">'+icon('eye')+t('Pré-visualização','Preview')+'</span></div><div class="eqbox"><div aria-hidden="true" class="equation" style="font-size:clamp(1.5rem,'+(big>3?'6vw,2.85rem':'8vw,3.6rem')+')">'+eq+'</div>'+sample+'</div><p class="previewText">'+desc+'</p><span class="ruler" aria-hidden="true"></span></div>'
 }
 function difficultyPicker(s){
- return pick('mode',modes(s.op).map(m=>opt(m,nameMode(m),s.mode)),t('Dificuldade','Difficulty'))
+ const family=s.op==='div'?s.mode.replace(/2$/,''):s.mode;
+ const main=pick('mode',[...REG,'special'].map(m=>opt(m,nameMode(m),family)),t('Dificuldade','Difficulty'));
+ if(s.op!=='div'||!['mid','expert'].includes(family))return main;
+ const label=t('Variação da divisão','Division variation');
+ return main+'<div class="linehead" style="margin-top:12px"><label class="sectionlabel" for="divisionVariant">'+label+'</label></div>'+
+   pick('divisionVariant',[family,family+'2'].map(m=>opt(m,nameMode(m),s.mode)),label)
 }
 function home(){
  const s=state.setup,game=state.active;
@@ -231,42 +370,304 @@ function settings(){const p=state.prefs,yn=(yes,no,cur,attr)=>'<div class="seg">
 function offlineText(){return location.protocol==='file:'?t('Arquivo HTML autônomo · disponível offline.','Standalone HTML file · available offline.'):offlineReady?t('Jogo disponível offline neste navegador.','Game available offline in this browser.'):t('Para jogar offline, você também pode usar o arquivo HTML em um navegador que execute arquivos locais.','To play offline, you can also use the HTML file in a browser that runs local files.')}
 function game(){
  const g=state.active,q=g.question,k=g.rows.length+1,decimal=t(',','.');
- return '<div class="gamewrap">'+title(nameOp(g.config.op),nameMode(g.config.mode)+(g.config.mode==='special'&&g.config.op!=='div'?' · '+nameMode(q.level):''))+'<div class="gamebar"><strong>'+t('Operação','Question')+' '+k+' / '+g.config.count+'</strong><span id="hits">'+t('Acertos','Correct')+' '+g.rows.length+'</span><span class="time" id="time">'+seconds(elapsed())+'</span></div><div class="track"><b id="progressFill" style="width:'+100*g.rows.length/g.config.count+'%"></b></div><form id="answerForm" autocomplete="off"><div class="preview gameBox" id="gameBox"><div class="equation" id="question" style="font-size:clamp(1.6rem,'+(Math.max(String(q.a).length,String(q.b).length)>=4?'7.6vw,3rem':'9vw,3.5rem')+')">'+expression(q)+'</div><span class="ruler"></span></div><label for="answer" class="sr">'+t('Sua resposta','Your answer')+'</label><input class="answer" id="answer" type="text" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="18" placeholder="'+t('Sua resposta','Your answer')+'"><div class="gameFeedback" id="feedback" role="status">'+t('Digite o resultado. O acerto avança sozinho.','Enter the result. Correct answers advance automatically.')+'</div><div class="keypad">'+['1','2','3','4','5','6','7','8','9',decimal,'0','del'].map(v=>'<button type="button" data-key="'+v+'" class="key '+(v===decimal||v==='del'?'action':'')+'" '+(v==='del'?'aria-label="'+t('Apagar último algarismo','Delete last digit')+'"':v===decimal?'aria-label="'+t('Separador decimal','Decimal separator')+'"':'')+'>'+(v==='del'?icon('backspace'):v)+'</button>').join('')+'</div><button type="submit" class="primary full playSubmit">'+icon('check')+t('Conferir resposta','Check answer')+'</button></form></div>'
+ return '<div class="gamewrap">'+title(nameOp(g.config.op),nameMode(g.config.mode)+(g.config.mode==='special'&&g.config.op!=='div'?' · '+nameMode(q.level):''))+'<div class="gamebar"><strong>'+t('Operação','Question')+' '+k+' / '+g.config.count+'</strong><span id="hits">'+t('Acertos','Correct')+' '+g.rows.length+'</span><span class="time" id="time">'+seconds(elapsed())+'</span></div><div class="track"><b id="progressFill" style="width:'+100*g.rows.length/g.config.count+'%"></b></div><form id="answerForm" autocomplete="off"><div class="preview gameBox" id="gameBox"><div class="equation" id="question" style="font-size:clamp(1.6rem,'+(Math.max(String(q.a).length,String(q.b).length)>=4?'7.6vw,3rem':'9vw,3.5rem')+')">'+expression(q)+'</div><span class="ruler"></span></div><label for="answer" class="sr">'+t('Sua resposta','Your answer')+'</label><input class="answer" id="answer" type="text" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="18" placeholder="'+t('Sua resposta','Your answer')+'"><div class="gameFeedback" id="feedback" role="status">'+t('Digite o resultado. O acerto avança sozinho.','Enter the result. Correct answers advance automatically.')+'</div><div class="keypad">'+['1','2','3','4','5','6','7','8','9',q.op==='sub'?'-':decimal,'0','del'].map(v=>'<button type="button" data-key="'+v+'" class="key '+(v===decimal||v==='del'||v==='-'?'action':'')+'" '+(v==='del'?'aria-label="'+t('Apagar último algarismo','Delete last digit')+'"':v==='-'?'aria-label="'+t('Alternar sinal','Toggle sign')+'"':v===decimal?'aria-label="'+t('Separador decimal','Decimal separator')+'"':'')+'>'+(v==='del'?icon('backspace'):v)+'</button>').join('')+'</div><button type="submit" class="primary full playSubmit">'+icon('check')+t('Conferir resposta','Check answer')+'</button></form></div>'
 }
 function result(){
  const g=state.history.find(h=>h.id===resultId)||state.history[state.history.length-1];if(!g)return home();
- const base=g.rows.length*10,total=g.rows.reduce((sum,q)=>sum+earned(q),0),ms=g.rows.reduce((sum,q)=>sum+q.ms,0),wrong=g.rows.reduce((sum,q)=>sum+q.wrong,0);
+ const base=g.rows.length*10,total=g.rows.reduce((sum,q)=>sum+earned(q),0),ms=g.durationMs??g.rows.reduce((sum,q)=>sum+q.ms,0),wrong=g.rows.reduce((sum,q)=>sum+q.wrong,0);
  return menuHeading(t('Partida concluída!','Game complete!'),nameOp(g.config.op)+' · '+nameMode(g.config.mode)+' · '+countLabel(g.config.count))+'<div class="resultgrid"><div class="resultLeft"><div class="preview score"><h2 class="sectionlabel">'+t('Pontuação total:','Total score:')+'</h2><div class="scoreValue">'+num(total)+'</div><p>'+base+' '+t('por acertos','base points')+' + '+num(total-base)+' '+t('de bônus','bonus')+'</p><div class="ruler"></div></div><div class="resultActions">'+button('repeat',t('Repetir partida','Play again'),'primary','repeat')+button('choose',t('Escolher outra partida','Choose another game'))+'</div></div><div class="resultRight"><section class="panel"><h2>'+t('Resumo da partida','Game summary')+'</h2><div class="metrics">'+metric(g.rows.length,t('Acertos','Correct'))+metric(wrong,t('Erros','Errors'))+metric(duration(ms),t('Tempo total','Total time'))+'</div><div class="tablewrap"><table><thead><tr><th>'+t('Operação','Question')+'</th><th>'+t('Tempo','Time')+'</th><th>'+t('Erros','Errors')+'</th><th>'+t('Bônus','Bonus')+'</th></tr></thead><tbody>'+g.rows.map(q=>'<tr><th scope="row">'+expression(q)+' = '+num(expected(q)/1000,decimalPlaces(q))+'</th><td>'+seconds(q.ms)+'</td><td>'+q.wrong+'</td><td>+'+num(earned(q)-10)+'</td></tr>').join('')+'</tbody></table></div></section><div class="rightAction">'+button('home',t('Voltar ao menu','Back to menu'),'ghost')+'</div></div></div>'
 }
 function decimalPlaces(q){let v=expected(q),places=3;while(places>0&&v%10===0){v/=10;places--}return places}
 function metric(v,label){return '<div class="metric"><b>'+v+'</b><small>'+label+'</small></div>'}
 function table(headers,rows){return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cols=>'<tr>'+cols.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-const blankBin=()=>({right:0,wrong:0,ms:0,rounds:0});
-function tally(bin,q){bin.right++;bin.wrong+=q.wrong;bin.ms+=q.ms}
-function pairKey(a,b){return Math.min(a,b)+'x'+Math.max(a,b)}
-function collectStats(){
- const f=filters,all=blankBin(),numbers=Array.from({length:10},blankBin),pairs=new Map(),byLevel=new Map();
- for(const g of state.history){
-  if(g.config.op!==f.op||(f.mode!=='all'&&g.config.mode!==f.mode))continue;
-  let level=byLevel.get(g.config.mode);if(!level){level=blankBin();byLevel.set(g.config.mode,level)}all.rounds++;level.rounds++;
-  for(const q of g.rows){
-   tally(all,q);tally(level,q);
-   for(const n of new Set([q.a,q.b]))if(n>=1&&n<=9)tally(numbers[n],q);
-   if(q.op==='mul'&&q.a<=9&&q.b<=9){const key=pairKey(q.a,q.b);if(!pairs.has(key))pairs.set(key,blankBin());tally(pairs.get(key),q)}
+// Statistics are derived from completed games. Opening a panel never writes an attempt.
+const tableNumbers = [1,2,3,4,5,6,7,8,9];
+const validStat = value => Number.isFinite(value) && value >= 0;
+const inBasicTable = n => Number.isInteger(n) && n >= 1 && n <= 9;
+const commutative = op => op === 'add' || op === 'mul';
+const noData = () => t('Sem dados','No data');
+const unknownStat = () => t('Sem informação','Unknown');
+let selectedStatsOp = 'add';
+
+function emptyGroup(){
+  return {games:0, solved:0, measuredRight:0, wrong:0, questionMs:0, timedQuestions:0,
+    gameMs:0, timedGames:0, points:0, scoredGames:0, bestTime:null, bestScore:null};
+}
+function emptyAttempts(){ return {right:0,wrong:0}; }
+function recordAttempts(bin,wrong){
+  if(Number.isInteger(wrong) && wrong>=0){ bin.right++; bin.wrong+=wrong; }
+}
+function factKey(op,n,k){
+  return commutative(op) && k<n ? k+'x'+n : n+'x'+k;
+}
+function recordFact(category,op,q){
+  if(!Number.isInteger(q.a) || !Number.isInteger(q.b))return;
+  const operands = commutative(op) ? new Set([q.a,q.b]) : [q.b];
+  for(const n of operands)if(inBasicTable(n))recordAttempts(category.numbers[n],q.wrong);
+  const n = commutative(op) ? q.a : q.b;
+  const k = op==='sub' ? q.a-q.b : op==='div' ? q.a/q.b : q.b;
+  if(!inBasicTable(n) || !inBasicTable(k))return;
+  const key=factKey(op,n,k);
+  if(!category.facts.has(key))category.facts.set(key,emptyAttempts());
+  recordAttempts(category.facts.get(key),q.wrong);
+}
+function addGame(group,game){
+  group.games++;
+  for(const field of ['solved','measuredRight','wrong','questionMs','timedQuestions'])group[field]+=game[field];
+  if(validStat(game.duration)){
+    group.timedGames++;
+    group.gameMs+=game.duration;
+    if(!group.bestTime || game.duration<group.bestTime.value)group.bestTime={value:game.duration,count:game.count};
   }
- }
- return {all,numbers,pairs,byLevel}
+  if(validStat(game.score)){
+    group.scoredGames++;
+    group.points+=game.score;
+    if(!group.bestScore || game.score>group.bestScore.value)group.bestScore={value:game.score,count:game.count};
+  }
 }
-const ratio=b=>b.right/(b.right+b.wrong), pct=b=>b.right?num(100*ratio(b))+'%':'—';
+function dateKey(date){
+  const pad=n=>String(n).padStart(2,'0');
+  return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
+}
+function dateFromKey(key){
+  if(typeof key!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(key))return null;
+  const d=new Date(key+'T12:00:00');
+  return Number.isFinite(d.getTime()) && dateKey(d)===key ? d : null;
+}
+function completedDay(game){
+  if(dateFromKey(game.localDay))return game.localDay;
+  if(typeof game.completedAt==='string' && dateFromKey(game.completedAt))return game.completedAt;
+  if(!(validStat(game.completedAt) || (typeof game.completedAt==='string' && game.completedAt.trim())))return null;
+  const d=new Date(game.completedAt);
+  return Number.isFinite(d.getTime()) ? dateKey(d) : null;
+}
+function collectStats(history=state.history){
+  const all=emptyGroup(), days=new Set(), seen=new Set();
+  let undatedGames=0;
+  const categories=Object.fromEntries(OPERATIONS.map(op=>[op,{
+    total:emptyGroup(), levels:new Map(), families:new Map(), numbers:Array.from({length:10},emptyAttempts),facts:new Map()
+  }]));
+  for(const entry of history){
+    if(!entry || typeof entry!=='object' || (entry.id && seen.has(entry.id)))continue;
+    if(entry.id)seen.add(entry.id);
+    const rows=Array.isArray(entry.rows) ? entry.rows : [];
+    const op=entry.config?.op, category=OPERATIONS.includes(op) ? categories[op] : null;
+    const count=Number.isInteger(entry.config?.count) && entry.config.count>0 ? entry.config.count : rows.length || null;
+    const game={count, solved:count??0, measuredRight:0, wrong:0, questionMs:0,timedQuestions:0};
+    let rowPoints=0, scoredRows=0;
+    for(const q of rows){
+      if(!q || typeof q!=='object')continue;
+      if(Number.isInteger(q.wrong) && q.wrong>=0){game.measuredRight++;game.wrong+=q.wrong;}
+      if(validStat(q.ms)){game.timedQuestions++;game.questionMs+=q.ms;}
+      if(validStat(q.points) || (q.points==null && validStat(q.ms))){scoredRows++;rowPoints+=earned(q);}
+      if(category)recordFact(category,op,q);
+    }
+    // Older game summaries used the sum of all question times as the game time.
+    game.duration=validStat(entry.durationMs) ? entry.durationMs :
+      count && game.timedQuestions===count ? game.questionMs : null;
+    game.score=validStat(entry.points) ? entry.points : count && scoredRows===count ? rowPoints : null;
+    addGame(all,game);
+    const day=completedDay(entry);
+    if(day)days.add(day);else undatedGames++;
+    if(!category)continue;
+    addGame(category.total,game);
+    const mode=modes(op).includes(entry.config.mode) ? entry.config.mode : 'unknown';
+    if(!category.levels.has(mode))category.levels.set(mode,emptyGroup());
+    addGame(category.levels.get(mode),game);
+    if(op==='div' && ['mid','mid2','expert','expert2'].includes(mode)){
+      const family=mode.replace(/2$/,'');
+      if(!category.families.has(family))category.families.set(family,emptyGroup());
+      addGame(category.families.get(family),game);
+    }
+  }
+  return {all,categories,days,undatedGames};
+}
+const statPercent = (right,total) => total ? num(100*right/total)+'%' : noData();
+const statAccuracy = g => g.solved && !g.measuredRight ? unknownStat() : statPercent(g.measuredRight,g.measuredRight+g.wrong);
+function counted(g,value){
+  return g.solved>0 && !g.measuredRight ? unknownStat() : value;
+}
+function recordLabel(record,time){
+  if(!record)return '—';
+  const value=time ? clockLabel(record.value) : num(record.value)+' '+t('pontos','points');
+  return value+' · '+(record.count==null ? unknownStat() : record.count+' '+t('questões','questions'));
+}
+function clockLabel(ms){
+  const sec=Math.round(ms/1000);
+  return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+}
+function measureList(entries){
+  return '<dl class="stat-values">'+entries.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+}
+function summaryFields(g){
+  return [
+    [t('Partidas concluídas','Completed games'),g.games],
+    [t('Questões resolvidas','Questions solved'),g.solved],
+    [t('Acertos','Correct answers'),g.solved],
+    [t('Erros','Errors'),counted(g,g.wrong)],
+    [t('Tentativas','Attempts'),counted(g,g.measuredRight+g.wrong)],
+    [t('Precisão','Accuracy'),statAccuracy(g)],
+    [t('Tempo médio por partida','Average game time'),g.timedGames ? clockLabel(g.gameMs/g.timedGames) : g.games ? unknownStat() : noData()]
+  ];
+}
+function categoryFields(g){
+  return [
+    [t('Precisão','Accuracy'),statAccuracy(g)],
+    [t('Questões resolvidas','Questions solved'),g.solved],
+    [t('Melhor tempo','Best time'),recordLabel(g.bestTime,true)],
+    [t('Recorde de pontos','High score'),recordLabel(g.bestScore,false)]
+  ];
+}
+function partialNote(g){
+  if(!g.games || (g.solved===g.measuredRight && g.solved===g.timedQuestions &&
+      g.timedGames===g.games && g.scoredGames===g.games))return '';
+  return '<p class="fine">'+t('Há dados antigos incompletos. Cada indicador usa os registros que contêm a medida correspondente.','Some older records are incomplete. Each metric uses records that contain the corresponding measurement.')+'</p>';
+}
+function levelDetails(label,g,children=''){
+  const entries=summaryFields(g).concat([
+    [t('Tempo médio por questão','Average question time'),g.timedQuestions ? seconds(g.questionMs/g.timedQuestions) : g.solved ? unknownStat() : noData()],
+    ...categoryFields(g).slice(2)
+  ]);
+  return '<details class="stat-detail"><summary><span>'+label+'</span><small>'+g.games+' '+t('partidas','games')+' · '+statAccuracy(g)+'</small></summary>'+
+    measureList(entries)+partialNote(g)+children+'</details>';
+}
+function difficultyPanel(op,category){
+  const levels=[...REG,'special'];
+  if(category.levels.has('unknown'))levels.push('unknown');
+  const body=levels.map(mode=>{
+    const group=category.levels.get(mode)||emptyGroup();
+    const label=mode==='unknown' ? unknownStat() : nameMode(mode);
+    if(op!=='div' || !['mid','expert'].includes(mode))return levelDetails(label,group);
+    const variants=[mode,mode+'2'].map(key=>levelDetails(nameMode(key),category.levels.get(key)||emptyGroup())).join('');
+    return levelDetails(label+' · '+t('subtotal','subtotal'),category.families.get(mode)||emptyGroup(),'<div class="variants">'+variants+'</div>');
+  }).join('');
+  return '<h2>'+nameOp(op)+' · '+t('por dificuldade','by difficulty')+'</h2>'+body;
+}
+function categoryCard(op,category){
+  const selected=op===selectedStatsOp;
+  const values=categoryFields(category.total).map(([label,value])=>
+    '<span class="stat-pair"><span>'+label+'</span><strong>'+value+'</strong></span>').join('');
+  return '<button type="button" class="op-record" data-stats-op="'+op+'" aria-controls="level-detail" aria-pressed="'+selected+'">'+
+    '<span class="op-record-title"><span class="op-mark" aria-hidden="true">'+SYMBOL[op]+'</span>'+nameOp(op)+'</span>'+values+'</button>';
+}
+function factExpression(op,n,k){
+  const a=op==='sub' ? n+k : op==='div' ? n*k : n;
+  const b=commutative(op) ? k : n;
+  const result=op==='add' ? n+k : op==='mul' ? n*k : k;
+  return a+' '+SYMBOL[op]+' '+b+' = '+result;
+}
+function mastered(a){ return a && a.right+a.wrong>0 && a.right*5>=(a.right+a.wrong)*4; }
+function numberDetails(op,category){
+  const numbers=category.numbers;
+  const eligible=tableNumbers.filter(n=>numbers[n].right+numbers[n].wrong>=5);
+  const proportion=n=>numbers[n].right/(numbers[n].right+numbers[n].wrong);
+  const displayRank=score=>eligible.filter(n=>proportion(n)===score).join(', ')+' · '+num(score*100)+'%';
+  const ranks=eligible.length ? measureList([
+    [t('Maior precisão','Highest accuracy'),displayRank(Math.max(...eligible.map(proportion)))],
+    [t('Menor precisão','Lowest accuracy'),displayRank(Math.min(...eligible.map(proportion)))]
+  ]) : '<p class="fine">'+t('O destaque aparece quando um número acumula cinco tentativas.','Highlights appear once a number has five attempts.')+'</p>';
+  const rows=tableNumbers.map(n=>{
+    const {right,wrong}=numbers[n];
+    return [n,right,wrong,statPercent(right,right+wrong)];
+  });
+  return '<details class="stat-detail"><summary>'+t('Desempenho dos números de 1 a 9','Performance for numbers 1–9')+'</summary>'+
+    '<p class="fine">'+(commutative(op) ? t('Cada operando de 1 a 9 conta uma vez por tentativa.','Each distinct operand from 1 to 9 counts once per attempt.') :
+      op==='sub' ? t('Agrupado pelo número subtraído.','Grouped by the number subtracted.') : t('Agrupado pelo divisor.','Grouped by the divisor.'))+'</p>'+ranks+
+    table([t('Número','Number'),t('Acertos','Correct'),t('Erros','Errors'),t('Precisão','Accuracy')],rows)+'</details>';
+}
+function masteryPanel(op,category){
+  const facts=category.facts;
+  const covered=[...facts.values()].filter(mastered).length, capacity=commutative(op)?45:81;
+  const families=tableNumbers.map(n=>{
+    let finished=0;
+    const rows=tableNumbers.map(k=>{
+      const a=facts.get(factKey(op,n,k)), total=a ? a.right+a.wrong : 0;
+      const done=mastered(a);
+      if(done)finished++;
+      const status=!total ? t('Não estudada','Not studied') : done ? t('Dominada','Mastered') : t('Revisar','Review');
+      return [factExpression(op,n,k),'<span class="fact-status '+(!total?'':done?'mastered':'review')+'">'+status+'</span>',
+        total ? a.right+'/'+total+' · '+statPercent(a.right,total) : '—'];
+    });
+    return '<details class="stat-detail"><summary><span>'+t('Tabuada do ','Table ')+n+'</span><small>'+finished+'/9 '+t('dominadas','mastered')+'</small></summary>'+
+      table([t('Conta','Fact'),t('Estado','Status'),t('Acertos / tentativas','Correct / attempts')],rows)+'</details>';
+  }).join('');
+  return '<details class="mastery-op" data-mastery="'+op+'"><summary><strong>'+nameOp(op)+'</strong><span>'+covered+'/'+capacity+' · '+statPercent(covered,capacity)+'</span>'+
+    '<progress aria-label="'+t('Cobertura','Coverage')+'" value="'+covered+'" max="'+capacity+'"></progress></summary>'+
+    '<div class="mastery-inner">'+numberDetails(op,category)+families+'</div></details>';
+}
+function shiftDay(date,n){
+  const next=new Date(date);
+  next.setDate(next.getDate()+n);
+  return next;
+}
+function studyStreaks(days,today){
+  const sorted=[...days].filter(key=>key<=dateKey(today)).sort();
+  let longest=0, length=0, previous='';
+  for(const key of sorted){
+    const yesterday=dateKey(shiftDay(dateFromKey(key),-1));
+    length=previous===yesterday ? length+1 : 1;
+    longest=Math.max(longest,length);
+    previous=key;
+  }
+  const active=previous===dateKey(today) || previous===dateKey(shiftDay(today,-1));
+  return {total:sorted.length,current:active?length:0,longest};
+}
+function calendarLabel(date,trained,formatter){
+  return formatter.format(date)+' · '+(trained?t('Treinou','Trained'):t('Sem treino','No practice'));
+}
+function frequencyPanel(days,undatedGames,now=new Date()){
+  const today=dateFromKey(dateKey(now));
+  const firstWeek=shiftDay(today,-364-today.getDay()), last=shiftDay(today,6-today.getDay());
+  const streaks=studyStreaks(days,today), locale=t('pt-BR','en-US');
+  const fullDate=new Intl.DateTimeFormat(locale,{day:'numeric',month:'long',year:'numeric'});
+  const weekdays=new Intl.DateTimeFormat(locale,{weekday:'short'}), months=new Intl.DateTimeFormat(locale,{month:'short'});
+  let cells='', ticks='', previousMonth=-1;
+  for(let date=firstWeek,column=1;date<=last;date=shiftDay(date,1)){
+    const key=dateKey(date);
+    if(!date.getDay()){
+      if(previousMonth!==date.getMonth()){
+        ticks+='<span style="grid-column:'+column+'">'+months.format(date)+'</span>';
+        previousMonth=date.getMonth();
+      }
+      column++;
+    }
+    if(date>today){cells+='<span class="calendar-pad" aria-hidden="true"></span>';continue;}
+    const trained=days.has(key), label=calendarLabel(date,trained,fullDate), isToday=key===dateKey(today);
+    cells+='<button type="button" data-study-day="'+key+'" class="calendar-day'+(trained?' trained':'')+'" title="'+label+
+      '" aria-label="'+label+'" aria-pressed="'+isToday+'" tabindex="'+(isToday?0:-1)+'"></button>';
+  }
+  const missing=undatedGames ? '<p class="fine">'+t('Partidas antigas sem informação de data: ','Older games with no recorded date: ')+undatedGames+'.</p>' : '';
+  const labels=Array.from({length:7},(_,i)=>'<span>'+weekdays.format(shiftDay(firstWeek,i))+'</span>').join('');
+  return '<section class="panel" id="frequency" data-today="'+dateKey(today)+'"><h2>'+t('Frequência de estudo','Study frequency')+'</h2>'+
+    measureList([[t('Dias treinados','Practice days'),streaks.total],[t('Sequência atual','Current streak'),streaks.current],[t('Maior sequência','Longest streak'),streaks.longest]])+
+    '<div class="calendar-layout"><div class="week-labels" aria-hidden="true">'+labels+'</div><div class="calendar-scroll"><div class="calendar-months" aria-hidden="true">'+ticks+
+    '</div><div class="calendar-grid" role="group" aria-label="'+t('Calendário de treinos','Practice calendar')+'">'+cells+'</div></div></div>'+
+    '<p id="calendar-selection" class="fine" aria-live="polite">'+calendarLabel(today,days.has(dateKey(today)),fullDate)+'</p>'+missing+'</section>';
+}
+function selectStudyDay(button,focus){
+  const grid=button.closest('.calendar-grid'),old=grid.querySelector('[tabindex="0"]');
+  if(old){old.tabIndex=-1;old.setAttribute('aria-pressed','false');}
+  button.tabIndex=0;button.setAttribute('aria-pressed','true');
+  $('calendar-selection').textContent=button.getAttribute('aria-label');
+  if(focus)button.focus();
+}
 function stats(){
- const {all,numbers,pairs,byLevel}=collectStats(),f=filters,ns=[1,2,3,4,5,6,7,8,9];
- const best=Math.max(-1,...ns.filter(n=>numbers[n].right).map(n=>ratio(numbers[n]))),bestNums=ns.filter(n=>numbers[n].right&&ratio(numbers[n])===best);
- const question=t('Operação','Operation'),mode=t('Dificuldade','Difficulty'),hit=t('Acertos','Correct'),err=t('Erros','Errors'),rate=t('Aproveitamento','Accuracy');
- const hdr=[t('Número','Number'),hit,err,rate],vals=b=>[b.right,b.wrong,pct(b)];
- const modeRows=modes(f.op).filter(m=>f.mode==='all'||m===f.mode).map(m=>{const b=byLevel.get(m);return [nameMode(m),b?.rounds||0,b?duration(b.ms/b.rounds):'—',b?seconds(b.ms/b.right):'—']});
- return '<div class="stats">'+title(t('Estatísticas','Statistics'),t('Acompanhe os resultados das partidas concluídas.','Track the results of your completed games.'))+'<section class="panel stack"><div class="fields"><div><label for="statOp">'+question+'</label>'+pick('statOp',OPERATIONS.map(o=>opt(o,nameOp(o),f.op)),question)+'</div><div><label for="statMode">'+mode+'</label>'+pick('statMode',[opt('all',t('Todas','All levels'),f.mode),...modes(f.op).map(m=>opt(m,nameMode(m),f.mode))],mode)+'</div></div><div class="metrics">'+metric(all.right,hit)+metric(all.wrong,err)+metric(pct(all),rate)+'</div>'+(!all.rounds?'<p class="zero">'+t('Conclua uma partida com estas opções para ver seus resultados aqui.','Finish a game with these settings to see your results here.')+'</p>':'')+'</section><section class="panel"><h2>'+t('Tempo por dificuldade','Time by difficulty')+'</h2>'+table([mode,t('Partidas','Games'),t('Média por partida','Avg. game'),t('Média por questão','Avg. question')],modeRows)+'</section><section class="panel"><h2>'+t('Desempenho por número','Performance by number')+'</h2><p class="fine">'+t('Cada operando de 1 a 9 recebe as tentativas da questão. Um número repetido conta uma vez.','Each operand from 1 to 9 receives the attempts for that question. A repeated number counts once.')+'</p><p class="best"><strong>'+t('Melhor desempenho','Highest accuracy')+'</strong> · '+(bestNums.length?bestNums.join(', ')+' ('+num(100*best)+'%)':'—')+'</p>'+table(hdr,ns.map(n=>[n,...vals(numbers[n])]))+'</section>'+(f.op==='mul'?'<section class="panel"><div class="fieldrow"><h2>'+t('Tabuada de 1 a 9','Times tables 1–9')+'</h2><div class="inlineSelect">'+pick('factor',ns.map(n=>opt(n,'× '+n,f.factor)),t('Tabuada do número','Times table for'))+'</div></div><p class="fine">'+t('A ordem dos fatores é indiferente.','Both factor orders share one record.')+'</p>'+table([question,hit,err,rate],ns.map(n=>[f.factor+' × '+n,...vals(pairs.get(pairKey(n,f.factor))||blankBin())]))+'</section>':'')+button('reset',t('Reiniciar as estatísticas','Reset statistics'),'warn')+'</div>'
+  const {all,categories,days,undatedGames}=collectStats();
+  const fields=summaryFields(all);
+  fields.push([t('Pontuação acumulada','Total points'),all.games && !all.scoredGames ? unknownStat() : num(all.points)]);
+  return '<div class="stats">'+title(t('Estatísticas','Statistics'),t('Histórico das partidas concluídas neste dispositivo.','Completed games on this device.'))+
+    '<section class="panel"><h2>'+t('Estatísticas gerais','Overall statistics')+'</h2>'+measureList(fields)+partialNote(all)+'</section>'+
+    '<section class="panel"><h2>'+t('Estatísticas por categoria','Statistics by operation')+'</h2><div class="op-records">'+
+    OPERATIONS.map(op=>categoryCard(op,categories[op])).join('')+'</div></section>'+
+    '<section class="panel" id="level-detail">'+difficultyPanel(selectedStatsOp,categories[selectedStatsOp])+'</section>'+
+    '<section class="panel"><h2>'+t('Domínio por operação e tabuada','Mastery by operation and table')+'</h2>'+
+    '<p class="fine">'+t('Uma conta é dominada a partir de 80% de acertos. A barra mostra a fração de contas dominadas.','A fact is mastered at 80% accuracy. The bar shows the share of mastered facts.')+'</p>'+
+    OPERATIONS.map(op=>masteryPanel(op,categories[op])).join('')+'</section>'+
+    frequencyPanel(days,undatedGames)+button('reset',t('Reiniciar as estatísticas','Reset statistics'),'warn')+'</div>';
 }
-function render(focus=false){applyPrefs();chrome();$('screen').innerHTML=({home,game,result,stats,settings})[view]();if(focus){$('screen').focus({preventScroll:true});window.scrollTo(0,0)}}
+
+function render(focus=false){applyPrefs();chrome();$('screen').innerHTML=({home,game,result,stats,settings})[view]();if(view==='stats'){const calendar=document.querySelector('.calendar-scroll');calendar.scrollLeft=calendar.scrollWidth}
+ if(focus){$('screen').focus({preventScroll:true});window.scrollTo(0,0)}}
 const MenuVisual = (() => {
   const swapAt = 0.42;
   const defaults = {duration:3.2, count:36, zoom:4.6, gather:78, fade:35};
@@ -488,7 +889,7 @@ function ring(correct){
   oscillator.start(start);oscillator.stop(start+length+.015)
  }
 }
-function startGame(config){gameTimersOff();clockStart=null;const s={...config};state.setup=s;state.active={id:(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)),config:s,rows:[],question:nextQuestion(s,0)};persist();navigate('game')}
+function startGame(config){gameTimersOff();clockStart=null;const s={...config};state.setup={...s};state.active={id:(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)),config:s,rows:[],durationMs:0,question:nextQuestion(s,0)};persist();navigate('game')}
 function renderAnswer(focusInput){render();startClock();if(focusInput)$('answer')?.focus({preventScroll:true});announce(expression(state.active.question))}
 function submitAnswer(automatic=false){
  if(menuFlight||locked||modal||view!=='game'||!state.active)return;const input=$('answer'),value=parseAnswer(input.value);
@@ -501,16 +902,26 @@ function submitAnswer(automatic=false){
   q.wrong++;box.classList.add('wrong');fb.className='gameFeedback err';fb.textContent=t('Tente novamente.','Try again.');persist();
   feedTimer=setTimeout(()=>box.classList.remove('wrong'),450);return
  }
- pauseClock();q.points=scoreFor(q.ms);q.bonus=q.points-10;locked=true;input.readOnly=true;box.classList.add('correct');fb.className='gameFeedback ok';fb.textContent=t('Resposta correta!','Correct answer!')+' +'+num(scoreFor(q.ms));g.rows.push(q);const n=g.rows.length;
+ captureTime();clockStart=null;q.points=scoreFor(q.ms);q.bonus=q.points-10;locked=true;input.readOnly=true;box.classList.add('correct');fb.className='gameFeedback ok';fb.textContent=t('Resposta correta!','Correct answer!')+' +'+num(scoreFor(q.ms));g.rows.push(q);const n=g.rows.length;
  $('hits').textContent=t('Acertos','Correct')+' '+n;$('progressFill').style.width=(100*n/g.config.count)+'%';
  if(n===g.config.count){
-  state.history.push({id:g.id,config:{...g.config},rows:g.rows,points:g.rows.reduce((sum,row)=>sum+earned(row),0),completedAt:Date.now()});resultId=g.id;state.active=null;
+  const finished=new Date();
+  gameClockStart=null;
+  const completed={id:g.id,config:{...g.config},rows:g.rows,points:g.rows.reduce((sum,row)=>sum+earned(row),0),
+    durationMs:g.durationMs,completedAt:finished.getTime(),localDay:dateKey(finished)};
+  pendingGames.set(g.id,completed);
+  if(!state.history.some(entry=>entry?.id===g.id))state.history.push(completed);
+  resultId=g.id;state.active=null;
  }else{g.question=nextQuestion(g.config,n,q)}
  persist();
  nextTimer=setTimeout(()=>{locked=false;if(!state.active)navigate('result');else if(view==='game')renderAnswer(keyboard)},260)
 }
 function keyPress(key){if(menuFlight||locked||modal||view!=='game')return;const input=$('answer');if(!input)return;
  let a=input.selectionStart??input.value.length,b=input.selectionEnd??a;
+ if(key==='-' && state.active.question.op==='sub'){
+   input.value=input.value.startsWith('-')?input.value.slice(1):'-'+input.value;
+   input.setSelectionRange(input.value.length,input.value.length);submitAnswer(true);return
+ }
  if(key==='del'){if(a===b)a=Math.max(0,a-1);key=''}
  if(input.value.length-(b-a)+key.length>18)return;
  input.setRangeText(key,a,b,'end');
@@ -522,7 +933,7 @@ function modalContent(){
  const replace=modal==='replace',stage=Number(modal.slice(-1));const head=replace?t('Iniciar nova partida?','Start a new game?'):t('Reiniciar estatísticas?','Reset statistics?');
  const copy=replace?t('A partida em andamento será substituída. Os resultados das partidas concluídas serão mantidos.','Your current game will be replaced. Completed game results will be kept.'):[
  t('Etapa 1 de 3. Deseja iniciar a limpeza do histórico de partidas concluídas?','Step 1 of 3. Start clearing your completed game history?'),
- t('Etapa 2 de 3. Isso remove os resultados, tempos e dados por número de todas as operações.','Step 2 of 3. This removes results, times and per-number records for all operations.'),
+ t('Etapa 2 de 3. Serão apagados resultados, recordes, domínio e dias de treino das quatro operações.','Step 2 of 3. This clears results, records, mastery and practice dates for all four operations.'),
  t('Etapa 3 de 3. Ao confirmar, o histórico será apagado deste navegador. Esta ação é definitiva.','Step 3 of 3. Confirming permanently erases the history from this browser.')][stage-1];
  return '<div class="dialogContent"><h2 id="dialogTitle">'+head+'</h2><p>'+copy+'</p><div class="dialogActions">'+button('close',t('Cancelar','Cancel'),'secondary')+button(replace?'replaceYes':'resetNext',replace?t('Substituir partida','Replace game'):stage===3?t('Apagar histórico','Erase history'):t('Continuar','Continue'),'warn')+'</div></div>'
 }
@@ -568,13 +979,10 @@ function selectChoice(option,keyboard){
  const toggle=option.closest('.choice').querySelector('[data-picker]');
  const id=toggle.id,value=option.dataset.choice;
  setPickerOpen(toggle,false);
- if(id==='mode')state.setup.mode=value;
+ if(id==='mode'||id==='divisionVariant')state.setup.mode=value;
  else if(id==='artMode')state.prefs.menuArt=value;
  else if(id==='font'||id==='lang')state.prefs[id]=value;
- else if(id==='statOp'){filters.op=value;filters.mode='all'}
- else if(id==='statMode')filters.mode=value;
- else if(id==='factor')filters.factor=Number(value);
- if(['mode','font','lang','artMode'].includes(id))persist();
+ if(['mode','divisionVariant','font','lang','artMode'].includes(id))persist();
  render();
  if(keyboard)$(id).focus({preventScroll:true})
 }
@@ -592,7 +1000,7 @@ function act(action){
  case 'repeat':{enableAudio();const g=state.history.find(h=>h.id===resultId);if(g)startGame(g.config);break}
  case 'choose':navigate('home',{focusChoice:true});break;
  case 'reset':showModal('reset1');break;
- case 'resetNext':{const n=Number(modal.slice(-1));if(n<3)showModal('reset'+(n+1));else{state.history=[];persist();closeModal();render(true);announce(t('Estatísticas reiniciadas.','Statistics reset.'))}break}
+ case 'resetNext':{const n=Number(modal.slice(-1));if(n<3)showModal('reset'+(n+1));else{pendingGames.clear();archivedReset=true;state.history=[];persist();closeModal();render(true);announce(t('Estatísticas reiniciadas.','Statistics reset.'))}break}
  }
 }
 document.addEventListener('click',e=>{
@@ -600,6 +1008,15 @@ document.addEventListener('click',e=>{
  closeOtherPickers(e.target);
  if(e.target.classList.contains('shade')){closeModal();return}
  const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ if(d.studyDay){selectStudyDay(el,false);return}
+ if(d.statsOp){
+   selectedStatsOp=d.statsOp;
+   for(const card of document.querySelectorAll('[data-stats-op]'))card.setAttribute('aria-pressed',String(card===el));
+   const detail=$('level-detail');
+   detail.innerHTML=difficultyPanel(selectedStatsOp,collectStats().categories[selectedStatsOp]);
+   const heading=detail.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});
+   detail.scrollIntoView({block:'nearest'});return
+ }
  if(d.picker){setPickerOpen(el,el.getAttribute('aria-expanded')!=='true');return}
  if(d.choice!==undefined){e.preventDefault();selectChoice(el,e.detail===0);return}
  if(d.action){act(d.action);return}
@@ -621,6 +1038,12 @@ document.addEventListener('submit',e=>{if(e.target.id==='answerForm'){e.preventD
 document.addEventListener('keydown',e=>{
  if(menuFlight)return;
  if(modal){if(e.key==='Escape'){e.preventDefault();closeModal()}else if(e.key==='Tab'){const b=Array.from($('overlay').querySelectorAll('button'));if(e.shiftKey&&document.activeElement===b[0]){e.preventDefault();b.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===b.at(-1)){e.preventDefault();b[0].focus()}}return}
+ const day=e.target.closest('[data-study-day]');
+ if(day && ['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+   const days=[...day.closest('.calendar-grid').querySelectorAll('button')],at=days.indexOf(day);
+   const moves={ArrowDown:1,ArrowUp:-1,ArrowLeft:-7,ArrowRight:7,Home:-at,End:days.length-1-at};
+   e.preventDefault();selectStudyDay(days[Math.max(0,Math.min(days.length-1,at+moves[e.key]))],true);return
+ }
  const picker=e.target.closest('.choice');
  if(picker){
   const toggle=picker.querySelector('[data-picker]');
@@ -641,6 +1064,7 @@ document.addEventListener('keydown',e=>{
  }
  if(view!=='game'||locked||e.altKey||e.ctrlKey||e.metaKey||e.target.id==='answer')return;
  if(/^\d$|^[.,]$/.test(e.key)){e.preventDefault();keyPress(e.key)}
+ else if(e.key==='-'&&state.active?.question?.op==='sub'){e.preventDefault();keyPress('-')}
  else if(e.key==='Backspace'){e.preventDefault();keyPress('del')}
  else if(e.key==='Enter'&&(!e.target.closest('button')||e.target.closest('[data-key]'))){e.preventDefault();submitAnswer()}
 });
@@ -648,7 +1072,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){finishMenu
 window.addEventListener('pagehide',()=>{finishMenuMotion();pauseClock();persist()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&view==='home'&&state.seen&&!modal)navigate('home',{opening:true});else startClock()});
 setInterval(()=>{if(view==='game'&&!modal&&!locked&&state.active){const el=$('time');if(el)el.textContent=seconds(elapsed())}},180);
-setInterval(()=>{if(clockStart!==null)persist()},5000);
+setInterval(()=>{
+ if(clockStart!==null)persist();
+ if(view==='stats'&&!modal&&!document.hidden&&$('frequency')?.dataset.today!==dateKey(new Date()))render();
+},5000);
 function initOffline(){if(!window.isSecureContext||location.protocol==='file:'||!('serviceWorker' in navigator))return;
  navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready).then(()=>{offlineReady=true;if($('offline'))$('offline').textContent=offlineText()}).catch(()=>{})
 }
