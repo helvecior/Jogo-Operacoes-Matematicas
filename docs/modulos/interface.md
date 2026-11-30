@@ -4,9 +4,24 @@ O menu prepara a partida, a tela de jogo recebe as respostas e o resumo permite 
 
 ## Primeiro acesso e ajuda
 
-Ao abrir o aplicativo, haverá uma transição que vai transparecendo aos poucos, nessa animação, terão símbolos matemáticos diversos em movimento, crescendo em direção à tela.
+Na versão de desenvolvedor para todos os aparelhos, o primeiro acesso apresenta a explicação antes do menu. A caixa ocupa aproximadamente 80% da tela e descreve categorias e modos. O botão de fechar, **Entendi**, o toque fora da caixa ou a tecla **Escape** encerram a apresentação. O jogo registra a leitura ao fechar e só então anima a entrada no menu principal. Se a pessoa sair antes de fechar, a apresentação continua pendente.
 
-No primeiro acesso, exiba uma caixa de apresentação com aproximadamente 80% da tela e uma explicação sobre categorias e modos. O jogador pode fechá-la pelo botão próprio ou tocando fora da caixa. Nas aberturas seguintes, o menu aparece diretamente após a transição. O atalho **Como funciona o jogo?** reabre a apresentação com as orientações em lista.
+Nas aberturas seguintes, a transição conduz diretamente ao menu principal. **Como funciona o jogo?** reabre a ajuda sob demanda. Fechar essa ajuda retorna à tela em uso.
+
+### Percursos com animação
+
+| Origem e ação | Destino | Comportamento |
+| --- | --- | --- |
+| Abrir o jogo após a apresentação inicial | Menu principal | Entrada com a camada de símbolos. |
+| Iniciar ou continuar pelo menu principal | Partida | Saída do menu. O cronômetro começa quando a questão fica disponível para responder. |
+| Sair da partida pelo atalho Início | Menu principal | O cronômetro pausa antes da saída. A partida continua disponível para retomada. |
+| Confirmar o último acerto | Menu de fim da partida | O jogo salva o resultado e mostra o feedback do acerto antes da entrada no resumo. |
+| Repetir pelo menu de fim da partida | Nova partida | Saída do resumo antes da primeira questão. |
+| Escolher outra partida ou voltar ao menu a partir do resumo | Menu principal | Uma passagem cobre os dois menus. |
+| Navegar entre um desses menus e Configurações ou Estatísticas | Tela escolhida | Uma passagem ao sair do menu ou voltar a ele. |
+| Responder e avançar para outra questão, mudar uma escolha no mesmo menu ou fechar a ajuda manual | Mesma tela | Segue o fluxo habitual, sem a camada de navegação. |
+
+A tela de destino entra quando a camada está opaca. Durante a passagem, os controles aguardam a revelação para aceitar outro comando. A preferência de movimento reduzido do sistema torna a navegação imediata. Os temas, as séries de ilustrações e a sequência visual estão em [Arte gráfica](../arte/README.md#ilustrações-dos-menus).
 
 ## Menu principal
 
@@ -46,6 +61,8 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 ## Como verificar
 
 - [ ] Na primeira abertura, fechar a introdução pelo botão. Reabri-la pelo atalho, tocar fora e verificar o fechamento. Reiniciar e confirmar que a apresentação automática já foi concluída.
+- [ ] Comparar a primeira abertura com uma reabertura. A ajuda inicial deve preceder a animação e a ajuda manual deve retornar ao ponto de origem.
+- [ ] Concluir uma partida, repetir e retornar ao início. Verificar uma passagem em cada troca de menu e nenhuma passagem entre as questões. Repetir o percurso com movimento reduzido.
 - [ ] Na divisão, contar seis modos principais. Abrir Intermediário, escolher Intermediário 2 e observar a prévia de três algarismos no dividendo e um no divisor. Em Especialista 2, observar quatro e dois.
 - [ ] No celular, tocar uma vez em cada escolha. A lista fecha e permanece fechada ao retirar o dedo. Testar também as demais listas de opções do jogo.
 - [ ] Alternar de Especialista 2 da divisão para multiplicação e iniciar. Conferir que a operação, a amostra e as regras correspondem à nova configuração.

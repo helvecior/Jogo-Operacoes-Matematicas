@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>Transição dos menus · Treino matemático</title>
+<style>html{background:#efe4cf}body{margin:0;padding:clamp(6px,2.8vw,36px)}html:has(#orbital-math-lab[data-theme="escuro"]){background:#0e171e}</style></head>
+<body><div id="orbital-math-lab" lang="pt-BR" data-theme="claro">
+<template id="ol-art-circulo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" role="img" aria-label="Círculo trigonométrico">
+  <title>Círculo trigonométrico</title>
+  <rect width="280" height="150" fill="#112633"/>
+  <g fill="#7ab6d0" opacity=".65"><circle cx="17" cy="11" r="1.4"/><circle cx="100" cy="18" r="0.75"/><circle cx="183" cy="39" r="0.75"/><circle cx="266" cy="74" r="0.75"/><circle cx="69" cy="123" r="0.75"/><circle cx="152" cy="36" r="0.75"/><circle cx="235" cy="113" r="1.4"/><circle cx="38" cy="54" r="0.75"/><circle cx="121" cy="9" r="0.75"/><circle cx="204" cy="128" r="0.75"/><circle cx="7" cy="111" r="0.75"/><circle cx="90" cy="108" r="0.75"/><circle cx="173" cy="119" r="1.4"/><circle cx="256" cy="144" r="0.75"/><circle cx="59" cy="33" r="0.75"/><circle cx="142" cy="86" r="0.75"/><circle cx="225" cy="3" r="0.75"/><circle cx="28" cy="84" r="0.75"/><circle cx="111" cy="29" r="1.4"/><circle cx="194" cy="138" r="0.75"/><circle cx="277" cy="111" r="0.75"/><circle cx="80" cy="98" r="0.75"/><circle cx="163" cy="99" r="0.75"/><circle cx="246" cy="114" r="0.75"/><circle cx="49" cy="143" r="1.4"/><circle cx="132" cy="36" r="0.75"/><circle cx="215" cy="93" r="0.75"/><circle cx="18" cy="14" r="0.75"/><circle cx="101" cy="99" r="0.75"/><circle cx="184" cy="48" r="0.75"/><circle cx="267" cy="11" r="1.4"/><circle cx="70" cy="138" r="0.75"/><circle cx="153" cy="129" r="0.75"/><circle cx="236" cy="134" r="0.75"/><circle cx="39" cy="3" r="0.75"/><circle cx="122" cy="36" r="0.75"/><circle cx="205" cy="83" r="1.4"/><circle cx="8" cy="144" r="0.75"/><circle cx="91" cy="69" r="0.75"/><circle cx="174" cy="8" r="0.75"/><circle cx="257" cy="111" r="0.75"/><circle cx="60" cy="78" r="0.75"/></g><g fill="none"><path d="M32 78H231M122 14v126" stroke="#7ab6d0" opacity=".52"/><circle cx="122" cy="78" r="53" stroke="#a4ded2" stroke-width="1.6"/><path d="M122 78h37.48V40.52Z" fill="#284c59" stroke="#f1a685"/><path d="M142 78a20 20 0 0 0-5.86-14.14" stroke="#a4ded2"/></g><circle cx="159.48" cy="40.52" r="4.5" fill="#f1a685"/><g fill="#a4ded2" font-family="Georgia,serif" font-style="italic"><text x="173" y="34" font-size="17">π/4</text><text x="143" y="72" font-size="13">θ</text></g>
+</svg></template>
+<template id="ol-art-orbitas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" role="img" aria-label="Órbitas elípticas">
+  <title>Órbitas elípticas</title>
+  <rect width="280" height="150" fill="#112633"/>
+  <g fill="#7ab6d0" opacity=".75"><circle cx="17" cy="11" r="1.4"/><circle cx="100" cy="18" r="0.75"/><circle cx="183" cy="39" r="0.75"/><circle cx="266" cy="74" r="0.75"/><circle cx="69" cy="123" r="0.75"/><circle cx="152" cy="36" r="0.75"/><circle cx="235" cy="113" r="1.4"/><circle cx="38" cy="54" r="0.75"/><circle cx="121" cy="9" r="0.75"/><circle cx="204" cy="128" r="0.75"/><circle cx="7" cy="111" r="0.75"/><circle cx="90" cy="108" r="0.75"/><circle cx="173" cy="119" r="1.4"/><circle cx="256" cy="144" r="0.75"/><circle cx="59" cy="33" r="0.75"/><circle cx="142" cy="86" r="0.75"/><circle cx="225" cy="3" r="0.75"/><circle cx="28" cy="84" r="0.75"/><circle cx="111" cy="29" r="1.4"/><circle cx="194" cy="138" r="0.75"/><circle cx="277" cy="111" r="0.75"/><circle cx="80" cy="98" r="0.75"/><circle cx="163" cy="99" r="0.75"/><circle cx="246" cy="114" r="0.75"/><circle cx="49" cy="143" r="1.4"/><circle cx="132" cy="36" r="0.75"/><circle cx="215" cy="93" r="0.75"/><circle cx="18" cy="14" r="0.75"/><circle cx="101" cy="99" r="0.75"/><circle cx="184" cy="48" r="0.75"/><circle cx="267" cy="11" r="1.4"/><circle cx="70" cy="138" r="0.75"/><circle cx="153" cy="129" r="0.75"/><circle cx="236" cy="134" r="0.75"/><circle cx="39" cy="3" r="0.75"/><circle cx="122" cy="36" r="0.75"/><circle cx="205" cy="83" r="1.4"/><circle cx="8" cy="144" r="0.75"/><circle cx="91" cy="69" r="0.75"/><circle cx="174" cy="8" r="0.75"/><circle cx="257" cy="111" r="0.75"/><circle cx="60" cy="78" r="0.75"/></g><g transform="translate(141 74)" fill="none"><ellipse rx="112" ry="29" transform="rotate(-14)" stroke="#7ab6d0"/><ellipse rx="78" ry="49" transform="rotate(29)" stroke="#7ab6d0" opacity=".7"/><circle r="55" stroke="#a4ded2" opacity=".45" stroke-dasharray="2 5"/><circle r="31" fill="#2c5161" stroke="#a4ded2"/><ellipse rx="13" ry="31" stroke="#7ab6d0" opacity=".55"/><text text-anchor="middle" y="13" font-size="39" font-style="italic" font-family="Georgia,serif" fill="#faf0d8">Σ</text><path d="M-104 27Q-30 61 100-10" stroke="#a4ded2" stroke-width="1.5"/><circle cx="-92" cy="7" r="5" fill="#f1a685"/><circle cx="62" cy="-39" r="3" fill="#a4ded2"/></g>
+</svg></template>
+<template id="ol-art-parabola"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" role="img" aria-label="Parábola no plano cartesiano">
+  <title>Parábola no plano cartesiano</title>
+  <rect width="280" height="150" fill="#fbf1db"/>
+  <g fill="none" stroke="#88758d" opacity=".19" stroke-width=".65"><path d="M0 0L0 150"/><path d="M20 0L20 150"/><path d="M40 0L40 150"/><path d="M60 0L60 150"/><path d="M80 0L80 150"/><path d="M100 0L100 150"/><path d="M120 0L120 150"/><path d="M140 0L140 150"/><path d="M160 0L160 150"/><path d="M180 0L180 150"/><path d="M200 0L200 150"/><path d="M220 0L220 150"/><path d="M240 0L240 150"/><path d="M260 0L260 150"/><path d="M280 0L280 150"/><path d="M0 0L280 0"/><path d="M0 20L280 20"/><path d="M0 40L280 40"/><path d="M0 60L280 60"/><path d="M0 80L280 80"/><path d="M0 100L280 100"/><path d="M0 120L280 120"/><path d="M0 140L280 140"/></g><g fill="none"><path d="M25 115H251m-7-4 7 4-7 4M133 135V12m-4 7 4-7 4 7" stroke="#2b274c" stroke-width="1.4"/><path d="M43 24Q133 207 223 24" stroke="#2846b5" stroke-width="3"/><path d="M181 82v33" stroke="#bc4826" stroke-dasharray="3 4"/></g><circle cx="181" cy="89.5" r="4.5" fill="#bc4826"/><circle cx="133" cy="115" r="3" fill="#bc4826"/><text x="173" y="32" fill="#2b274c" font-size="17" font-style="italic" font-family="Georgia,serif">y = x²</text>
+</svg></template>
+<template id="ol-art-pitagoras"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" role="img" aria-label="Teorema de Pitágoras">
+  <title>Teorema de Pitágoras</title>
+  <rect width="280" height="150" fill="#fbf1db"/>
+  <g fill="none" stroke="#88758d" opacity=".19" stroke-width=".65"><path d="M0 0L0 150"/><path d="M20 0L20 150"/><path d="M40 0L40 150"/><path d="M60 0L60 150"/><path d="M80 0L80 150"/><path d="M100 0L100 150"/><path d="M120 0L120 150"/><path d="M140 0L140 150"/><path d="M160 0L160 150"/><path d="M180 0L180 150"/><path d="M200 0L200 150"/><path d="M220 0L220 150"/><path d="M240 0L240 150"/><path d="M260 0L260 150"/><path d="M280 0L280 150"/><path d="M0 0L280 0"/><path d="M0 20L280 20"/><path d="M0 40L280 40"/><path d="M0 60L280 60"/><path d="M0 80L280 80"/><path d="M0 100L280 100"/><path d="M0 120L280 120"/><path d="M0 140L280 140"/></g><g transform="translate(86 73) scale(.85)"><path d="M0 0h48v-48H0Z" fill="#ffd27b" stroke="#bc4826"/><path d="M0 0v36h-36V0Z" fill="#d8ddfa" stroke="#2846b5"/><path d="M48 0 84 48 36 84 0 36Z" fill="#2846b5"/><path d="M0 0h48L0 36Z" fill="#fbf1db" stroke="#2b274c" stroke-width="2"/><path d="M0 8h8V0" fill="none" stroke="#2b274c"/><g font-size="17" text-anchor="middle" font-family="Georgia,serif" font-style="italic"><text x="24" y="-20" fill="#2b274c">b²</text><text x="-18" y="22" fill="#2846b5">a²</text><text x="42" y="47" fill="#fbf1db">c²</text></g></g><text x="174" y="68" fill="#2846b5" font-family="Georgia,serif" font-size="19" font-style="italic">a² + b²</text><text x="186" y="92" fill="#bc4826" font-family="Georgia,serif" font-size="18">= c²</text>
+</svg></template>
+<template id="ol-art-senoide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" role="img" aria-label="Onda senoidal">
+  <title>Onda senoidal</title>
+  <rect width="280" height="150" fill="#112633"/>
+  <g fill="none" stroke="#8eb8c8" opacity=".19" stroke-width=".65"><path d="M0 0L0 150"/><path d="M20 0L20 150"/><path d="M40 0L40 150"/><path d="M60 0L60 150"/><path d="M80 0L80 150"/><path d="M100 0L100 150"/><path d="M120 0L120 150"/><path d="M140 0L140 150"/><path d="M160 0L160 150"/><path d="M180 0L180 150"/><path d="M200 0L200 150"/><path d="M220 0L220 150"/><path d="M240 0L240 150"/><path d="M260 0L260 150"/><path d="M280 0L280 150"/><path d="M0 0L280 0"/><path d="M0 20L280 20"/><path d="M0 40L280 40"/><path d="M0 60L280 60"/><path d="M0 80L280 80"/><path d="M0 100L280 100"/><path d="M0 120L280 120"/><path d="M0 140L280 140"/></g><path d="M14 77H262M20 136V16" fill="none" stroke="#7ab6d0" opacity=".7"/><path d="M20 77.00 L22 73.03 L24 69.10 L26 65.26 L28 61.54 L30 58.00 L32 54.66 L34 51.57 L36 48.76 L38 46.26 L40 44.09 L42 42.29 L44 40.86 L46 39.83 L48 39.21 L50 39.00 L52 39.21 L54 39.83 L56 40.86 L58 42.29 L60 44.09 L62 46.26 L64 48.76 L66 51.57 L68 54.66 L70 58.00 L72 61.54 L74 65.26 L76 69.10 L78 73.03 L80 77.00 L82 80.97 L84 84.90 L86 88.74 L88 92.46 L90 96.00 L92 99.34 L94 102.43 L96 105.24 L98 107.74 L100 109.91 L102 111.71 L104 113.14 L106 114.17 L108 114.79 L110 115.00 L112 114.79 L114 114.17 L116 113.14 L118 111.71 L120 109.91 L122 107.74 L124 105.24 L126 102.43 L128 99.34 L130 96.00 L132 92.46 L134 88.74 L136 84.90 L138 80.97 L140 77.00 L142 73.03 L144 69.10 L146 65.26 L148 61.54 L150 58.00 L152 54.66 L154 51.57 L156 48.76 L158 46.26 L160 44.09 L162 42.29 L164 40.86 L166 39.83 L168 39.21 L170 39.00 L172 39.21 L174 39.83 L176 40.86 L178 42.29 L180 44.09 L182 46.26 L184 48.76 L186 51.57 L188 54.66 L190 58.00 L192 61.54 L194 65.26 L196 69.10 L198 73.03 L200 77.00 L202 80.97 L204 84.90 L206 88.74 L208 92.46 L210 96.00 L212 99.34 L214 102.43 L216 105.24 L218 107.74 L220 109.91 L222 111.71 L224 113.14 L226 114.17 L228 114.79 L230 115.00 L232 114.79 L234 114.17 L236 113.14 L238 111.71 L240 109.91 L242 107.74 L244 105.24 L246 102.43 L248 99.34 L250 96.00 L252 92.46 L254 88.74 L256 84.90 L258 80.97 L260 77.00" fill="none" stroke="#a4ded2" stroke-width="3.1"/><g fill="#f1a685"><circle cx="50" cy="39" r="4"/><circle cx="110" cy="115" r="4"/><circle cx="170" cy="39" r="4"/><circle cx="230" cy="115" r="4"/></g><path d="M50 32v-7h120v7" fill="none" stroke="#7ab6d0"/><text x="110" y="20" text-anchor="middle" font-size="14" font-family="Georgia,serif" font-style="italic" fill="#f1a685">2π</text>
+</svg></template>
+<template id="ol-art-transferidor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" role="img" aria-label="Transferidor e esquadro">
+  <title>Transferidor e esquadro</title>
+  <rect width="280" height="150" fill="#fbf1db"/>
+  <g fill="none" stroke="#88758d" opacity=".19" stroke-width=".65"><path d="M0 0L0 150"/><path d="M20 0L20 150"/><path d="M40 0L40 150"/><path d="M60 0L60 150"/><path d="M80 0L80 150"/><path d="M100 0L100 150"/><path d="M120 0L120 150"/><path d="M140 0L140 150"/><path d="M160 0L160 150"/><path d="M180 0L180 150"/><path d="M200 0L200 150"/><path d="M220 0L220 150"/><path d="M240 0L240 150"/><path d="M260 0L260 150"/><path d="M280 0L280 150"/><path d="M0 0L280 0"/><path d="M0 20L280 20"/><path d="M0 40L280 40"/><path d="M0 60L280 60"/><path d="M0 80L280 80"/><path d="M0 100L280 100"/><path d="M0 120L280 120"/><path d="M0 140L280 140"/></g><g transform="rotate(-12 140 75)"><path fill="#bc4826" d="M45 85a57 57 0 0 1 114 0h-25a32 32 0 0 0-64 0Z"/><g stroke="#fbf1db" stroke-width="1.6"><path d="M51.19 80.56L56.18 80.99"/><path d="M51.77 76.14L56.70 77.01"/><path d="M52.74 71.80L57.57 73.09"/><path d="M54.08 67.56L58.77 69.27"/><path d="M55.78 63.45L60.31 65.56"/><path d="M57.83 59.50L68.23 65.50"/><path d="M60.22 55.75L64.32 58.62"/><path d="M62.93 52.22L66.76 55.43"/><path d="M65.94 48.94L69.47 52.47"/><path d="M69.22 45.93L72.43 49.76"/><path d="M72.75 43.22L75.62 47.32"/><path d="M76.50 40.83L82.50 51.23"/><path d="M80.45 38.78L82.56 43.31"/><path d="M84.56 37.08L86.27 41.77"/><path d="M88.80 35.74L90.09 40.57"/><path d="M93.14 34.77L94.01 39.70"/><path d="M97.56 34.19L97.99 39.18"/><path d="M102.00 34.00L102.00 46.00"/><path d="M106.44 34.19L106.01 39.18"/><path d="M110.86 34.77L109.99 39.70"/><path d="M115.20 35.74L113.91 40.57"/><path d="M119.44 37.08L117.73 41.77"/><path d="M123.55 38.78L121.44 43.31"/><path d="M127.50 40.83L121.50 51.23"/><path d="M131.25 43.22L128.38 47.32"/><path d="M134.78 45.93L131.57 49.76"/><path d="M138.06 48.94L134.53 52.47"/><path d="M141.07 52.22L137.24 55.43"/><path d="M143.78 55.75L139.68 58.62"/><path d="M146.17 59.50L135.77 65.50"/><path d="M148.22 63.45L143.69 65.56"/><path d="M149.92 67.56L145.23 69.27"/><path d="M151.26 71.80L146.43 73.09"/><path d="M152.23 76.14L147.30 77.01"/><path d="M152.81 80.56L147.82 80.99"/></g><path fill="#2846b5" fill-rule="evenodd" d="M99 90h127L99 139Zm14 9v23l61-23Z"/><path d="M36 75a69 69 0 0 1 106-49" fill="none" stroke="#2846b5" stroke-width="1.2"/><circle cx="201" cy="69" r="9" fill="#ffd27b"/><text x="94" y="79" font-size="21" fill="#2b274c" font-family="Georgia,serif" font-style="italic">θ</text></g>
+</svg></template>
+  <header class="ol-header">
+    <div><span class="ol-edition">Versão de desenvolvedor</span><h2>Transição dos menus</h2></div>
+    <div class="ol-themes" role="group" aria-label="Tema da prévia">
+      <button type="button" data-choice="claro" aria-pressed="true">☼ Claro</button>
+      <button type="button" data-choice="escuro" aria-pressed="false">☾ Escuro</button>
+    </div>
+  </header>
+  <section class="ol-stage" aria-label="Simulação da abertura do jogo">
+    <div class="ol-sky" aria-hidden="true"></div>
+    <div class="ol-copy ol-intro">
+      <span class="ol-kicker">Introdução</span>
+      <h3>Treino<br><em>matemático</em></h3>
+      <p>Pratique as quatro operações no seu ritmo.</p>
+      <button type="button" class="ol-enter" data-open="main">Abrir menu principal <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="ol-copy" data-menu="main" hidden>
+      <span class="ol-kicker">Treino matemático</span>
+      <h3>Menu<br><em>principal</em></h3>
+      <button type="button" class="ol-enter" data-open="end">Simular fim da partida <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="ol-copy" data-menu="end" hidden>
+      <span class="ol-kicker">Treino matemático</span>
+      <h3>Fim da<br><em>partida</em></h3>
+      <button type="button" class="ol-enter" data-open="main">Voltar ao menu principal</button>
+    </div>
+    <canvas class="ol-fx" aria-hidden="true" hidden></canvas>
+    <div class="ol-progress" hidden><span></span></div>
+  </section>
+  <div class="ol-transport">
+    <button class="ol-play ol-action" type="button" disabled><span aria-hidden="true">↻</span> Reproduzir</button>
+    <button class="ol-art ol-link" type="button">Trocar desenho</button>
+    <button class="ol-intro-again ol-link" type="button" hidden>Rever introdução</button>
+    <span class="ol-time" aria-label="Duração configurada">3,2 s</span>
+  </div>
+  <section class="ol-settings" aria-label="Controles da animação">
+    <h3>Movimento</h3>
+    <div class="ol-grid"></div>
+  </section>
+  <section class="ol-saves" aria-label="Versões salvas">
+    <h3>Minhas versões</h3>
+    <form class="ol-save-form">
+      <label class="ol-grow">Nome da versão
+        <input class="ol-name" type="text" maxlength="48" placeholder="Ex. Órbita suave" autocomplete="off">
+      </label>
+      <button type="submit" class="ol-action">Salvar versão</button>
+    </form>
+    <div class="ol-saved-row" hidden>
+      <label class="ol-grow">Versões salvas <select class="ol-saved"></select></label>
+      <button type="button" class="ol-load ol-action">Carregar</button>
+    </div>
+    <div class="ol-message" role="status" aria-live="polite"></div>
+    <details class="ol-codes">
+      <summary>Código para compartilhar ou recuperar</summary>
+      <form class="ol-import">
+        <label class="ol-grow">Código da combinação
+          <input class="ol-code" type="text" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="submit" class="ol-action">Aplicar código</button>
+      </form>
+    </details>
+  </section>
+</div>
+<style>
+#orbital-math-lab{--ink:#eaf1f6;--sub:#aebdc8;--surface:#15212c;--panel:#1c2b38;--edge:#354552;--field:#11202b;--accent:#9cdbd3;--accent-ink:#153437;--night:#101e2b;--hero:#f4efdc;--hero-accent:#a6dcd5;--sky-line:#5a8196;--sky-warm:#e5a789;--sky-math:#d4e6de;--sky-cold:#88b7d1;--curtain:#122634;color-scheme:dark;box-sizing:border-box;max-width:900px;margin:0 auto;border:1px solid var(--edge);border-radius:18px;overflow:hidden;background:var(--surface);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;text-align:left}
+#orbital-math-lab[data-theme="claro"]{--ink:#262847;--sub:#60596a;--surface:#fffaf0;--panel:#f6ebd4;--edge:#d3c3aa;--field:#fffdf8;--accent:#2944a6;--accent-ink:#fffaf0;--night:#fbf1db;--hero:#252544;--hero-accent:#2846b5;--sky-line:#78739b;--sky-warm:#bc4826;--sky-math:#623775;--sky-cold:#99521a;--curtain:#fff0cf;color-scheme:light}
+#orbital-math-lab *,#orbital-math-lab *::after{box-sizing:border-box}
+#orbital-math-lab [hidden]{display:none!important}
+#orbital-math-lab h2,#orbital-math-lab h3,#orbital-math-lab p{margin:0;color:inherit}
+#orbital-math-lab button,#orbital-math-lab input,#orbital-math-lab select{font:inherit}
+#orbital-math-lab button,#orbital-math-lab summary,#orbital-math-lab select,#orbital-math-lab input[type="range"]{cursor:pointer}
+#orbital-math-lab button:focus-visible,#orbital-math-lab input:focus-visible,#orbital-math-lab select:focus-visible,#orbital-math-lab summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#orbital-math-lab .ol-header,#orbital-math-lab .ol-transport{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;padding:12px 22px}
+#orbital-math-lab .ol-header{justify-content:space-between}
+#orbital-math-lab .ol-edition{display:block;color:var(--sub);font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+#orbital-math-lab .ol-header h2{font:600 19px/1.15 "Segoe UI",system-ui,sans-serif;letter-spacing:-.035em}
+#orbital-math-lab .ol-themes{display:flex;border:1px solid var(--edge);border-radius:8px;padding:2px}
+#orbital-math-lab .ol-themes button,#orbital-math-lab .ol-link{background:transparent;border:0;color:var(--sub);border-radius:5px;padding:5px 10px;font-size:13px}
+#orbital-math-lab .ol-themes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:650}
+#orbital-math-lab .ol-stage{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;height:clamp(265px,42vw,345px);background:var(--night);border-block:1px solid var(--edge)}
+#orbital-math-lab canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#orbital-math-lab .ol-copy{position:absolute;z-index:1;inset:0 auto 0 clamp(19px,5.2%,48px);width:46%;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;color:var(--hero)}
+#orbital-math-lab .ol-copy h3{font:400 clamp(39px,8.2cqw,72px)/.91 Georgia,"Times New Roman",serif;letter-spacing:-.065em}
+#orbital-math-lab .ol-copy em{font-weight:400;color:var(--hero-accent)}
+#orbital-math-lab .ol-kicker{margin-bottom:12px;font:600 10px/1.2 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+#orbital-math-lab .ol-copy p{margin:12px 0 0;font-size:clamp(12px,2.1cqw,15px);color:var(--sub);max-width:25ch}
+#orbital-math-lab .ol-enter{display:inline-flex;gap:12px;align-items:center;justify-content:center;margin-top:14px;min-height:36px;padding:7px 13px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;font-size:13px;font-weight:650}
+#orbital-math-lab .ol-fx{z-index:2}
+#orbital-math-lab .ol-progress{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;pointer-events:none}
+#orbital-math-lab .ol-progress span{display:block;height:100%;background:var(--accent);transform-origin:left}
+#orbital-math-lab .ol-transport{background:var(--panel);border-bottom:1px solid var(--edge);padding-block:8px}
+#orbital-math-lab .ol-time{margin-left:auto;color:var(--sub);font:500 12px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#orbital-math-lab .ol-action{padding:7px 13px;min-height:35px;border:1px solid var(--edge);border-radius:6px;background:var(--field);color:var(--ink);font-size:13px;font-weight:600}
+#orbital-math-lab .ol-action:disabled{opacity:.52;cursor:default}
+#orbital-math-lab .ol-action:hover:enabled,#orbital-math-lab .ol-link:hover{border-color:var(--accent);color:var(--accent)}
+#orbital-math-lab .ol-settings,#orbital-math-lab .ol-saves{padding:16px 22px}
+#orbital-math-lab .ol-settings h3,#orbital-math-lab .ol-saves h3{font:600 16px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}
+#orbital-math-lab .ol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 28px;margin-top:10px}
+#orbital-math-lab .ol-control:first-child{grid-column:1/-1}
+#orbital-math-lab .ol-control{min-width:0}
+#orbital-math-lab .ol-control label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;color:var(--ink)}
+#orbital-math-lab .ol-control output{color:var(--accent);font:500 12px/1.4 ui-monospace,monospace;white-space:nowrap;font-variant-numeric:tabular-nums}
+#orbital-math-lab input[type="range"]{display:block;width:100%;margin:0;min-height:25px;padding:0;accent-color:var(--accent);background:transparent}
+#orbital-math-lab .ol-saves{border-top:1px solid var(--edge)}
+#orbital-math-lab .ol-save-form,#orbital-math-lab .ol-saved-row,#orbital-math-lab .ol-import{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+#orbital-math-lab .ol-grow{display:grid;flex:1 1 150px;min-width:0;gap:4px;color:var(--sub);font-size:12px}
+#orbital-math-lab input[type="text"],#orbital-math-lab select{width:100%;min-width:0;height:35px;border:1px solid var(--edge);border-radius:6px;background:var(--field);color:var(--ink);font-size:14px;padding:5px 9px}
+#orbital-math-lab .ol-message,#orbital-math-lab .ol-codes{font-size:12px;color:var(--sub)}
+#orbital-math-lab .ol-message:not(:empty),#orbital-math-lab .ol-codes{margin-top:10px}
+#orbital-math-lab .ol-codes summary{width:fit-content}
+@media(max-width:470px){#orbital-math-lab .ol-header,#orbital-math-lab .ol-transport,#orbital-math-lab .ol-saves,#orbital-math-lab .ol-settings{padding-inline:14px}#orbital-math-lab .ol-copy{width:51%}#orbital-math-lab .ol-grid{column-gap:16px}#orbital-math-lab .ol-control label{font-size:12px;gap:3px}#orbital-math-lab .ol-transport{gap:5px}#orbital-math-lab .ol-link{padding-inline:5px}}
+@media(pointer:coarse){#orbital-math-lab .ol-themes button,#orbital-math-lab .ol-enter,#orbital-math-lab .ol-action,#orbital-math-lab .ol-link,#orbital-math-lab select,#orbital-math-lab input[type="text"]{min-height:44px}#orbital-math-lab input[type="text"],#orbital-math-lab select{font-size:16px}#orbital-math-lab input[type="range"]{min-height:38px}}
+#orbital-math-lab .ol-sky{position:absolute;inset:0 0 0 53%;display:grid;align-items:center;pointer-events:none} #orbital-math-lab .ol-sky svg{width:100%;height:auto;display:block}
+</style>
+<script>
+(() => {
+  "use strict";
+const MenuVisual = (() => {
+  const swapAt = 0.42;
+  const defaults = {duration:3.2, count:36, zoom:4.6, gather:78, fade:35};
+  const ranges = {duration:[0.5,10,0.1], count:[12,84,1], zoom:[1.5,7,0.1], gather:[0,100,1], fade:[0,85,1]};
+  const artwork = {
+    light:['transferidor','pitagoras','parabola'],
+    dark:['orbitas','circulo','senoide']
+  };
+  const palettes = {
+    light:{paper:'#fff0cf',line:'#b15a35',inks:['#2846b5','#bc4826','#623775','#895014']},
+    dark:{paper:'#122634',line:'#789eb5',inks:['#a6dcd5','#e5a789','#88b7d1','#d4e6de']}
+  };
+  const symbols = Array.from('π÷Σ×√∞+∫−θ≠Δ±≈%φ=∂');
+  const clamp = x => Math.max(0,Math.min(1,x));
+  const smooth = x => {const p=clamp(x);return p*p*(3-2*p)};
+  let seed=29057;
+  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+  const particles=Array.from({length:84},(_,i)=>({
+    angle:i*2.399963+random()*.32, radius:Math.sqrt(.05+.98*random()),
+    depth:random(), twist:random()-.4, tilt:(random()-.5)*1.25,
+    size:.68+.72*random(), glyph:symbols[i*7%symbols.length]
+  }));
+  function valid(key,n){
+    const [lo,hi,step]=ranges[key];
+    return Number.isFinite(n)&&n>=lo&&n<=hi&&Math.abs((n-lo)/step-Math.round((n-lo)/step))<1e-6;
+  }
+  function options(saved){
+    return Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,valid(k,saved?.[k])?saved[k]:v]));
+  }
+  function parseCode(code){
+    const [prefix,theme,...parts]=code.trim().replaceAll(',','.').split('/');
+    const keys=Object.keys(defaults);
+    if(prefix!=='ORB1'||!['claro','escuro'].includes(theme)||parts.length!==keys.length)return null;
+    const motion={};
+    for(const [i,key] of keys.entries()){
+      if(!/^\d+(\.\d+)?$/.test(parts[i])||!valid(key,Number(parts[i])))return null;
+      motion[key]=Number(parts[i]);
+    }
+    return {theme:theme==='claro'?'light':'dark',motion};
+  }
+  function draw(canvas,p,settings,theme){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const ratio=Math.min(2,window.devicePixelRatio||1);
+    const width=Math.round(w*ratio),height=Math.round(h*ratio);
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    const colors=palettes[theme],travel=smooth(p),span=Math.min(w,h);
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.globalAlpha=1;
+    ctx.fillStyle=colors.paper;ctx.fillRect(0,0,w,h);
+    ctx.lineWidth=Math.max(1,span*.002);ctx.strokeStyle=colors.line;ctx.globalAlpha=.27;
+    for(let j=0;j<3;j++){
+      const rad=span*(.39+j*.19)*(1-.28*travel);
+      ctx.beginPath();
+      if(theme==='light')ctx.arc(w*.52,h*.52,rad,Math.PI*(1+j*.08),Math.PI*(1.88+j*.06));
+      else ctx.ellipse(w*.52,h*.52,rad*1.32,rad*.68,-.37+travel*.1,0,Math.PI*2);
+      ctx.stroke();
+    }
+    const shrink=1-settings.gather/100*travel*.96;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<settings.count;i++){
+      const a=particles[i],angle=a.angle+travel*(.35+.45*a.twist);
+      const x=w*.52+Math.cos(angle)*a.radius*w*.65*shrink;
+      const y=h*.52+Math.sin(angle)*a.radius*h*.65*shrink;
+      const growth=1+(settings.zoom-1)*p**1.3*(.62+.38*a.depth);
+      const size=Math.min(43,Math.max(16,span*.077))*a.size*growth;
+      ctx.save();ctx.translate(x,y);ctx.rotate(a.tilt*(1-travel*.8));
+      ctx.globalAlpha=.66+.34*a.depth;ctx.fillStyle=colors.inks[i%4];
+      ctx.font=(i%4===0?'italic ':'')+size+'px Georgia, "Cambria Math", serif';
+      ctx.fillText(a.glyph,0,0);ctx.restore();
+    }
+    ctx.globalAlpha=1;
+    // A tela muda em swapAt, quando a camada já está totalmente opaca.
+    const fadeFrom=swapAt+(1-swapAt)*settings.fade/100;
+    canvas.style.opacity=String(p<swapAt?smooth(p/swapAt):1-smooth((p-fadeFrom)/(1-fadeFrom)));
+  }
+  return {defaults,artwork,swapAt,options,parseCode,draw};
+})();
+
+  const root = document.getElementById("orbital-math-lab");
+  const get = selector => root.querySelector(selector);
+  const stage = get(".ol-stage");
+  const sky = get(".ol-sky");
+  const fx = get(".ol-fx");
+  const time = get(".ol-time");
+  const progress = get(".ol-progress span");
+  const message = get(".ol-message");
+  const menuPanels = [...root.querySelectorAll("[data-menu]")];
+  const introButton = get(".ol-intro .ol-enter");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const specs = [
+    {key:"duration", title:"Duração", min:0.5, max:10, step:0.1, value:3.2, unit:" s"},
+    {key:"count", title:"Símbolos", min:12, max:84, step:1, value:36, unit:""},
+    {key:"zoom", title:"Ampliação máxima", min:1.5, max:7, step:0.1, value:4.6, unit:"×"},
+    {key:"gather", title:"Concentração", min:0, max:100, step:1, value:78, unit:"%"},
+    {key:"fade", title:"Espera antes de revelar", min:0, max:85, step:1, value:35, unit:"%"}
+  ];
+  const fmt = n => n.toLocaleString("pt-BR",{maximumFractionDigits:1});
+  const settings = Object.fromEntries(specs.map(s => [s.key,s.value]));
+  settings.theme = "claro";
+  let flight = {...settings};
+  let phase = "intro", firstSeen = false, started = 0, frame = 0;
+  let destination = "main";
+  const menuNames = {main:"Menu principal", end:"Fim da partida"};
+  let versions = [], modified = 0, selected = "";
+  let shown = null, artIndex = 0;
+  const storeKey = "treino-matematico.previa-orbital.v1";
+  const localRead = () => {
+    try { return JSON.parse(localStorage.getItem(storeKey)); } catch { return null; }
+  };
+  const clamp = (t,a=0,b=1) => Math.max(a,Math.min(b,t));
+  const controls=new Map();
+  const themeKey=()=>settings.theme==="claro"?"light":"dark";
+  function drawSky(){
+    const id=MenuVisual.artwork[themeKey()][artIndex];
+    sky.innerHTML=get("#ol-art-"+id).innerHTML;
+  }
+  function drawFlight(p){
+    MenuVisual.draw(fx,p,flight,themeKey());
+    progress.style.transform="scaleX("+p+")";
+  }
+  function refreshSize(){
+    if(phase==="flight")drawFlight(clamp((performance.now()-started)/(flight.duration*1000)));
+  }
+  function setTheme() {
+    root.dataset.theme=settings.theme;
+    root.querySelectorAll("[data-choice]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.choice===settings.theme)));
+    drawSky();
+  }
+  function setPhase(next) {
+    phase=next;
+    get(".ol-intro").hidden=next!=="intro";
+    for(const panel of menuPanels){
+      panel.hidden=next==="intro" || panel.dataset.menu!==shown;
+      panel.inert=next!=="menu" || panel.hidden;
+      panel.querySelector("button").disabled=panel.inert;
+    }
+    fx.hidden=next!=="flight"; get(".ol-progress").hidden=fx.hidden;
+    get(".ol-play").disabled=next==="intro";
+    get(".ol-intro-again").hidden=next==="intro";
+    stage.setAttribute("aria-label",next==="intro" ? "Introdução do treino" : menuNames[destination]);
+    stage.setAttribute("aria-busy",String(next==="flight"));
+  }
+  function tick(now) {
+    const p=clamp((now-started)/(flight.duration*1000));
+    if(p>=MenuVisual.swapAt && shown!==destination){
+      if(shown!==null)artIndex=(artIndex+1)%3;
+      shown=destination;drawSky();setPhase("flight");
+    }
+    if(p<1){drawFlight(p);frame=requestAnimationFrame(tick);return;}
+    setPhase("menu");fx.style.opacity="0";frame=0;
+  }
+  function openMenu(target) {
+    if(!firstSeen)return;
+    destination=target;
+    cancelAnimationFrame(frame);flight={...settings};started=performance.now();setPhase("flight");
+    if(reducedMotion.matches){tick(started+flight.duration*1000+1);return;}
+    drawFlight(0);frame=requestAnimationFrame(tick);
+  }
+  function replay() {
+    if(phase!=="intro")openMenu(destination);
+  }
+  function showIntro() {
+    cancelAnimationFrame(frame);frame=0;shown=null;setPhase("intro");introButton.focus({preventScroll:true});
+  }
+  function encode(config) {
+    return ["ORB1",config.theme,...specs.map(s=>config[s.key])].join("/");
+  }
+  function decode(code) {
+    if(typeof code!=="string")return null;
+    const [prefix,theme,...values]=code.trim().replaceAll(",",".").split("/");
+    if(prefix!=="ORB1" || !["claro","escuro"].includes(theme) || values.length!==specs.length)return null;
+    const result={theme};
+    for(const [i,s] of specs.entries()){
+      if(!/^\d+(\.\d+)?$/.test(values[i]))return null;
+      const n=Number(values[i]),steps=(n-s.min)/s.step;
+      if(n<s.min || n>s.max || Math.abs(steps-Math.round(steps))>1e-6)return null;
+      result[s.key]=n;
+    }
+    return result;
+  }
+  function ui() {
+    setTheme();
+    for(const s of specs){
+      const {range,out}=controls.get(s.key);
+      range.value=settings[s.key];out.value=fmt(settings[s.key])+s.unit;
+      range.setAttribute("aria-valuetext",out.value);
+    }
+    time.textContent=fmt(settings.duration)+" s";
+    get(".ol-code").value=encode(settings);
+  }
+  function savedOptions() {
+    const chooser=get(".ol-saved");
+    chooser.replaceChildren(...versions.map(v=>{
+      const opt=document.createElement("option");opt.value=v.id;opt.textContent=v.name;return opt;
+    }));
+    if(versions.some(v=>v.id===selected))chooser.value=selected;
+    get(".ol-saved-row").hidden=!versions.length;
+  }
+  function validSnapshot(s) {
+    return s && s.format==="orbital-1" && Number.isSafeInteger(s.modified) && s.modified>0 && !!decode(s.current) && Array.isArray(s.versions);
+  }
+  function restore(s) {
+    if(!validSnapshot(s) || s.modified<=modified)return false;
+    modified=s.modified;firstSeen=s.seen===true;if([0,1,2].includes(s.art))artIndex=s.art;
+    versions=s.versions.filter(v=>v && typeof v.id==="string" && typeof v.name==="string" && decode(v.code));
+    selected=typeof s.selected==="string"?s.selected:"";
+    Object.assign(settings,decode(s.current));return true;
+  }
+  let hostWrites=Promise.resolve();
+  function persist() {
+    const other=localRead();
+    if(validSnapshot(other)){
+      firstSeen=firstSeen || other.seen===true;
+      const ids=new Set(versions.map(v=>v.id));
+      const additional=other.versions.filter(v=>v && typeof v.name==="string" && typeof v.id==="string" && decode(v.code) && !ids.has(v.id));
+      if(additional.length){versions=versions.concat(additional);savedOptions();}
+      modified=Math.max(modified,other.modified);
+    }
+    modified=Math.max(Date.now(),modified+1);
+    const data={format:"orbital-1",modified,seen:firstSeen,art:artIndex,current:encode(settings),versions:versions.slice(),selected};
+    let local=false;
+    try{localStorage.setItem(storeKey,JSON.stringify(data));local=true;}catch{}
+    const bridge=window.openai;
+    if(typeof bridge?.setWidgetState==="function" && JSON.stringify(data).length<7200){
+      // Serializar as gravações evita que uma confirmação antiga substitua o save mais novo.
+      const payload={modelContent:{versao:selected?versions.find(v=>v.id===selected)?.name:null,combinacao:data.current},privateContent:data};
+      hostWrites=hostWrites.then(async()=>{
+        try{await bridge.setWidgetState(payload);}
+        catch{if(!local && modified===data.modified)storageHint();}
+      });
+    }else if(!local){storageHint();}
+  }
+  function storageHint() {
+    message.textContent="Esta prévia guarda as versões apenas enquanto está aberta. Copie o código para recuperá-las depois.";
+    get(".ol-codes").open=true;
+  }
+  function applyConfig(next) {
+    Object.assign(settings,next);ui();replay();
+  }
+  for(const s of specs){
+    const box=document.createElement("div");box.className="ol-control";
+    const label=document.createElement("label");label.textContent=s.title;
+    const range=document.createElement("input");range.type="range";range.id="orbital-range-"+s.key;
+    Object.assign(range,{min:s.min,max:s.max,step:s.step,value:s.value});
+    const out=document.createElement("output");out.setAttribute("for",range.id);out.setAttribute("aria-live","off");
+    label.htmlFor=range.id;label.append(out);box.append(label,range);get(".ol-grid").append(box);
+    controls.set(s.key,{range,out});
+    range.addEventListener("input",()=>{
+      settings[s.key]=Number(range.value);out.value=fmt(settings[s.key])+s.unit;
+      range.setAttribute("aria-valuetext",out.value);
+      time.textContent=fmt(settings.duration)+" s";get(".ol-code").value=encode(settings);
+    });
+    range.addEventListener("change",()=>{message.textContent="";replay();persist();});
+  }
+  root.querySelectorAll("[data-choice]").forEach(button=>button.addEventListener("click",()=>{
+    if(settings.theme===button.dataset.choice)return;
+    applyConfig({theme:button.dataset.choice});persist();
+  }));
+  root.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>{
+    const closingIntro=phase==="intro";
+    if(closingIntro){if(button!==introButton)return;firstSeen=true;}
+    openMenu(button.dataset.open);
+    get(".ol-play").focus({preventScroll:true});
+    if(closingIntro)persist();
+  }));
+  get(".ol-art").addEventListener("click",()=>{
+    artIndex=(artIndex+1)%3;drawSky();persist();
+  });
+  get(".ol-play").addEventListener("click",replay);
+  get(".ol-intro-again").addEventListener("click",showIntro);
+  get(".ol-save-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const name=get(".ol-name").value.trim()||"Versão "+String(versions.length+1).padStart(2,"0");
+    const id=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+    versions.push({id,name,code:encode(settings),art:artIndex});selected=id;
+    get(".ol-name").value="";savedOptions();message.textContent="Versão salva · "+name;persist();
+  });
+  get(".ol-load").addEventListener("click",()=>{
+    const v=versions.find(entry=>entry.id===get(".ol-saved").value);
+    if(!v)return;
+    selected=v.id;if([0,1,2].includes(v.art))artIndex=v.art;applyConfig(decode(v.code));message.textContent="Versão carregada · "+v.name;persist();
+  });
+  get(".ol-import").addEventListener("submit",event=>{
+    event.preventDefault();const next=decode(get(".ol-code").value);
+    if(!next){message.textContent="Código inválido. Cole o código completo, começando com ORB1/.";return;}
+    selected="";applyConfig(next);message.textContent="Combinação recuperada.";persist();
+  });
+  get(".ol-code").addEventListener("focus",event=>event.target.select());
+  const initial=[localRead(),window.openai?.widgetState?.privateContent].filter(validSnapshot).sort((a,b)=>b.modified-a.modified)[0];
+  restore(initial);ui();savedOptions();refreshSize();
+  if(firstSeen){openMenu("main");}else{setPhase("intro");}
+  if(typeof ResizeObserver!=="undefined")new ResizeObserver(refreshSize).observe(stage);
+  else window.addEventListener("resize",refreshSize);
+  window.addEventListener("openai:set_globals",event=>{
+    const wasSeen=firstSeen;
+    if(!restore(event.detail?.globals?.widgetState?.privateContent))return;
+    ui();savedOptions();
+    if(firstSeen && !wasSeen && phase==="intro")openMenu("main");
+  });
+  window.addEventListener("pageshow",event=>{
+    if(!event.persisted)return;
+    if(firstSeen){openMenu("main");}else{showIntro();}
+  });
+})();
+</script>
+</body></html>
