@@ -4,7 +4,9 @@ O menu prepara a partida, a tela de jogo recebe as respostas e o resumo permite 
 
 ## Primeiro acesso e ajuda
 
-Na abertura, apresente a transição que vai esmaecendo e apagando de caráter medio-lento com símbolos matemáticos diversos em movimento, crescendo em direção à tela. No primeiro acesso, exiba uma caixa de apresentação com aproximadamente 80% da tela e uma explicação sobre categorias e modos. O jogador pode fechá-la pelo botão próprio ou tocando fora da caixa. Nas aberturas seguintes, o menu aparece diretamente após a transição. O atalho **Como funciona o jogo?** reabre a apresentação com as orientações em lista.
+Ao abrir o aplicativo, haverá uma transição que vai transparecendo aos poucos, nessa animação, terão símbolos matemáticos diversos em movimento, crescendo em direção à tela.
+
+No primeiro acesso, exiba uma caixa de apresentação com aproximadamente 80% da tela e uma explicação sobre categorias e modos. O jogador pode fechá-la pelo botão próprio ou tocando fora da caixa. Nas aberturas seguintes, o menu aparece diretamente após a transição. O atalho **Como funciona o jogo?** reabre a apresentação com as orientações em lista.
 
 ## Menu principal
 
