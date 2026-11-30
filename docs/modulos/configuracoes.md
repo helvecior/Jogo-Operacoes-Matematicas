@@ -7,14 +7,32 @@ O jogador pode personalizar o aspecto da interface e o idioma do jogo. As prefer
 | Tema | Claro e escuro | A interface troca suavemente as cores e preserva a leitura da operação em tela. |
 | Fonte | Quatro opções ao todo, uma principal e três alternativas | A interface passa a usar a família selecionada. |
 | Idioma | Português do Brasil (PT-BR) e inglês dos Estados Unidos (EN-US) | Os textos da interface passam para o idioma escolhido. |
+| Duração total da transição | 0,5 a 10 s, em passos de 0,1 s | Aplica o tempo escolhido à passagem inteira. O padrão é 3,2 s. |
+| Desenho dos menus | Alternar a cada entrada ou fixar uma das três séries | No modo automático, uma série inicial é sorteada e as três se revezam a cada entrada no menu principal ou no resumo. A troca de tema mostra o outro desenho da série atual. |
+| Código de movimento da prévia | Código ORB1 copiado de uma combinação | **Aplicar** recupera o tema e os cinco parâmetros de movimento. Um código inválido mantém os valores anteriores. |
 
 A posição dos atalhos está em [Interface e navegação](interface.md). As amostras de cada tema e as referências tipográficas estão em [Arte gráfica](../arte/README.md).
+
+## Ajustes da versão de desenvolvedor
+
+Em **Configurações → Transição dos menus**, ajuste o tempo ou escolha uma série de desenhos. Para experimentar todos os parâmetros, abra a [prévia dos menus](../../assets/arte/Previa-dos-menus.html). Use **Salvar versão** para nomear a combinação e **Carregar** para voltar a ela. A prévia permite recuperar os ajustes por código mesmo em outro aparelho.
+
+| Parâmetro na prévia | Faixa | Padrão |
+| --- | --- | --- |
+| Duração | 0,5–10 s | 3,2 s |
+| Símbolos | 12–84 | 36 |
+| Ampliação máxima | 1,5–7× | 4,6× |
+| Concentração | 0–100% | 78% |
+| Espera antes de revelar | 0–85% do tempo restante depois da cobertura | 35% |
+
+Exemplo de código: `ORB1/claro/3.2/36/4.6/78/35`. O tema vem primeiro, seguido dos cinco parâmetros na ordem da tabela. A escolha da série de desenhos é feita no próprio jogo. Se o sistema pedir movimento reduzido, o jogo usa a troca instantânea e conserva os valores para o próximo uso. Preferências antigas recebem os padrões de movimento sem apagar partidas ou histórico.
 
 ## Como verificar
 
 - [ ] Alternar entre claro e escuro nos dois sentidos. Conferir legibilidade da pré-visualização e dos controles durante e depois da transição.
 - [ ] Selecionar cada uma das quatro fontes. Conferir algarismos, sinais matemáticos e textos acentuados.
 - [ ] Alternar entre os dois idiomas. Conferir o menu, a ajuda, a partida e o resultado.
-- [ ] Reabrir o aplicativo e conferir as três preferências escolhidas.
+- [ ] Reabrir o aplicativo e conferir as preferências escolhidas, inclusive a duração e a série de desenhos.
+- [ ] Aplicar um código da prévia, abrir o menu e conferir o tema e o movimento. Aplicar um código inválido e verificar a mensagem e a conservação dos ajustes.
 
 [Voltar ao mapa dos módulos](../../README.md)
