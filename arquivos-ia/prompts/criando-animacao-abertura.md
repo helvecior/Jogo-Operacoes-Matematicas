@@ -1,7 +1,3 @@
-Vamos criar uma animação que ocorre ao abrir o meu aplicativo que rodará em html. Ele rodará em vários browsers e sistemas operacionais, bem como em vários tipos de aparelhos. O jogo é sobre matemática e vou te mandar o projeto para você entender.
-
-Os documentos do projeto serão enviados para você conhecer o projeto.
-
 ### O que vamos criar é a animação que ocorre logo ao abrir o jogo, ela sempre ocorrerá ao abrir o jogo. Vamos para suas características
 
 - é uma transição que vai transparecendo aos poucos, até ficar invisível
@@ -11,6 +7,7 @@ Os documentos do projeto serão enviados para você conhecer o projeto.
 
 ### Regras para você na entrega
 
+- Você deverá me entregar uma versão da animação que eu possa testar, com os valores ajustáveis para que eu possa escolher a versão que mais me agrada.
 - Faça uma caixa que eu possa manipular os valores na sua resposta para que eu teste versões diferentes
 - Essa caixa deverá ter um botão de criar saves da versão que eu gostei dos valores que escolhi
 - Deverá ter obrigatoriamente, uma versão para tema escuro e outra para tema claro.
