@@ -1,4 +1,6 @@
-### O que vamos criar é a animação que ocorre logo ao abrir o jogo, ela sempre ocorrerá ao abrir o jogo. Vamos para suas características
+# Criando a animação de abertura do menu principal
+
+### O que vamos criar é a animação que ocorre logo ao abrir o jogo ou menu principal (não a partida), ela sempre ocorrerá ao abrir o jogo. Vamos para suas características
 
 - é uma transição que vai transparecendo aos poucos, até ficar invisível
 - terão símbolos matemáticos diversos em movimento
