@@ -39,6 +39,7 @@ flowchart TD
 ## Trabalhar no projeto
 
 - **Experimentar o jogo.** No repositório, abra `game_versions/Código do jogo executavel.html` em um navegador com JavaScript.
+- **Edição Pro (v3).** Abra `game_versions/Operacoes-Pro.html`. É uma reescrita independente, em um único arquivo offline, para computador e celular. Segue os módulos e acrescenta os modos **Corrente** e **Foco**, o **fantasma** de recorde, um mapa de calor da tabuada, um teclado numérico na tela e backup do histórico. [Notas da edição Pro](docs/edicao-pro.md)
 - **Planejar uma entrega.** Consulte as plataformas, as decisões técnicas em aberto e os critérios de distribuição. [Distribuição e plataformas](docs/distribuicao.md)
 - **Descrever uma mudança.** Use o módulo responsável, um exemplo de entrada e o resultado esperado. Há um modelo de pedido e um exemplo preenchido. [Guia para tarefas com IA](docs/tarefas-com-ia.md)
 
