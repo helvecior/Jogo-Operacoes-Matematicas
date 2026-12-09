@@ -39,8 +39,9 @@ flowchart TD
 ## Trabalhar no projeto
 
 - **Experimentar o jogo.** No repositório, abra `game_versions/Código do jogo executavel.html` em um navegador com JavaScript.
-- **Edição Pro (v3.2).** Abra `game_versions/Operacoes-Pro.html`. É uma reescrita independente, em um único arquivo offline, para computador e celular. Segue os módulos e acrescenta os modos **Corrente** e **Foco**, o **fantasma** de recorde, um mapa de calor da tabuada, um teclado numérico na tela e backup do histórico. A versão 3.2 trouxe a transição em constelação e o nascimento do fantasma. [Notas da edição Pro](docs/edicao-pro.md)
+- **Edição Pro (v3.3).** Abra `game_versions/Operacoes-Pro.html`. É uma reescrita independente, em um único arquivo offline, para computador e celular. Segue os módulos e acrescenta os modos **Corrente** e **Foco**, o **fantasma** de recorde, um mapa de calor da tabuada, um teclado numérico na tela e backup do histórico. A versão 3.3 trouxe transições em esmaecer, a constelação só no fim da partida e trocas de tema e de idioma suaves. [Notas da edição Pro](docs/edicao-pro.md)
 - **Mexer na animação de transição.** Um passo a passo mostra como testar, adicionar símbolos e mudar os componentes e o movimento. [Tutorial da animação de transição](docs/tutorial-animacao-transicao.md)
+- **Escolher a transição do fim da partida.** Quatro alternativas à constelação, de 1 s cada, para ver nos dois temas e em câmera lenta. [Prévia das transições do fim da partida](assets/Previa-transicoes-fim-de-partida.html)
 - **Planejar uma entrega.** Consulte as plataformas, as decisões técnicas em aberto e os critérios de distribuição. [Distribuição e plataformas](docs/distribuicao.md)
 - **Descrever uma mudança.** Use o módulo responsável, um exemplo de entrada e o resultado esperado. Há um modelo de pedido e um exemplo preenchido. [Guia para tarefas com IA](docs/tarefas-com-ia.md)
 - **Consultar pedidos anteriores.** A pasta `arquivos-ia` guarda os pedidos feitos às IAs e os relatórios do que foi entregue. [Pedidos e ações da edição Pro](arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md)

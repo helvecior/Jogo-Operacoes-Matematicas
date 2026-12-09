@@ -37,7 +37,9 @@ No claro, o papel marfim (`#FBF1DB`) recebe cobalto (`#2846B5`) e laranja queima
 2. Aos 42% da duração total, a camada cobre a tela. O jogo troca o conteúdo nesse ponto.
 3. A camada perde opacidade até revelar completamente o destino. Em um percurso que liga dois menus, a mesma passagem cobre a saída de um e a entrada do outro.
 
-**Na edição Pro.** A camada mostra uma constelação. São 12 símbolos com serifa, sorteados entre `π ÷ Σ × √ ∞ + ∫ − θ ≠ Δ ± ≈ % φ = ∂` e espalhados pela tela, cada um ligado ao vizinho mais próximo por uma linha fina. A constelação se aproxima devagar do centro (36% do caminho), gira levemente e os símbolos crescem até 1,3×. Os símbolos nunca se encostam: o jogo calcula a menor distância entre eles e, se faltar espaço, reduz todos os tamanhos. Ao fundo, três órbitas aparecem como elipses no tema escuro e como arcos no tema claro. Os símbolos usam as quatro cores das operações e o fundo da camada é o da página. Isso vale para a abertura do jogo e para as trocas entre menus. A duração padrão é de 2 s. Para modificar e testar a animação, siga o [tutorial da animação de transição](../tutorial-animacao-transicao.md).
+**Na edição Pro.** As trocas de tela usam só um esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda metade. Isso vale para a abertura do jogo, a entrada e a saída dos menus e o começo da partida. A constelação de símbolos fica reservada para o fim da partida, na passagem do jogo para o resumo. Esmaecer e constelação duram 1 s por padrão. Nos dois, só a área das telas muda de opacidade, e o fundo animado continua se movendo por baixo.
+
+A constelação tem 12 símbolos com serifa, sorteados entre `π ÷ Σ × √ ∞ + ∫ − θ ≠ Δ ± ≈ % φ = ∂` e espalhados pela tela, cada um ligado ao vizinho mais próximo por uma linha fina. Ela se aproxima devagar do centro (36% do caminho), gira levemente e os símbolos crescem até 1,3×. Os símbolos nunca se encostam: o jogo calcula a menor distância entre eles e, se faltar espaço, reduz todos os tamanhos. Ao fundo, três órbitas aparecem como elipses no tema escuro e como arcos no tema claro. Os símbolos usam as quatro cores das operações. A camada não tem fundo próprio: enquanto a constelação aparece, a tela do jogo esmaece por baixo dela, e o resumo aparece enquanto ela se dissolve. Para modificar e testar a animação, siga o [tutorial da animação de transição](../tutorial-animacao-transicao.md). Quatro alternativas à constelação, também de 1 s, estão na [prévia das transições do fim da partida](../../assets/Previa-transicoes-fim-de-partida.html): **Cronômetro**, **Linha de chegada**, **Gráfico de barras** e **Explosão de pontos**.
 
 No protótipo, a duração inicial é de 3,2 s. Para comparar as duas paletas e guardar combinações de duração, densidade, escala, concentração e revelação, abra a [prévia interativa](../../assets/Previa-dos-menus.html). As preferências disponíveis no jogo estão em [Configurações](../modulos/configuracoes.md).
 
@@ -89,14 +91,18 @@ Retoma o céu de símbolos da versão anterior, que caem devagar de cima para ba
 | Meio | 9 a 13% | Pouco desfocada, 13% | 115 a 145 s |
 | Perto | 15 a 21% | Nítida, 11% | 90 a 115 s |
 
-- Os sinais `+ − × ÷` usam a cor da sua operação. Os demais (`Σ √ π = ∞ % ∫ Δ θ ≈`) usam a cor do texto.
+- No tema escuro, todos os símbolos ficam no verde-lima da marca (`#D7FF4A`), com opacidade de 16 a 21%: a opacidade da tabela vezes 1,6.
 - Um brilho suave no canto superior direito acompanha a cor da operação em uso: a escolhida no menu, a da partida ou a do resumo. Um segundo brilho, no canto inferior esquerdo, completa a composição.
-- No tema claro, todos os símbolos ficam em azul-claro (`#74A9DE`), com opacidade de 22 a 29%. Assim eles aparecem sobre o papel sem disputar atenção com o menu. O brilho usa tons mais escuros, para não manchar o papel.
+- No tema claro, todos os símbolos ficam em azul (`#5F9BD6`), com opacidade de 30 a 39%: a opacidade da tabela vezes 3. Assim eles se destacam do papel sem disputar atenção com o menu. O brilho usa tons mais escuros, para não manchar o papel.
 - Com movimento reduzido no sistema, os símbolos ficam parados em posições espalhadas.
 
 ### Troca de tema na edição Pro
 
-Um círculo nasce no botão tocado e se expande até cobrir a tela, em 0,6 s. Dentro dele, tudo já está no tema novo e, fora, ainda no antigo. Em cada ponto da tela, fundo, texto, ícones e degradês mudam no mesmo instante. Por isso nenhum texto passa por um tom igual ao do fundo, como aconteceria se as cores fossem misturadas aos poucos. Com movimento reduzido no sistema, ou em navegadores sem suporte, a troca é imediata.
+As cores passam suavemente de um tema para o outro, em 0,55 s, como nas primeiras versões. Todas as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. Assim, fundo, texto, painéis, ícones, degradês e os símbolos do fundo mudam juntos, no mesmo ritmo, inclusive os elementos redesenhados durante a troca. A curva de tempo acelera no meio, para que o instante em que texto e fundo têm tons próximos seja o mais curto possível. O fundo animado continua se movendo durante a troca. Com movimento reduzido no sistema, a troca é imediata.
+
+### Troca de idioma na edição Pro
+
+Os textos se fundem em 0,4 s: o texto antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo animado segue ao vivo. Em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente. Com movimento reduzido no sistema, a troca é imediata.
 
 ### Símbolo do resultado
 
@@ -107,7 +113,7 @@ A caixa de pontuação do resumo não tem mais o brilho colorido no canto. No lu
 | Escuro | Cor da operação, opacidade de 30%, desfoque de 5 px e mistura de tela (*screen*), que clareia o fundo sem criar uma mancha. |
 | Claro | Cor da operação em tom mais escuro, opacidade de 26%, desfoque de 4 px e mistura de multiplicação (*multiply*), que tinge o papel sem acinzentar. |
 
-O símbolo entra com um desfoque maior que diminui em 1,2 s. Ele fica atrás dos textos, que continuam legíveis.
+O símbolo entra com um desfoque maior que diminui em 0,6 s. Ele fica atrás dos textos, que continuam legíveis.
 
 ### Botão Iniciar jogo
 
@@ -120,6 +126,15 @@ Vinte símbolos matemáticos com serifa sobem continuamente pelo fundo do botão
 
 O rótulo **Iniciar jogo** tem um fundo da mesma cor do botão, com borda esfumada, que encobre os símbolos quando eles passam por trás. Com movimento reduzido no sistema, os símbolos ficam parados.
 
+### Botão Conferir resposta
+
+Na edição Pro, o botão de conferir da partida voltou ao estilo da versão anterior: fundo verde-menta, texto verde-escuro, cantos de 12 px, peso 720 e uma borda inferior de 3 px em verde-acinzentado (`#719D89`) que dá relevo. Ao toque, o botão desce 2 px e a borda some, como uma tecla pressionada. No teclado na tela do celular, ele ocupa duas colunas; em telas de até 360 px, o texto fica um pouco menor para caber inteiro.
+
+| Tema | Fundo | Texto |
+| --- | --- | --- |
+| Escuro | `#C2E7DA` | `#17382E` |
+| Claro | `#B2DFCD` | `#10372A` |
+
 ### Nascimento do fantasma
 
 Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasceu com uma pequena cena, que começa quando a tela aparece:
@@ -130,19 +145,21 @@ Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasce
 | 0,4 a 1,5 s | Ele sobe e dá uma volta completa no ar, girando junto com o caminho. |
 | 1,5 a 2,1 s | Ele desce e pousa no chão. |
 | 2,1 a 2,6 s | Ele se achata um pouco no pouso e volta ao formato. |
-| Depois | Ele levita devagar, subindo 5 px e balançando 2°. A sombra diminui quando ele sobe, e os olhos piscam de vez em quando. |
+| Depois | Ele levita devagar, subindo 5 px e balançando 2°. A sombra diminui quando ele sobe. |
 
-O fantasma é branco com bochechas rosadas. No tema escuro tem um brilho verde ao redor. No tema claro tem contorno grafite e sombra suave. O aviso ao lado tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com movimento reduzido no sistema, o fantasma aparece parado no chão e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, o fantasma já aparece levitando.
+O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, na cor verde de acerto, com um brilho verde suave e uma sombra verde no chão. O aviso ao lado tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com movimento reduzido no sistema, o fantasma aparece parado no chão e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, o fantasma já aparece levitando.
+
+No menu principal, o fantasma da linha acima de **Iniciar jogo** fica em repouso levitando: sobe 2,5 px e balança 4° num ciclo de 3,4 s.
 
 ### Ícones dos modos
 
-Os ícones dos modos no menu principal têm movimentos curtos e espaçados:
+Os ícones dos modos no menu principal têm movimentos curtos, que se repetem a cada 2,6 s:
 
-| Modo | Movimento | Ciclo |
+| Modo | Movimento | Duração do movimento |
 | --- | --- | --- |
-| Clássico | O raio dá um pequeno estalo: inclina, cresce um pouco e se acende por um instante. | 4,2 s |
-| Corrente | Os dois elos se afastam levemente e se encaixam de novo. | 3,8 s |
-| Foco | Os anéis do alvo se contraem um depois do outro, e o ponto central pulsa. | 3,4 s |
+| Clássico | O raio dá um pequeno estalo: inclina, cresce um pouco e se acende por um instante. | 0,6 s |
+| Corrente | Os dois elos se afastam levemente e se encaixam de novo. | 0,8 s |
+| Foco | Os anéis do alvo se contraem um depois do outro, e o ponto central pulsa. | 1 s, com os anéis defasados em 0,12 s |
 
 Com movimento reduzido no sistema, os ícones ficam parados.
 
@@ -161,13 +178,15 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Alternar o tema e acompanhar a mudança suave de cores. Observar os símbolos na abertura e na passagem entre o menu e a partida.
 - [ ] Alternar as três séries nos dois temas. Conferir as seis figuras no título do menu principal e no resumo, em largura estreita e ampla.
 - [ ] Conferir a cobertura e a revelação ao iniciar, concluir e repetir a partida. Entre duas questões, observar apenas o feedback da resposta.
-- [ ] Trocar de tema e verificar se as cores não são iguais ao fundo enquanto troca o fundo. Na edição Pro, o círculo deve sair do botão tocado.
-- [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir a constelação de símbolos: poucos símbolos, ligados por linhas, que se aproximam do centro sem se encostar.
+- [ ] Trocar de tema e verificar se as cores não são iguais ao fundo enquanto troca o fundo. Na edição Pro, conferir que textos, cartões, botões e os símbolos do fundo mudam de cor juntos e que o fundo continua se movendo.
+- [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir o esmaecer até o menu. Concluir uma partida e conferir a constelação de símbolos: poucos símbolos, ligados por linhas, que se aproximam do centro sem se encostar, com o fundo animado visível.
+- [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos.
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
 - [ ] Concluir partidas nos dois temas e comparar o símbolo desfocado da caixa de pontuação.
 - [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, dando a volta e pousando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
 - [ ] Observar os ícones dos três modos por alguns segundos, nos dois temas.
-- [ ] No tema claro, conferir que os símbolos do fundo aparecem em azul-claro sem chamar mais atenção que o menu.
+- [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.
+- [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
 ## Em aberto

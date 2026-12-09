@@ -10,7 +10,7 @@ Nas aberturas seguintes, a transição conduz diretamente ao menu principal. **C
 
 **Na edição Pro.**
 - **Abertura animada.** A caixa de ajuda começa com a ilustração de [abertura](../arte/README.md#abertura) animada: as quatro teclas caem no lugar e são pressionadas em sequência. A malha e a elipse tracejada se movem devagar ao fundo. A mesma ilustração aparece quando a ajuda é reaberta pelo atalho.
-- **Ordem.** Ao fechar a ajuda, a transição de símbolos leva ao menu principal.
+- **Ordem.** Ao fechar a ajuda, um esmaecer leva ao menu principal.
 - **Cantos e rolagem.** Os quatro cantos da caixa são arredondados. O conteúdo rola por dentro da caixa, de modo que a barra de rolagem não deixa nenhum canto reto. A caixa abre no topo, com o título visível.
 - **Fórmula.** A fórmula do bônus aparece em forma de fração, com o divisor abaixo do traço. [Pontuação](pontuacao.md#onde-os-pontos-aparecem)
 
@@ -29,6 +29,8 @@ Nas aberturas seguintes, a transição conduz diretamente ao menu principal. **C
 
 A tela de destino entra quando a camada está opaca. Durante a passagem, os controles aguardam a revelação para aceitar outro comando. A preferência de movimento reduzido do sistema torna a navegação imediata. Os temas, as séries de ilustrações e a sequência visual estão em [Arte gráfica](../arte/README.md#ilustrações-dos-menus).
 
+**Na edição Pro.** Todos os percursos da tabela usam um esmaecer: a tela atual some na primeira metade do tempo e a nova aparece na segunda. A única exceção é **Confirmar o último acerto**: a passagem do jogo para o resumo usa a constelação de símbolos. As duas transições duram 1 s por padrão, ajustável em [Configurações](configuracoes.md). Só a área das telas muda de opacidade; o fundo animado continua se movendo durante as transições. [Arte](../arte/README.md#movimento-de-entrada-e-saída)
+
 ## Menu principal
 
 | Área | Conteúdo e ação |
@@ -40,7 +42,7 @@ A tela de destino entra quando a camada está opaca. Durante a passagem, os cont
 
 **Na edição Pro.**
 - **Duas colunas.** À esquerda ficam o título **Cálculo mental em ritmo de jogo.**, os três modos de jogo (Clássico, Corrente e Foco) e três indicadores rápidos: dias seguidos, pontos no total e domínio da tabuada ×. À direita ficam a operação, a dificuldade, a quantidade, a pré-visualização, a linha do fantasma e o botão **Iniciar jogo**. No celular, as colunas se empilham e só o modo selecionado mostra sua descrição.
-- **Ícones dos modos.** Cada ícone tem um movimento curto e espaçado: o raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Arte](../arte/README.md#ícones-dos-modos)
+- **Ícones dos modos.** Cada ícone tem um movimento curto, repetido a cada 2,6 s: o raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Arte](../arte/README.md#ícones-dos-modos)
 - **Título.** A segunda linha do título usa um degradê com as cores das operações. Ela deve aparecer inteira, sem cortar a última letra nem o ponto final, em qualquer fonte e largura.
 - **Botão Iniciar jogo.** No fundo do botão, símbolos matemáticos sobem devagar, em um tom mais escuro que o do próprio botão. O texto **Iniciar jogo** tem um fundo da mesma cor do botão, com borda suave, que encobre os símbolos quando eles passam atrás dele. Assim, os símbolos nunca se misturam com o texto. [Arte](../arte/README.md#botão-iniciar-jogo)
 - **Atalho Início.** A casinha do topo leva ao menu principal a partir de qualquer tela e fica marcada quando o menu está aberto. Durante uma partida, ela pausa o relógio como o atalho **Início**.
@@ -69,7 +71,7 @@ Mostre a operação com incógnitas sobre um fundo contrastante com o tema. Cada
 - **Clássico.** Cada `?` é uma peça. As peças obrigatórias são cheias e as opcionais ficam tracejadas e mais claras. No Especial de adição, subtração e multiplicação, a amostra percorre os cinco níveis a cada 1,5 s.
 - **Corrente.** A amostra mostra uma corrente de exemplo do ritmo escolhido, como `24 × 3 → 72 ÷ 8 → 9 + 27 → 36`.
 - **Foco.** A amostra lista as próximas contas e quantos fatos estão para revisar, não estudados e dominados.
-- **Fantasma.** Abaixo da amostra, uma linha mostra o fantasma da configuração, com tempo, pontos e data, ou avisa que o primeiro tempo vai criá-lo.
+- **Fantasma.** Abaixo da amostra, uma linha mostra o fantasma da configuração, com tempo, pontos e data, ou avisa que o primeiro tempo vai criá-lo. O ícone do fantasma fica levitando devagar, em repouso. [Arte](../arte/README.md#nascimento-do-fantasma)
 
 ## Durante a partida
 
@@ -78,6 +80,7 @@ Posicione os contadores de operações e acertos no topo à esquerda. O campo de
 **Na edição Pro.**
 - **Topo.** O topo mostra questão, acertos, tempo da questão, pontos e o botão de pausa. Abaixo dele, a barra de progresso traz o marcador do jogador e o do [fantasma](partida.md#fantasma-do-recorde).
 - **Celular.** Em telas de toque, o teclado numérico do jogo fica abaixo da conta. O contador de acertos e o selo da configuração saem para que a partida inteira caiba na tela, até em um aparelho de 320 × 568.
+- **Conferir resposta.** O botão de conferir usa o estilo da versão anterior: verde-menta, com uma borda inferior em relevo que afunda ao toque. No computador, fica ao lado do campo de resposta; no celular, ocupa duas colunas do teclado na tela. [Arte](../arte/README.md#botão-conferir-resposta)
 - **Acerto.** Os pontos ganhos sobem sobre a conta. O comportamento de digitação e tentativas está em [Partida](partida.md). A cor, o som e a duração do sinal de erro estão em [Arte gráfica](../arte/README.md#sinais-durante-a-partida).
 
 ## Tela de resultados
@@ -87,7 +90,7 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 **Na edição Pro.**
 - **Símbolo sorteado.** No canto superior direito da caixa de pontuação aparece um símbolo matemático grande, sorteado a cada resumo entre `+ − × ÷ = √ π Σ ∞ % ∫ Δ ≠ ± θ`. Ele fica levemente desfocado e inclinado, na cor da operação, e se mistura ao fundo da caixa sem atrapalhar a leitura. A tonalidade muda com o tema. [Arte](../arte/README.md#símbolo-do-resultado)
 - **Conteúdo do quadro.** A caixa mostra a base, o bônus de velocidade, o tempo total, a precisão, a média por questão e o resultado contra o fantasma. Abaixo dela fica **Compartilhar resultado**.
-- **Nascimento do fantasma.** Na primeira partida de uma configuração, o aviso **o fantasma nasceu** traz um fantasma que sai do chão, dá uma volta no ar, pousa e fica levitando. O texto do aviso ondula devagar, sem comprometer a leitura. A cena começa quando a tela aparece, e não por baixo da transição. [Arte](../arte/README.md#nascimento-do-fantasma)
+- **Nascimento do fantasma.** Na primeira partida de uma configuração, o aviso **o fantasma nasceu** traz um fantasma, desenhado como o ícone de contorno do menu, que sai do chão, dá uma volta no ar, pousa e fica levitando. O texto do aviso ondula devagar, sem comprometer a leitura. A cena começa quando a tela aparece, e não por baixo da transição. [Arte](../arte/README.md#nascimento-do-fantasma)
 
 ## Como verificar
 
@@ -104,5 +107,6 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 - [ ] Conferir a posição dos controles em tela ampla. Em largura de iPhone, percorrer menu, partida, resultados, configurações, estatísticas e ajuda sem cortes ou perda de controles.
 - [ ] Concluir a primeira partida de uma configuração nova e conferir o nascimento do fantasma e a onda do aviso, nos dois temas.
 - [ ] Observar os ícones dos modos Clássico, Corrente e Foco no menu principal.
+- [ ] Na edição Pro, percorrer menu, partida, estatísticas e configurações e conferir o esmaecer em cada troca, com o fundo se movendo. Concluir uma partida e conferir a constelação. Conferir o fantasma levitando na linha acima de **Iniciar jogo**.
 
 [Voltar ao mapa dos módulos](../../README.md)

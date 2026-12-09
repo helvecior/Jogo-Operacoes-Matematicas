@@ -1,6 +1,6 @@
 # Tutorial: modificar e testar a animação de transição
 
-Este tutorial ensina a mexer na animação de símbolos que aparece ao abrir a edição Pro e ao trocar de menu. Você vai aprender a:
+Este tutorial ensina a mexer na animação de símbolos da edição Pro. Desde a versão 3.3, ela aparece só no fim da partida, na passagem do jogo para o resumo. As demais trocas de tela usam um esmaecer simples, explicado na seção 2. Você vai aprender a:
 
 - testar a animação sem editar nada;
 - adicionar, trocar ou remover símbolos;
@@ -21,23 +21,25 @@ Antes de editar, guarde uma cópia do arquivo ou trabalhe num branch do Git. Ass
 
 ## 2. Como a animação funciona
 
-A animação é uma camada desenhada por cima da tela. Ela mostra uma **constelação**: poucos símbolos matemáticos espalhados, ligados por linhas finas, que se aproximam devagar do centro, sem nunca se encostar.
+A animação é uma camada transparente desenhada por cima da tela. Ela mostra uma **constelação**: poucos símbolos matemáticos espalhados, ligados por linhas finas, que se aproximam devagar do centro, sem nunca se encostar. Enquanto os símbolos aparecem, a tela do jogo esmaece por baixo deles. O fundo animado da página nunca é coberto e continua se movendo.
 
-Com a duração padrão de 2 s, a linha do tempo é esta:
+Com a duração padrão de 1 s, a linha do tempo é esta:
 
 | Momento | Fração do tempo | O que acontece |
 | --- | --- | --- |
-| 0 a 0,84 s | 0 a 42% | A camada aparece aos poucos, sobre a tela de origem. A constelação já começa a se mover. |
-| 0,84 s | 42% (`swapAt`) | A camada cobre a tela inteira. Por baixo dela, o jogo troca para a tela de destino. |
-| 0,84 a 1,25 s | 35% do restante (`hold`) | A camada espera, cobrindo tudo, enquanto a constelação continua convergindo. |
-| 1,25 a 2 s | até 100% | A camada se dissolve e revela a tela de destino. |
+| 0 a 0,42 s | 0 a 42% | Os símbolos aparecem aos poucos e a tela do jogo esmaece. A constelação já começa a se mover. |
+| 0,42 s | 42% (`swapAt`) | A tela do jogo sumiu: só os símbolos e o fundo animado estão visíveis. O jogo troca para o resumo. |
+| 0,42 a 0,62 s | 35% do restante (`hold`) | Os símbolos ficam sozinhos, enquanto a constelação continua convergindo. |
+| 0,62 a 1 s | até 100% | Os símbolos se dissolvem e o resumo aparece. |
 
 Em cada quadro, a animação é desenhada em quatro camadas, de trás para a frente:
 
-1. **Fundo**, na cor de fundo do tema.
+1. **Cobertura** (`backdrop`), na cor de fundo do tema. Vem desligada (`0`), para o fundo animado continuar à vista. Com `1`, a camada volta a cobrir a tela inteira, como nas versões anteriores.
 2. **Órbitas**: elipses no tema escuro e arcos no tema claro.
 3. **Linhas da constelação**, que ligam cada símbolo ao vizinho mais próximo.
 4. **Símbolos**, coloridos com as cores das operações.
+
+As outras trocas de tela (abrir o jogo, entrar e sair dos menus, começar a partida) usam o **esmaecer** da função `fadeSwap`: a tela atual some na primeira metade da duração, o conteúdo troca e a nova tela aparece na segunda metade. Nos dois casos, só a área das telas muda de opacidade. Esmaecer e constelação usam a mesma duração.
 
 ## 3. Onde fica o código
 
@@ -49,8 +51,9 @@ const VEIL = {
   count: 12,             // quantos símbolos formam a constelação
   inks: ['--c-sub', '--c-mul', '--c-div', '--c-add'], // cores em rodízio
   ...
-  swapAt: .42,           // instante em que a camada cobre a tela
-  hold: .35              // espera antes de revelar o destino
+  swapAt: .42,           // instante em que a tela do jogo já sumiu
+  hold: .35,             // tempo em que os símbolos ficam sozinhos
+  backdrop: 0            // cobertura lisa atrás dos símbolos (0 = nenhuma)
 };
 ```
 
@@ -60,11 +63,13 @@ Logo abaixo ficam as funções que usam esses valores. Para mudar a aparência, 
 | --- | --- |
 | `buildConstellation` | Sorteia as posições, os símbolos, as cores e as ligações. Calcula os tamanhos para que nenhum símbolo encoste em outro. |
 | `drawVeil` | Desenha um quadro. Recebe o instante `p`, de 0 a 1, e calcula onde cada coisa está nesse instante. |
-| `runVeil` | Controla o tempo: aparecer, cobrir, trocar a tela, esperar e revelar. |
-| `testVeil` | Toca a animação sem trocar de tela. |
+| `runVeil` | Controla o tempo: os símbolos aparecem enquanto a tela esmaece, a tela troca, os símbolos esperam e se dissolvem enquanto o resumo aparece. |
+| `veilCover` | Diz quanto a constelação está visível em cada instante. A tela fica com o complemento. |
+| `testVeil` | Toca a constelação sem trocar de tela. |
 | `veilFrame` | Congela um quadro para você examinar. |
+| `fadeSwap` e `testFade` | O esmaecer das outras trocas de tela, e o teste dele sem trocar de tela. |
 
-A **duração** não fica no `VEIL`. Ela é uma preferência do jogador, em **Configurações → Transição dos menus**, de 0,5 a 10 s. O valor inicial de quem abre o jogo pela primeira vez está em `DEFAULT_PREFS`, no campo `dur`.
+A **duração** não fica no `VEIL`. Ela é uma preferência do jogador, em **Configurações → Transições**, de 0,5 a 5 s. O valor inicial de quem abre o jogo pela primeira vez está em `DEFAULT_PREFS`, no campo `dur`.
 
 ## 4. Como testar
 
@@ -72,9 +77,9 @@ A **duração** não fica no `VEIL`. Ela é uma preferência do jogador, em **Co
 
 1. Abra `game_versions/Operacoes-Pro.html` com um duplo clique. Ele abre no navegador, sem internet.
 2. Vá em **Configurações** (ícone de controles, no topo).
-3. Em **Transição dos menus**, toque em **Testar transição**.
+3. Em **Transições**, toque em **Testar constelação**. O botão **Testar esmaecer** mostra a transição das outras telas.
 
-Para ver a animação em câmera lenta, arraste a duração até 10 s antes de testar.
+Para ver a animação em câmera lenta, arraste a duração até 5 s antes de testar.
 
 ### 4.2 Pelo console, sem editar o arquivo
 
@@ -88,12 +93,14 @@ O console do navegador permite mudar a animação na hora e ver o resultado. É 
 
 | Comando | O que faz |
 | --- | --- |
-| `testVeil()` | Toca a animação. |
+| `testVeil()` | Toca a constelação. |
+| `testFade()` | Toca o esmaecer das outras telas. |
 | `VEIL.count = 8` | Muda para 8 símbolos. Depois rode `testVeil()` para ver. |
 | `VEIL.glyphs = '+−×÷'` | Usa só os quatro sinais das operações. |
 | `VEIL.links = 0` | Tira as linhas da constelação. |
-| `S.prefs.dur = 6` | Deixa a animação com 6 s, só até recarregar. |
-| `veilFrame(0.42)` | Congela o quadro de 42% (o momento da troca de tela). Clique ou tecle Esc para fechar. |
+| `S.prefs.dur = 4` | Deixa as transições com 4 s, só até recarregar. |
+| `VEIL.backdrop = 1` | Volta a cobrir a tela com a cor de fundo atrás dos símbolos. |
+| `veilFrame(0.42)` | Congela o quadro de 42% (o momento da troca de tela). A tela some para o quadro ficar fácil de ver. Clique ou tecle Esc para fechar. |
 | `veilFrame(1)` | Mostra o último quadro, com a constelação no ponto mais próximo do centro. |
 | `VEIL` | Mostra todos os valores atuais. |
 
@@ -108,7 +115,7 @@ O Chrome pode pedir que você digite `allow pasting` antes de aceitar um comando
 1. No editor, troque o valor dentro de `const VEIL = { ... }`. Por exemplo, `count: 12,` vira `count: 8,`.
 2. Salve o arquivo (Ctrl+S ou Cmd+S).
 3. Recarregue a página no navegador (Ctrl+R ou Cmd+R).
-4. Teste de novo com **Testar transição** ou `testVeil()`.
+4. Teste de novo com **Testar constelação** ou `testVeil()`.
 
 Se a página ficar em branco ou parar de responder, há um erro de digitação. Abra o console: o erro aparece em vermelho, com o número da linha. Na maioria das vezes falta uma vírgula no fim da linha ou sobrou uma aspa.
 
@@ -118,9 +125,9 @@ Antes de dar a mudança por pronta, confira:
 
 - [ ] **Tema escuro e tema claro.** Use o botão de sol e lua no topo e teste nos dois.
 - [ ] **Celular.** No Chrome, abra as ferramentas (F12) e ative o modo de aparelho (Ctrl+Shift+M, ou Cmd+Shift+M no Mac). Escolha um iPhone e rode `testVeil()`.
-- [ ] **Durações extremas.** Teste com 0,5 s e com 10 s.
+- [ ] **Durações extremas.** Teste com 0,5 s e com 5 s.
 - [ ] **Nenhum símbolo encostando em outro.** Confira com `veilFrame(1)`.
-- [ ] **Abertura.** Abra o jogo de novo e veja a transição que leva ao menu.
+- [ ] **Fim da partida.** Jogue uma partida curta, ou rode `demoGhost()`, e veja a passagem para o resumo.
 
 Se o sistema estiver com **movimento reduzido** ativado (um ajuste de acessibilidade do Windows, macOS, iOS e Android), o jogo não mostra a animação e troca as telas na hora. Nesse caso, `testVeil()` avisa no console. Para testar, desative o ajuste ou use outro aparelho.
 
@@ -194,7 +201,7 @@ inks: ['--text', '--muted'],             // tons neutros
 inks: ['#0ea5e9', '#22c55e', '#eab308'], // três cores fixas
 ```
 
-A cor de fundo da camada é a do tema (`--bg`), e as órbitas e linhas usam `--muted`. Essas cores são lidas na função `veilLook`.
+A cobertura, quando ligada com `backdrop`, usa a cor de fundo do tema (`--bg`). As órbitas e as linhas usam `--muted`. Essas cores são lidas na função `veilLook`.
 
 ## 7. Modificar o movimento
 
@@ -205,9 +212,10 @@ A cor de fundo da camada é a do tema (`--bg`), e as órbitas e linhas usam `--m
 | `zoom` | Quanto cada símbolo cresce até o fim. | `1.3` | `1` não cresce, `2` dobra. |
 | `tilt` | Inclinação inicial dos símbolos, que se desfaz ao longo da animação. | `.5` | `0` começa com todos retos. Eles ainda acompanham um pouco o giro da constelação. |
 | `drift` | Balanço individual de cada símbolo. | `.05` | `0` parado, `.1` mais vivo. |
-| `swapAt` | Instante em que a camada cobre a tela e a tela é trocada. | `.42` | Valores menores cobrem mais cedo. |
-| `hold` | Fração do tempo restante que a camada espera antes de revelar. | `.35` | `0` revela logo após cobrir. |
-| Duração | Tempo total, em **Configurações**. Para mudar o padrão, edite `dur` em `DEFAULT_PREFS`. | `2` s | `1.5` mais rápida, `3` mais calma. |
+| `swapAt` | Instante em que a tela do jogo já sumiu e a tela é trocada. | `.42` | Valores menores trocam mais cedo. |
+| `hold` | Fração do tempo restante em que os símbolos ficam sozinhos antes de o resumo aparecer. | `.35` | `0` mostra o resumo logo após a troca. |
+| `backdrop` | Cobertura lisa atrás dos símbolos, na cor de fundo. | `0` | `1` cobre a tela inteira; `.6` deixa o fundo animado aparecer pouco. |
+| Duração | Tempo total, em **Configurações**. Vale também para o esmaecer. Para mudar o padrão, edite `dur` em `DEFAULT_PREFS`. | `1` s | `.7` mais rápida, `1.5` mais calma. |
 
 ### Como o movimento é calculado
 
@@ -274,7 +282,7 @@ Por isso, quando você aumenta `count`, `gather` ou `zoom`, os símbolos **dimin
 | Um símbolo aparece como □. | A fonte não tem esse símbolo. | Troque o símbolo ou a fonte (seção 5). |
 | Mudei no console e a mudança sumiu. | O console vale só até recarregar. | Passe o valor para o arquivo (seção 4.3). |
 | Os símbolos ficaram muito pequenos. | `count`, `gather` ou `zoom` altos demais para a tela. | Reduza um deles (seção 8). |
-| A duração não mudou depois de editar `DEFAULT_PREFS`. | O navegador guardou a sua preferência anterior. | Mude em **Configurações** ou rode `S.prefs.dur = 2; save()` no console. |
+| A duração não mudou depois de editar `DEFAULT_PREFS`. | O navegador guardou a sua preferência anterior. | Mude em **Configurações** ou rode `S.prefs.dur = 1; save()` no console. |
 
 ## 10. Depois de gostar do resultado
 
@@ -289,12 +297,15 @@ As demais animações da edição Pro são feitas em CSS, dentro da tag `<style>
 | Animação | Procure por | Como testar |
 | --- | --- | --- |
 | Nascimento do fantasma | `@keyframes gbirth` (saída do chão, volta no ar e pouso), `gfloat` (levitação), `gport` (ondulação no chão) | Digite `demoGhost()` no console. Abre um resumo de exemplo e não grava nada no histórico. |
+| Fantasma do menu | `@keyframes gidle` (levitação em repouso) | Menu principal, na linha do fantasma acima de **Iniciar jogo**. |
 | Onda do texto do fantasma | `@keyframes wave` e `.wave .ww>span` | `demoGhost()` |
 | Ícones dos modos | `@keyframes mzap` (Clássico), `mlink1` e `mlink2` (Corrente), `mfocus` e `mdot` (Foco) | Menu principal. |
-| Fundo da página | `@keyframes fall` e a função `buildBackground` | Menu principal. |
+| Fundo da página | `@keyframes fall` e a função `buildBackground`. A cor e a força ficam nas variáveis `--bg-ink` e `--chalk-o`, uma vez em cada tema. | Menu principal. |
 | Abertura da ajuda | `@keyframes kdrop`, `kpress`, `orbit` | Botão **?** no topo. |
 
 No CSS, cada animação tem uma **duração**, como `2.6s` em `animation:gbirth 2.6s`, e **quadros-chave** em porcentagem. Cada quadro diz onde o elemento está naquele ponto da animação. Por exemplo, `85%{scale:1.14 .84}` achata o fantasma quando ele toca o chão.
+
+Quatro alternativas à constelação, também de 1 s, estão na [prévia das transições do fim da partida](../assets/Previa-transicoes-fim-de-partida.html). Cada uma é uma função curta (`fxCronometro`, `fxChegada`, `fxBarras`, `fxExplosao`), feita com o mesmo roteiro: a tela do jogo some, o conteúdo troca e o resumo aparece.
 
 Para ver animações CSS em câmera lenta, use o painel **Animations** do Chrome. Abra as ferramentas (F12), clique nos três pontos ⋮, depois **More tools → Animations**, e escolha 25% ou 10% de velocidade.
 

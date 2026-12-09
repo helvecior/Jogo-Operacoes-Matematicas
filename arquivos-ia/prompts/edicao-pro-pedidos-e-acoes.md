@@ -190,6 +190,74 @@ O jogo passou para a versão 3.2.
   - backup;
   - teclado no celular.
 
+## Pedido 4 · Transições, fantasma do menu, botão Conferir e alternativas à constelação
+
+> Pedido de mudança:
+>
+> Mudar a transição da alternância do modo de tema:
+> - tirar o estilo de mudança que vai crescendo um círculo para o modo que era antes.
+>
+> Colocar tempo menor para as transições do símbolos que estão animados
+>
+> Adicionar a animação do fantasma no menu principal: movimento do fantasma em idle.
+>
+> Mudar o botão de conferir na partida para o estilo antigo.
+>
+> Coloque o fantasma animado no mesmo estilo que o fantasma do menu.
+>
+> A animação da constelação é apenas para a transição no fim da partida. 1 segundo de duração das transições.
+>
+> Otimize as transições para que elas não travem os objetos do fundo movimentando.
+>
+> Para a troca de idioma, coloque uma transição suave da troca de textos.
+>
+> Para a transição na entrada da partida, entrada e saída do menu, faça apenas uma transição esmaecer a tela e ir para a outra.
+>
+> Aumente o constraste dos símbolos do fundo com o fundo. Aplique a cor verde que você usou para o símbolos somente no tema escuro.
+>
+> Fora das modificações, faça 4 animações para substituir a animação de transição em constelação atual. Pode usar outros temas para criar as animações. Me mostre ela aqui chat para que eu possa vê-las e pedir modificações caso necessário.
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.3.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Troca de tema como antes | O círculo saiu e as cores voltaram a passar suavemente, em 0,55 s. Para que todas mudem juntas, as cores do tema viraram variáveis registradas no CSS (`@property`) e só a raiz da página as anima; durante a troca, os elementos ficam sem transição própria. A classe da troca sai quando as cores terminam de mudar. | [Arte · Troca de tema na edição Pro](../../docs/arte/README.md#troca-de-tema-na-edição-pro) e [Configurações](../../docs/modulos/configuracoes.md) |
+| Tempo menor nos símbolos animados | Os ícones dos modos repetem o movimento a cada 2,6 s, com movimentos de 0,6 a 1 s. O símbolo da caixa de pontuação entra em 0,6 s, em vez de 1,2 s. | [Arte · Ícones dos modos](../../docs/arte/README.md#ícones-dos-modos) e [Arte · Símbolo do resultado](../../docs/arte/README.md#símbolo-do-resultado) |
+| Fantasma do menu em repouso | O ícone do fantasma da linha acima de **Iniciar jogo** levita: sobe 2,5 px e balança 4° num ciclo de 3,4 s. | [Interface · Pré-visualização](../../docs/modulos/interface.md#pré-visualização) e [Arte · Nascimento do fantasma](../../docs/arte/README.md#nascimento-do-fantasma) |
+| Botão Conferir no estilo antigo | Fundo verde-menta, texto verde-escuro, cantos de 12 px e borda inferior em relevo que afunda ao toque, como em `Codigo-do-jogo.html`. O texto voltou a ser **Conferir resposta**. No iPhone SE, a fonte da tecla diminui um pouco para o texto caber. | [Arte · Botão Conferir resposta](../../docs/arte/README.md#botão-conferir-resposta), [Interface](../../docs/modulos/interface.md#durante-a-partida) e [Partida](../../docs/modulos/partida.md) |
+| Fantasma do resumo no estilo do menu | O fantasma branco com bochechas deu lugar ao mesmo desenho de contorno do ícone do menu, maior e em verde. A cena (sair do chão, volta no ar, pouso e levitação) continua igual. | [Arte · Nascimento do fantasma](../../docs/arte/README.md#nascimento-do-fantasma) |
+| Constelação só no fim da partida, 1 s | A constelação aparece apenas na passagem do jogo para o resumo. A duração padrão das transições passou para 1 s, ajustável de 0,5 a 5 s. Quem tinha um padrão antigo (3,2 s ou 2 s) passa para 1 s; outros valores ficam, limitados a 5 s. | [Arte · Movimento de entrada e saída](../../docs/arte/README.md#movimento-de-entrada-e-saída), [Interface · Percursos com animação](../../docs/modulos/interface.md#percursos-com-animação) e [Configurações](../../docs/modulos/configuracoes.md) |
+| Fundo sem travar | A constelação não cobre mais a página: a camada é transparente e a tela do jogo esmaece por baixo dela. O esmaecer anima só a opacidade da área das telas, no compositor do navegador. A troca de tema não usa mais uma captura da tela, que congelava o fundo. A constelação passou a ser desenhada em no máximo 1,5× a resolução da tela. | [Arte · Movimento de entrada e saída](../../docs/arte/README.md#movimento-de-entrada-e-saída) |
+| Troca de idioma suave | Os textos se fundem em 0,4 s: o antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo segue ao vivo. | [Arte · Troca de idioma na edição Pro](../../docs/arte/README.md#troca-de-idioma-na-edição-pro) e [Configurações](../../docs/modulos/configuracoes.md) |
+| Esmaecer nas trocas de tela | Abrir o jogo, entrar e sair dos menus e começar a partida usam um esmaecer: a tela some na primeira metade do tempo e a nova aparece na segunda. | [Interface · Percursos com animação](../../docs/modulos/interface.md#percursos-com-animação) |
+| Contraste e cor do fundo | No tema escuro, todos os símbolos do fundo usam o verde-lima da marca (`#D7FF4A`), com opacidade de 16 a 21% (antes, 10 a 13%). No claro, ficam em azul (`#5F9BD6`), com opacidade de 30 a 39% (antes, azul mais claro com 22 a 29%). | [Arte · Fundo dinâmico na edição Pro](../../docs/arte/README.md#fundo-dinâmico-na-edição-pro) |
+
+### O que não pertence a nenhum módulo
+
+- **Quatro alternativas à constelação.** A [prévia das transições do fim da partida](../../assets/Previa-transicoes-fim-de-partida.html) simula a tela do jogo e o resumo, com o fundo animado, e toca quatro transições de 1 s, nos dois temas e em câmera lenta:
+  - **Cronômetro:** um mostrador surge e o ponteiro dá duas voltas; a primeira varre o jogo para fora, o mostrador marca o tempo da partida e a segunda desenha o resumo;
+  - **Linha de chegada:** uma faixa quadriculada cruza a tela com o fantasma correndo na frente; a primeira passada apaga o jogo e a segunda desenha o resumo;
+  - **Gráfico de barras:** dez barras, uma por questão, sobem até a altura do tempo de cada resposta, cobrem a tela e descem em cascata revelando o resumo;
+  - **Explosão de pontos:** a pontuação salta no centro, uma onda se espalha e confetes com símbolos explodem e caem enquanto o resumo aparece.
+
+  As quatro foram mostradas no chat como GIFs. Nenhuma foi colocada no jogo: a constelação continua até o autor escolher.
+- **Interpretação de "a cor verde que você usou para os símbolos".** Entendida como o verde-lima da marca, o mesmo do logotipo, dos ícones dos modos selecionados e do botão Iniciar jogo.
+- **Interpretação de "transições dos símbolos que estão animados".** Entendida como os ícones dos modos e o símbolo da caixa de pontuação, além da própria constelação, que passou a durar 1 s.
+- **Botão Conferir.** Foi aplicado o visual antigo, mas a posição atual foi mantida (ao lado do campo no computador e no teclado na tela no celular), para que a partida continue cabendo na tela do celular.
+- **Troca de tema e legibilidade.** A seção de arte pede que o texto não se misture ao fundo durante a troca. Numa passagem suave, há um instante em que texto e fundo têm tons próximos. A curva de tempo escolhida acelera no meio, para que esse instante seja o mais curto possível.
+- **Novos comandos de console.** `testFade()` toca o esmaecer sem trocar de tela. `VEIL.backdrop` liga a cobertura antiga da constelação. O tutorial foi atualizado.
+
+### Verificação
+
+- **Troca de tema.** Em câmera lenta, as cores de dez elementos foram lidas em 14 instantes. A maior diferença de progresso entre eles foi de 0,7%. A troca foi conferida nos dois sentidos, pelo topo e por Configurações, com o foco voltando ao botão.
+- **Transições.** Capturas do esmaecer, da constelação com o fundo visível e da fusão dos textos na troca de idioma, nos dois temas. Depois de cada transição, a tela fica com opacidade total e os controles voltam a responder.
+- **Fantasma e botão.** Capturas do fantasma de contorno no resumo e no menu e do botão Conferir resposta no computador, no iPhone 13 e no iPhone SE, sem estouro horizontal.
+- **Duração.** Migração conferida: 3,2 s (versão 1) e 2 s (versão 2) viram 1 s; 5 s e 2,5 s continuam; 8 s vira 5 s.
+- **Alternativas.** As quatro animações foram capturadas quadro a quadro nos dois temas, sem erros no console.
+- **Regressão.** Os testes anteriores passaram de novo: geração, pontuação, partidas nos três modos, fantasma, pausa e retomada, estatísticas, backup, teclado no celular, comandos do tutorial e movimento reduzido.
+
 ## Arquivos alterados
 
 - `game_versions/Operacoes-Pro.html`
@@ -197,6 +265,7 @@ O jogo passou para a versão 3.2.
 - `docs/arte/README.md`
 - `docs/edicao-pro.md`
 - `docs/tutorial-animacao-transicao.md` (criado no pedido 3)
+- `assets/Previa-transicoes-fim-de-partida.html` (criado no pedido 4)
 - `README.md`
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (este documento)
 

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia · 4 transições para o fim da partida</title>
+<!--
+  Prévia de quatro transições candidatas a substituir a constelação de símbolos na passagem do jogo para o
+  resumo da partida (Operações, edição Pro). Cada uma dura 1 s e segue o mesmo roteiro da transição atual:
+  a tela do jogo some, o conteúdo troca e o resumo aparece. O fundo animado nunca é coberto.
+
+  Escolha uma animação nos botões. "Velocidade" permite ver em câmera lenta. Tudo é feito com Web Animations,
+  e cada efeito é uma função curta (fxCronometro, fxChegada, fxBarras, fxExplosao) com um comentário por etapa.
+  Para capturar um quadro exato: __frame('cronometro', 450) mostra o instante 450 ms da animação, parado.
+-->
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --b{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --bg:#0b0d12;--surface:#131821;--surface-2:#192029;--line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.14);
+  --text:#eef1f6;--muted:#9aa3b2;--faint:#5f6878;--primary:#d7ff4a;--on-primary:#0b0d12;--ok:#3ddc97;
+  --c-add:#ffb547;--c-sub:#5cc8ff;--c-mul:#ff6fa8;--c-div:#a98bff;--bg-ink:#d7ff4a;--chalk:.19;
+  --check-bg:#c2e7da;--check-fg:#17382e;--check-edge:#719d89;--flag-a:#eef1f6;--flag-b:#0b0d12;
+}
+[data-theme=light]{
+  --bg:#f3f1ea;--surface:#fffefb;--surface-2:#f7f5ef;--line:rgba(20,22,27,.085);--line-2:rgba(20,22,27,.17);
+  --text:#14161b;--muted:#565d69;--faint:#8b919b;--primary:#14161b;--on-primary:#d7ff4a;--ok:#0d9a5f;
+  --c-add:#b86a00;--c-sub:#0072b0;--c-mul:#cc2c68;--c-div:#6643dc;--bg-ink:#5f9bd6;--chalk:.34;
+  --check-bg:#b2dfcd;--check-fg:#10372a;--check-edge:#719d89;--flag-a:#14161b;--flag-b:#fffefb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- barra de controle da prévia ---------- */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface);position:relative;z-index:5}
+.ctl h1{font-size:1rem;margin:0 12px 0 0;font-weight:750}
+.ctl button,.ctl select{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 12px;font-weight:650;font:inherit}
+.ctl button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.ctl .sp{flex:1}
+.desc{padding:10px 16px;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line);background:var(--surface-2);min-height:44px;position:relative;z-index:5}
+.desc b{color:var(--text)}
+.capture .ctl,.capture .desc{display:none}
+
+/* ---------- palco: imita o jogo ---------- */
+.stage{position:relative;flex:1;overflow:hidden;isolation:isolate}
+#bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+#bg i{position:absolute;left:var(--x);top:-20%;font:400 var(--s)/1 Georgia,"Cambria Math",serif;font-style:normal;color:var(--bg-ink);opacity:var(--chalk);filter:blur(var(--bl));animation:fall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(150vh) rotate(var(--r))}}
+.top{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);z-index:2;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--primary);color:var(--on-primary);display:grid;grid-template-columns:1fr 1fr;place-items:center;font:800 10px/1 system-ui;padding:3px}
+.top b{font-size:.92rem}
+.scr{position:absolute;left:0;right:0;top:48px;bottom:0;display:flex;align-items:center;justify-content:center;padding:18px;z-index:1}
+#res{opacity:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+/* tela do jogo */
+.game{width:min(560px,100%);display:flex;flex-direction:column;gap:12px}
+.hud{display:flex;gap:8px}
+.hud div{flex:1;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.hud small{display:block;font-size:.62rem;letter-spacing:.1em;color:var(--muted);font-weight:750}
+.hud span{font-weight:750;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--c-add),var(--primary))}
+.q{padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.expr{font:800 3rem/1 system-ui;letter-spacing:-.02em;display:flex;gap:.3em}
+.expr .op{color:var(--c-add)}.expr .eq{color:var(--faint)}
+.ansrow{display:flex;gap:10px;width:100%;max-width:400px}
+.ans{flex:1;height:52px;border-radius:14px;border:2px solid var(--ok);display:grid;place-items:center;font-weight:800;font-size:1.4rem;color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.check{border-radius:12px;background:var(--check-bg);color:var(--check-fg);box-shadow:0 3px 0 var(--check-edge);font-weight:720;padding:0 16px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+/* tela do resumo */
+.result{width:min(560px,100%);padding:20px;display:flex;flex-direction:column;gap:12px}
+.result small{font-size:.66rem;letter-spacing:.12em;color:var(--muted);font-weight:750}
+.score{font:850 3.4rem/1 system-ui;letter-spacing:-.03em}
+.chips{display:flex;gap:6px}.chips span{font-size:.74rem;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.chips b{color:var(--text)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tiles div{border:1px dashed var(--line-2);border-radius:12px;padding:8px 10px}
+.tiles b{display:block;font-size:1.05rem}
+.verdict{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface-2));font-weight:650;font-size:.88rem}
+.gh{width:30px;height:34px;color:var(--ok);flex:none}
+svg.o{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* ---------- camadas dos efeitos ---------- */
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+/* 1. cronômetro */
+.mask-old{-webkit-mask-image:conic-gradient(transparent var(--a),#000 calc(var(--a) + 10deg));mask-image:conic-gradient(transparent var(--a),#000 calc(var(--a) + 10deg))}
+.mask-new{-webkit-mask-image:conic-gradient(#000 var(--b),transparent calc(var(--b) + 10deg));mask-image:conic-gradient(#000 var(--b),transparent calc(var(--b) + 10deg))}
+.dial{position:absolute;left:50%;top:calc(50% + 24px);width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:color-mix(in srgb,var(--surface) 88%,transparent);border:2px solid var(--line-2);box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial .tick{stroke:var(--muted);stroke-width:1.2}.dial .tick.big{stroke:var(--text);stroke-width:2.2}
+.dial .read{position:absolute;inset:0;display:grid;place-items:center;font:800 1.35rem/1 system-ui;font-variant-numeric:tabular-nums;padding-top:44px}
+.dial .crown{position:absolute;left:50%;top:-16px;width:22px;height:12px;margin-left:-11px;border-radius:4px 4px 0 0;background:var(--line-2)}
+.hand{position:absolute;left:50%;top:calc(50% + 24px);width:3px;height:75vmax;margin-left:-1.5px;transform-origin:50% 100%;translate:0 -100%;border-radius:3px;background:linear-gradient(to top,var(--primary) 0 60px,color-mix(in srgb,var(--primary) 50%,transparent) 120px,transparent);}
+.hub{position:absolute;left:50%;top:calc(50% + 24px);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--surface)}
+/* 2. linha de chegada */
+.flag{position:absolute;top:-10%;height:120%;width:92px;left:0;transform-origin:50% 50%;
+  background:repeating-conic-gradient(var(--flag-a) 0 25%,var(--flag-b) 0 50%) 0 0/23px 23px;box-shadow:0 0 0 3px var(--primary),0 0 40px rgba(0,0,0,.35)}
+.runner{position:absolute;top:calc(50% + 24px);left:0;width:54px;height:62px;margin-top:-31px;color:var(--primary);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--primary) 60%,transparent))}
+.streak{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--primary));left:0}
+/* 3. barras */
+.bars{position:absolute;left:0;right:0;bottom:0;top:48px;display:flex;align-items:flex-end;gap:6px;padding:0 6px}
+.bars i{flex:1;height:100%;border-radius:10px 10px 0 0;transform-origin:50% 100%;opacity:.92;position:relative}
+.bars i b{position:absolute;left:0;right:0;top:-24px;text-align:center;font:750 .72rem/1 system-ui;color:var(--text)}
+/* 4. explosão de pontos */
+.boom{position:absolute;left:50%;top:calc(50% + 24px);width:0;height:0}
+.boom .big{position:absolute;left:0;top:0;translate:-50% -50%;font:850 3.6rem/1 system-ui;letter-spacing:-.03em;color:var(--primary);white-space:nowrap;text-shadow:0 0 30px color-mix(in srgb,var(--primary) 50%,transparent)}
+.boom .ring{position:absolute;left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;border:3px solid var(--primary)}
+.boom .p{position:absolute;left:0;top:0;font:700 var(--fs)/1 Georgia,"Cambria Math",serif;color:var(--c);translate:-50% -50%}
+.boom .p.dot{width:8px;height:12px;border-radius:2px;background:var(--c)}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <h1>Transições do fim da partida</h1>
+  <button data-fx="cronometro" aria-pressed="false">1 · Cronômetro</button>
+  <button data-fx="chegada" aria-pressed="false">2 · Linha de chegada</button>
+  <button data-fx="barras" aria-pressed="false">3 · Gráfico de barras</button>
+  <button data-fx="explosao" aria-pressed="false">4 · Explosão de pontos</button>
+  <span class="sp"></span>
+  <label>Velocidade <select id="spd"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></label>
+  <button id="thm">Tema claro/escuro</button>
+</div>
+<p class="desc" id="desc">Escolha uma animação. Cada uma dura <b>1 segundo</b> e leva da tela do jogo ao resumo da partida, com o fundo animado sempre visível.</p>
+
+<div class="stage" id="stage">
+  <div id="bg" aria-hidden="true"></div>
+  <div class="top"><span class="logo"><span>+</span><span>−</span><span>×</span><span>÷</span></span><b>Operações</b></div>
+  <div class="scr" id="game">
+    <div class="game">
+      <div class="hud"><div><small>QUESTÃO</small><span>10/10</span></div><div><small>TEMPO</small><span>00:25,6</span></div><div><small>PONTOS</small><span>166,4</span></div></div>
+      <div class="track"><i></i></div>
+      <div class="panel q"><div class="expr"><span>12</span><span class="op">+</span><span>5</span><span class="eq">=</span></div>
+        <div class="ansrow"><div class="ans">17</div><div class="check"><svg class="o" width="18" height="18" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conferir resposta</div></div></div>
+    </div>
+  </div>
+  <div class="scr" id="res">
+    <div class="panel result">
+      <small>PARTIDA CONCLUÍDA · ADIÇÃO · INICIANTE · 10 QUESTÕES</small>
+      <div><small style="letter-spacing:0;font-size:.8rem">Pontuação total</small><div class="score">166,4</div></div>
+      <div class="chips"><span>Base <b>100,0</b></span><span>Velocidade <b>66,4</b></span></div>
+      <div class="tiles"><div><small>TEMPO TOTAL</small><b>00:25,6</b></div><div><small>PRECISÃO</small><b>100%</b></div><div><small>MÉDIA</small><b>2,6 s</b></div></div>
+      <div class="verdict"><svg class="o gh" viewBox="3.5 2.5 17 19.5"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.4-1.8-2.3 1.8-2.3-1.8-2.3 1.8-2.3-1.8z"/><path d="M9.5 10.5v.01M14.5 10.5v.01"/></svg>Primeiro registro desta configuração: o fantasma nasceu.</div>
+    </div>
+  </div>
+  <div class="fx" id="fx" aria-hidden="true"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), fx = $('#fx'), game = $('#game'), res = $('#res');
+const D = 1000;               // duração de cada transição, em ms
+const SWAP = .45;             // instante em que a tela do jogo já sumiu e o resumo pode começar a aparecer
+const GHOST = '<svg class="o" viewBox="3.5 2.5 17 19.5" width="100%" height="100%"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.4-1.8-2.3 1.8-2.3-1.8-2.3 1.8-2.3-1.8z"/><path d="M9.5 10.5v.01M14.5 10.5v.01"/></svg>';
+const OPS = ['--c-add', '--c-sub', '--c-mul', '--c-div'];
+let running = [];
+
+/* fundo animado: símbolos caindo devagar, como no jogo */
+(function buildBg() {
+  const g = '+−×÷=√π∑∞%θΔ±≈'; let h = '';
+  for (let i = 0; i < 16; i++) {
+    const t = 26 + (i * 7) % 18;
+    h += `<i style="--x:${(i * 61) % 100}%;--s:${[3, 5, 7, 9][i % 4]}vmin;--t:${t}s;--d:-${(i * 3.7) % t}s;--r:${(i % 2 ? 1 : -1) * (20 + i * 9)}deg;--bl:${i % 3 === 0 ? 1.4 : 0}px">${g[i % g.length]}</i>`;
+  }
+  $('#bg').innerHTML = h;
+})();
+
+/** Animação com a duração da transição; keyframes com 'offset' de 0 a 1. */
+function A(el, frames, extra = {}) {
+  const a = el.animate(frames, { duration: D, fill: 'both', easing: 'linear', ...extra });
+  running.push(a); return a;
+}
+/** Tela do jogo sai e o resumo entra: o padrão comum (opacidade). Os efeitos podem trocar por máscaras. */
+const step = (v0, t, v1) => [{ opacity: v0, offset: 0 }, { opacity: v0, offset: t }, { opacity: v1, offset: Math.min(1, t + .001) }, { opacity: v1, offset: 1 }];
+
+/* ============ 1. Cronômetro ============
+ * Um mostrador surge no centro e o ponteiro dá duas voltas. Na primeira, a varredura apaga a tela do jogo
+ * (máscara cônica); no meio, o mostrador marca o tempo da partida; na segunda volta, a varredura desenha o resumo. */
+function fxCronometro() {
+  fx.innerHTML = `<div class="hand"></div><div class="dial"><span class="crown"></span><svg viewBox="0 0 100 100">${
+    Array.from({ length: 60 }, (_, i) => { const big = i % 5 === 0, r1 = big ? 38 : 41, a = i * 6 * Math.PI / 180;
+      return `<line class="tick${big ? ' big' : ''}" x1="${50 + Math.sin(a) * r1}" y1="${50 - Math.cos(a) * r1}" x2="${50 + Math.sin(a) * 45}" y2="${50 - Math.cos(a) * 45}"/>`; }).join('')
+  }</svg><div class="read">25,6 s</div></div><div class="hub"></div>`;
+  game.classList.add('mask-old'); res.classList.add('mask-new');
+  const io = 'cubic-bezier(.45,0,.55,1)';
+  A(game, [{ '--a': '-12deg', offset: 0, easing: io }, { '--a': '360deg', offset: SWAP }, { '--a': '360deg', offset: 1 }]);
+  A(res, [{ '--b': '-12deg', opacity: 1, offset: 0 }, { '--b': '-12deg', offset: .5, easing: io }, { '--b': '372deg', offset: 1, opacity: 1 }]);
+  A($('.hand', fx), [{ rotate: '0deg', offset: 0, easing: io }, { rotate: '360deg', offset: SWAP }, { rotate: '360deg', offset: .5, easing: io }, { rotate: '720deg', offset: 1 }]);
+  const pop = [{ opacity: 0, scale: .7, offset: 0, easing: 'cubic-bezier(.2,.8,.2,1)' }, { opacity: 1, scale: 1, offset: .16 }, { opacity: 1, scale: 1, offset: .84, easing: 'ease-in' }, { opacity: 0, scale: .85, offset: 1 }];
+  A($('.dial', fx), pop); A($('.hub', fx), pop);
+  A($('.hand', fx), [{ opacity: 0, offset: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .9 }, { opacity: 0, offset: 1 }]);
+  A($('.read', fx), [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .3 }, { opacity: 1, offset: .4 }, { opacity: 1, offset: .62 }, { opacity: 0, offset: .72 }]);
+}
+
+/* ============ 2. Linha de chegada ============
+ * Uma faixa quadriculada de bandeira de chegada cruza a tela da esquerda para a direita, apagando o jogo; o
+ * fantasma corre na frente dela. Na segunda passada, a faixa desenha o resumo atrás de si. */
+function fxChegada() {
+  const W = stage.clientWidth, H = stage.clientHeight, bw = 92, skew = -14, k = Math.tan(-skew * Math.PI / 180);
+  const tTop = k * (H / 2 - 48), tBot = -k * H / 2, t = Math.max(tTop, -tBot); // deslocamento da borda inclinada no topo e na base da tela
+  fx.innerHTML = `<div class="flag"></div><div class="runner">${GHOST}</div>` +
+    [0, 1, 2].map(i => `<span class="streak" style="top:calc(50% + ${4 + i * 22}px);width:${70 - i * 16}px"></span>`).join('');
+  const flag = $('.flag', fx), run = $('.runner', fx), streaks = [...fx.querySelectorAll('.streak')];
+  const x0 = -bw - t - 40, x1 = W + t + 40, io = 'cubic-bezier(.55,0,.45,1)';
+  // duas passadas da esquerda para a direita; entre elas, a faixa volta ao começo num salto, fora da tela
+  const laps = f => [{ ...f(x0), offset: 0, easing: io }, { ...f(x1), offset: SWAP }, { ...f(x0), offset: SWAP + .001 }, { ...f(x0), offset: .5, easing: io }, { ...f(x1), offset: 1 }];
+  A(flag, laps(x => ({ transform: `translateX(${x}px) skewX(${skew}deg)` })));
+  // recorte das telas acompanhando a borda inclinada da faixa (a área no próprio sistema de coordenadas da tela)
+  const edge = (x, side) => { const L = x + bw / 2, h = H - 48; // centro da faixa → bordas no topo e na base
+    return side === 'right' ? `polygon(${L + bw / 2 + tTop}px 0, ${W + 400}px 0, ${W + 400}px ${h}px, ${L + bw / 2 + tBot}px ${h}px)`
+                            : `polygon(-400px 0, ${L - bw / 2 + tTop}px 0, ${L - bw / 2 + tBot}px ${h}px, -400px ${h}px)`; };
+  A(game, [{ clipPath: edge(x0, 'right'), offset: 0, easing: io }, { clipPath: edge(x1, 'right'), offset: SWAP }, { clipPath: edge(x1, 'right'), offset: 1 }]);
+  A(res, [{ clipPath: edge(x0, 'left'), opacity: 1, offset: 0 }, { clipPath: edge(x0, 'left'), offset: .5, easing: io }, { clipPath: edge(x1, 'left'), opacity: 1, offset: 1 }]);
+  // o fantasma corre colado à frente da faixa, inclinado pela velocidade
+  const g = x => ({ transform: `translateX(${x + bw + 18}px)` });
+  A(run, laps(g));
+  A(run, [{ rotate: '0deg', offset: 0 }, { rotate: '12deg', offset: SWAP / 2 }, { rotate: '0deg', offset: SWAP }, { rotate: '0deg', offset: .5 }, { rotate: '12deg', offset: .75 }, { rotate: '0deg', offset: 1 }]);
+  streaks.forEach((s, i) => A(s, laps(x => ({ transform: `translateX(${x + bw - 40 - i * 10}px)` }))));
+}
+
+/* ============ 3. Gráfico de barras ============
+ * Dez barras, uma por questão, sobem nas cores das operações até a altura do tempo de cada resposta, como um
+ * gráfico da partida. Depois crescem até cobrir a tela enquanto o jogo esmaece, e descem em cascata revelando o resumo. */
+function fxBarras() {
+  const secs = [1.8, 2.0, 2.1, 2.3, 2.5, 2.7, 2.8, 3.0, 3.2, 3.3];
+  fx.innerHTML = `<div class="bars">${secs.map((s, i) => `<i style="background:var(${OPS[i % 4]})"><b>${String(s).replace('.', ',')} s</b></i>`).join('')}</div>`;
+  const bars = [...fx.querySelectorAll('.bars i')];
+  bars.forEach((b, i) => {
+    const h = .28 + (secs[i] - 1.6) * .32, d = i * .018; // altura do gráfico (fração da tela) e atraso em cascata
+    A(b, [{ transform: 'scaleY(0)', offset: 0 }, { transform: 'scaleY(0)', offset: d, easing: 'cubic-bezier(.2,.8,.2,1)' },
+          { transform: `scaleY(${h})`, offset: .2 + d, easing: 'cubic-bezier(.6,0,.4,1)' }, { transform: 'scaleY(1.02)', offset: SWAP, easing: 'linear' },
+          { transform: 'scaleY(1.02)', offset: .5 + d, easing: 'cubic-bezier(.6,0,.8,.4)' }, { transform: 'scaleY(0)', offset: Math.min(1, .82 + d) }, { transform: 'scaleY(0)', offset: 1 }]);
+    A(b.firstChild, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .12 + d }, { opacity: 1, offset: .2 + d }, { opacity: 1, offset: .26 + d }, { opacity: 0, offset: .32 + d }, { opacity: 0, offset: 1 }]);
+    // o rótulo fica em pé mesmo com a barra esticada
+    A(b.firstChild, [{ transform: 'scaleY(1)', offset: 0 }, { transform: `scaleY(${1 / h})`, offset: .2 + d }, { transform: `scaleY(${1 / h})`, offset: 1 }]);
+  });
+  A(game, [{ opacity: 1, offset: 0, easing: 'ease-in' }, { opacity: 1, offset: .12, easing: 'ease-in' }, { opacity: 0, offset: .38 }, { opacity: 0, offset: 1 }]);
+  A(res, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .55, easing: 'ease-out' }, { opacity: 1, offset: .92 }, { opacity: 1, offset: 1 }]);
+}
+
+/* ============ 4. Explosão de pontos ============
+ * A pontuação da partida salta no centro, uma onda se espalha e confetes em forma de símbolos e fitas explodem
+ * nas cores das operações; o jogo esmaece. Os confetes caem com gravidade enquanto o resumo aparece. */
+function fxExplosao() {
+  const syms = '+−×÷=√π∑%∞', n = 34; let h = '<div class="boom"><div class="ring"></div><div class="big">+166,4</div>';
+  for (let i = 0; i < n; i++) h += i % 3 === 2 ? `<span class="p dot" style="--c:var(${OPS[i % 4]})"></span>`
+    : `<span class="p" style="--c:var(${OPS[i % 4]});--fs:${16 + (i * 7) % 16}px">${syms[i % syms.length]}</span>`;
+  fx.innerHTML = h + '</div>';
+  const R = Math.min(stage.clientWidth, stage.clientHeight - 48) * .62, out = 'cubic-bezier(.15,.8,.3,1)';
+  [...fx.querySelectorAll('.p')].forEach((p, i) => {
+    const a = (i / n) * Math.PI * 2 + (i % 5) * .11, r = R * (.45 + ((i * 37) % 55) / 100), x = Math.cos(a) * r, y = Math.sin(a) * r * .8;
+    const spin = (i % 2 ? 1 : -1) * (120 + (i * 31) % 240), fall = 90 + (i * 13) % 120, st = .06 + (i % 6) * .012;
+    A(p, [{ transform: 'translate(0,0) rotate(0) scale(.2)', opacity: 0, offset: 0 }, { transform: 'translate(0,0) rotate(0) scale(.2)', opacity: 0, offset: st, easing: out },
+          { transform: `translate(${x}px,${y}px) rotate(${spin * .6}deg) scale(1)`, opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,.9,.6)' },
+          { transform: `translate(${x * 1.08}px,${y + fall}px) rotate(${spin}deg) scale(.9)`, opacity: 0, offset: 1 }]);
+  });
+  A($('.big', fx), [{ scale: .3, opacity: 0, offset: 0, easing: 'cubic-bezier(.3,1.6,.5,1)' }, { scale: 1, opacity: 1, offset: .22 }, { scale: 1, opacity: 1, offset: .4, easing: 'ease-in' }, { scale: 1.5, opacity: 0, offset: .62 }, { scale: 1.5, opacity: 0, offset: 1 }]);
+  A($('.ring', fx), [{ scale: .2, opacity: 0, offset: 0 }, { scale: .2, opacity: .9, offset: .08, easing: out }, { scale: R / 25, opacity: 0, offset: .62 }, { scale: R / 25, opacity: 0, offset: 1 }]);
+  A(game, [{ opacity: 1, scale: 1, offset: 0, easing: 'ease-in' }, { opacity: 0, scale: .97, offset: .36 }, { opacity: 0, scale: .97, offset: 1 }]);
+  A(res, [{ opacity: 0, scale: 1.03, offset: 0 }, { opacity: 0, scale: 1.03, offset: .52, easing: 'cubic-bezier(.2,.8,.2,1)' }, { opacity: 1, scale: 1, offset: .9 }, { opacity: 1, scale: 1, offset: 1 }]);
+}
+
+const FX = { cronometro: fxCronometro, chegada: fxChegada, barras: fxBarras, explosao: fxExplosao };
+const DESC = {
+  cronometro: '<b>Cronômetro.</b> Um mostrador surge e o ponteiro dá duas voltas: a primeira varre a tela do jogo para fora, o mostrador marca o tempo da partida, e a segunda desenha o resumo.',
+  chegada: '<b>Linha de chegada.</b> Uma faixa quadriculada de bandeira de chegada cruza a tela com o fantasma correndo na frente: a primeira passada apaga o jogo, a segunda desenha o resumo.',
+  barras: '<b>Gráfico de barras.</b> Dez barras, uma por questão e na cor das operações, sobem até a altura do tempo de cada resposta, crescem até cobrir a tela e descem em cascata revelando o resumo.',
+  explosao: '<b>Explosão de pontos.</b> A pontuação salta no centro, uma onda se espalha e confetes com símbolos explodem nas cores das operações; caem com gravidade enquanto o resumo aparece.'
+};
+/** Volta à tela do jogo, sem nenhum efeito. */
+function reset() {
+  running.forEach(a => a.cancel()); running = []; fx.innerHTML = '';
+  game.className = 'scr'; res.className = 'scr';
+}
+/** Toca um efeito: mostra o jogo por um instante e faz a transição para o resumo. */
+let timer = 0;
+function play(kind) {
+  clearTimeout(timer); reset();
+  document.querySelectorAll('[data-fx]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fx === kind)));
+  $('#desc').innerHTML = DESC[kind];
+  timer = setTimeout(() => { FX[kind](); const r = +$('#spd').value; running.forEach(a => a.playbackRate = r); }, 450);
+}
+/** Para captura: monta o efeito e o congela no instante ms (0 a 1000). bgMs fixa o fundo animado. */
+window.__frame = (kind, ms, bgMs = 0) => {
+  clearTimeout(timer); reset();
+  if (kind) { FX[kind](); running.forEach(a => { a.pause(); a.currentTime = Math.max(0, Math.min(D, ms)); }); }
+  document.getAnimations().forEach(a => { if (!running.includes(a)) { a.pause(); a.currentTime = 20000 + bgMs; } });
+};
+window.__theme = th => { document.documentElement.dataset.theme = th; };
+
+document.querySelectorAll('[data-fx]').forEach(b => b.addEventListener('click', () => play(b.dataset.fx)));
+$('#thm').addEventListener('click', () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; });
+$('#spd').addEventListener('change', () => { const r = +$('#spd').value; running.forEach(a => a.playbackRate = r); });
+if (new URLSearchParams(location.search).has('captura')) document.body.classList.add('capture');
+</script>
+</body>
+</html>

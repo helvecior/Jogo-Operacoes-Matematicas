@@ -9,12 +9,49 @@
 <title>Operações · Treino matemático</title>
 <meta name="claude:search" content="Jogo de treino de cálculo mental com adição, subtração, multiplicação e divisão em seis níveis. O jogador digita respostas, corre contra um fantasma do próprio recorde e joga os modos Corrente e Foco. Visual escuro ou claro, com teclado numérico na tela e estatísticas com mapa de calor da tabuada.">
 <style>
+/* Cores do tema registradas como propriedades animáveis. Na troca de tema, só a raiz anima essas variáveis
+   e todos os elementos (inclusive os recém-desenhados, os degradês e os ícones) mudam no mesmo ritmo. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#0b0d12}
+@property --dot{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.04)}
+@property --surface{syntax:'<color>';inherits:true;initial-value:#131821}
+@property --surface-2{syntax:'<color>';inherits:true;initial-value:#192029}
+@property --surface-3{syntax:'<color>';inherits:true;initial-value:#212a36}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.075)}
+@property --line-2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.14)}
+@property --text{syntax:'<color>';inherits:true;initial-value:#eef1f6}
+@property --muted{syntax:'<color>';inherits:true;initial-value:#9aa3b2}
+@property --faint{syntax:'<color>';inherits:true;initial-value:#5f6878}
+@property --primary{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
+@property --on-primary{syntax:'<color>';inherits:true;initial-value:#0b0d12}
+@property --ok{syntax:'<color>';inherits:true;initial-value:#3ddc97}
+@property --bad{syntax:'<color>';inherits:true;initial-value:#ff5a5f}
+@property --warn{syntax:'<color>';inherits:true;initial-value:#ffb547}
+@property --c-add{syntax:'<color>';inherits:true;initial-value:#ffb547}
+@property --c-sub{syntax:'<color>';inherits:true;initial-value:#5cc8ff}
+@property --c-mul{syntax:'<color>';inherits:true;initial-value:#ff6fa8}
+@property --c-div{syntax:'<color>';inherits:true;initial-value:#a98bff}
+@property --c-mix{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
+@property --start-bg{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
+@property --start-sym{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.2)}
+@property --bg-ink{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
+@property --check-bg{syntax:'<color>';inherits:true;initial-value:#c2e7da}
+@property --check-fg{syntax:'<color>';inherits:true;initial-value:#17382e}
+@property --check-edge{syntax:'<color>';inherits:true;initial-value:#719d89}
+@property --chalk-o{syntax:'<number>';inherits:true;initial-value:1.6}
+@property --glow-1{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
+@property --glow-2{syntax:'<color>';inherits:true;initial-value:#5cc8ff}
+@property --glow-1p{syntax:'<percentage>';inherits:true;initial-value:13%}
+@property --glow-2p{syntax:'<percentage>';inherits:true;initial-value:8%}
+@property --focus{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
 :root{
   --bg:#0b0d12;--dot:rgba(255,255,255,.04);--surface:#131821;--surface-2:#192029;--surface-3:#212a36;
   --line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.14);
   --text:#eef1f6;--muted:#9aa3b2;--faint:#5f6878;
   --primary:#d7ff4a;--on-primary:#0b0d12;--ok:#3ddc97;--bad:#ff5a5f;--warn:#ffb547;
   --c-add:#ffb547;--c-sub:#5cc8ff;--c-mul:#ff6fa8;--c-div:#a98bff;--c-mix:#d7ff4a;
+  --start-bg:#d7ff4a;--start-sym:rgba(0,0,0,.2);--bg-ink:#d7ff4a;--chalk-o:1.6;
+  --check-bg:#c2e7da;--check-fg:#17382e;--check-edge:#719d89;
+  --glow-1:#d7ff4a;--glow-2:#5cc8ff;--glow-1p:13%;--glow-2p:8%;--focus:#d7ff4a;
   --shadow:0 24px 60px -28px rgba(0,0,0,.75);--r:20px;--r-s:12px;
   --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
@@ -26,6 +63,9 @@
   --text:#14161b;--muted:#565d69;--faint:#8b919b;
   --primary:#14161b;--on-primary:#d7ff4a;--ok:#0d9a5f;--bad:#d42f35;--warn:#b86a00;
   --c-add:#b86a00;--c-sub:#0072b0;--c-mul:#cc2c68;--c-div:#6643dc;--c-mix:#4f6a00;
+  --start-bg:#2a3039;--start-sym:rgba(0,0,0,.55);--bg-ink:#5f9bd6;--chalk-o:3;
+  --check-bg:#b2dfcd;--check-fg:#10372a;--check-edge:#719d89;
+  --glow-1:#0072b0;--glow-2:#b86a00;--glow-1p:11%;--glow-2p:7%;--focus:#3b6fd8;
   --shadow:0 22px 50px -26px rgba(40,36,20,.28);color-scheme:light;
 }
 [data-font=humanist]{--font:"Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",Calibri,"Segoe UI",sans-serif}
@@ -37,13 +77,21 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--font);
   background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;overflow-x:hidden}
-/* troca de tema: a tela nova é revelada por um círculo (setTheme); sem fusão, para o texto nunca se misturar ao fundo */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* troca de tema: durante a classe .theming, a raiz anima as cores (curva rápida no meio, para o instante em que texto e
+   fundo têm tons próximos durar o mínimo) e os demais elementos ficam sem transição própria, para não se atrasarem */
+html.theming{transition:--bg .55s cubic-bezier(.65,0,.35,1),--dot .55s cubic-bezier(.65,0,.35,1),--surface .55s cubic-bezier(.65,0,.35,1),--surface-2 .55s cubic-bezier(.65,0,.35,1),--surface-3 .55s cubic-bezier(.65,0,.35,1),--line .55s cubic-bezier(.65,0,.35,1),--line-2 .55s cubic-bezier(.65,0,.35,1),--text .55s cubic-bezier(.65,0,.35,1),--muted .55s cubic-bezier(.65,0,.35,1),--faint .55s cubic-bezier(.65,0,.35,1),--primary .55s cubic-bezier(.65,0,.35,1),--on-primary .55s cubic-bezier(.65,0,.35,1),--ok .55s cubic-bezier(.65,0,.35,1),--bad .55s cubic-bezier(.65,0,.35,1),--warn .55s cubic-bezier(.65,0,.35,1),--c-add .55s cubic-bezier(.65,0,.35,1),--c-sub .55s cubic-bezier(.65,0,.35,1),--c-mul .55s cubic-bezier(.65,0,.35,1),--c-div .55s cubic-bezier(.65,0,.35,1),--c-mix .55s cubic-bezier(.65,0,.35,1),--start-bg .55s cubic-bezier(.65,0,.35,1),--start-sym .55s cubic-bezier(.65,0,.35,1),--bg-ink .55s cubic-bezier(.65,0,.35,1),--check-bg .55s cubic-bezier(.65,0,.35,1),--check-fg .55s cubic-bezier(.65,0,.35,1),--check-edge .55s cubic-bezier(.65,0,.35,1),--chalk-o .55s cubic-bezier(.65,0,.35,1),--glow-1 .55s cubic-bezier(.65,0,.35,1),--glow-2 .55s cubic-bezier(.65,0,.35,1),--glow-1p .55s cubic-bezier(.65,0,.35,1),--glow-2p .55s cubic-bezier(.65,0,.35,1),--focus .55s cubic-bezier(.65,0,.35,1)}
+html.theming *{transition:none!important}
+/* troca de idioma: só a área das telas e a barra do topo fazem a fusão dos textos; o resto segue ao vivo */
+html.langfx #app{view-transition-name:app}
+html.langfx #topbar{view-transition-name:topbar}
+html.langfx::view-transition-old(root){display:none}
+html.langfx::view-transition-new(root){animation:none}
+::view-transition-group(app),::view-transition-group(topbar),::view-transition-old(app),::view-transition-new(app),
+::view-transition-old(topbar),::view-transition-new(topbar){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.45}
-:focus-visible{outline:2.5px solid var(--primary);outline-offset:3px;border-radius:8px}
-[data-theme=light] :focus-visible{outline-color:#3b6fd8}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:8px}
 h1,h2,h3,p{margin:0}
 .num,.tnum{font-variant-numeric:tabular-nums lining-nums}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -51,17 +99,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 /* drifting background symbols */
 /* fundo dinâmico: símbolos com serifa caem devagar em três profundidades; o brilho acompanha a cor da operação */
-#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;--chalk-o:1}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #bg::before,#bg::after{content:"";position:absolute;inset:-10%;transition:opacity .8s}
-#bg::before{background:radial-gradient(ellipse 55% 45% at 82% 6%,color-mix(in srgb,var(--hue,var(--primary)) 13%,transparent),transparent 70%)}
-#bg::after{background:radial-gradient(ellipse 45% 40% at 6% 96%,color-mix(in srgb,var(--c-sub) 8%,transparent),transparent 70%)}
-[data-theme=light] #bg::before{background:radial-gradient(ellipse 55% 45% at 82% 6%,color-mix(in srgb,var(--hue,var(--c-sub)) 11%,transparent),transparent 70%)}
-[data-theme=light] #bg::after{background:radial-gradient(ellipse 45% 40% at 6% 96%,color-mix(in srgb,var(--c-add) 7%,transparent),transparent 70%)}
-#bg i{position:absolute;top:var(--y);left:var(--x);font:400 var(--size)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:var(--ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
+#bg::before{background:radial-gradient(ellipse 55% 45% at 82% 6%,color-mix(in srgb,var(--hue,var(--glow-1)) var(--glow-1p),transparent),transparent 70%)}
+#bg::after{background:radial-gradient(ellipse 45% 40% at 6% 96%,color-mix(in srgb,var(--glow-2) var(--glow-2p),transparent),transparent 70%)}
+#bg i{position:absolute;top:var(--y);left:var(--x);font:400 var(--size)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:var(--bg-ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
 #bg i.it{font-style:italic}
-/* tema claro: todos os símbolos do fundo em azul-claro, mais visíveis, sem disputar atenção com o menu */
-[data-theme=light] #bg{--chalk-o:2.2}
-[data-theme=light] #bg i{color:#74a9de}
+/* cor e força dos símbolos do fundo: --bg-ink e --chalk-o, definidas em cada tema (verde-lima no escuro, azul no claro) */
 @media (prefers-reduced-motion:no-preference){
   #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
   @keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
@@ -85,8 +129,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* layout */
 main{position:relative;z-index:1;max-width:1180px;margin:auto;padding:22px max(14px,env(safe-area-inset-right)) 90px max(14px,env(safe-area-inset-left))}
 main[inert]{pointer-events:none}
-.screen.enter{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* durante uma transição, a área das telas ganha camada própria: só a opacidade muda, sem redesenhar o fundo */
+#app.fading{will-change:opacity}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700}
 .label{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:10px}
@@ -96,11 +140,13 @@ main[inert]{pointer-events:none}
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--primary);color:var(--on-primary);border-color:transparent;box-shadow:0 12px 30px -14px var(--primary)}
 .btn.primary:hover{filter:brightness(1.06)}
-.btn.startbtn{position:relative;overflow:hidden;isolation:isolate;--sb:var(--primary);background:var(--sb)}
-[data-theme=light] .btn.startbtn{--sb:#2a3039}
+/* botão Conferir no estilo da versão anterior: verde-menta, texto escuro e borda inferior em relevo que afunda ao tocar */
+.btn.checkbtn,.kp .ok{background:var(--check-bg);color:var(--check-fg);border-color:transparent;box-shadow:0 3px 0 var(--check-edge);border-radius:12px;font-weight:720}
+.btn.checkbtn:hover{filter:brightness(1.04)}
+.btn.checkbtn:active,.kp .ok:active{transform:translateY(2px);box-shadow:none;background:var(--check-bg)}
+.btn.startbtn{position:relative;overflow:hidden;isolation:isolate;--sb:var(--start-bg);background:var(--sb)}
 .bsyms{position:absolute;inset:0;z-index:0;pointer-events:none}
-.bsyms i{position:absolute;bottom:-1.3em;left:var(--x);font:700 var(--s)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:rgba(0,0,0,.2);animation:brise var(--t) linear var(--d) infinite}
-[data-theme=light] .bsyms i{color:rgba(0,0,0,.55)}
+.bsyms i{position:absolute;bottom:-1.3em;left:var(--x);font:700 var(--s)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:var(--start-sym);animation:brise var(--t) linear var(--d) infinite}
 @keyframes brise{from{transform:translateY(0) rotate(0)}to{transform:translateY(calc(-60px - 2.6em)) rotate(var(--r))}}
 .blabel{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;padding:4px 14px;border-radius:99px;background:var(--sb);box-shadow:0 0 12px 12px var(--sb)}
 @media (prefers-reduced-motion:reduce){.bsyms i{animation:none!important;bottom:auto;top:var(--y)}}
@@ -125,17 +171,17 @@ main[inert]{pointer-events:none}
 .mode[aria-pressed=true] .mi{background:var(--primary);color:var(--on-primary)}
 /* ícones dos modos: movimentos singelos (Clássico dá um pequeno estalo, Corrente solta e junta os elos, Foco ajusta os anéis) */
 .mi svg *{transform-box:fill-box;transform-origin:50% 50%}
-.mi-classic path{fill:currentColor;fill-opacity:0;animation:mzap 4.2s ease-in-out infinite}
-@keyframes mzap{0%,68%,100%{transform:none;fill-opacity:0}74%{transform:rotate(-10deg) scale(1.14);fill-opacity:.35}81%{transform:rotate(6deg) scale(1.03);fill-opacity:.12}88%{transform:none;fill-opacity:0}}
-.mi-chain .l1{animation:mlink1 3.8s ease-in-out infinite}
-.mi-chain .l2{animation:mlink2 3.8s ease-in-out infinite}
-@keyframes mlink1{0%,50%,100%{transform:none}68%{transform:translate(1.4px,-1.4px)}82%{transform:translate(-.2px,.2px)}90%{transform:none}}
-@keyframes mlink2{0%,50%,100%{transform:none}68%{transform:translate(-1.4px,1.4px)}82%{transform:translate(.2px,-.2px)}90%{transform:none}}
-.mi-focus circle{animation:mfocus 3.4s ease-in-out infinite}
-.mi-focus .r2{animation-delay:.18s}
-.mi-focus .r1{animation-name:mdot;animation-delay:.36s}
-@keyframes mfocus{0%,55%,100%{transform:none}30%{transform:scale(.86)}}
-@keyframes mdot{0%,55%,100%{transform:none}30%{transform:scale(2)}}
+.mi-classic path{fill:currentColor;fill-opacity:0;animation:mzap 2.6s ease-in-out infinite}
+@keyframes mzap{0%,62%,100%{transform:none;fill-opacity:0}69%{transform:rotate(-10deg) scale(1.14);fill-opacity:.35}76%{transform:rotate(6deg) scale(1.03);fill-opacity:.12}84%{transform:none;fill-opacity:0}}
+.mi-chain .l1{animation:mlink1 2.6s ease-in-out infinite}
+.mi-chain .l2{animation:mlink2 2.6s ease-in-out infinite}
+@keyframes mlink1{0%,55%,100%{transform:none}68%{transform:translate(1.4px,-1.4px)}79%{transform:translate(-.2px,.2px)}86%{transform:none}}
+@keyframes mlink2{0%,55%,100%{transform:none}68%{transform:translate(-1.4px,1.4px)}79%{transform:translate(.2px,-.2px)}86%{transform:none}}
+.mi-focus circle{animation:mfocus 2.6s ease-in-out infinite}
+.mi-focus .r2{animation-delay:.12s}
+.mi-focus .r1{animation-name:mdot;animation-delay:.24s}
+@keyframes mfocus{0%,40%,100%{transform:none}20%{transform:scale(.86)}}
+@keyframes mdot{0%,40%,100%{transform:none}20%{transform:scale(2)}}
 .mode .new{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:99px;background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--text);margin-left:8px;vertical-align:2px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .qk{padding:12px 14px;border-radius:14px;border:1px dashed var(--line-2)}
@@ -180,13 +226,16 @@ main[inert]{pointer-events:none}
 .pv-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-size:.84rem;color:var(--muted);flex-wrap:wrap}
 .pv-foot b{color:var(--text)}
 .pv-chain{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:.9rem;color:var(--muted);margin-top:12px}
-.pv-chain i{font-style:normal;color:var(--primary)}
-[data-theme=light] .pv-chain i{color:var(--c-mix)}
+.pv-chain i{font-style:normal;color:var(--c-mix)}
 .factchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .fc{font-weight:750;font-size:.92rem;padding:6px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line-2)}
 .fc.rv{border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
 .ghostline{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted);padding:10px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
 .ghostline b{color:var(--text)}
+/* fantasma do menu em repouso: levita devagar, com um leve balanço do corpo */
+.gidle{display:inline-grid;flex:none;animation:gidle 3.4s ease-in-out infinite}
+.gidle svg{display:block}
+@keyframes gidle{0%,100%{translate:0 0;rotate:0deg}25%{rotate:4deg}50%{translate:0 -2.5px}75%{rotate:-4deg}}
 
 /* game */
 .game{max-width:860px;margin:auto;display:grid;gap:16px}
@@ -240,7 +289,8 @@ main[inert]{pointer-events:none}
 .kp button{height:58px;border-radius:15px;background:var(--surface);border:1px solid var(--line);font-size:1.45rem;font-weight:750;display:grid;place-items:center;transition:transform .08s,background .15s}
 .kp button:active{transform:scale(.95);background:var(--surface-3)}
 .kp .fn{color:var(--muted);font-size:1.2rem}
-.kp .ok{grid-column:span 2;background:var(--primary);color:var(--on-primary);font-size:1.05rem;border-color:transparent}
+.kp .ok{grid-column:span 2;font-size:1rem;gap:6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+@media (max-width:360px){.kp .ok{font-size:.88rem;gap:4px}.kp .ok svg{width:17px;height:17px}}
 .kp .z{grid-column:span 2}
 .game-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.82rem}
 kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2)}
@@ -250,7 +300,7 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
 .scorecard{padding:28px;display:grid;gap:18px;position:relative;overflow:hidden}
 .scorecard>*{position:relative;z-index:1}
 .scorecard>.res-sym{position:absolute;z-index:0;right:.02em;top:-.14em;font:400 clamp(8rem,17vw,11rem)/1 Georgia,"Cambria Math","Times New Roman",serif;color:var(--hue);
-  opacity:.3;filter:blur(5px);transform:rotate(var(--r,-12deg));pointer-events:none;user-select:none;mix-blend-mode:screen;animation:symin 1.2s cubic-bezier(.2,.8,.2,1) both}
+  opacity:.3;filter:blur(5px);transform:rotate(var(--r,-12deg));pointer-events:none;user-select:none;mix-blend-mode:screen;animation:symin .6s cubic-bezier(.2,.8,.2,1) both}
 [data-theme=light] .scorecard>.res-sym{opacity:.26;filter:blur(4px);mix-blend-mode:multiply}
 @keyframes symin{from{opacity:0;filter:blur(18px);transform:rotate(var(--r,-12deg)) scale(.8)}}
 .total{font-size:clamp(3rem,8vw,4.6rem);font-weight:850;letter-spacing:-.05em;line-height:1}
@@ -265,15 +315,9 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
 .gstage{position:relative;width:46px;height:50px;flex:none;pointer-events:none}
 .gclip{position:absolute;left:-70px;right:-70px;bottom:0;height:180px;overflow:hidden}
 .gfly{position:absolute;left:50%;bottom:0;width:40px;margin-left:-20px;transform-origin:50% 70%;animation:gbirth 2.6s linear both}
-.gbody{display:block;animation:gfloat 3.4s ease-in-out 2.6s infinite;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--ok) 45%,transparent))}
-.gsvg{display:block;width:40px;height:46px;overflow:visible}
-.gsvg .gb{fill:#f2f5fa}
-.gsvg .ge{fill:#1b1f27;transform-box:fill-box;transform-origin:50% 50%;animation:gblink 4.8s ease-in-out 3s infinite}
-.gsvg .gc{fill:#ff8fb1;opacity:.55}
-[data-theme=light] .gsvg .gb{fill:#fff;stroke:#14161b;stroke-opacity:.5;stroke-width:1.3}
-[data-theme=light] .gbody{filter:drop-shadow(0 3px 5px rgba(20,22,27,.14))}
-.gshadow{position:absolute;left:50%;bottom:-3px;width:34px;height:8px;margin-left:-17px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);animation:gshadow 2.6s ease both,gshfloat 3.4s ease-in-out 2.6s infinite}
-[data-theme=light] .gshadow{background:radial-gradient(closest-side,rgba(20,22,27,.28),transparent)}
+.gbody{display:block;color:var(--ok);animation:gfloat 3.4s ease-in-out 2.6s infinite;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--ok) 40%,transparent))}
+.gsvg{display:block;width:40px;height:46px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gshadow{position:absolute;left:50%;bottom:-3px;width:34px;height:8px;margin-left:-17px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ok) 45%,transparent),transparent);animation:gshadow 2.6s ease both,gshfloat 3.4s ease-in-out 2.6s infinite}
 .gport{position:absolute;left:50%;bottom:-5px;width:46px;height:11px;margin-left:-23px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:gport 1.2s ease-out both}
 @keyframes gbirth{
   0%{translate:0 50px;rotate:0deg;scale:1;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
@@ -300,7 +344,6 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
 @keyframes gshadow{0%{transform:scale(.2);opacity:0}16%{transform:scale(1);opacity:1}26%{transform:scale(.7);opacity:.7}40%,59%{transform:scale(.45);opacity:.4}80%{transform:scale(1.1);opacity:1}88%{transform:scale(1.16)}100%{transform:scale(1);opacity:1}}
 @keyframes gshfloat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.65}}
 @keyframes gport{0%{transform:scale(.2);opacity:.9}100%{transform:scale(2.3);opacity:0}}
-@keyframes gblink{0%,93%,100%{transform:none}96%{transform:scaleY(.12)}}
 .born.settled .gfly{animation:none}
 .born.settled .gport{display:none}
 .born.settled .gbody{animation-delay:0s}
@@ -414,9 +457,9 @@ details.fact .body{padding:0 4px 14px;color:var(--muted);font-size:.88rem;displa
 .fonts button small{color:var(--muted);font-size:.78rem;font-family:var(--font)}
 .fonts button[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
 input[type=range]{width:100%;accent-color:var(--primary);height:28px}
-[data-theme=light] input[type=range]{accent-color:#14161b}
 .rangeval{font-weight:800;font-size:1.3rem}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#000 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .2s both}
@@ -546,7 +589,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.2.0';
+const VERSION = '3.3.0';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -557,10 +600,10 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 2, sound: true, keypad: 'auto' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
-  return { v: 2, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
+  return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
 }
 function loadState() {
   const s = freshState();
@@ -575,11 +618,13 @@ function loadState() {
       s.ghosts = raw.ghosts && typeof raw.ghosts === 'object' ? raw.ghosts : {};
       s.active = raw.active || null;
       // v1 → v2: a transição ficou mais rápida; quem mantinha a duração padrão antiga (3,2 s) passa para a nova
-      if ((raw.v || 1) < 2 && Number(s.prefs.dur) === 3.2) s.prefs.dur = DEFAULT_PREFS.dur;
+      // quem nunca mexeu na duração recebe o padrão novo: 3,2 s (versão 1 do estado) e 2 s (versão 2) viram 1 s
+      const v0 = raw.v || 1, d0 = Number(s.prefs.dur);
+      if ((v0 < 2 && d0 === 3.2) || (v0 === 2 && d0 === 2)) s.prefs.dur = DEFAULT_PREFS.dur;
     }
   } catch (e) { /* dados corrompidos: começa limpo, sem quebrar o jogo */ }
   const d = Number(s.prefs.dur);
-  s.prefs.dur = isFinite(d) ? Math.min(10, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
+  s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
   return s;
@@ -608,7 +653,7 @@ pt: {
   pv_focus:'{r} para revisar · {n} não estudadas · {d} dominadas', pv_focusEmpty:'Ainda sem histórico: o Foco começa pelas contas não estudadas.',
   ghost_none:'Sem recorde nesta configuração. Seu primeiro tempo vira o <b>fantasma</b>.', ghost_has:'Fantasma: <b>{t}</b> · {p} pts em {d}', ghost_focus:'No Foco as contas mudam a cada partida, então não há fantasma.',
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
-  check:'Conferir', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Esc</kbd> pausa',
+  check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Esc</kbd> pausa',
   needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
   ahead:'{t} à frente', behind:'{t} atrás', firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', carry:'Resultado anterior', chainStart:'Início da corrente',
   correctLive:'Correto: {v}.', wrongLive:'Incorreto.',
@@ -632,7 +677,7 @@ pt: {
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
   cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada',
-  cfg_lang:'Idioma', cfg_motion:'Transição dos menus', cfg_motionD:'Duração total da passagem com símbolos (0,5 a 10 s).', cfg_test:'Testar transição', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente.',
+  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e constelação de símbolos no fim da partida (0,5 a 5 s).', cfg_test:'Testar constelação', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente.',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_data:'Dados e backup', cfg_dataD:'Leve seu histórico para outro aparelho.', export:'Exportar backup', import:'Importar backup', imported:'Backup importado.', importErr:'Arquivo inválido. Nada foi alterado.', cfg_intro:'Rever apresentação',
@@ -666,7 +711,7 @@ en: {
   pv_focus:'{r} to review · {n} not studied · {d} mastered', pv_focusEmpty:'No history yet: Focus starts with facts you have not studied.',
   ghost_none:'No record for this setup yet. Your first time becomes the <b>ghost</b>.', ghost_has:'Ghost: <b>{t}</b> · {p} pts on {d}', ghost_focus:'Focus problems change every game, so there is no ghost.',
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
-  check:'Check', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Esc</kbd> pauses',
+  check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Esc</kbd> pauses',
   needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
   ahead:'{t} ahead', behind:'{t} behind', firstTry:'{n} first-try', pauseHome:'Pause and go home', carry:'Previous answer', chainStart:'Chain start',
   correctLive:'Correct: {v}.', wrongLive:'Incorrect.',
@@ -690,7 +735,7 @@ en: {
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
   cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace',
-  cfg_lang:'Language', cfg_motion:'Menu transition', cfg_motionD:'Total duration of the symbol transition (0.5 to 10 s).', cfg_test:'Test transition', cfg_reduced:'Your system asks for reduced motion: screens switch instantly.',
+  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and symbol constellation at the end of a match (0.5 to 5 s).', cfg_test:'Test constellation', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly.',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_data:'Data and backup', cfg_dataD:'Move your history to another device.', export:'Export backup', import:'Import backup', imported:'Backup imported.', importErr:'Invalid file. Nothing was changed.', cfg_intro:'Show introduction again',
@@ -997,24 +1042,48 @@ function applyPrefs() {
   $('meta[name=theme-color]').content = S.prefs.theme === 'light' ? '#f3f1ea' : '#0b0d12';
   document.title = t('appName') + ' · ' + t('appSub');
 }
-/** Troca o tema com um círculo que nasce no botão tocado e se expande pela tela. Dentro do círculo tudo já está no
- *  tema novo; fora, ainda no antigo. Em cada ponto, fundo e texto mudam no mesmo instante, e o texto nunca passa por
- *  um tom igual ao do fundo. Sem suporte do navegador ou com movimento reduzido, a troca é imediata. */
+/** Troca o tema com uma passagem suave de cores. As cores do tema são propriedades registradas (@property) e só a
+ *  raiz as anima: texto, fundo, bordas e ícones de todos os elementos mudam juntos, no mesmo ritmo, inclusive os que
+ *  são redesenhados na troca. A curva acelera no meio, para que o instante em que texto e fundo têm tons próximos
+ *  seja o mais curto possível. Com movimento reduzido, a troca é imediata. */
 function setTheme(v, from) {
   if (S.prefs.theme === v) return;
   // o botão tocado é redesenhado; o foco volta para o novo, para quem navega pelo teclado
   const sel = from && from.dataset.act ? `[data-act="${from.dataset.act}"]` + (from.dataset.v ? `[data-v="${from.dataset.v}"]` : '') : null;
-  const apply = () => {
-    S.prefs.theme = v; save(); applyPrefs(); renderTop(); if (UI.screen === 'settings') renderSettings();
+  const root = document.documentElement, anim = !reducedMotion(), tok = UI.themeTok = (UI.themeTok || 0) + 1;
+  if (anim) root.classList.add('theming');
+  S.prefs.theme = v; save(); applyPrefs(); renderTop(); if (UI.screen === 'settings') renderSettings();
+  const nb = sel && document.querySelector(sel); if (nb) nb.focus({ preventScroll: true });
+  if (!anim) return;
+  // a classe sai quando as cores da raiz terminam de mudar (e só se não houve outra troca no meio)
+  const runs = root.getAnimations().filter(x => x.transitionProperty && x.effect && x.effect.target === root);
+  Promise.allSettled(runs.map(x => x.finished)).then(() => { if (UI.themeTok === tok) root.classList.remove('theming'); });
+}
+/** Troca o idioma com os textos se fundindo: o texto antigo esmaece enquanto o novo aparece no mesmo lugar.
+ *  Só a área das telas e a barra do topo participam (View Transitions); o resto da página, com o fundo animado,
+ *  continua ao vivo. Sem suporte do navegador, as duas áreas esmaecem e voltam rapidamente. */
+function setLang(v, from) {
+  if (S.prefs.lang === v) return;
+  const sel = from && from.dataset.act ? `[data-act="${from.dataset.act}"]` + (from.dataset.v ? `[data-v="${from.dataset.v}"]` : '') : null;
+  const go = () => {
+    S.prefs.lang = v; save(); applyPrefs(); rerender();
     const nb = sel && document.querySelector(sel); if (nb) nb.focus({ preventScroll: true });
   };
-  if (!document.startViewTransition || reducedMotion()) { apply(); return; }
-  const r = from && from.getBoundingClientRect(), x = r ? r.left + r.width / 2 : innerWidth - 40, y = r ? r.top + r.height / 2 : 32;
-  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const vt = document.startViewTransition(apply);
-  vt.ready.then(() => document.documentElement.animate(
-    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-    { duration: 600, easing: 'cubic-bezier(.45,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  if (reducedMotion() || UI.busy || UI.langBusy) { go(); return; }
+  const root = document.documentElement; UI.langBusy = true;
+  const done = () => { root.classList.remove('langfx'); UI.langBusy = false; };
+  if (document.startViewTransition) {
+    root.classList.add('langfx');
+    document.startViewTransition(go).finished.then(done, done);
+    return;
+  }
+  const els = [app, $('#topbar')];
+  const outs = els.map(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }));
+  Promise.all(outs.map(a => a.finished)).catch(() => {}).then(() => {
+    go();
+    els.forEach((e, i) => { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 230, easing: 'ease-out' }); outs[i].cancel(); });
+    done();
+  });
 }
 function renderTop() {
   const cur = n => UI.screen === n ? ' aria-current="page"' : '';
@@ -1035,6 +1104,9 @@ function renderTop() {
 }
 
 /* ============================ Navegação/Transição ======================== */
+/* As telas trocam com um esmaecer simples (fadeSwap). A constelação (runVeil) aparece só no fim da partida,
+ * na passagem do jogo para o resumo. Nas duas, só a área das telas (#app) muda de opacidade: o fundo animado
+ * continua se movendo por baixo. A duração das duas vem de Configurações → Transições (padrão 1 s). */
 /* ===================== Transição com símbolos (constelação) =====================
  * Tutorial para modificar e testar: docs/tutorial-animacao-transicao.md
  * Tudo o que dá forma à animação está em VEIL. Para experimentar sem editar o arquivo,
@@ -1059,8 +1131,9 @@ const VEIL = {
   linkAlpha: .22,        // opacidade máxima das linhas
   orbits: 3,             // órbitas ao fundo (0 = sem órbitas)
   orbitAlpha: .2,        // opacidade das órbitas
-  swapAt: .42,           // instante (0 a 1) em que a camada cobre a tela e a tela de destino entra por baixo
-  hold: .35              // fração do tempo restante em que a camada espera antes de revelar o destino
+  swapAt: .42,           // instante (0 a 1) em que a tela antiga já sumiu e a tela de destino entra por baixo
+  hold: .35,             // fração do tempo restante em que os símbolos ficam sozinhos antes de revelar o destino
+  backdrop: 0            // cobertura lisa atrás dos símbolos, com a cor do fundo (0 = nenhuma: o fundo animado continua visível; 1 = cobre)
 };
 const veil = $('#veil'); const vctx = veil.getContext('2d');
 const smooth = x => { const p = Math.max(0, Math.min(1, x)); return p * p * (3 - 2 * p); };
@@ -1111,7 +1184,8 @@ function drawVeil(C, p, W, H, look) {
   const k = 1 - Math.min(.95, V.gather) * travel;    // fator de aproximação do centro
   const rot = V.spin * travel;                       // giro acumulado da constelação
   const cr = Math.cos(rot), sr = Math.sin(rot);
-  vctx.globalAlpha = 1; vctx.fillStyle = look.paper; vctx.fillRect(0, 0, W, H);
+  vctx.clearRect(0, 0, W, H);
+  if (V.backdrop > 0) { vctx.globalAlpha = Math.min(1, V.backdrop); vctx.fillStyle = look.paper; vctx.fillRect(0, 0, W, H); }
   vctx.lineWidth = Math.max(1, span * .0018); vctx.strokeStyle = look.line;
   for (let j = 0; j < V.orbits; j++) {
     const rad = span * (.36 + j * .17) * (1 - .3 * V.gather * travel);
@@ -1151,32 +1225,55 @@ function veilLook() {
   return { light: S.prefs.theme === 'light', paper: color('--bg'), line: color('--muted'), inks: VEIL.inks.map(color) };
 }
 function sizeVeil() {
-  const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1); // 1,5 basta para símbolos nítidos e poupa o celular
   veil.width = Math.round(W * dpr); veil.height = Math.round(H * dpr); vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return [W, H];
 }
-/** Camada de símbolos (Arte → Movimento de entrada e saída).
- *  A constelação converge devagar para o centro enquanto a camada ganha opacidade. Aos VEIL.swapAt a camada
- *  cobre a tela e onSwap troca o conteúdo; ela espera VEIL.hold do restante, chama onReveal e se dissolve. */
+/** Quanto a constelação está visível no instante p (0 a 1). A tela fica com o complemento: some enquanto os
+ *  símbolos aparecem e volta enquanto eles se dissolvem. */
+function veilCover(p) {
+  const swapAt = VEIL.swapAt, fadeFrom = swapAt + (1 - swapAt) * VEIL.hold;
+  return p < swapAt ? smooth(p / swapAt) : 1 - smooth((p - fadeFrom) / (1 - fadeFrom));
+}
+/** Camada de símbolos (Arte → Movimento de entrada e saída). Usada no fim da partida.
+ *  A constelação converge devagar para o centro enquanto a tela do jogo esmaece. Aos VEIL.swapAt a tela já sumiu
+ *  e onSwap troca o conteúdo; os símbolos ficam sozinhos por VEIL.hold do restante, onReveal é chamado e o resumo
+ *  aparece enquanto os símbolos se dissolvem. O fundo animado nunca é coberto (VEIL.backdrop = 0). */
 function runVeil(onSwap, onReveal) {
   return new Promise(resolve => {
-    const D = S.prefs.dur * 1000, swapAt = VEIL.swapAt, fadeFrom = swapAt + (1 - swapAt) * VEIL.hold;
+    const D = S.prefs.dur * 1000, fadeFrom = VEIL.swapAt + (1 - VEIL.swapAt) * VEIL.hold;
     const [W, H] = sizeVeil(), look = veilLook(), C = buildConstellation(W, H, look.inks);
-    veil.style.opacity = '0'; veil.classList.add('on');
+    veil.style.opacity = '0'; veil.classList.add('on'); app.classList.add('fading');
     let swapped = false, revealed = false; const t0 = performance.now();
     const swap = () => { if (!swapped) { swapped = true; try { onSwap && onSwap(); } catch (err) { console.error(err); } } };
     const reveal = () => { if (!revealed) { revealed = true; try { onReveal && onReveal(); } catch (err) { console.error(err); } } };
     function frame(now) {
-      const p = Math.min(1, (now - t0) / D);
+      const p = Math.min(1, (now - t0) / D), o = veilCover(p);
       drawVeil(C, p, W, H, look);
-      veil.style.opacity = String(p < swapAt ? smooth(p / swapAt) : 1 - smooth((p - fadeFrom) / (1 - fadeFrom)));
-      if (p >= swapAt) swap();
+      veil.style.opacity = String(o); app.style.opacity = String(1 - o);
+      if (p >= VEIL.swapAt) swap();
       if (p >= fadeFrom) reveal();
-      if (p >= 1) { vctx.clearRect(0, 0, W, H); veil.classList.remove('on'); veil.style.opacity = ''; swap(); reveal(); resolve(); }
-      else requestAnimationFrame(frame);
+      if (p >= 1) {
+        vctx.clearRect(0, 0, W, H); veil.classList.remove('on'); veil.style.opacity = '';
+        app.style.opacity = ''; app.classList.remove('fading'); swap(); reveal(); resolve();
+      } else requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   });
+}
+/** Esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda.
+ *  A animação roda no compositor (Web Animations), sem disputar o processador com o fundo animado. */
+function fadeSwap(onSwap, onReveal) {
+  const half = S.prefs.dur * 500;
+  app.classList.add('fading');
+  const out = app.childElementCount ? app.animate([{ opacity: 1 }, { opacity: 0 }], { duration: half, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }) : null;
+  return (out ? out.finished : Promise.resolve()).catch(() => {}).then(() => {
+    try { onSwap && onSwap(); } catch (err) { console.error(err); }
+    const inn = app.animate([{ opacity: 0 }, { opacity: 1 }], { duration: half, easing: 'cubic-bezier(0,0,.2,1)' });
+    if (out) out.cancel();
+    try { onReveal && onReveal(); } catch (err) { console.error(err); }
+    return inn.finished.catch(() => {});
+  }).then(() => app.classList.remove('fading'));
 }
 /** Testa a transição sem trocar de tela (botão "Testar transição" e console). */
 function testVeil() {
@@ -1185,15 +1282,23 @@ function testVeil() {
   UI.busy = true; app.inert = true;
   return runVeil(() => {}).then(() => { UI.busy = false; app.inert = false; });
 }
-/** Congela a constelação no instante p (0 a 1) para examinar um quadro. Clique ou Esc para fechar. */
+/** Testa o esmaecer sem trocar de tela (botão "Testar esmaecer" e console). */
+function testFade() {
+  if (UI.busy) return;
+  if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
+  UI.busy = true; app.inert = true;
+  return fadeSwap(() => {}).then(() => { UI.busy = false; app.inert = false; });
+}
+/** Congela a constelação no instante p (0 a 1) para examinar um quadro. Clique ou Esc para fechar.
+ *  Os símbolos aparecem com opacidade total e a tela some, para o quadro ficar fácil de ver. */
 function veilFrame(p = .5) {
   if (UI.busy) return;
   const [W, H] = sizeVeil(), look = veilLook(), C = buildConstellation(W, H, look.inks);
   drawVeil(C, Math.max(0, Math.min(1, p)), W, H, look);
-  veil.style.opacity = '1'; veil.classList.add('on'); veil.style.pointerEvents = 'auto'; UI.busy = true;
+  veil.style.opacity = '1'; veil.classList.add('on'); veil.style.pointerEvents = 'auto'; app.style.opacity = '0'; UI.busy = true;
   const close = e => {
     if (e.type === 'keydown' && e.key !== 'Escape') return;
-    veil.classList.remove('on'); veil.style.opacity = ''; veil.style.pointerEvents = ''; UI.busy = false;
+    veil.classList.remove('on'); veil.style.opacity = ''; veil.style.pointerEvents = ''; app.style.opacity = ''; UI.busy = false;
     veil.removeEventListener('click', close); removeEventListener('keydown', close);
   };
   veil.addEventListener('click', close); addEventListener('keydown', close);
@@ -1205,16 +1310,16 @@ function show(name) {
   UI.screen = name;
   app.innerHTML = '';
   RENDER[name]();
-  const f = app.firstElementChild; if (f) f.classList.add('enter');
   renderTop();
   window.scrollTo(0, 0);
 }
-/** Navega entre telas com a camada de símbolos; controles aguardam a revelação. */
-async function navigate(name, { after, instant } = {}) {
+/** Navega entre telas. fx: 'fade' (esmaecer, padrão) ou 'veil' (constelação, só no fim da partida).
+ *  Os controles ficam bloqueados até a nova tela aparecer. */
+async function navigate(name, { after, instant, fx = 'fade' } = {}) {
   if (UI.busy) return;
   if (instant || reducedMotion()) { show(name); revealed(); after && after(); return; }
   UI.busy = true; app.inert = true;
-  await runVeil(() => show(name), revealed);
+  await (fx === 'veil' ? runVeil : fadeSwap)(() => show(name), revealed);
   app.inert = false; UI.busy = false;
   after && after();
 }
@@ -1267,8 +1372,8 @@ function renderHome() {
   }
   const g = currentGhost();
   const ghostHtml = c.mode === 'focus' ? `${ic('target')}<span>${t('ghost_focus')}</span>`
-    : g ? `${ic('ghost')}<span>${t('ghost_has', { t: fmtClockTenth(g.dur), p: fmtPts(g.pts), d: fmtDate(g.date) })}</span>`
-      : `${ic('ghost')}<span>${t('ghost_none')}</span>`;
+    : g ? `<span class="gidle">${ic('ghost')}</span><span>${t('ghost_has', { t: fmtClockTenth(g.dur), p: fmtPts(g.pts), d: fmtDate(g.date) })}</span>`
+      : `<span class="gidle">${ic('ghost')}</span><span>${t('ghost_none')}</span>`;
   app.innerHTML = `<div class="screen home">
     <section class="hero">
       <p class="eyebrow">${t('eyebrow')}</p>
@@ -1430,7 +1535,7 @@ function renderGame() {
       <form class="ansrow" id="af" autocomplete="off" onsubmit="return false">
         <label class="sr" for="ans">${t('answer')}</label>
         <input class="ans" id="ans" ${kp ? 'readonly inputmode="none"' : 'inputmode="decimal"'} enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t('answer_ph')}" aria-describedby="hint">
-        ${kp ? '' : `<button class="btn primary big" data-act="check" type="button">${ic('check')}${t('check')}</button>`}
+        ${kp ? '' : `<button class="btn checkbtn big" data-act="check" type="button">${ic('check')}${t('check')}</button>`}
       </form>
       <p class="hint" id="hint"></p>
     </section>
@@ -1571,7 +1676,7 @@ function finishMatch() {
   G.done = true; S.active = null; save();
   UI.last = { rec, ghostInfo, newPts: prevBest != null && rec.pts > prevBest };
   G.locked = true;
-  setTimeout(() => navigate('result', { after: () => { G = null; } }), 700);
+  setTimeout(() => navigate('result', { fx: 'veil', after: () => { G = null; } }), 700);
 }
 function bestPointsFor(m) {
   let best = null;
@@ -1583,13 +1688,11 @@ function goHomeFromGame() { leaveGame('home'); }
 
 /* =============================== Resultado ============================== */
 const RES_SYMS = ['+', '−', '×', '÷', '=', '√', 'π', 'Σ', '∞', '%', '∫', 'Δ', '≠', '±', 'θ'];
-/** Palco do fantasma recém-criado: ondulação no chão, sombra e o corpo que sai do chão, dá uma volta no ar e pousa. */
+/** Palco do fantasma recém-criado: ondulação no chão, sombra e o corpo que sai do chão, dá uma volta no ar e pousa.
+ *  O desenho é o mesmo ícone de contorno do fantasma do menu (IC.ghost), em tamanho maior. */
 function ghostStage() {
   return `<span class="gstage" aria-hidden="true"><span class="gport"></span><span class="gshadow"></span>
-    <span class="gclip"><span class="gfly"><span class="gbody"><svg class="gsvg" viewBox="0 0 40 46">
-      <path class="gb" d="M4 21a16 16 0 0 1 32 0v19.5q-2.67 3.5-5.33 0t-5.33 0-5.34 0-5.33 0-5.33 0-5.34 0z"/>
-      <ellipse class="ge" cx="14.5" cy="20" rx="2.3" ry="3.1"/><ellipse class="ge" cx="25.5" cy="20" rx="2.3" ry="3.1"/>
-      <circle class="gc" cx="10.5" cy="26.5" r="2.2"/><circle class="gc" cx="29.5" cy="26.5" r="2.2"/></svg></span></span></span></span>`;
+    <span class="gclip"><span class="gfly"><span class="gbody"><svg class="gsvg" viewBox="3.5 2.5 17 19.5">${IC.ghost}</svg></span></span></span></span>`;
 }
 /** Para testar o nascimento do fantasma sem jogar: digite demoGhost() no console. Mostra o resumo de uma partida
  *  de exemplo (10 adições do Iniciante); nada é gravado no histórico nem nos recordes. */
@@ -1601,7 +1704,7 @@ function demoGhost() {
   });
   const sum = k => qs.reduce((x, q) => x + q[k], 0);
   UI.last = { rec: { id: 'demo', mode: 'classic', op: 'add', diff: 'ini', eff: 'ini', count: 10, dur: sum('t'), pts: sum('pT'), baseT: 1000, bonusT: sum('bT'), date: dayStr(), ts: Date.now(), qs }, ghostInfo: { kind: 'first' }, newPts: false };
-  navigate('result');
+  navigate('result', { fx: 'veil' });
   return 'Resumo de exemplo aberto. Rode demoGhost() de novo para repetir.';
 }
 /** Texto com onda lenta: cada letra sobe e desce um pouco, com atraso crescente. O texto inteiro fica para leitores de tela. */
@@ -1855,8 +1958,8 @@ function renderSettings() {
       <section class="panel sbox"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
         <div class="fonts">${['system', 'humanist', 'serif', 'mono'].map(f => `<button data-act="setfont" data-v="${f}" aria-pressed="${P.font === f}" style="font-family:${fontStack(f)}"><b>1 7 −3${DSEP()}25 ÷ ×</b><small>${t('font_' + f)}</small></button>`).join('')}</div></section>
       <section class="panel sbox"><h3>${t('cfg_motion')}</h3><p class="d">${t('cfg_motionD')}</p>
-        <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><button class="btn" data-act="testveil">${ic('play')}${t('cfg_test')}</button></div>
-        <input type="range" id="dur" min="0.5" max="10" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
+        <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><span class="tbtns"><button class="btn" data-act="testfade">${ic('play')}${t('cfg_testfade')}</button><button class="btn" data-act="testveil">${ic('play')}${t('cfg_test')}</button></span></div>
+        <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
         ${reducedMotion() ? `<p class="note">${t('cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
@@ -1975,7 +2078,7 @@ document.addEventListener('click', e => {
   switch (act) {
     case 'nav': if (UI.screen === 'game') leaveGame(el.dataset.to); else if (UI.screen !== el.dataset.to) navigate(el.dataset.to); break;
     case 'theme': setTheme(S.prefs.theme === 'dark' ? 'light' : 'dark', el); break;
-    case 'lang': S.prefs.lang = S.prefs.lang === 'pt' ? 'en' : 'pt'; save(); applyPrefs(); rerender(); break;
+    case 'lang': setLang(S.prefs.lang === 'pt' ? 'en' : 'pt', el); break;
     case 'help': openHelp(); break;
     case 'mode': c.mode = v; updateHome(); break;
     case 'op': c.op = v; updateHome(); break;
@@ -2007,11 +2110,12 @@ document.addEventListener('click', e => {
     case 'reset': resetFlow(1); break;
     case 'resetnext': if (+v < 3) resetFlow(+v + 1); else { S.matches = []; S.ghosts = {}; S.active = null; G = null; save(); closeModal(); toast(t('reset_done')); renderStats(); } break;
     case 'settheme': setTheme(v, el); break;
-    case 'setlang': S.prefs.lang = v; save(); applyPrefs(); rerender(); break;
+    case 'setlang': setLang(v, el); break;
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
     case 'testveil': testVeil(); break;
+    case 'testfade': testFade(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;
     case 'bkcopy': copyBackup(); break;
@@ -2067,7 +2171,7 @@ function buildBackground() {
     for (let i = 0; i < L.n; i++, k++) {
       const [ch, op] = glyphs[(k * 5) % glyphs.length];
       const period = rnd(L.period[0], L.period[1]);
-      h += `<i class="${k % 4 === 0 ? 'it' : ''}" style="--x:${((k * 61) % 100) - 3}%;--y:${(k * 37) % 92}%;--size:${rnd(L.size[0], L.size[1])}vmin;--angle:${rnd(-24, 18)}deg;--period:${period}s;--delay:-${rnd(0, period)}s;--o:${L.o};--blur:${L.blur}px;--ink:${op ? `var(--c-${op})` : 'var(--text)'}">${ch}</i>`;
+      h += `<i class="${k % 4 === 0 ? 'it' : ''}" style="--x:${((k * 61) % 100) - 3}%;--y:${(k * 37) % 92}%;--size:${rnd(L.size[0], L.size[1])}vmin;--angle:${rnd(-24, 18)}deg;--period:${period}s;--delay:-${rnd(0, period)}s;--o:${L.o};--blur:${L.blur}px">${ch}</i>`;
     }
   });
   bg.innerHTML = h;

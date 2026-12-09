@@ -16,8 +16,9 @@ O jogador pode personalizar o aspecto da interface e o idioma do jogo. As prefer
 
 **Na edição Pro.**
 - **Fontes.** As quatro fontes são famílias já instaladas no sistema, para funcionar sem internet: **Sistema**, **Humanista**, **Serifada** e **Monoespaçada**. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`.
-- **Transição dos menus.** Tem apenas o ajuste de duração e o botão **Testar transição**. A duração padrão é de 2 s. Quem já usava o jogo com o padrão antigo de 3,2 s passa para 2 s automaticamente, e quem escolheu outro valor o mantém. As séries de desenhos e o código ORB1 não fazem parte desta edição. Os demais parâmetros da animação ficam no código e estão explicados no [tutorial da animação de transição](../tutorial-animacao-transicao.md).
-- **Troca de tema.** O tema novo é revelado por um círculo que nasce no botão tocado. Em cada ponto da tela, o fundo e o texto mudam no mesmo instante. [Arte](../arte/README.md#troca-de-tema-na-edição-pro)
+- **Transições.** Tem o ajuste de duração, de 0,5 a 5 s, e os botões **Testar esmaecer** e **Testar constelação**. A duração vale para as duas transições: o esmaecer entre as telas e a constelação de símbolos no fim da partida. O padrão é de 1 s. Quem já usava o jogo com um padrão antigo (3,2 s ou 2 s) passa para 1 s automaticamente; quem escolheu outro valor o mantém, limitado a 5 s. As séries de desenhos e o código ORB1 não fazem parte desta edição. Os demais parâmetros da animação ficam no código e estão explicados no [tutorial da animação de transição](../tutorial-animacao-transicao.md).
+- **Troca de tema.** As cores passam suavemente de um tema para o outro, em 0,55 s. Texto, fundo, painéis e ícones mudam juntos, no mesmo ritmo, e o fundo animado continua se movendo. [Arte](../arte/README.md#troca-de-tema-na-edição-pro)
+- **Troca de idioma.** Os textos se fundem em 0,4 s: o antigo esmaece enquanto o novo aparece no mesmo lugar. [Arte](../arte/README.md#troca-de-idioma-na-edição-pro)
 
 A posição dos atalhos está em [Interface e navegação](interface.md). As amostras de cada tema e as referências tipográficas estão em [Arte gráfica](../arte/README.md).
 
@@ -39,8 +40,9 @@ Exemplo de código: `ORB1/claro/3.2/36/4.6/78/35`. O tema vem primeiro, seguido 
 
 - [ ] Alternar entre claro e escuro nos dois sentidos. Conferir legibilidade da pré-visualização e dos controles durante e depois da transição.
 - [ ] Selecionar cada uma das quatro fontes. Conferir algarismos, sinais matemáticos e textos acentuados.
-- [ ] Alternar entre os dois idiomas. Conferir o menu, a ajuda, a partida e o resultado.
+- [ ] Alternar entre os dois idiomas. Conferir o menu, a ajuda, a partida e o resultado. Na edição Pro, conferir a fusão suave dos textos.
 - [ ] Reabrir o aplicativo e conferir as preferências escolhidas, inclusive a duração e a série de desenhos.
+- [ ] Na edição Pro, tocar em **Testar esmaecer** e **Testar constelação** com 0,5 s, 1 s e 5 s.
 - [ ] Desligar os sons e errar uma questão: não deve haver zumbido. Fixar o teclado em **Sempre** no computador e conferir o teclado na partida.
 - [ ] Aplicar um código da prévia, abrir o menu e conferir o tema e o movimento. Aplicar um código inválido e verificar a mensagem e a conservação dos ajustes.
 

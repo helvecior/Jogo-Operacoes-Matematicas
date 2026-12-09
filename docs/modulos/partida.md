@@ -28,7 +28,7 @@ As regras de digitação, tentativas, tempo e encerramento valem para os três m
 | Tenta novamente | Aceita novas tentativas quantas vezes forem necessárias. |
 | Acerta a última questão | Fecha a partida, registra o resultado e abre o resumo. |
 
-**Teclado na tela.** Em telas de toque, a partida mostra um teclado numérico próprio, com as teclas `−` (troca o sinal), vírgula, apagar e **Conferir**. Assim, o jogador digita negativos e decimais mesmo quando o teclado do sistema não oferece essas teclas. No computador, o teclado físico funciona normalmente: **Enter** confere e **Escape** pausa. A preferência fica em [Configurações](configuracoes.md).
+**Teclado na tela.** Em telas de toque, a partida mostra um teclado numérico próprio, com as teclas `−` (troca o sinal), vírgula, apagar e **Conferir resposta**. Assim, o jogador digita negativos e decimais mesmo quando o teclado do sistema não oferece essas teclas. No computador, o teclado físico funciona normalmente: **Enter** confere e **Escape** pausa. A preferência fica em [Configurações](configuracoes.md). Na edição Pro, o botão **Conferir resposta** voltou ao estilo da versão anterior, verde-menta e em relevo. [Arte](../arte/README.md#botão-conferir-resposta)
 
 **Exemplo de digitação.** Em 24 ÷ 2, digitar `1` deixa o campo em edição. Ao completar `12`, o jogo avança. Se o jogador confirmar `1` antes de completá-lo, a partida registra um erro. Em 3 − 8, o jogador pode digitar `-5` também no celular.
 
