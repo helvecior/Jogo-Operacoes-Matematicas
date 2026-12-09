@@ -67,6 +67,38 @@ A diferença entre as quantidades de algarismos do dividendo e do divisor deve s
 | 101 ÷ 16 | 6,3125 | Descartar · quatro casas |
 | 8 ÷ 4 | 2 | Descartar no Especial · comprimentos iguais, embora seja válida no Iniciante |
 
+## Modo Corrente
+
+O modo Corrente mistura as quatro operações em uma única partida. A primeira questão parte de um número sorteado. A partir da segunda, o primeiro operando é sempre o resultado da questão anterior. Por exemplo: `24 × 3 = 72`, `72 ÷ 8 = 9`, `9 + 27 = 36`.
+
+O jogador escolhe um dos cinco ritmos. O ritmo define o número inicial, o teto dos resultados e as faixas do segundo operando.
+
+| Ritmo | Número inicial | Teto do resultado | Parcela ou subtraendo | Fator ou divisor |
+| --- | --- | --- | --- | --- |
+| Iniciante | 2 a 9 | 30 | 2 a 9 | 2 a 5 |
+| Intermediário | 10 a 40 | 150 | 2 a 40 | 2 a 9 |
+| Avançado | 40 a 300 | 999 | 11 a 199 | 2 a 12 |
+| Especialista | 300 a 3 000 | 9 999 | 101 a 1 999 | 2 a 25 |
+| Master | 3 000 a 30 000 | 99 999 | 1 001 a 19 999 | 2 a 99 |
+
+- Cada passo sorteia apenas operações que mantenham o resultado inteiro, entre 2 e o teto do ritmo. A corrente não gera negativos, zero nem o resultado 1.
+- A divisão só entra quando existe um divisor exato na faixa e o quociente é pelo menos 2. Ela tem peso maior no sorteio, porque costuma ter menos opções válidas.
+- A operação da questão anterior tem chance reduzida de se repetir logo em seguida.
+- O segundo operando nunca é 0 nem 1.
+- Se nenhuma operação couber, a corrente recomeça com um novo número inicial.
+
+## Modo Foco
+
+O modo Foco monta a partida a partir do mapa da tabuada da operação escolhida ([Estatísticas](estatisticas.md#4-domínio-por-operação-e-tabuada)). As contas seguem o formato do fato: `n + k`, `(n + k) − n`, `n × k` e `(n × k) ÷ n`, com `n` e `k` de 1 a 9.
+
+| Prioridade | Fatos | Ordem dentro do grupo |
+| --- | --- | --- |
+| 1 | Em **Revisar** | Da menor para a maior precisão |
+| 2 | **Não estudados** | Sorteada |
+| 3 | **Dominados** | Menos tentativas primeiro |
+
+A partida usa os primeiros fatos da lista, na quantidade escolhida (10, 20 ou 30), e embaralha a ordem de apresentação. Para respeitar a regra do 1 como segundo operando, o Foco deixa de fora `1 × 1` e as divisões por 1. Na multiplicação com o fator 1, o 1 aparece primeiro, como em `1 × 7`. Todas as contas do Foco pertencem à faixa do Iniciante.
+
 ## Como verificar
 
 - [ ] Gerar questões para cada linha das tabelas, conferir os comprimentos dos operandos e recalcular o resultado.
@@ -74,6 +106,8 @@ A diferença entre as quantidades de algarismos do dividendo e do divisor deve s
 - [ ] Gerar 3 − 8 e aceitar −5 como resposta. Gerar 8 − 3 e aceitar 5.
 - [ ] Na multiplicação, apresentar 24 × 6 e 48 × 32 na ordem indicada. No Especial de adição, subtração e multiplicação, percorrer uma partida e identificar os cinco modos regulares.
 - [ ] Em cada dificuldade regular de divisão, conferir o resto zero e a posição do dividendo. No Especial, exercitar diferenças de um e dois algarismos, as quatro precisões permitidas e os descartes da tabela.
+- [ ] No Corrente, percorrer 30 questões em cada ritmo. O primeiro operando de cada questão deve ser o resultado anterior. Os resultados devem ficar inteiros, entre 2 e o teto, sem negativos.
+- [ ] No Foco, com dois fatos em Revisar (60% e 75%) e o restante sem histórico, os dois aparecem na partida de 10 questões, seguidos de fatos não estudados. Nenhuma questão divide por 1.
 
 ## Em aberto
 

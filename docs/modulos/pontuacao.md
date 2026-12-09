@@ -18,6 +18,8 @@ A mesma tabela vale para adição, subtração, multiplicação e divisão. As d
 
 **Especial em adição, subtração e multiplicação.** O jogo percorre Iniciante, Intermediário, Avançado, Especialista e Master. Cada questão usa a base do nível que ocupa naquela sequência. Por exemplo, um ciclo de cinco acertos em 5 s cada rende 100 pontos de base e 25 de velocidade.
 
+**Modos Corrente e Foco.** No Corrente, toda questão vale a base do ritmo escolhido, de 10 (Iniciante) a 30 (Master), qualquer que seja a operação sorteada. No Foco, as contas são fatos da tabuada e valem a base do Iniciante, 10 pontos. O bônus de velocidade é o mesmo nos três modos.
+
 **Especial em divisão.** A base depende das casas decimais necessárias para representar o quociente exato. Zeros extras digitados pelo jogador não alteram o valor.
 
 | Casas decimais do quociente | Exemplo | Base por acerto |
@@ -50,7 +52,8 @@ O jogo calcula o bônus uma vez por acerto e o arredonda para o décimo mais pr�
 ## Onde os pontos aparecem
 
 - A prévia da dificuldade mostra a base por acerto ou a faixa de bases do modo Especial.
-- Ao acertar, o jogador vê os pontos ganhos naquela questão. O resumo final mostra a base, o bônus de velocidade e os pontos de cada questão, além das duas parcelas do total.
+- Na ajuda **Como funciona o jogo?**, a fórmula do bônus aparece escrita como fração: o 10 fica acima do traço de divisão e `1 + t/5` fica abaixo dele, com `t` sobre `5` também em forma de fração.
+- Ao acertar, o jogador vê os pontos ganhos naquela questão, que sobem sobre a conta junto com o tempo. O resumo final mostra a base, o bônus de velocidade e os pontos de cada questão, além das duas parcelas do total.
 - Ao concluir a partida, o jogo registra o total nas estatísticas e o considera para o recorde da operação e da dificuldade.
 
 ## Partidas anteriores
@@ -63,6 +66,8 @@ O novo cálculo vale para partidas iniciadas após a atualização. Uma partida 
 - [ ] Comparar dois acertos no mesmo nível aos 5 s. Se houve uma tentativa incorreta em um deles, ambos ainda rendem a mesma pontuação.
 - [ ] Comparar Iniciante e Master aos 5 s. O bônus é 5,0 nos dois casos e os totais são **15,0** e **35,0**.
 - [ ] No Especial de divisão, resolver uma questão de quociente inteiro e outra de três casas, ambas em 10 s. Elas rendem **23,3** e **38,3**.
+- [ ] No Corrente Avançado, resolver duas questões aos 5 s, uma de soma e outra de divisão. Ambas rendem **25,0**.
+- [ ] Abrir a ajuda e conferir a fórmula do bônus em forma de fração, com o divisor abaixo do traço.
 - [ ] Somar a coluna **Pontos** no resumo. O resultado deve coincidir com **Pontuação total** e com o acréscimo nas estatísticas.
 
 [Voltar ao mapa dos módulos](../../README.md)

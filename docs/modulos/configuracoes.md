@@ -10,12 +10,17 @@ O jogador pode personalizar o aspecto da interface e o idioma do jogo. As prefer
 | Duração total da transição | 0,5 a 10 s, em passos de 0,1 s | Aplica o tempo escolhido à passagem inteira. O padrão é 3,2 s. |
 | Desenho dos menus | Alternar a cada entrada ou fixar uma das três séries | No modo automático, uma série inicial é sorteada e as três se revezam a cada entrada no menu principal ou no resumo. A troca de tema mostra o outro desenho da série atual. |
 | Código de movimento da prévia | Código ORB1 copiado de uma combinação | **Aplicar** recupera o tema e os cinco parâmetros de movimento. Um código inválido mantém os valores anteriores. |
+| Sons | Ligado ou desligado | Liga ou silencia o sino do acerto e o zumbido do erro. Ao ligar, o jogo toca o sino como amostra. |
+| Teclado na tela | Automático, Sempre ou Nunca | **Automático** mostra o teclado numérico do jogo em telas de toque. **Sempre** e **Nunca** fixam a escolha em qualquer aparelho. [Partida](partida.md#digitação-e-conferência) |
+| Dados e backup | Exportar, importar e rever a apresentação | Copia ou baixa o histórico, recupera um backup e reabre a ajuda inicial. [Armazenamento](armazenamento.md#backup-na-edição-pro) |
+
+**Na edição Pro.** As quatro fontes são famílias já instaladas no sistema, para funcionar sem internet: **Sistema**, **Humanista**, **Serifada** e **Monoespaçada**. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`. A transição dos menus tem apenas o ajuste de duração e o botão **Testar transição**. As séries de desenhos e o código ORB1 não fazem parte desta edição.
 
 A posição dos atalhos está em [Interface e navegação](interface.md). As amostras de cada tema e as referências tipográficas estão em [Arte gráfica](../arte/README.md).
 
 ## Ajustes da versão de desenvolvedor
 
-Em **Configurações → Transição dos menus**, ajuste o tempo ou escolha uma série de desenhos. Para experimentar todos os parâmetros, abra a [prévia dos menus](../../assets/arte/Previa-dos-menus.html). Use **Salvar versão** para nomear a combinação e **Carregar** para voltar a ela. A prévia permite recuperar os ajustes por código mesmo em outro aparelho.
+Em **Configurações → Transição dos menus**, ajuste o tempo ou escolha uma série de desenhos. Para experimentar todos os parâmetros, abra a [prévia dos menus](../../assets/Previa-dos-menus.html). Use **Salvar versão** para nomear a combinação e **Carregar** para voltar a ela. A prévia permite recuperar os ajustes por código mesmo em outro aparelho.
 
 | Parâmetro na prévia | Faixa | Padrão |
 | --- | --- | --- |
@@ -33,6 +38,7 @@ Exemplo de código: `ORB1/claro/3.2/36/4.6/78/35`. O tema vem primeiro, seguido 
 - [ ] Selecionar cada uma das quatro fontes. Conferir algarismos, sinais matemáticos e textos acentuados.
 - [ ] Alternar entre os dois idiomas. Conferir o menu, a ajuda, a partida e o resultado.
 - [ ] Reabrir o aplicativo e conferir as preferências escolhidas, inclusive a duração e a série de desenhos.
+- [ ] Desligar os sons e errar uma questão: não deve haver zumbido. Fixar o teclado em **Sempre** no computador e conferir o teclado na partida.
 - [ ] Aplicar um código da prévia, abrir o menu e conferir o tema e o movimento. Aplicar um código inválido e verificar a mensagem e a conservação dos ajustes.
 
 [Voltar ao mapa dos módulos](../../README.md)

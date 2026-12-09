@@ -8,6 +8,12 @@ Na versão de desenvolvedor para todos os aparelhos, o primeiro acesso apresenta
 
 Nas aberturas seguintes, a transição conduz diretamente ao menu principal. **Como funciona o jogo?** reabre a ajuda sob demanda. Fechar essa ajuda retorna à tela em uso.
 
+**Na edição Pro.**
+- **Abertura animada.** A caixa de ajuda começa com a ilustração de [abertura](../arte/README.md#abertura) animada: as quatro teclas caem no lugar e são pressionadas em sequência. A malha e a elipse tracejada se movem devagar ao fundo. A mesma ilustração aparece quando a ajuda é reaberta pelo atalho.
+- **Ordem.** Ao fechar a ajuda, a transição de símbolos leva ao menu principal.
+- **Cantos e rolagem.** Os quatro cantos da caixa são arredondados. O conteúdo rola por dentro da caixa, de modo que a barra de rolagem não deixa nenhum canto reto. A caixa abre no topo, com o título visível.
+- **Fórmula.** A fórmula do bônus aparece em forma de fração, com o divisor abaixo do traço. [Pontuação](pontuacao.md#onde-os-pontos-aparecem)
+
 ### Percursos com animação
 
 | Origem e ação | Destino | Comportamento |
@@ -28,9 +34,15 @@ A tela de destino entra quando a camada está opaca. Durante a passagem, os cont
 | Área | Conteúdo e ação |
 | --- | --- |
 | Canto superior esquerdo | **Início**, com os símbolos das quatro operações e a palavra estilizada com símbolos matemáticos. Retorna ao menu a partir das demais seções. |
-| Canto superior direito | Atalhos de tema, configurações, estatísticas, idioma e **Como funciona o jogo?** |
+| Canto superior direito | Atalhos **Início** (ícone de casinha, à esquerda do atalho de tema), tema, estatísticas, configurações, idioma e **Como funciona o jogo?** |
 | Centro | Operação, dificuldade e eventual variação, pré-visualização, quantidade de questões e botão **Iniciar jogo**. |
 | Canto inferior direito | Marca d’água com **Helvecio Resende Chaves** a versão do programa. |
+
+**Na edição Pro.**
+- **Duas colunas.** À esquerda ficam o título **Cálculo mental em ritmo de jogo.**, os três modos de jogo (Clássico, Corrente e Foco) e três indicadores rápidos: dias seguidos, pontos no total e domínio da tabuada ×. À direita ficam a operação, a dificuldade, a quantidade, a pré-visualização, a linha do fantasma e o botão **Iniciar jogo**. No celular, as colunas se empilham e só o modo selecionado mostra sua descrição.
+- **Título.** A segunda linha do título usa um degradê com as cores das operações. Ela deve aparecer inteira, sem cortar a última letra nem o ponto final, em qualquer fonte e largura.
+- **Botão Iniciar jogo.** No fundo do botão, símbolos matemáticos sobem devagar, em um tom mais escuro que o do próprio botão. O texto **Iniciar jogo** tem um fundo da mesma cor do botão, com borda suave, que encobre os símbolos quando eles passam atrás dele. Assim, os símbolos nunca se misturam com o texto. [Arte](../arte/README.md#botão-iniciar-jogo)
+- **Atalho Início.** A casinha do topo leva ao menu principal a partir de qualquer tela e fica marcada quando o menu está aberto. Durante uma partida, ela pausa o relógio como o atalho **Início**.
 
 ### Dificuldades e variações
 
@@ -44,19 +56,36 @@ O seletor principal oferece **Iniciante, Intermediário, Avançado, Especialista
 
 Ao tocar em uma opção, a lista correspondente fecha imediatamente e a escolha fica visível. Para os dois modos com variação, apresente o controle de variação dentro do modo selecionado. A lista principal continua fechada. Se o jogador mudar para uma operação ou um modo que não admite aquela variação, a pré-visualização e o início da partida passam a usar a escolha válida. [Tabelas de geração](geracao-de-operacoes.md)
 
+**Na edição Pro.** As dificuldades são botões lado a lado, sem lista suspensa. Na divisão, o botão de Intermediário ou Especialista selecionado ganha, dentro dele, as opções **1** e **2** da variação.
+
 **No protótipo.** As oito opções de divisão aparecem no mesmo seletor. A organização acima descreve a mudança para seis modos principais com variações internas.
 
 ### Pré-visualização
 
 Mostre a operação com incógnitas sobre um fundo contrastante com o tema. Cada grupo de incógnitas representa os algarismos de um operando. Destaque visualmente, pelo tamanho, a diferença entre os grupos. Ao mudar uma opção, a amostra se atualiza antes do início do jogo. Por exemplo, em divisão, a passagem de Intermediário para Intermediário 2 troca `?? ÷ ?` por `??? ÷ ?`.
 
+**Na edição Pro.**
+- **Clássico.** Cada `?` é uma peça. As peças obrigatórias são cheias e as opcionais ficam tracejadas e mais claras. No Especial de adição, subtração e multiplicação, a amostra percorre os cinco níveis a cada 1,5 s.
+- **Corrente.** A amostra mostra uma corrente de exemplo do ritmo escolhido, como `24 × 3 → 72 ÷ 8 → 9 + 27 → 36`.
+- **Foco.** A amostra lista as próximas contas e quantos fatos estão para revisar, não estudados e dominados.
+- **Fantasma.** Abaixo da amostra, uma linha mostra o fantasma da configuração, com tempo, pontos e data, ou avisa que o primeiro tempo vai criá-lo.
+
 ## Durante a partida
 
-Posicione os contadores de operações e acertos no topo à esquerda. O campo de resposta precisa permitir algarismos, sinal de menos e entrada decimal no dispositivo utilizado. Após um acerto, a transição para a próxima operação é rápida. O comportamento de digitação e tentativas está em [Partida](partida.md). A cor, o som e a duração do sinal de erro estão em [Arte gráfica](../arte/README.md#sinais-durante-a-partida).
+Posicione os contadores de operações e acertos no topo à esquerda. O campo de resposta precisa permitir algarismos, sinal de menos e entrada decimal no dispositivo utilizado. Após um acerto, a transição para a próxima operação é rápida.
+
+**Na edição Pro.**
+- **Topo.** O topo mostra questão, acertos, tempo da questão, pontos e o botão de pausa. Abaixo dele, a barra de progresso traz o marcador do jogador e o do [fantasma](partida.md#fantasma-do-recorde).
+- **Celular.** Em telas de toque, o teclado numérico do jogo fica abaixo da conta. O contador de acertos e o selo da configuração saem para que a partida inteira caiba na tela, até em um aparelho de 320 × 568.
+- **Acerto.** Os pontos ganhos sobem sobre a conta. O comportamento de digitação e tentativas está em [Partida](partida.md). A cor, o som e a duração do sinal de erro estão em [Arte gráfica](../arte/README.md#sinais-durante-a-partida).
 
 ## Tela de resultados
 
 Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de resultados exibe o tempo individual de cada questão e a quantidade de erros. Na disposição em duas colunas, **Repetir partida** fica à esquerda, **Escolher outra partida** abaixo da repetição e **Voltar ao menu** abaixo do quadro de resultados, à direita. Em telas estreitas, distribua os controles verticalmente para que todos possam ser lidos e tocados.
+
+**Na edição Pro.**
+- **Símbolo sorteado.** No canto superior direito da caixa de pontuação aparece um símbolo matemático grande, sorteado a cada resumo entre `+ − × ÷ = √ π Σ ∞ % ∫ Δ ≠ ± θ`. Ele fica levemente desfocado e inclinado, na cor da operação, e se mistura ao fundo da caixa sem atrapalhar a leitura. A tonalidade muda com o tema. [Arte](../arte/README.md#símbolo-do-resultado)
+- **Conteúdo do quadro.** A caixa mostra a base, o bônus de velocidade, o tempo total, a precisão, a média por questão e o resultado contra o fantasma. Abaixo dela fica **Compartilhar resultado**.
 
 ## Como verificar
 
@@ -66,6 +95,10 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 - [ ] Na divisão, contar seis modos principais. Abrir Intermediário, escolher Intermediário 2 e observar a prévia de três algarismos no dividendo e um no divisor. Em Especialista 2, observar quatro e dois.
 - [ ] No celular, tocar uma vez em cada escolha. A lista fecha e permanece fechada ao retirar o dedo. Testar também as demais listas de opções do jogo.
 - [ ] Alternar de Especialista 2 da divisão para multiplicação e iniciar. Conferir que a operação, a amostra e as regras correspondem à nova configuração.
+- [ ] Na primeira abertura, observar as teclas da abertura caindo e sendo pressionadas antes de fechar a ajuda. Com uma janela baixa, rolar a ajuda até o fim e conferir os quatro cantos arredondados.
+- [ ] No menu, conferir a casinha à esquerda do atalho de tema e a segunda linha do título inteira, em português e inglês, nas quatro fontes.
+- [ ] Observar os símbolos no fundo de **Iniciar jogo** nos dois temas. Eles devem ser mais escuros que o botão e nunca passar sobre o texto.
+- [ ] Concluir três partidas e conferir que o símbolo da caixa de pontuação muda. Conferir que ele fica visível, mas discreto, no tema claro e no escuro.
 - [ ] Conferir a posição dos controles em tela ampla. Em largura de iPhone, percorrer menu, partida, resultados, configurações, estatísticas e ajuda sem cortes ou perda de controles.
 
 [Voltar ao mapa dos módulos](../../README.md)

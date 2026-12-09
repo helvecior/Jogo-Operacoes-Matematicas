@@ -4,9 +4,19 @@ Uma partida reúne questões de uma operação, uma dificuldade e uma quantidade
 
 ## Preparação
 
-1. O jogador escolhe adição, subtração, multiplicação ou divisão, seleciona o modo e, quando houver, a variação. Escolhe 10, 20 ou 30 questões.
+1. O jogador escolhe o modo de jogo. No **Clássico**, escolhe adição, subtração, multiplicação ou divisão, seleciona a dificuldade e, quando houver, a variação. Escolhe 10, 20 ou 30 questões.
 2. O menu apresenta uma pré-visualização da escolha. O botão **Iniciar jogo** abre a primeira questão. [Seletores e pré-visualização](interface.md#menu-principal)
 3. A partida registra a configuração efetiva e inicia a medição do tempo quando exibe a operação.
+
+### Modos de jogo
+
+| Modo | O jogador escolhe | Como as questões são formadas |
+| --- | --- | --- |
+| Clássico | Operação, dificuldade, variação e quantidade | Pelas tabelas de [Geração de operações](geracao-de-operacoes.md). |
+| Corrente | Ritmo (Iniciante a Master) e quantidade | Operações misturadas. O resultado de cada questão vira o primeiro número da próxima. [Modo Corrente](geracao-de-operacoes.md#modo-corrente) |
+| Foco | Operação e quantidade | Fatos da tabuada que o jogador mais erra ou nunca treinou. [Modo Foco](geracao-de-operacoes.md#modo-foco) |
+
+As regras de digitação, tentativas, tempo e encerramento valem para os três modos. No Corrente, uma fita acima da questão mostra os resultados já encadeados.
 
 ## Digitação e conferência
 
@@ -18,19 +28,42 @@ Uma partida reúne questões de uma operação, uma dificuldade e uma quantidade
 | Tenta novamente | Aceita novas tentativas quantas vezes forem necessárias. |
 | Acerta a última questão | Fecha a partida, registra o resultado e abre o resumo. |
 
+**Teclado na tela.** Em telas de toque, a partida mostra um teclado numérico próprio, com as teclas `−` (troca o sinal), vírgula, apagar e **Conferir**. Assim, o jogador digita negativos e decimais mesmo quando o teclado do sistema não oferece essas teclas. No computador, o teclado físico funciona normalmente: **Enter** confere e **Escape** pausa. A preferência fica em [Configurações](configuracoes.md).
+
 **Exemplo de digitação.** Em 24 ÷ 2, digitar `1` deixa o campo em edição. Ao completar `12`, o jogo avança. Se o jogador confirmar `1` antes de completá-lo, a partida registra um erro. Em 3 − 8, o jogador pode digitar `-5` também no celular.
 
 Durante o treino, os contadores de operações e acertos ficam visíveis. A [arte gráfica](../arte/README.md) define os sinais de acerto e erro. A [pontuação](pontuacao.md) usa o tempo total da questão, incluindo tentativas anteriores.
 
+## Fantasma do recorde
+
+Cada configuração tem um fantasma: o melhor tempo já registrado para aquele modo, operação, dificuldade efetiva e quantidade de questões. O jogo guarda o tempo acumulado até cada acerto dessa partida.
+
+- Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo.
+- A cada acerto, o jogo informa a vantagem ou o atraso em relação ao fantasma naquela questão, como **1,4 s à frente**.
+- Ao concluir, o resumo diz se o fantasma foi superado e por quanto. Só um tempo menor substitui o fantasma.
+- Na primeira partida de uma configuração, não há fantasma. O tempo dela vira o primeiro.
+- O Foco não tem fantasma, porque as contas mudam a cada partida.
+
+## Sequência de primeira
+
+Um indicador mostra quantos acertos seguidos saíram sem nenhum erro, a partir de três. Ele é apenas visual e não altera a [pontuação](pontuacao.md).
+
+## Pausa e retomada
+
+Sair pelo botão **Início**, pela tecla **Escape** ou por outra seção pausa o relógio. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida descarta a anterior, que não entra nas estatísticas.
+
 ## Encerramento
 
-O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade de erros. **Repetir partida** gera uma nova sequência com a mesma operação, dificuldade, variação e quantidade. **Escolher outra partida** permite mudar a configuração. **Início** retorna ao menu principal.
+O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade de erros. **Repetir partida** gera uma nova sequência com o mesmo modo, operação, dificuldade, variação e quantidade. **Escolher outra partida** permite mudar a configuração. **Início** retorna ao menu principal. **Compartilhar resultado** usa o compartilhamento do sistema ou copia um resumo com a configuração, os pontos e o tempo.
 
 ## Como verificar
 
 - [ ] Iniciar partidas de 10, 20 e 30 questões. Em cada uma, exibir o resultado logo após o último acerto.
 - [ ] Informar duas respostas incorretas para uma questão e depois acertar. O resumo deve mostrar dois erros, um único acerto para a questão e o tempo desde sua primeira exibição.
 - [ ] Digitar a resposta certa com o teclado físico e com os controles por toque. A última tecla basta para avançar. Um toque adicional em conferir durante a transição conserva o total de um acerto.
+- [ ] Jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
+- [ ] Sair de uma partida no meio, fechar e reabrir o jogo. **Continuar** deve voltar à mesma questão, com os erros e o tempo acumulados.
+- [ ] No celular, resolver `3 − 8` pelo teclado na tela, tocando `5` e depois `−`.
 - [ ] Repetir uma partida de divisão em Intermediário 2 e verificar a mesma configuração. Escolher outra e verificar que é possível mudar operação, dificuldade e quantidade. Acionar Início e verificar o retorno ao menu.
 
 [Voltar ao mapa dos módulos](../../README.md)
