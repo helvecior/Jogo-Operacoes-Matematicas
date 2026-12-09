@@ -40,6 +40,7 @@ A tela de destino entra quando a camada está opaca. Durante a passagem, os cont
 
 **Na edição Pro.**
 - **Duas colunas.** À esquerda ficam o título **Cálculo mental em ritmo de jogo.**, os três modos de jogo (Clássico, Corrente e Foco) e três indicadores rápidos: dias seguidos, pontos no total e domínio da tabuada ×. À direita ficam a operação, a dificuldade, a quantidade, a pré-visualização, a linha do fantasma e o botão **Iniciar jogo**. No celular, as colunas se empilham e só o modo selecionado mostra sua descrição.
+- **Ícones dos modos.** Cada ícone tem um movimento curto e espaçado: o raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Arte](../arte/README.md#ícones-dos-modos)
 - **Título.** A segunda linha do título usa um degradê com as cores das operações. Ela deve aparecer inteira, sem cortar a última letra nem o ponto final, em qualquer fonte e largura.
 - **Botão Iniciar jogo.** No fundo do botão, símbolos matemáticos sobem devagar, em um tom mais escuro que o do próprio botão. O texto **Iniciar jogo** tem um fundo da mesma cor do botão, com borda suave, que encobre os símbolos quando eles passam atrás dele. Assim, os símbolos nunca se misturam com o texto. [Arte](../arte/README.md#botão-iniciar-jogo)
 - **Atalho Início.** A casinha do topo leva ao menu principal a partir de qualquer tela e fica marcada quando o menu está aberto. Durante uma partida, ela pausa o relógio como o atalho **Início**.
@@ -86,6 +87,7 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 **Na edição Pro.**
 - **Símbolo sorteado.** No canto superior direito da caixa de pontuação aparece um símbolo matemático grande, sorteado a cada resumo entre `+ − × ÷ = √ π Σ ∞ % ∫ Δ ≠ ± θ`. Ele fica levemente desfocado e inclinado, na cor da operação, e se mistura ao fundo da caixa sem atrapalhar a leitura. A tonalidade muda com o tema. [Arte](../arte/README.md#símbolo-do-resultado)
 - **Conteúdo do quadro.** A caixa mostra a base, o bônus de velocidade, o tempo total, a precisão, a média por questão e o resultado contra o fantasma. Abaixo dela fica **Compartilhar resultado**.
+- **Nascimento do fantasma.** Na primeira partida de uma configuração, o aviso **o fantasma nasceu** traz um fantasma que sai do chão, dá uma volta no ar, pousa e fica levitando. O texto do aviso ondula devagar, sem comprometer a leitura. A cena começa quando a tela aparece, e não por baixo da transição. [Arte](../arte/README.md#nascimento-do-fantasma)
 
 ## Como verificar
 
@@ -100,5 +102,7 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 - [ ] Observar os símbolos no fundo de **Iniciar jogo** nos dois temas. Eles devem ser mais escuros que o botão e nunca passar sobre o texto.
 - [ ] Concluir três partidas e conferir que o símbolo da caixa de pontuação muda. Conferir que ele fica visível, mas discreto, no tema claro e no escuro.
 - [ ] Conferir a posição dos controles em tela ampla. Em largura de iPhone, percorrer menu, partida, resultados, configurações, estatísticas e ajuda sem cortes ou perda de controles.
+- [ ] Concluir a primeira partida de uma configuração nova e conferir o nascimento do fantasma e a onda do aviso, nos dois temas.
+- [ ] Observar os ícones dos modos Clássico, Corrente e Foco no menu principal.
 
 [Voltar ao mapa dos módulos](../../README.md)

@@ -41,7 +41,7 @@ Cada configuração tem um fantasma: o melhor tempo já registrado para aquele m
 - Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo.
 - A cada acerto, o jogo informa a vantagem ou o atraso em relação ao fantasma naquela questão, como **1,4 s à frente**.
 - Ao concluir, o resumo diz se o fantasma foi superado e por quanto. Só um tempo menor substitui o fantasma.
-- Na primeira partida de uma configuração, não há fantasma. O tempo dela vira o primeiro.
+- Na primeira partida de uma configuração, não há fantasma. O tempo dela vira o primeiro, e o resumo mostra o fantasma nascendo. [Interface](interface.md#tela-de-resultados)
 - O Foco não tem fantasma, porque as contas mudam a cada partida.
 
 ## Sequência de primeira

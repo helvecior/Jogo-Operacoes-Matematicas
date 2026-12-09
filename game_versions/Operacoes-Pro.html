@@ -37,7 +37,8 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--font);
   background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;overflow-x:hidden}
-html.theming body,html.theming body *{transition:background-color .55s ease,color .55s ease,border-color .55s ease,fill .55s ease,stroke .55s ease,box-shadow .55s ease!important}
+/* troca de tema: a tela nova é revelada por um círculo (setTheme); sem fusão, para o texto nunca se misturar ao fundo */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.45}
@@ -58,7 +59,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 [data-theme=light] #bg::after{background:radial-gradient(ellipse 45% 40% at 6% 96%,color-mix(in srgb,var(--c-add) 7%,transparent),transparent 70%)}
 #bg i{position:absolute;top:var(--y);left:var(--x);font:400 var(--size)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:var(--ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
 #bg i.it{font-style:italic}
-[data-theme=light] #bg{--chalk-o:.75}
+/* tema claro: todos os símbolos do fundo em azul-claro, mais visíveis, sem disputar atenção com o menu */
+[data-theme=light] #bg{--chalk-o:2.2}
+[data-theme=light] #bg i{color:#74a9de}
 @media (prefers-reduced-motion:no-preference){
   #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
   @keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
@@ -120,6 +123,19 @@ main[inert]{pointer-events:none}
 .mode span{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
 .mode[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
 .mode[aria-pressed=true] .mi{background:var(--primary);color:var(--on-primary)}
+/* ícones dos modos: movimentos singelos (Clássico dá um pequeno estalo, Corrente solta e junta os elos, Foco ajusta os anéis) */
+.mi svg *{transform-box:fill-box;transform-origin:50% 50%}
+.mi-classic path{fill:currentColor;fill-opacity:0;animation:mzap 4.2s ease-in-out infinite}
+@keyframes mzap{0%,68%,100%{transform:none;fill-opacity:0}74%{transform:rotate(-10deg) scale(1.14);fill-opacity:.35}81%{transform:rotate(6deg) scale(1.03);fill-opacity:.12}88%{transform:none;fill-opacity:0}}
+.mi-chain .l1{animation:mlink1 3.8s ease-in-out infinite}
+.mi-chain .l2{animation:mlink2 3.8s ease-in-out infinite}
+@keyframes mlink1{0%,50%,100%{transform:none}68%{transform:translate(1.4px,-1.4px)}82%{transform:translate(-.2px,.2px)}90%{transform:none}}
+@keyframes mlink2{0%,50%,100%{transform:none}68%{transform:translate(-1.4px,1.4px)}82%{transform:translate(.2px,-.2px)}90%{transform:none}}
+.mi-focus circle{animation:mfocus 3.4s ease-in-out infinite}
+.mi-focus .r2{animation-delay:.18s}
+.mi-focus .r1{animation-name:mdot;animation-delay:.36s}
+@keyframes mfocus{0%,55%,100%{transform:none}30%{transform:scale(.86)}}
+@keyframes mdot{0%,55%,100%{transform:none}30%{transform:scale(2)}}
 .mode .new{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:99px;background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--text);margin-left:8px;vertical-align:2px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .qk{padding:12px 14px;border-radius:14px;border:1px dashed var(--line-2)}
@@ -243,6 +259,56 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
 .part b{color:var(--text)}
 .verdict{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;font-weight:650;font-size:.92rem;background:var(--surface-2);border:1px solid var(--line)}
 .verdict.win{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface-2))}
+/* nascimento do fantasma (primeira partida de uma configuração): sai do chão, dá uma volta no ar, pousa e fica levitando */
+.verdict.born{gap:14px;padding:12px 16px 12px 12px}
+.born.await-reveal:not(.go) *{animation-play-state:paused!important}
+.gstage{position:relative;width:46px;height:50px;flex:none;pointer-events:none}
+.gclip{position:absolute;left:-70px;right:-70px;bottom:0;height:180px;overflow:hidden}
+.gfly{position:absolute;left:50%;bottom:0;width:40px;margin-left:-20px;transform-origin:50% 70%;animation:gbirth 2.6s linear both}
+.gbody{display:block;animation:gfloat 3.4s ease-in-out 2.6s infinite;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--ok) 45%,transparent))}
+.gsvg{display:block;width:40px;height:46px;overflow:visible}
+.gsvg .gb{fill:#f2f5fa}
+.gsvg .ge{fill:#1b1f27;transform-box:fill-box;transform-origin:50% 50%;animation:gblink 4.8s ease-in-out 3s infinite}
+.gsvg .gc{fill:#ff8fb1;opacity:.55}
+[data-theme=light] .gsvg .gb{fill:#fff;stroke:#14161b;stroke-opacity:.5;stroke-width:1.3}
+[data-theme=light] .gbody{filter:drop-shadow(0 3px 5px rgba(20,22,27,.14))}
+.gshadow{position:absolute;left:50%;bottom:-3px;width:34px;height:8px;margin-left:-17px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);animation:gshadow 2.6s ease both,gshfloat 3.4s ease-in-out 2.6s infinite}
+[data-theme=light] .gshadow{background:radial-gradient(closest-side,rgba(20,22,27,.28),transparent)}
+.gport{position:absolute;left:50%;bottom:-5px;width:46px;height:11px;margin-left:-23px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:gport 1.2s ease-out both}
+@keyframes gbirth{
+  0%{translate:0 50px;rotate:0deg;scale:1;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  16%{translate:0 0;animation-timing-function:ease-in-out}
+  26%{translate:0 -30px;rotate:0deg;animation-timing-function:linear}
+  28.75%{translate:13px -33.5px;rotate:-30deg;animation-timing-function:linear}
+  31.5%{translate:22.5px -43px;rotate:-60deg;animation-timing-function:linear}
+  34.25%{translate:26px -56px;rotate:-90deg;animation-timing-function:linear}
+  37%{translate:22.5px -69px;rotate:-120deg;animation-timing-function:linear}
+  39.75%{translate:13px -78.5px;rotate:-150deg;animation-timing-function:linear}
+  42.5%{translate:0 -82px;rotate:-180deg;animation-timing-function:linear}
+  45.25%{translate:-13px -78.5px;rotate:-210deg;animation-timing-function:linear}
+  48%{translate:-22.5px -69px;rotate:-240deg;animation-timing-function:linear}
+  50.75%{translate:-26px -56px;rotate:-270deg;animation-timing-function:linear}
+  53.5%{translate:-22.5px -43px;rotate:-300deg;animation-timing-function:linear}
+  56.25%{translate:-13px -33.5px;rotate:-330deg;animation-timing-function:linear}
+  59%{translate:0 -30px;rotate:-360deg;animation-timing-function:cubic-bezier(.5,0,.75,.4)}
+  80%{translate:0 0;scale:1;animation-timing-function:ease-out}
+  85%{scale:1.14 .84;animation-timing-function:ease-in-out}
+  91%{scale:.95 1.06}
+  96%{scale:1.02 .98}
+  100%{translate:0 0;rotate:-360deg;scale:1}}
+@keyframes gfloat{0%,100%{translate:0 0;rotate:0deg}25%{rotate:2deg}50%{translate:0 -5px}75%{rotate:-2deg}}
+@keyframes gshadow{0%{transform:scale(.2);opacity:0}16%{transform:scale(1);opacity:1}26%{transform:scale(.7);opacity:.7}40%,59%{transform:scale(.45);opacity:.4}80%{transform:scale(1.1);opacity:1}88%{transform:scale(1.16)}100%{transform:scale(1);opacity:1}}
+@keyframes gshfloat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.65}}
+@keyframes gport{0%{transform:scale(.2);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@keyframes gblink{0%,93%,100%{transform:none}96%{transform:scaleY(.12)}}
+.born.settled .gfly{animation:none}
+.born.settled .gport{display:none}
+.born.settled .gbody{animation-delay:0s}
+.born.settled .gshadow{animation:gshfloat 3.4s ease-in-out infinite}
+/* texto em onda lenta: amplitude pequena para não atrapalhar a leitura */
+.wave .ww{display:inline-block;white-space:nowrap}
+.wave .ww>span{display:inline-block;animation:wave 4s ease-in-out infinite;animation-delay:calc(var(--i) * 90ms - 40s)}
+@keyframes wave{0%,100%{transform:translateY(0)}25%{transform:translateY(-1.6px)}75%{transform:translateY(1.6px)}}
 .kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kpis3 div{padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2)}
 .kpis3 span{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
@@ -480,7 +546,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.1.0';
+const VERSION = '3.2.0';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -491,10 +557,10 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 3.2, sound: true, keypad: 'auto' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 2, sound: true, keypad: 'auto' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
-  return { v: 1, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
+  return { v: 2, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
 }
 function loadState() {
   const s = freshState();
@@ -508,10 +574,12 @@ function loadState() {
       s.matches = Array.isArray(raw.matches) ? raw.matches : [];
       s.ghosts = raw.ghosts && typeof raw.ghosts === 'object' ? raw.ghosts : {};
       s.active = raw.active || null;
+      // v1 → v2: a transição ficou mais rápida; quem mantinha a duração padrão antiga (3,2 s) passa para a nova
+      if ((raw.v || 1) < 2 && Number(s.prefs.dur) === 3.2) s.prefs.dur = DEFAULT_PREFS.dur;
     }
   } catch (e) { /* dados corrompidos: começa limpo, sem quebrar o jogo */ }
   const d = Number(s.prefs.dur);
-  s.prefs.dur = isFinite(d) ? Math.min(10, Math.max(.5, Math.round(d * 10) / 10)) : 3.2;
+  s.prefs.dur = isFinite(d) ? Math.min(10, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
   return s;
@@ -923,12 +991,30 @@ const coarse = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTo
 const useKeypad = () => S.prefs.keypad === 'on' || (S.prefs.keypad === 'auto' && coarse());
 const app = $('#app');
 
-function applyPrefs(animate) {
+function applyPrefs() {
   const root = document.documentElement;
-  if (animate && !reducedMotion()) { root.classList.add('theming'); clearTimeout(applyPrefs.tm); applyPrefs.tm = setTimeout(() => root.classList.remove('theming'), 650); }
   root.dataset.theme = S.prefs.theme; root.dataset.font = S.prefs.font; root.lang = S.prefs.lang === 'pt' ? 'pt-BR' : 'en-US';
   $('meta[name=theme-color]').content = S.prefs.theme === 'light' ? '#f3f1ea' : '#0b0d12';
   document.title = t('appName') + ' · ' + t('appSub');
+}
+/** Troca o tema com um círculo que nasce no botão tocado e se expande pela tela. Dentro do círculo tudo já está no
+ *  tema novo; fora, ainda no antigo. Em cada ponto, fundo e texto mudam no mesmo instante, e o texto nunca passa por
+ *  um tom igual ao do fundo. Sem suporte do navegador ou com movimento reduzido, a troca é imediata. */
+function setTheme(v, from) {
+  if (S.prefs.theme === v) return;
+  // o botão tocado é redesenhado; o foco volta para o novo, para quem navega pelo teclado
+  const sel = from && from.dataset.act ? `[data-act="${from.dataset.act}"]` + (from.dataset.v ? `[data-v="${from.dataset.v}"]` : '') : null;
+  const apply = () => {
+    S.prefs.theme = v; save(); applyPrefs(); renderTop(); if (UI.screen === 'settings') renderSettings();
+    const nb = sel && document.querySelector(sel); if (nb) nb.focus({ preventScroll: true });
+  };
+  if (!document.startViewTransition || reducedMotion()) { apply(); return; }
+  const r = from && from.getBoundingClientRect(), x = r ? r.left + r.width / 2 : innerWidth - 40, y = r ? r.top + r.height / 2 : 32;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+    { duration: 600, easing: 'cubic-bezier(.45,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
 }
 function renderTop() {
   const cur = n => UI.screen === n ? ' aria-current="page"' : '';
@@ -949,57 +1035,169 @@ function renderTop() {
 }
 
 /* ============================ Navegação/Transição ======================== */
+/* ===================== Transição com símbolos (constelação) =====================
+ * Tutorial para modificar e testar: docs/tutorial-animacao-transicao.md
+ * Tudo o que dá forma à animação está em VEIL. Para experimentar sem editar o arquivo,
+ * abra o console do navegador (F12) e digite, por exemplo:  VEIL.count = 9; testVeil()
+ * Para congelar um quadro e examiná-lo:  veilFrame(0.5)   (clique ou Esc para fechar)
+ */
+const VEIL = {
+  glyphs: 'π÷Σ×√∞+∫−θ≠Δ±≈%φ=∂', // símbolos sorteados: cada caractere é um símbolo (ou use uma lista: ['x²', 'π'])
+  count: 12,             // quantos símbolos formam a constelação
+  inks: ['--c-sub', '--c-mul', '--c-div', '--c-add'], // cores em rodízio: variáveis do tema ou cores fixas ('#3b82f6')
+  font: 'Georgia, "Cambria Math", "Times New Roman", serif',
+  italicEvery: 4,        // a cada quantos símbolos um fica em itálico (0 = nenhum)
+  size: [30, 48],        // tamanho inicial dos símbolos, do menor ao maior, em px (diminui sozinho em telas pequenas)
+  zoom: 1.3,             // quanto cada símbolo cresce até o fim (1 = não cresce)
+  gather: .36,           // quanto a constelação se aproxima do centro (0 = nada, 1 = tudo no centro)
+  gap: 1.5,              // folga mínima entre dois símbolos no fim, medida em tamanhos de símbolo
+  spin: .35,             // giro da constelação inteira, em radianos (negativo gira ao contrário)
+  tilt: .5,              // inclinação inicial máxima de cada símbolo, em radianos; ela se desfaz durante a animação
+  drift: .05,            // balanço individual de cada símbolo, em fração da folga (0 = parado)
+  spread: [.92, .82],    // tamanho da área inicial: fração da largura e da altura da tela
+  links: 1,              // linhas da constelação: quantos vizinhos cada símbolo liga (0 = sem linhas)
+  linkAlpha: .22,        // opacidade máxima das linhas
+  orbits: 3,             // órbitas ao fundo (0 = sem órbitas)
+  orbitAlpha: .2,        // opacidade das órbitas
+  swapAt: .42,           // instante (0 a 1) em que a camada cobre a tela e a tela de destino entra por baixo
+  hold: .35              // fração do tempo restante em que a camada espera antes de revelar o destino
+};
 const veil = $('#veil'); const vctx = veil.getContext('2d');
-const VEIL_GLYPHS = Array.from('π÷Σ×√∞+∫−θ≠Δ±≈%φ=∂');
 const smooth = x => { const p = Math.max(0, Math.min(1, x)); return p * p * (3 - 2 * p); };
-/** Camada de símbolos (Arte → Movimento de entrada e saída; prévia em assets/Previa-dos-menus.html):
- *  36 símbolos numa espiral giram, crescem até 4,6× e se concentram 78% no centro enquanto a camada ganha opacidade.
- *  Aos 42% a camada cobre a tela e o conteúdo é trocado; espera 35% do restante e revela o destino. */
-function runVeil(onSwap) {
+/** Sorteia posições bem espalhadas (amostragem do melhor candidato) dentro de uma elipse de raios rx e ry. */
+function spreadPoints(n, rx, ry) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    let best = null, bestD = -1;
+    for (let k = 0; k < 40; k++) {
+      const a = Math.random() * Math.PI * 2, r = Math.sqrt(.04 + .96 * Math.random());
+      const c = { x: Math.cos(a) * r * rx, y: Math.sin(a) * r * ry };
+      let d = Infinity; for (const q of pts) d = Math.min(d, Math.hypot(c.x - q.x, c.y - q.y));
+      if (d > bestD) { bestD = d; best = c; }
+    }
+    pts.push(best);
+  }
+  return pts;
+}
+/** Monta a constelação: posições, tamanhos que nunca se encostam, cores e ligações entre vizinhos. */
+function buildConstellation(W, H, inks) {
+  const V = VEIL, n = Math.max(1, Math.round(V.count));
+  const pool = Array.isArray(V.glyphs) ? V.glyphs.slice() : Array.from(V.glyphs);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const pts = spreadPoints(n, W * V.spread[0] / 2, H * V.spread[1] / 2);
+  // menor distância entre dois símbolos; no fim ela encolhe pelo fator (1 − gather)
+  let dmin = Infinity;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) dmin = Math.min(dmin, Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y));
+  if (!isFinite(dmin)) dmin = Math.min(W, H);
+  const endGap = dmin * (1 - Math.min(.95, V.gather)) * (1 - 2 * V.drift);
+  const fit = Math.min(1, endGap / (V.size[1] * V.zoom * V.gap)); // reduz todos os tamanhos se faltar espaço
+  const parts = pts.map((p, i) => ({
+    x: p.x, y: p.y, glyph: pool[i % pool.length],
+    size: (V.size[0] + (V.size[1] - V.size[0]) * Math.random()) * fit,
+    ink: inks[i % inks.length], italic: V.italicEvery > 0 && i % V.italicEvery === 0,
+    tilt: (Math.random() * 2 - 1) * V.tilt, phase: Math.random() * Math.PI * 2, alpha: .72 + .28 * Math.random()
+  }));
+  const links = [], seen = new Set();
+  if (V.links > 0) parts.forEach((a, i) => {
+    parts.map((b, j) => [j, Math.hypot(a.x - b.x, a.y - b.y)]).filter(([j]) => j !== i).sort((u, v) => u[1] - v[1]).slice(0, V.links)
+      .forEach(([j]) => { const key = Math.min(i, j) + '-' + Math.max(i, j); if (!seen.has(key)) { seen.add(key); links.push([i, j]); } });
+  });
+  return { parts, links, wob: dmin * V.drift };
+}
+/** Desenha um quadro da constelação no instante p (0 a 1). */
+function drawVeil(C, p, W, H, look) {
+  const V = VEIL, span = Math.min(W, H), cx = W / 2, cy = H / 2;
+  const travel = smooth(p);                          // 0 → 1, devagar no começo e no fim (curva de aceleração)
+  const k = 1 - Math.min(.95, V.gather) * travel;    // fator de aproximação do centro
+  const rot = V.spin * travel;                       // giro acumulado da constelação
+  const cr = Math.cos(rot), sr = Math.sin(rot);
+  vctx.globalAlpha = 1; vctx.fillStyle = look.paper; vctx.fillRect(0, 0, W, H);
+  vctx.lineWidth = Math.max(1, span * .0018); vctx.strokeStyle = look.line;
+  for (let j = 0; j < V.orbits; j++) {
+    const rad = span * (.36 + j * .17) * (1 - .3 * V.gather * travel);
+    vctx.globalAlpha = V.orbitAlpha; vctx.beginPath();
+    if (look.light) vctx.arc(cx, cy, rad, Math.PI * (1 + j * .08), Math.PI * (1.88 + j * .06));
+    else vctx.ellipse(cx, cy, rad * 1.32, rad * .68, -.37 + travel * .12, 0, Math.PI * 2);
+    vctx.stroke();
+  }
+  const pos = C.parts.map(a => {
+    const wx = Math.cos(p * 5 + a.phase) * C.wob, wy = Math.sin(p * 4 + a.phase) * C.wob;
+    const x = a.x * k + wx, y = a.y * k + wy;     // posição encolhida + balanço individual
+    return { x: cx + x * cr - y * sr, y: cy + x * sr + y * cr, s: a.size * (1 + (V.zoom - 1) * travel) };
+  });
+  const la = V.linkAlpha * smooth((p - .05) / .4);
+  if (la > 0) {
+    vctx.globalAlpha = la; vctx.beginPath();
+    C.links.forEach(([i, j]) => {
+      const A = pos[i], B = pos[j], d = Math.hypot(B.x - A.x, B.y - A.y), ra = A.s * .62, rb = B.s * .62;
+      if (d <= ra + rb) return; // linha só no espaço livre entre os dois símbolos
+      const ux = (B.x - A.x) / d, uy = (B.y - A.y) / d;
+      vctx.moveTo(A.x + ux * ra, A.y + uy * ra); vctx.lineTo(B.x - ux * rb, B.y - uy * rb);
+    });
+    vctx.stroke();
+  }
+  vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
+  C.parts.forEach((a, i) => {
+    const P = pos[i];
+    vctx.save(); vctx.translate(P.x, P.y); vctx.rotate(a.tilt * (1 - travel * .85) + rot * .5);
+    vctx.globalAlpha = a.alpha; vctx.fillStyle = a.ink;
+    vctx.font = (a.italic ? 'italic ' : '') + P.s.toFixed(1) + 'px ' + V.font;
+    vctx.fillText(a.glyph, 0, 0); vctx.restore();
+  });
+}
+function veilLook() {
+  const cs = getComputedStyle(document.documentElement);
+  const color = c => c.startsWith('--') ? cs.getPropertyValue(c).trim() : c;
+  return { light: S.prefs.theme === 'light', paper: color('--bg'), line: color('--muted'), inks: VEIL.inks.map(color) };
+}
+function sizeVeil() {
+  const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  veil.width = Math.round(W * dpr); veil.height = Math.round(H * dpr); vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [W, H];
+}
+/** Camada de símbolos (Arte → Movimento de entrada e saída).
+ *  A constelação converge devagar para o centro enquanto a camada ganha opacidade. Aos VEIL.swapAt a camada
+ *  cobre a tela e onSwap troca o conteúdo; ela espera VEIL.hold do restante, chama onReveal e se dissolve. */
+function runVeil(onSwap, onReveal) {
   return new Promise(resolve => {
-    const D = S.prefs.dur * 1000, swapAt = .42, fadeFrom = swapAt + (1 - swapAt) * .35;
-    const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1), span = Math.min(W, H);
-    veil.width = Math.round(W * dpr); veil.height = Math.round(H * dpr); vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const D = S.prefs.dur * 1000, swapAt = VEIL.swapAt, fadeFrom = swapAt + (1 - swapAt) * VEIL.hold;
+    const [W, H] = sizeVeil(), look = veilLook(), C = buildConstellation(W, H, look.inks);
     veil.style.opacity = '0'; veil.classList.add('on');
-    const cs = getComputedStyle(document.documentElement), light = S.prefs.theme === 'light';
-    const paper = cs.getPropertyValue('--bg').trim(), line = cs.getPropertyValue('--muted').trim();
-    const inks = ['--c-sub', '--c-mul', '--c-div', '--c-add'].map(v => cs.getPropertyValue(v).trim());
-    const off = rnd(0, VEIL_GLYPHS.length - 1);
-    const parts = Array.from({ length: 36 }, (_, i) => ({
-      angle: i * 2.399963 + Math.random() * .32, radius: Math.sqrt(.05 + .98 * Math.random()), depth: Math.random(),
-      twist: Math.random() - .4, tilt: (Math.random() - .5) * 1.25, size: .68 + .72 * Math.random(), glyph: VEIL_GLYPHS[(i * 7 + off) % VEIL_GLYPHS.length]
-    }));
-    let swapped = false; const t0 = performance.now();
+    let swapped = false, revealed = false; const t0 = performance.now();
     const swap = () => { if (!swapped) { swapped = true; try { onSwap && onSwap(); } catch (err) { console.error(err); } } };
+    const reveal = () => { if (!revealed) { revealed = true; try { onReveal && onReveal(); } catch (err) { console.error(err); } } };
     function frame(now) {
-      const p = Math.min(1, (now - t0) / D), travel = smooth(p), cx = W * .52, cy = H * .52;
-      vctx.globalAlpha = 1; vctx.fillStyle = paper; vctx.fillRect(0, 0, W, H);
-      vctx.lineWidth = Math.max(1, span * .002); vctx.strokeStyle = line; vctx.globalAlpha = .27;
-      for (let j = 0; j < 3; j++) {
-        const rad = span * (.39 + j * .19) * (1 - .28 * travel);
-        vctx.beginPath();
-        if (light) vctx.arc(cx, cy, rad, Math.PI * (1 + j * .08), Math.PI * (1.88 + j * .06));
-        else vctx.ellipse(cx, cy, rad * 1.32, rad * .68, -.37 + travel * .1, 0, Math.PI * 2);
-        vctx.stroke();
-      }
-      const shrink = 1 - .78 * travel * .96;
-      vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
-      parts.forEach((a, i) => {
-        const ang = a.angle + travel * (.35 + .45 * a.twist);
-        const x = cx + Math.cos(ang) * a.radius * W * .65 * shrink, y = cy + Math.sin(ang) * a.radius * H * .65 * shrink;
-        const size = Math.min(43, Math.max(16, span * .077)) * a.size * (1 + 3.6 * p ** 1.3 * (.62 + .38 * a.depth));
-        vctx.save(); vctx.translate(x, y); vctx.rotate(a.tilt * (1 - travel * .8));
-        vctx.globalAlpha = .66 + .34 * a.depth; vctx.fillStyle = inks[i % 4];
-        vctx.font = (i % 4 === 0 ? 'italic ' : '') + size + 'px Georgia, "Cambria Math", "Times New Roman", serif';
-        vctx.fillText(a.glyph, 0, 0); vctx.restore();
-      });
+      const p = Math.min(1, (now - t0) / D);
+      drawVeil(C, p, W, H, look);
       veil.style.opacity = String(p < swapAt ? smooth(p / swapAt) : 1 - smooth((p - fadeFrom) / (1 - fadeFrom)));
       if (p >= swapAt) swap();
-      if (p >= 1) { vctx.clearRect(0, 0, W, H); veil.classList.remove('on'); veil.style.opacity = ''; swap(); resolve(); }
+      if (p >= fadeFrom) reveal();
+      if (p >= 1) { vctx.clearRect(0, 0, W, H); veil.classList.remove('on'); veil.style.opacity = ''; swap(); reveal(); resolve(); }
       else requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   });
+}
+/** Testa a transição sem trocar de tela (botão "Testar transição" e console). */
+function testVeil() {
+  if (UI.busy) return;
+  if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
+  UI.busy = true; app.inert = true;
+  return runVeil(() => {}).then(() => { UI.busy = false; app.inert = false; });
+}
+/** Congela a constelação no instante p (0 a 1) para examinar um quadro. Clique ou Esc para fechar. */
+function veilFrame(p = .5) {
+  if (UI.busy) return;
+  const [W, H] = sizeVeil(), look = veilLook(), C = buildConstellation(W, H, look.inks);
+  drawVeil(C, Math.max(0, Math.min(1, p)), W, H, look);
+  veil.style.opacity = '1'; veil.classList.add('on'); veil.style.pointerEvents = 'auto'; UI.busy = true;
+  const close = e => {
+    if (e.type === 'keydown' && e.key !== 'Escape') return;
+    veil.classList.remove('on'); veil.style.opacity = ''; veil.style.pointerEvents = ''; UI.busy = false;
+    veil.removeEventListener('click', close); removeEventListener('keydown', close);
+  };
+  veil.addEventListener('click', close); addEventListener('keydown', close);
+  return 'Quadro em ' + Math.round(p * 100) + '%: clique na tela ou tecle Esc para fechar.';
 }
 const RENDER = { home: renderHome, game: renderGame, result: renderResult, stats: renderStats, settings: renderSettings };
 function show(name) {
@@ -1014,15 +1212,23 @@ function show(name) {
 /** Navega entre telas com a camada de símbolos; controles aguardam a revelação. */
 async function navigate(name, { after, instant } = {}) {
   if (UI.busy) return;
-  if (instant || reducedMotion()) { show(name); after && after(); return; }
+  if (instant || reducedMotion()) { show(name); revealed(); after && after(); return; }
   UI.busy = true; app.inert = true;
-  await runVeil(() => show(name));
+  await runVeil(() => show(name), revealed);
   app.inert = false; UI.busy = false;
   after && after();
 }
+/** Animações que devem começar quando a tela aparece (e não por baixo da camada de símbolos). */
+function revealed() { app.querySelectorAll('.await-reveal').forEach(e => e.classList.add('go')); }
 function rerender() { if (UI.screen) { const y = scrollY; RENDER[UI.screen](); renderTop(); window.scrollTo(0, y); } }
 
 /* ================================ Início ================================ */
+/** Ícones dos modos, com partes separadas para os movimentos singelos do CSS (Arte → Ícones dos modos). */
+const MODE_SVG = {
+  classic: '<svg class="i mi-classic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  chain: '<svg class="i mi-chain" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path class="l2" d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  focus: '<svg class="i mi-focus" viewBox="0 0 24 24" aria-hidden="true"><circle class="r3" cx="12" cy="12" r="9"/><circle class="r2" cx="12" cy="12" r="5"/><circle class="r1" cx="12" cy="12" r="1"/></svg>'
+};
 function cfgLabel(mode, op, eff) {
   if (mode === 'chain') return t('mode_chain') + ' · ' + t('d_' + eff);
   if (mode === 'focus') return t('mode_focus') + ' · ' + t('op_' + op);
@@ -1041,8 +1247,8 @@ function renderHome() {
   const mulDone = distinctFacts('mul').filter(([n, k]) => factStatus(facts[tableKey('mul', n, k)]) === 'ok').length;
   const cal = calendarStats();
   const totalPts = S.matches.reduce((s, m) => s + (m.pts || 0), 0);
-  const modeBtn = (id, icon, isNew) => `<button class="mode" data-act="mode" data-v="${id}" aria-pressed="${c.mode === id}">
-      <span class="mi">${ic(icon)}</span><span><b>${t('mode_' + id)}${isNew ? `<span class="new">${t('new')}</span>` : ''}</b><span>${t('mode_' + id + '_d')}</span></span></button>`;
+  const modeBtn = (id, isNew) => `<button class="mode" data-act="mode" data-v="${id}" aria-pressed="${c.mode === id}">
+      <span class="mi">${MODE_SVG[id]}</span><span><b>${t('mode_' + id)}${isNew ? `<span class="new">${t('new')}</span>` : ''}</b><span>${t('mode_' + id + '_d')}</span></span></button>`;
   const opsHtml = OPS.map(o => `<button class="opt op-${o}" data-act="op" data-v="${o}" aria-pressed="${c.op === o}"><span class="s">${SYM[o]}</span><small>${t('op_' + o)}</small></button>`).join('');
   let diffHtml = '';
   if (c.mode === 'classic') {
@@ -1071,7 +1277,7 @@ function renderHome() {
       ${a ? `<div class="resume op-${a.op}"><div><b>${t('resume_t')}</b><span>${t('resume_d', { d: cfgLabel(a.mode, a.op, a.eff), i: a.qs.length + 1, n: a.count })}</span></div>
         <button class="btn ghost" data-act="discard">${t('discard')}</button><button class="btn primary" data-act="resume">${ic('play')}${t('resume_btn')}</button></div>` : ''}
       <div class="modes" role="group" aria-label="${t('lbl_mode')}">
-        ${modeBtn('classic', 'bolt')}${modeBtn('chain', 'link', true)}${modeBtn('focus', 'target', true)}
+        ${modeBtn('classic')}${modeBtn('chain', true)}${modeBtn('focus', true)}
       </div>
       <div class="quick">
         <div class="qk"><b class="tnum">${fmtInt(cal.current)}</b><span>${t('qk_streak')}</span></div>
@@ -1377,13 +1583,45 @@ function goHomeFromGame() { leaveGame('home'); }
 
 /* =============================== Resultado ============================== */
 const RES_SYMS = ['+', '−', '×', '÷', '=', '√', 'π', 'Σ', '∞', '%', '∫', 'Δ', '≠', '±', 'θ'];
+/** Palco do fantasma recém-criado: ondulação no chão, sombra e o corpo que sai do chão, dá uma volta no ar e pousa. */
+function ghostStage() {
+  return `<span class="gstage" aria-hidden="true"><span class="gport"></span><span class="gshadow"></span>
+    <span class="gclip"><span class="gfly"><span class="gbody"><svg class="gsvg" viewBox="0 0 40 46">
+      <path class="gb" d="M4 21a16 16 0 0 1 32 0v19.5q-2.67 3.5-5.33 0t-5.33 0-5.34 0-5.33 0-5.33 0-5.34 0z"/>
+      <ellipse class="ge" cx="14.5" cy="20" rx="2.3" ry="3.1"/><ellipse class="ge" cx="25.5" cy="20" rx="2.3" ry="3.1"/>
+      <circle class="gc" cx="10.5" cy="26.5" r="2.2"/><circle class="gc" cx="29.5" cy="26.5" r="2.2"/></svg></span></span></span></span>`;
+}
+/** Para testar o nascimento do fantasma sem jogar: digite demoGhost() no console. Mostra o resumo de uma partida
+ *  de exemplo (10 adições do Iniciante); nada é gravado no histórico nem nos recordes. */
+function demoGhost() {
+  if (UI.busy) return;
+  const qs = Array.from({ length: 10 }, (_, i) => {
+    const a = 3 + i, b = 9 - (i % 5), t = 1800 + i * 170, bT = bonusTenths(t);
+    return { op: 'add', a, b, ansM: (a + b) * 1000, dec: 0, lvl: 'ini', base: 10, e: 0, t, bT, pT: 100 + bT };
+  });
+  const sum = k => qs.reduce((x, q) => x + q[k], 0);
+  UI.last = { rec: { id: 'demo', mode: 'classic', op: 'add', diff: 'ini', eff: 'ini', count: 10, dur: sum('t'), pts: sum('pT'), baseT: 1000, bonusT: sum('bT'), date: dayStr(), ts: Date.now(), qs }, ghostInfo: { kind: 'first' }, newPts: false };
+  navigate('result');
+  return 'Resumo de exemplo aberto. Rode demoGhost() de novo para repetir.';
+}
+/** Texto com onda lenta: cada letra sobe e desce um pouco, com atraso crescente. O texto inteiro fica para leitores de tela. */
+function waveText(txt) {
+  const e = ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch] || ch);
+  let i = 0;
+  const words = txt.split(' ').map(w => `<span class="ww">${Array.from(w).map(ch => `<span style="--i:${i++}">${e(ch)}</span>`).join('')}</span>`).join(' ');
+  return `<span class="wave"><span class="sr">${Array.from(txt).map(e).join('')}</span><span aria-hidden="true">${words}</span></span>`;
+}
 function renderResult() {
   const L = UI.last; if (!L) { show('home'); return; }
   const r = L.rec, gi = L.ghostInfo; setBgHue(r.op);
   const err = r.qs.reduce((s, q) => s + q.e, 0), att = r.qs.length + err;
   let verdict = '';
   if (gi.kind === 'focus') verdict = `<div class="verdict">${ic('target')}<span>${t('res_focus')}</span></div>`;
-  else if (gi.kind === 'first') verdict = `<div class="verdict win">${ic('ghost')}<span>${t('res_first')}</span></div>`;
+  else if (gi.kind === 'first') {
+    // o fantasma nasce uma vez; se a tela for redesenhada (troca de idioma), ele já aparece levitando
+    const settled = L.ghostShown; L.ghostShown = true;
+    verdict = `<div class="verdict win born ${settled ? 'settled go' : 'await-reveal'}">${ghostStage()}${waveText(t('res_first'))}</div>`;
+  }
   else if (gi.kind === 'beat') verdict = `<div class="verdict win">${ic('trophy')}<span>${t('res_newGhost')} ${t('res_beat', { t: fmtSec(gi.diff) })}</span></div>`;
   else verdict = `<div class="verdict">${ic('ghost')}<span>${t('res_lost', { t: fmtSec(gi.diff) })}</span></div>`;
   const rows = r.qs.map((q, i) => `<tr><td>${i + 1}</td><td class="tnum">${fmtOperand(q.a)} ${SYM[q.op]} ${q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b)} = <b>${fmtMilli(q.ansM, q.dec)}</b></td>
@@ -1736,7 +1974,7 @@ document.addEventListener('click', e => {
   const c = S.cfg;
   switch (act) {
     case 'nav': if (UI.screen === 'game') leaveGame(el.dataset.to); else if (UI.screen !== el.dataset.to) navigate(el.dataset.to); break;
-    case 'theme': S.prefs.theme = S.prefs.theme === 'dark' ? 'light' : 'dark'; save(); applyPrefs(true); renderTop(); if (UI.screen === 'settings') renderSettings(); break;
+    case 'theme': setTheme(S.prefs.theme === 'dark' ? 'light' : 'dark', el); break;
     case 'lang': S.prefs.lang = S.prefs.lang === 'pt' ? 'en' : 'pt'; save(); applyPrefs(); rerender(); break;
     case 'help': openHelp(); break;
     case 'mode': c.mode = v; updateHome(); break;
@@ -1768,12 +2006,12 @@ document.addEventListener('click', e => {
       $('#calinfo').textContent = t(calendarStats().days.has(v) ? 'cal_on' : 'cal_off', { d: fmtDate(v, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }); break;
     case 'reset': resetFlow(1); break;
     case 'resetnext': if (+v < 3) resetFlow(+v + 1); else { S.matches = []; S.ghosts = {}; S.active = null; G = null; save(); closeModal(); toast(t('reset_done')); renderStats(); } break;
-    case 'settheme': if (S.prefs.theme !== v) { S.prefs.theme = v; save(); applyPrefs(true); renderSettings(); renderTop(); } break;
+    case 'settheme': setTheme(v, el); break;
     case 'setlang': S.prefs.lang = v; save(); applyPrefs(); rerender(); break;
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
-    case 'testveil': if (!reducedMotion()) { UI.busy = true; app.inert = true; runVeil(() => {}).then(() => { UI.busy = false; app.inert = false; }); } break;
+    case 'testveil': testVeil(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;
     case 'bkcopy': copyBackup(); break;

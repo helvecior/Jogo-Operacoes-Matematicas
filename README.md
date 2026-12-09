@@ -34,12 +34,13 @@ flowchart TD
 | Dados locais, salvamento automático, recuperação ou backup | [Armazenamento local](docs/modulos/armazenamento.md) |
 | Preferências de tema, fonte ou idioma | [Configurações](docs/modulos/configuracoes.md) |
 | Telas, posição dos controles, listas por toque ou navegação | [Interface e navegação](docs/modulos/interface.md) |
-| Paleta, ilustrações, tipografia, movimento ou sinais de acerto e erro | [Arte gráfica do jogo](docs/arte/README.md) |
+| Paleta, ilustrações, tipografia, movimento ou sinais de acerto e erro | [Arte gráfica do jogo](docs/arte/README.md) e, para a transição, o [tutorial da animação](docs/tutorial-animacao-transicao.md) |
 
 ## Trabalhar no projeto
 
 - **Experimentar o jogo.** No repositório, abra `game_versions/Código do jogo executavel.html` em um navegador com JavaScript.
-- **Edição Pro (v3.1).** Abra `game_versions/Operacoes-Pro.html`. É uma reescrita independente, em um único arquivo offline, para computador e celular. Segue os módulos e acrescenta os modos **Corrente** e **Foco**, o **fantasma** de recorde, um mapa de calor da tabuada, um teclado numérico na tela e backup do histórico. A versão 3.1 trouxe de volta a abertura animada e o fundo dinâmico. [Notas da edição Pro](docs/edicao-pro.md)
+- **Edição Pro (v3.2).** Abra `game_versions/Operacoes-Pro.html`. É uma reescrita independente, em um único arquivo offline, para computador e celular. Segue os módulos e acrescenta os modos **Corrente** e **Foco**, o **fantasma** de recorde, um mapa de calor da tabuada, um teclado numérico na tela e backup do histórico. A versão 3.2 trouxe a transição em constelação e o nascimento do fantasma. [Notas da edição Pro](docs/edicao-pro.md)
+- **Mexer na animação de transição.** Um passo a passo mostra como testar, adicionar símbolos e mudar os componentes e o movimento. [Tutorial da animação de transição](docs/tutorial-animacao-transicao.md)
 - **Planejar uma entrega.** Consulte as plataformas, as decisões técnicas em aberto e os critérios de distribuição. [Distribuição e plataformas](docs/distribuicao.md)
 - **Descrever uma mudança.** Use o módulo responsável, um exemplo de entrada e o resultado esperado. Há um modelo de pedido e um exemplo preenchido. [Guia para tarefas com IA](docs/tarefas-com-ia.md)
 - **Consultar pedidos anteriores.** A pasta `arquivos-ia` guarda os pedidos feitos às IAs e os relatórios do que foi entregue. [Pedidos e ações da edição Pro](arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md)

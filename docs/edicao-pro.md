@@ -1,4 +1,4 @@
-# Edição Pro (v3.1)
+# Edição Pro (v3.2)
 
 `game_versions/Operacoes-Pro.html` é uma versão nova do jogo, escrita do zero. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
@@ -14,6 +14,17 @@
 | **Sequência de primeira** | Um indicador mostra quantos acertos seguidos saíram sem erro. É só visual e não altera a pontuação. |
 | **Backup** | **Configurações → Dados e backup** exporta o histórico em JSON, como arquivo ou texto copiado. A importação aceita um arquivo ou o texto colado, valida os campos e pede confirmação. |
 | **Compartilhar resultado** | Usa o compartilhamento do sistema ou copia um resumo da partida. |
+
+## Novidades da versão 3.2
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Transição mais leve | A espiral de 36 símbolos virou uma constelação de 12, ligados por linhas finas. Eles se aproximam devagar do centro sem nunca se encostar: o jogo mede a menor distância entre eles e reduz os tamanhos se faltar espaço. A duração padrão caiu de 3,2 s para 2 s. [Detalhes](arte/README.md#movimento-de-entrada-e-saída) |
+| Nascimento do fantasma | Na primeira partida de uma configuração, o fantasma sai do chão, dá uma volta no ar, pousa e fica levitando. O aviso ondula devagar, letra a letra, com 1,6 px de altura. [Detalhes](arte/README.md#nascimento-do-fantasma) |
+| Ícones dos modos | O raio do Clássico dá um estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Detalhes](arte/README.md#ícones-dos-modos) |
+| Troca de tema sincronizada | Antes, alguns elementos trocavam de cor na hora e outros em 0,55 s. Os cartões dos modos, por exemplo, ficavam brancos enquanto o texto ainda estava claro. Agora o tema novo é revelado por um círculo que sai do botão tocado, e em cada ponto fundo e texto mudam juntos. [Detalhes](arte/README.md#troca-de-tema-na-edição-pro) |
+| Fundo no tema claro | Os símbolos do fundo passaram para azul-claro, um pouco mais visíveis, sem competir com o menu. |
+| Tutorial | O [tutorial da animação de transição](tutorial-animacao-transicao.md) ensina a testar, adicionar símbolos, mudar os componentes e o movimento. No console do navegador, `testVeil()`, `veilFrame(p)` e `demoGhost()` ajudam nos testes. |
 
 ## Novidades da versão 3.1
 
@@ -34,11 +45,11 @@
 - **Partida.** As tentativas são ilimitadas e o acerto é reconhecido automaticamente. Conferir uma entrada parcial (vazia, `-` ou `12,`) não conta como tentativa. O relógio pausa com a ajuda aberta, ao sair para o menu e com a aba oculta. Uma partida interrompida pode ser retomada, inclusive depois de recarregar a página.
 - **Pontuação.** A base vai de 10 a 30 por nível (18 e 28 nas variações 2; 20 a 35 na divisão Especial), mais o bônus `B(t) = 10 / (1 + t/5)` arredondado ao décimo, com empate para cima.
 - **Estatísticas.** Inclui os indicadores gerais, os cartões por operação, o detalhe por dificuldade com os subtotais das variações, o domínio da tabuada (45 fatos na adição e multiplicação, 81 na subtração e divisão, com limiar de 80%), o desempenho dos números de 1 a 9 com mínimo de 5 tentativas, o calendário de um ano com as sequências e a reinicialização em três confirmações. Os cartões e o detalhe por dificuldade usam o modo Clássico. As questões dos modos novos também contam para a tabuada e para os números.
-- **Interface e configurações.** A ajuda aparece no primeiro acesso, antes da animação, com a ilustração animada da abertura. A transição com símbolos segue a prévia: 36 símbolos, ampliação de até 4,6× e concentração de 78%. Ela cobre a tela aos 42%, espera 35% do restante e revela, com duração de 0,5 a 10 s (padrão 3,2 s). Com movimento reduzido no sistema, a troca é imediata. Há tema claro e escuro com troca suave, quatro fontes do sistema, PT-BR e EN-US, sino no acerto e onda quadrada de 295 Hz no erro, com o sinal vermelho de 350 ms.
+- **Interface e configurações.** A ajuda aparece no primeiro acesso, antes da animação, com a ilustração animada da abertura. A transição com símbolos é uma constelação de 12 símbolos que converge para o centro sem que eles se encostem. Ela cobre a tela aos 42%, espera 35% do restante e revela, com duração de 0,5 a 10 s (padrão 2 s). Com movimento reduzido no sistema, a troca é imediata. Há tema claro e escuro, com troca revelada por um círculo, quatro fontes do sistema, PT-BR e EN-US, sino no acerto e onda quadrada de 295 Hz no erro, com o sinal vermelho de 350 ms.
 
 ## O que ficou de fora
 
-- As três séries de ilustrações dos menus e o código ORB1 da prévia não foram portados. A transição reproduz o visual da prévia com os valores padrão, mas só a duração pode ser ajustada.
+- As três séries de ilustrações dos menus e o código ORB1 da prévia não foram portados. Nas configurações, só a duração da transição pode ser ajustada. Os demais parâmetros ficam no objeto `VEIL` do código.
 - O seletor de dificuldade usa botões em vez de listas suspensas. Assim, o problema de a lista reabrir ao toque deixa de existir.
 
 ## Verificação
@@ -51,6 +62,8 @@ Testes automatizados com Playwright, em 1366 × 860, iPhone 13 e iPhone SE:
 - Estatísticas: cancelar na terceira confirmação preserva o histórico e confirmar limpa tudo, mantendo as preferências.
 - Celular: teclado na tela, resposta negativa, partida inteira sem rolagem e sem estouro horizontal.
 - Versão 3.1: capturas de tela nos dois temas da abertura animada, da fórmula, dos cantos da ajuda, do título, do botão Iniciar jogo, do fundo, da transição e do símbolo do resumo. A ajuda abre no topo, sem erros no console. Os testes anteriores foram repetidos e continuam passando.
+
+- Versão 3.2: quadros congelados da constelação em computador e celular, nos dois temas. Em 1 000 constelações por tamanho de tela, de 320 × 568 a 1920 × 1080, medidas em 21 instantes da animação, a distância entre os centros de dois símbolos nunca ficou abaixo de 1,38 vez o tamanho deles. Também foram verificados o nascimento do fantasma quadro a quadro, os ícones dos modos, a troca de tema pelo círculo nos dois sentidos, a migração da duração antiga e os comandos do tutorial. Com movimento reduzido, tudo aparece parado.
 
 O teste em aparelhos físicos ainda está pendente.
 

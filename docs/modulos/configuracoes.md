@@ -14,7 +14,10 @@ O jogador pode personalizar o aspecto da interface e o idioma do jogo. As prefer
 | Teclado na tela | Automático, Sempre ou Nunca | **Automático** mostra o teclado numérico do jogo em telas de toque. **Sempre** e **Nunca** fixam a escolha em qualquer aparelho. [Partida](partida.md#digitação-e-conferência) |
 | Dados e backup | Exportar, importar e rever a apresentação | Copia ou baixa o histórico, recupera um backup e reabre a ajuda inicial. [Armazenamento](armazenamento.md#backup-na-edição-pro) |
 
-**Na edição Pro.** As quatro fontes são famílias já instaladas no sistema, para funcionar sem internet: **Sistema**, **Humanista**, **Serifada** e **Monoespaçada**. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`. A transição dos menus tem apenas o ajuste de duração e o botão **Testar transição**. As séries de desenhos e o código ORB1 não fazem parte desta edição.
+**Na edição Pro.**
+- **Fontes.** As quatro fontes são famílias já instaladas no sistema, para funcionar sem internet: **Sistema**, **Humanista**, **Serifada** e **Monoespaçada**. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`.
+- **Transição dos menus.** Tem apenas o ajuste de duração e o botão **Testar transição**. A duração padrão é de 2 s. Quem já usava o jogo com o padrão antigo de 3,2 s passa para 2 s automaticamente, e quem escolheu outro valor o mantém. As séries de desenhos e o código ORB1 não fazem parte desta edição. Os demais parâmetros da animação ficam no código e estão explicados no [tutorial da animação de transição](../tutorial-animacao-transicao.md).
+- **Troca de tema.** O tema novo é revelado por um círculo que nasce no botão tocado. Em cada ponto da tela, o fundo e o texto mudam no mesmo instante. [Arte](../arte/README.md#troca-de-tema-na-edição-pro)
 
 A posição dos atalhos está em [Interface e navegação](interface.md). As amostras de cada tema e as referências tipográficas estão em [Arte gráfica](../arte/README.md).
 

@@ -37,9 +37,9 @@ No claro, o papel marfim (`#FBF1DB`) recebe cobalto (`#2846B5`) e laranja queima
 2. Aos 42% da duração total, a camada cobre a tela. O jogo troca o conteúdo nesse ponto.
 3. A camada perde opacidade até revelar completamente o destino. Em um percurso que liga dois menus, a mesma passagem cobre a saída de um e a entrada do outro.
 
-**Na edição Pro.** A camada segue a prévia: 36 símbolos com serifa (`π ÷ Σ × √ ∞ + ∫ − θ ≠ Δ ± ≈ % φ = ∂`), distribuídos numa espiral. Eles giram, crescem até 4,6× e se concentram 78% em direção ao centro. Ao fundo, três órbitas aparecem como elipses no tema escuro e como arcos no tema claro. Os símbolos usam as quatro cores das operações e o fundo da camada é o da página. Isso vale para a abertura do jogo e para as trocas entre menus.
+**Na edição Pro.** A camada mostra uma constelação. São 12 símbolos com serifa, sorteados entre `π ÷ Σ × √ ∞ + ∫ − θ ≠ Δ ± ≈ % φ = ∂` e espalhados pela tela, cada um ligado ao vizinho mais próximo por uma linha fina. A constelação se aproxima devagar do centro (36% do caminho), gira levemente e os símbolos crescem até 1,3×. Os símbolos nunca se encostam: o jogo calcula a menor distância entre eles e, se faltar espaço, reduz todos os tamanhos. Ao fundo, três órbitas aparecem como elipses no tema escuro e como arcos no tema claro. Os símbolos usam as quatro cores das operações e o fundo da camada é o da página. Isso vale para a abertura do jogo e para as trocas entre menus. A duração padrão é de 2 s. Para modificar e testar a animação, siga o [tutorial da animação de transição](../tutorial-animacao-transicao.md).
 
-A duração inicial é de 3,2 s. Para comparar as duas paletas e guardar combinações de duração, densidade, escala, concentração e revelação, abra a [prévia interativa](../../assets/Previa-dos-menus.html). As preferências disponíveis no jogo estão em [Configurações](../modulos/configuracoes.md).
+No protótipo, a duração inicial é de 3,2 s. Para comparar as duas paletas e guardar combinações de duração, densidade, escala, concentração e revelação, abra a [prévia interativa](../../assets/Previa-dos-menus.html). As preferências disponíveis no jogo estão em [Configurações](../modulos/configuracoes.md).
 
 ## Pré-visualização nos dois temas
 
@@ -91,8 +91,12 @@ Retoma o céu de símbolos da versão anterior, que caem devagar de cima para ba
 
 - Os sinais `+ − × ÷` usam a cor da sua operação. Os demais (`Σ √ π = ∞ % ∫ Δ θ ≈`) usam a cor do texto.
 - Um brilho suave no canto superior direito acompanha a cor da operação em uso: a escolhida no menu, a da partida ou a do resumo. Um segundo brilho, no canto inferior esquerdo, completa a composição.
-- No tema claro, os símbolos ficam 25% mais transparentes e o brilho usa tons mais escuros, para não manchar o papel.
+- No tema claro, todos os símbolos ficam em azul-claro (`#74A9DE`), com opacidade de 22 a 29%. Assim eles aparecem sobre o papel sem disputar atenção com o menu. O brilho usa tons mais escuros, para não manchar o papel.
 - Com movimento reduzido no sistema, os símbolos ficam parados em posições espalhadas.
+
+### Troca de tema na edição Pro
+
+Um círculo nasce no botão tocado e se expande até cobrir a tela, em 0,6 s. Dentro dele, tudo já está no tema novo e, fora, ainda no antigo. Em cada ponto da tela, fundo, texto, ícones e degradês mudam no mesmo instante. Por isso nenhum texto passa por um tom igual ao do fundo, como aconteceria se as cores fossem misturadas aos poucos. Com movimento reduzido no sistema, ou em navegadores sem suporte, a troca é imediata.
 
 ### Símbolo do resultado
 
@@ -116,6 +120,32 @@ Vinte símbolos matemáticos com serifa sobem continuamente pelo fundo do botão
 
 O rótulo **Iniciar jogo** tem um fundo da mesma cor do botão, com borda esfumada, que encobre os símbolos quando eles passam por trás. Com movimento reduzido no sistema, os símbolos ficam parados.
 
+### Nascimento do fantasma
+
+Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasceu com uma pequena cena, que começa quando a tela aparece:
+
+| Momento | Movimento |
+| --- | --- |
+| 0 a 0,4 s | Uma ondulação se abre no chão e o fantasma sai dele, de baixo para cima. |
+| 0,4 a 1,5 s | Ele sobe e dá uma volta completa no ar, girando junto com o caminho. |
+| 1,5 a 2,1 s | Ele desce e pousa no chão. |
+| 2,1 a 2,6 s | Ele se achata um pouco no pouso e volta ao formato. |
+| Depois | Ele levita devagar, subindo 5 px e balançando 2°. A sombra diminui quando ele sobe, e os olhos piscam de vez em quando. |
+
+O fantasma é branco com bochechas rosadas. No tema escuro tem um brilho verde ao redor. No tema claro tem contorno grafite e sombra suave. O aviso ao lado tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com movimento reduzido no sistema, o fantasma aparece parado no chão e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, o fantasma já aparece levitando.
+
+### Ícones dos modos
+
+Os ícones dos modos no menu principal têm movimentos curtos e espaçados:
+
+| Modo | Movimento | Ciclo |
+| --- | --- | --- |
+| Clássico | O raio dá um pequeno estalo: inclina, cresce um pouco e se acende por um instante. | 4,2 s |
+| Corrente | Os dois elos se afastam levemente e se encaixam de novo. | 3,8 s |
+| Foco | Os anéis do alvo se contraem um depois do outro, e o ponto central pulsa. | 3,4 s |
+
+Com movimento reduzido no sistema, os ícones ficam parados.
+
 ## Sinais durante a partida
 
 | Evento | Sinal visual | Sinal sonoro |
@@ -131,10 +161,13 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Alternar o tema e acompanhar a mudança suave de cores. Observar os símbolos na abertura e na passagem entre o menu e a partida.
 - [ ] Alternar as três séries nos dois temas. Conferir as seis figuras no título do menu principal e no resumo, em largura estreita e ampla.
 - [ ] Conferir a cobertura e a revelação ao iniciar, concluir e repetir a partida. Entre duas questões, observar apenas o feedback da resposta.
-- [ ] Trocar de tema e verificar se as cores não são iguais ao fundo enquanto troca o fundo .
-- [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir a espiral de símbolos.
+- [ ] Trocar de tema e verificar se as cores não são iguais ao fundo enquanto troca o fundo. Na edição Pro, o círculo deve sair do botão tocado.
+- [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir a constelação de símbolos: poucos símbolos, ligados por linhas, que se aproximam do centro sem se encostar.
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
 - [ ] Concluir partidas nos dois temas e comparar o símbolo desfocado da caixa de pontuação.
+- [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, dando a volta e pousando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
+- [ ] Observar os ícones dos três modos por alguns segundos, nos dois temas.
+- [ ] No tema claro, conferir que os símbolos do fundo aparecem em azul-claro sem chamar mais atenção que o menu.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
 ## Em aberto
