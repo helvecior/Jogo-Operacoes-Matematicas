@@ -297,7 +297,7 @@ BOOM.stretch = 1.8
 ## 9. Depois de gostar do resultado
 
 1. Confira a lista da seção 4.4.
-2. Atualize a descrição em [Arte gráfica → Movimento de entrada e saída](arte/README.md#movimento-de-entrada-e-saída). Assim, os módulos continuam descrevendo o jogo como ele é.
+2. Atualize a descrição em [Arte gráfica → Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas). Assim, os módulos continuam descrevendo o jogo como ele é.
 3. Faça o commit com uma mensagem que diga o que mudou, por exemplo `Explosão: 50 peças e alcance maior`.
 
 ## 10. De onde veio a explosão

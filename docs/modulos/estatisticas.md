@@ -1,6 +1,6 @@
 # Estatísticas
 
-O painel **Estatísticas** do Jogo de Treinamento Matemático deve permitir que o jogador responda a três perguntas: em quais operações e dificuldades costuma errar, quais contas da tabuada precisa revisar e com que frequência treina. Ele usa o histórico local das partidas de 10, 20 ou 30 questões e deve funcionar sem conexão.
+O painel **Estatísticas** do jogo deve permitir que o jogador responda a três perguntas: em quais operações e dificuldades costuma errar, quais contas da tabuada precisa revisar e com que frequência treina. Ele usa o histórico local das partidas de 10, 20 ou 30 questões e deve funcionar sem conexão.
 
 A referência é o painel de progresso do TabuadaPro. As regras abaixo já incorporam as dificuldades, as tentativas ilimitadas e a pontuação do nosso jogo. No site, abrir **Ver Meu Progresso & Conquistas** pelo menu inicial. [TabuadaPro](https://tabuadapro.com.br/) · [Regras de cálculo no código público do site](https://tabuadapro.com.br/script.js?v=4.6.0)
 
@@ -8,7 +8,7 @@ A referência é o painel de progresso do TabuadaPro. As regras abaixo já incor
 
 - **Tentativa** é uma resposta numérica conferida. Um erro confirmado acrescenta uma tentativa incorreta e mantém a questão aberta. Digitar um valor parcial, apagar um caractere ou tocar em conferir com o campo vazio acrescenta zero tentativas.
 - **Questão resolvida** é uma questão encerrada pelo acerto. O reconhecimento automático registra esse acerto uma vez, inclusive quando o jogador também toca em conferir durante o avanço. Dois erros seguidos de um acerto produzem **três tentativas, dois erros e uma questão resolvida**.
-- **Partida concluída** é a que chega ao último acerto da quantidade escolhida. Durante o treino, a partida mantém os contadores. Ao concluí-la, incorpora seu resultado ao histórico uma única vez. Sair antes do fim descarta essa sessão dos cinco painéis. Reabrir o resumo conserva os totais.
+- **Partida concluída** é a que chega ao último acerto da quantidade escolhida. Durante o treino, a partida mantém os contadores. Ao concluí-la, incorpora seu resultado ao histórico uma única vez. Uma partida em andamento ou descartada não entra nos cinco painéis. Reabrir o resumo conserva os totais.
 - **Tempo da questão** vai da apresentação ao acerto, incluindo as novas tentativas. **Duração da partida** vai da apresentação da primeira questão ao último acerto. Usar o tempo de cada questão para calcular a média por questão e a duração registrada da partida para a média por partida.
 - Cada partida registra também o **modo de jogo** (Clássico, Corrente ou Foco). A tabela abaixo mostra em quais painéis cada modo entra.
 - Cada partida fornece operação, dificuldade escolhida, variação efetiva, quantidade de questões, duração, pontos finais e data local de conclusão. Para cada questão, guardar dados suficientes para recuperar operandos na ordem exibida, acerto, quantidade de erros e tempo até o acerto. Os pontos vêm do módulo de pontuação. [Partida](partida.md) · [Pontuação](pontuacao.md) · [Armazenamento](armazenamento.md)

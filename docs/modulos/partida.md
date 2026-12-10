@@ -28,11 +28,13 @@ As regras de digitação, tentativas, tempo e encerramento valem para os três m
 | Tenta novamente | Aceita novas tentativas quantas vezes forem necessárias. |
 | Acerta a última questão | Fecha a partida, registra o resultado e abre o resumo. |
 
-**Teclado na tela.** Em telas de toque, a partida mostra um teclado numérico próprio, com as teclas `−` (troca o sinal), vírgula, apagar e **Conferir resposta**. Assim, o jogador digita negativos e decimais mesmo quando o teclado do sistema não oferece essas teclas. No computador, o teclado físico funciona normalmente: **Enter** confere e **Escape** pausa. Na edição Pro, quem pausa e retoma é a barra de **Espaço**, e o **Escape** só fecha janelas. A preferência fica em [Configurações](configuracoes.md). Na edição Pro, o botão **Conferir resposta** voltou ao estilo da versão anterior, verde-menta e em relevo. [Arte](../arte/README.md#botão-conferir-resposta)
+**Teclado na tela.** Em telas de toque, a partida mostra um teclado numérico próprio, com as teclas `−` (troca o sinal), vírgula, apagar e **Conferir resposta**. Assim, o jogador digita negativos e decimais mesmo quando o teclado do sistema não oferece essas teclas. A preferência fica em [Configurações](configuracoes.md). O estilo do botão **Conferir resposta** está em [Arte](../arte/README.md#botão-conferir-resposta).
+
+**Teclado físico.** No computador, **Enter** confere, a barra de **Espaço** pausa e retoma, e o **Escape** só fecha janelas, sem sair da partida. Os números digitados entram no campo de resposta mesmo com o foco em outro lugar da tela.
 
 **Exemplo de digitação.** Em 24 ÷ 2, digitar `1` deixa o campo em edição. Ao completar `12`, o jogo avança. Se o jogador confirmar `1` antes de completá-lo, a partida registra um erro. Em 3 − 8, o jogador pode digitar `-5` também no celular.
 
-Durante o treino, os contadores de operações e acertos ficam visíveis. A [arte gráfica](../arte/README.md) define os sinais de acerto e erro. A [pontuação](pontuacao.md) usa o tempo total da questão, incluindo tentativas anteriores.
+O que o topo da partida mostra está em [Interface](interface.md#durante-a-partida). A [arte gráfica](../arte/README.md#sinais-durante-a-partida) define os sinais de acerto e erro. A [pontuação](pontuacao.md) usa o tempo total da questão, incluindo tentativas anteriores.
 
 ## Fantasma do recorde
 
@@ -63,20 +65,22 @@ Um indicador mostra quantos acertos seguidos saíram sem nenhum erro, a partir d
 
 ## Pausa e retomada
 
-Sair pelo botão **Início**, pela tecla **Escape** ou por outra seção pausa o relógio. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida descarta a anterior, que não entra nas estatísticas.
-
-**Na edição Pro.** O botão de pausa do topo não sai da partida: ele só congela o tempo da questão e o da partida, e a tela continua no jogo.
+O botão de pausa do topo não sai da partida: ele só congela o tempo da questão e o da partida, e a tela continua no jogo.
 
 | O que o jogador faz | O que a partida faz |
 | --- | --- |
 | Toca em ⏸ ou, no computador, aperta **Espaço** | Congela os dois relógios. A conta, o campo de resposta e o teclado na tela ficam transparentes, e um aviso escuro acima da conta diz **Pausado · digite ou aperte Espaço para continuar** (no celular, **Pausado · toque para continuar**). O botão vira ▶. |
 | Digita um número, clica ou toca no campo de resposta, aperta **Espaço** ou toca em ▶ | Retoma os relógios de onde pararam. A transparência se desfaz em 0,25 s, sem nenhum outro movimento, e o número digitado já entra no campo. |
 
-O **Espaço** funciona com o foco em qualquer lugar da tela, inclusive depois de clicar no fundo, fora do campo; só não age sobre outros botões e campos. Sair pelo atalho **Início** ou por outra seção continua pausando e levando ao menu, como antes.
+O **Espaço** funciona com o foco em qualquer lugar da tela, inclusive depois de clicar no fundo, fora do campo; só não age sobre outros botões e campos.
+
+Os relógios também param sozinhos quando uma janela se abre (como a ajuda) e quando a aba ou o aplicativo fica oculto, e voltam quando eles se fecham.
+
+**Sair da partida.** Os atalhos **Início** e a casinha do topo, ou qualquer outra seção, pausam os relógios e levam ao menu. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida ou tocar em **Descartar** apaga a anterior, que não entra nas estatísticas.
 
 ## Encerramento
 
-O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade de erros. **Repetir partida** gera uma nova sequência com o mesmo modo, operação, dificuldade, variação e quantidade. **Escolher outra partida** permite mudar a configuração. **Início** retorna ao menu principal. **Compartilhar resultado** usa o compartilhamento do sistema ou copia um resumo com a configuração, os pontos e o tempo.
+O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade de erros. **Repetir partida** gera uma nova sequência com o mesmo modo, operação, dificuldade, variação e quantidade. **Escolher outra partida** permite mudar a configuração. **Voltar ao menu** retorna ao menu principal. **Compartilhar resultado** usa o compartilhamento do sistema ou copia um resumo com a configuração, os pontos e o tempo.
 
 ## Como verificar
 
@@ -87,7 +91,7 @@ O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade 
 - [ ] Num aparelho novo, conferir que o fantasma começa desligado. Jogar duas vezes a mesma configuração: na partida não deve haver marcador do fantasma nem vantagem ou atraso, e o resumo deve abrir sem a comparação. Tocar em **Comparar com o fantasma** e conferir a mensagem; tocar de novo e conferir que ela some. Ligar o fantasma e conferir que o recorde das partidas jogadas com ele desligado aparece no menu.
 - [ ] Sair de uma partida no meio, fechar e reabrir o jogo. **Continuar** deve voltar à mesma questão, com os erros e o tempo acumulados.
 - [ ] No celular, resolver `3 − 8` pelo teclado na tela, tocando `5` e depois `−`.
-- [ ] Na edição Pro, no computador, apertar **Espaço** no meio de uma questão. O tempo deve parar, a conta deve ficar transparente e o aviso **Pausado** deve aparecer acima dela. Digitar um número e conferir que a partida volta com o número no campo. Clicar no fundo, fora do campo, e conferir que **Espaço** ainda pausa e retoma. No celular, tocar em ⏸ e depois no campo.
-- [ ] Repetir uma partida de divisão em Intermediário 2 e verificar a mesma configuração. Escolher outra e verificar que é possível mudar operação, dificuldade e quantidade. Acionar Início e verificar o retorno ao menu.
+- [ ] No computador, apertar **Espaço** no meio de uma questão. O tempo deve parar, a conta deve ficar transparente e o aviso **Pausado** deve aparecer acima dela. Digitar um número e conferir que a partida volta com o número no campo. Clicar no fundo, fora do campo, e conferir que **Espaço** ainda pausa e retoma. No celular, tocar em ⏸ e depois no campo. Apertar **Escape** durante a partida e conferir que nada muda.
+- [ ] Repetir uma partida de divisão em Intermediário 2 e verificar a mesma configuração. Escolher outra e verificar que é possível mudar operação, dificuldade e quantidade. Acionar **Voltar ao menu** e verificar o retorno ao menu.
 
 [Voltar ao mapa dos módulos](../../README.md)
