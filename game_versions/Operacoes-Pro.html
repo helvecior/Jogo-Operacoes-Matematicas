@@ -114,6 +114,31 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* movimento: a classe .rm na raiz desliga as animações (escolha do jogador ou, em "Seguir o sistema", o pedido do Windows/macOS) */
 html:not(.rm) #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
 @keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
+/* desenhos do fundo (Arte → Desenhos no fundo): traço único na cor dos símbolos; caem com eles ou ficam um por tela */
+#bg .art{position:absolute;top:var(--y);left:var(--x);width:var(--size);color:var(--bg-ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
+#bg .art svg{display:block;width:100%;height:auto;overflow:visible}
+html:not(.rm) #bg .art.drop{top:0;animation:fallart var(--period) linear var(--delay) infinite}
+@keyframes fallart{from{transform:translate3d(-2vw,-45vh,0) rotate(var(--angle))}50%{transform:translate3d(2vw,35vh,0) rotate(calc(var(--angle) + 4deg))}to{transform:translate3d(-1vw,115vh,0) rotate(calc(var(--angle) + 9deg))}}
+#bg .art.solo{top:auto;left:-3vw;bottom:3vh;width:min(70vmin,680px);transform:none;transition:opacity .5s ease}
+#bg .art.solo.out{opacity:0}
+@media (max-aspect-ratio:1/1){#bg .art.solo{left:-4vw;bottom:2vh;width:92vw}}
+html:not(.rm) #bg .art.solo svg{animation:bafloat 9s ease-in-out infinite alternate}
+@keyframes bafloat{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-16px) rotate(1.5deg)}}
+.ba-spin{transform-origin:122px 78px}.ba-r1,.ba-r2,.ba-r3{transform-origin:141px 74px}.ba-rock{transform-origin:140px 75px}
+html:not(.rm) #bg .ba-spin{animation:baspin 26s linear infinite}
+html:not(.rm) #bg .ba-wave{animation:bawave 10s linear infinite}
+html:not(.rm) #bg .ba-r1{animation:baspin 90s linear infinite reverse}
+html:not(.rm) #bg .ba-r2{animation:baspin 120s linear infinite}
+html:not(.rm) #bg .ba-r3{animation:baspin 16s linear infinite reverse}
+html:not(.rm) #bg .ba-para{animation:bapara 8s linear infinite alternate}
+html:not(.rm) #bg .ba-rock{animation:barock 7s ease-in-out infinite alternate}
+html:not(.rm) #bg .ba-sq{animation:bapulse 4.5s ease-in-out infinite}
+html:not(.rm) #bg .ba-sq2{animation-delay:1.5s}html:not(.rm) #bg .ba-sq3{animation-delay:3s}
+@keyframes baspin{to{transform:rotate(-360deg)}}
+@keyframes bawave{to{transform:translateX(-120px)}}
+@keyframes barock{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bapulse{0%,55%,100%{fill-opacity:.1}22%{fill-opacity:.42}}
+@keyframes bapara{0%{transform:translate(61px,56.9px)}12.5%{transform:translate(79px,82.6px)}25%{transform:translate(97px,100.9px)}37.5%{transform:translate(115px,111.8px)}50%{transform:translate(133px,115.5px)}62.5%{transform:translate(151px,111.8px)}75%{transform:translate(169px,100.9px)}87.5%{transform:translate(187px,82.6px)}100%{transform:translate(205px,56.9px)}}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
@@ -703,7 +728,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.8.1';
+const VERSION = '3.9';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -714,7 +739,7 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on', bgArt: 'mix' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -742,6 +767,7 @@ function loadState() {
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
   delete s.prefs.resumeFx; delete s.prefs.bonusPos; // opções de teste da 3.7, já decididas
   if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
+  if (!['mix', 'screen', 'off'].includes(s.prefs.bgArt)) s.prefs.bgArt = 'mix'; // desenhos no fundo: misturados aos símbolos, um por tela ou desligados
   s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
@@ -799,7 +825,7 @@ pt: {
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
   cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada',
-  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
+  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema', cfg_art:'Desenhos no fundo', cfg_artD:'Desenhos matemáticos no fundo animado, na cor dos símbolos: círculo trigonométrico, órbitas, onda, parábola, Pitágoras e transferidor. Misturados caem junto com os símbolos; Um por tela mostra um desenho grande para cada tela.', art_mix:'Misturados', art_screen:'Um por tela', art_off:'Desligados',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
@@ -862,7 +888,7 @@ en: {
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
   cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace',
-  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
+  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system', cfg_art:'Background drawings', cfg_artD:'Math drawings in the animated background, in the color of the symbols: unit circle, orbits, wave, parabola, Pythagoras and protractor. Mixed fall along with the symbols; One per screen shows one large drawing for each screen.', art_mix:'Mixed', art_screen:'One per screen', art_off:'Off',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
@@ -1415,6 +1441,7 @@ const RENDER = { home: renderHome, game: renderGame, result: renderResult, stats
 function show(name) {
   stopPreviewCycle();
   UI.screen = name;
+  setBgArt(name);
   app.innerHTML = '';
   RENDER[name]();
   renderTop(); fitText();
@@ -2177,6 +2204,7 @@ function renderSettings() {
         <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
         ${reducedMotion() ? `<p class="note">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}</section>
+      <section class="panel sbox"><h3>${t('cfg_art')}</h3><p class="d">${t('cfg_artD')}</p>${seg('setbgart', P.bgArt, [['mix', t('art_mix')], ['screen', t('art_screen')], ['off', t('art_off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
@@ -2332,6 +2360,7 @@ document.addEventListener('click', e => {
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setmotion': S.prefs.motion = v; save(); applyPrefs(); renderSettings(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
+    case 'setbgart': S.prefs.bgArt = v; save(); buildBackground(); renderSettings(); break;
     case 'setghost': S.prefs.ghost = v === 'on'; save(); renderSettings(); break;
     case 'ghostpref': S.prefs.ghost = !S.prefs.ghost; updateHome('[data-act=ghostpref]'); break;
     case 'ghostcmp': {
@@ -2416,7 +2445,67 @@ function buildBackground() {
       h += `<i class="${k % 4 === 0 ? 'it' : ''}" style="--x:${((k * 61) % 100) - 3}%;--y:${(k * 37) % 92}%;--size:${rnd(L.size[0], L.size[1])}vmin;--angle:${rnd(-24, 18)}deg;--period:${period}s;--delay:-${rnd(0, period)}s;--o:${L.o};--blur:${L.blur}px">${ch}</i>`;
     }
   });
+  // desenhos: dois em cada profundidade, espalhados na largura e no tempo, para nunca chegarem juntos
+  if (S.prefs.bgArt === 'mix') {
+    const arts = [['circulo', 0], ['senoide', 0], ['orbitas', 1], ['parabola', 1], ['pitagoras', 2], ['transferidor', 2]];
+    const AL = [{ size: [20, 24], o: .1, blur: .8, period: [170, 200] }, { size: [27, 31], o: .12, blur: .3, period: [135, 155] }, { size: [34, 38], o: .1, blur: 0, period: [110, 125] }];
+    const xs = [-4, 58, 14, 66, 2, 50], ys = [6, 64, 34, 80, 52, 18];
+    arts.forEach(([name, d], i) => {
+      const L = AL[d], period = rnd(L.period[0], L.period[1]);
+      h += `<span class="art drop" style="--x:${xs[i]}%;--y:${ys[i]}%;--size:${rnd(L.size[0], L.size[1])}vmin;--angle:${rnd(-8, 8)}deg;--period:${period}s;--delay:-${Math.round(period * ((i * 0.37 + Math.random() * 0.12) % 1))}s;--o:${L.o};--blur:${L.blur}px">${BG_ART[name]}</span>`;
+    });
+  }
   bg.innerHTML = h;
+  UI.bgArtName = null;
+  if (S.prefs.bgArt === 'screen' && UI.screen) setBgArt(UI.screen);
+}
+/* ========================= Desenhos do fundo ============================ */
+/** Desenhos do protótipo (assets/arte/desenhos/), redesenhados com um traço só, na cor dos símbolos (currentColor).
+ *  Cada um tem um movimento próprio e lento; com as animações desligadas, ficam parados. */
+const BG_ART = (() => {
+  const serif = 'font-family="Georgia,serif" font-style="italic"';
+  // onda: dois períodos a mais de cada lado, para deslizar 120 (um período) sem mostrar a ponta
+  let wave = '';
+  for (let x = -100; x <= 380; x += 4) wave += (x === -100 ? 'M' : 'L') + x + ' ' + (77 - 38 * Math.sin((x - 20) * Math.PI / 60)).toFixed(2);
+  const peaks = [-70, -10, 50, 110, 170, 230, 290, 350].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 115 : 39}" r="4.5"/>`).join('');
+  // marcas do transferidor, de 5 em 5 graus; as de 30 em 30 são mais longas
+  let ticks = '';
+  for (let a = 5; a < 180; a += 5) {
+    const r = a * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), inner = a % 30 ? 46 : 39;
+    ticks += `M${(102 - 51 * c).toFixed(2)} ${(85 - 51 * sn).toFixed(2)}L${(102 - inner * c).toFixed(2)} ${(85 - inner * sn).toFixed(2)}`;
+  }
+  const svg = (body) => `<svg viewBox="0 0 280 150" aria-hidden="true">${body}</svg>`;
+  return {
+    circulo: svg(`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M40 78H206M122 14v128" opacity=".55" stroke-width="1.5"/><circle cx="122" cy="78" r="53" stroke-width="2.6"/><path d="M142 78a20 20 0 0 0-5.86-14.14"/><g class="ba-spin"><path d="M122 78L159.48 40.52" stroke-width="2.2"/><circle cx="159.48" cy="40.52" r="5.5" fill="currentColor" stroke="none"/></g></g><g fill="currentColor" ${serif}><text x="184" y="40" font-size="20">π/4</text><text x="146" y="72" font-size="15">θ</text></g>`),
+    senoide: svg(`<defs><clipPath id="ba-clip-s"><rect x="18" y="0" width="244" height="150"/></clipPath></defs><path d="M14 77H262M20 136V16" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/><g clip-path="url(#ba-clip-s)"><g class="ba-wave"><path d="${wave}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><g fill="currentColor">${peaks}</g></g></g><path d="M50 30v-7h120v7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="110" y="17" text-anchor="middle" font-size="15" fill="currentColor" ${serif}>2π</text>`),
+    orbitas: svg(`<g fill="none" stroke="currentColor" stroke-width="1.8"><g class="ba-r1"><ellipse cx="141" cy="74" rx="112" ry="29" transform="rotate(-14 141 74)"/></g><g class="ba-r2" opacity=".7"><ellipse cx="141" cy="74" rx="78" ry="49" transform="rotate(29 141 74)"/></g><circle cx="141" cy="74" r="55" opacity=".6" stroke-dasharray="2 5"/><circle cx="141" cy="74" r="31" fill="currentColor" fill-opacity=".12" stroke-width="2.2"/><ellipse cx="141" cy="74" rx="13" ry="31" opacity=".55"/><path d="M37 101Q111 135 241 64" stroke-width="2"/></g><g fill="currentColor"><circle cx="49" cy="81" r="5.5"/><g class="ba-r3"><circle cx="196" cy="74" r="4"/></g><text x="141" y="87" text-anchor="middle" font-size="39" ${serif}>Σ</text></g>`),
+    parabola: svg(`<g fill="none" stroke="currentColor"><path d="M25 115H251m-7-4 7 4-7 4M133 135V12m-4 7 4-7 4 7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 24Q133 207 223 24" stroke-width="3.2"/></g><g fill="currentColor"><circle cx="133" cy="115" r="3.5"/><g class="ba-para" transform="translate(169 100.9)"><circle r="6"/></g><text x="173" y="32" font-size="18" ${serif}>y = x²</text></g>`),
+    pitagoras: svg(`<g transform="translate(86 73) scale(.85)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="currentColor"><path class="ba-sq ba-sq1" d="M0 0v36h-36V0Z" fill-opacity=".1"/><path class="ba-sq ba-sq2" d="M0 0h48v-48H0Z" fill-opacity=".1"/><path class="ba-sq ba-sq3" d="M48 0 84 48 36 84 0 36Z" fill-opacity=".1"/><path d="M0 0h48L0 36Z" fill="none" stroke-width="3.2"/><path d="M0 8h8V0" fill="none" stroke-width="1.5"/><g stroke="none" font-size="18" text-anchor="middle" ${serif}><text x="24" y="-18">b²</text><text x="-18" y="24">a²</text><text x="42" y="48">c²</text></g></g><g fill="currentColor" ${serif}><text x="174" y="68" font-size="20">a² + b²</text><text x="186" y="93" font-size="19">= c²</text></g>`),
+    transferidor: svg(`<g class="ba-rock"><g transform="rotate(-12 140 75)" stroke="currentColor" fill="currentColor"><path d="M45 85a57 57 0 0 1 114 0h-25a32 32 0 0 0-64 0Z" fill-opacity=".14" stroke-width="2.2" stroke-linejoin="round"/><path d="${ticks}" fill="none" stroke-width="1.6"/><path d="M99 90h127L99 139Zm14 9v23l61-23Z" fill-rule="evenodd" fill-opacity=".14" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 75a69 69 0 0 1 106-49" fill="none" stroke-width="1.6"/><circle cx="201" cy="69" r="9" fill-opacity=".3" stroke-width="2"/><text x="94" y="79" font-size="22" stroke="none" ${serif}>θ</text></g></g>`)
+  };
+})();
+/** Qual desenho cada tela mostra em "Um por tela". O menu alterna entre órbitas e Pitágoras a cada volta. */
+const BG_ART_SCREEN = { game: 'circulo', result: 'parabola', stats: 'senoide', settings: 'transferidor' };
+/** Em "Um por tela", troca o desenho grande do canto quando a tela muda: o atual esmaece e o novo aparece. */
+function setBgArt(screen) {
+  if (S.prefs.bgArt !== 'screen') return;
+  const bg = $('#bg');
+  let name = BG_ART_SCREEN[screen];
+  if (screen === 'home') { UI.homeArt = (UI.homeArt || 0) + 1; name = UI.homeArt % 2 ? 'orbitas' : 'pitagoras'; }
+  if (!name || name === UI.bgArtName) return;
+  UI.bgArtName = name;
+  const old = bg.querySelector('.art.solo');
+  const el = document.createElement('span');
+  el.className = 'art solo';
+  el.style.cssText = '--o:.1;--blur:0px';
+  el.innerHTML = BG_ART[name];
+  if (old && !reducedMotion()) {
+    el.classList.add('out');
+    old.classList.add('out');
+    setTimeout(() => old.remove(), 520);
+    bg.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('out')));
+  } else { old && old.remove(); bg.appendChild(el); }
 }
 function setBgHue(op) { $('#bg').className = op ? 'op-' + op : ''; }
 
