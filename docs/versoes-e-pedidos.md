@@ -29,6 +29,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 15 | [Releases, padrão de commits e limpeza do repositório](#pedido-15--releases-padrão-de-commits-e-limpeza-do-repositório) | — |
 | 16 | [Documento único de versões e pedidos e módulos com as regras atuais](#pedido-16--documento-único-de-versões-e-pedidos-e-módulos-com-as-regras-atuais) | — |
 | 17 | [Desenhos do protótipo no fundo animado](#pedido-17--desenhos-do-protótipo-no-fundo-animado) | [3.9](#novidades-da-versão-39) |
+| 18 | [Escolha dos desenhos misturados](#pedido-18--escolha-dos-desenhos-misturados) | [3.9.1](#novidades-da-versão-39) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -41,14 +42,14 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.9
 
-**Pedidos:** [Pedido 17](#pedido-17--desenhos-do-protótipo-no-fundo-animado).
+**Pedidos:** [Pedido 17](#pedido-17--desenhos-do-protótipo-no-fundo-animado) (versão 3.9) e [Pedido 18](#pedido-18--escolha-dos-desenhos-misturados) (versão 3.9.1).
 
-Os desenhos do protótipo voltaram ao jogo, agora no fundo animado. Como há mais de um jeito razoável de mostrá-los, a versão traz opções para testar em **Configurações → Desenhos no fundo**; depois da escolha, as outras saem.
+Os desenhos do protótipo voltaram ao jogo, agora no fundo animado. A versão 3.9 trouxe opções para testar em **Configurações → Desenhos no fundo**; na 3.9.1 ficou a escolhida pelo jogador, com os desenhos misturados aos símbolos, e a opção saiu das configurações.
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Desenhos no fundo, como os símbolos | Círculo trigonométrico, órbitas, onda senoidal, parábola, Pitágoras e transferidor aparecem no fundo, na cor dos símbolos (verde-lima no escuro, azul no claro), cada um com um movimento lento próprio. [Detalhes](arte/README.md#desenhos-no-fundo) |
-| Opções para testar | **Misturados** (padrão): os desenhos caem com os símbolos, dois em cada profundidade. **Um por tela**: um desenho grande no canto de cada tela, trocando com um esmaecer. **Desligados**: só os símbolos. [Detalhes](modulos/configuracoes.md) |
+| Desenhos misturados aos símbolos | Os desenhos caem com os símbolos, dois em cada profundidade. Na 3.9 havia também **Um por tela** (um desenho grande no canto de cada tela) e **Desligados**; o jogador escolheu os misturados e as outras opções saíram na 3.9.1. |
 | Desenhos na pasta de arte | Os originais saíram de `assets/menus/` e foram para `assets/arte/desenhos/`. |
 
 **Testes.** Menu, partida, resumo, estatísticas e configurações no computador (1366 × 860) e no celular (390 × 844), nos dois temas e nas três opções; troca de opção pelas configurações, escolha guardada ao reabrir e desenhos parados com **Animações → Desligado**. Nenhum erro no console.
@@ -979,6 +980,26 @@ O jogo passou para a versão 3.9.
 - **Telas.** Menu, partida, resumo, estatísticas e configurações, no computador e no celular, nos dois temas, com **Misturados** e **Um por tela**. Os desenhos ficam atrás dos painéis e não disputam a leitura.
 - **Opções.** A troca em **Configurações** muda o fundo na hora e fica guardada ao reabrir. Em **Um por tela**, cada tela troca o desenho, e o menu alterna entre órbitas e Pitágoras.
 - **Animações desligadas.** Com **Animações → Desligado**, os desenhos aparecem parados.
+- **Erros.** Nenhum erro no console.
+
+### Pedido 18 · Escolha dos desenhos misturados
+
+**Versão do jogo:** [3.9.1](#novidades-da-versão-39).
+
+> Prefiro quando estão misturados.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.9.1.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Desenhos misturados aos símbolos | Os desenhos ficam sempre misturados aos símbolos que caem. As opções **Um por tela** e **Desligados** e o quadro **Desenhos no fundo** saíram das configurações. A preferência guardada na 3.9 é apagada ao abrir o jogo. Os desenhos continuam seguindo a opção **Animações**: com ela desligada, ficam parados. | [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) e [Configurações](modulos/configuracoes.md) |
+
+#### Verificação
+
+- **Fundo.** Seis desenhos caem entre os símbolos em todas as telas, inclusive para quem tinha escolhido **Um por tela** na 3.9.
+- **Configurações.** O quadro **Desenhos no fundo** não aparece mais.
 - **Erros.** Nenhum erro no console.
 
 ## Parte 3 · Antes da edição Pro
