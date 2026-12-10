@@ -114,16 +114,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* movimento: a classe .rm na raiz desliga as animações (escolha do jogador ou, em "Seguir o sistema", o pedido do Windows/macOS) */
 html:not(.rm) #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
 @keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
-/* desenhos do fundo (Arte → Desenhos no fundo): traço único na cor dos símbolos; caem com eles ou ficam um por tela */
+/* desenhos do fundo (Arte → Desenhos no fundo): traço único na cor dos símbolos; caem misturados a eles */
 #bg .art{position:absolute;top:var(--y);left:var(--x);width:var(--size);color:var(--bg-ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
 #bg .art svg{display:block;width:100%;height:auto;overflow:visible}
 html:not(.rm) #bg .art.drop{top:0;animation:fallart var(--period) linear var(--delay) infinite}
 @keyframes fallart{from{transform:translate3d(-2vw,-45vh,0) rotate(var(--angle))}50%{transform:translate3d(2vw,35vh,0) rotate(calc(var(--angle) + 4deg))}to{transform:translate3d(-1vw,115vh,0) rotate(calc(var(--angle) + 9deg))}}
-#bg .art.solo{top:auto;left:-3vw;bottom:3vh;width:min(70vmin,680px);transform:none;transition:opacity .5s ease}
-#bg .art.solo.out{opacity:0}
-@media (max-aspect-ratio:1/1){#bg .art.solo{left:-4vw;bottom:2vh;width:92vw}}
-html:not(.rm) #bg .art.solo svg{animation:bafloat 9s ease-in-out infinite alternate}
-@keyframes bafloat{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-16px) rotate(1.5deg)}}
 .ba-spin{transform-origin:122px 78px}.ba-r1,.ba-r2,.ba-r3{transform-origin:141px 74px}.ba-rock{transform-origin:140px 75px}
 html:not(.rm) #bg .ba-spin{animation:baspin 26s linear infinite}
 html:not(.rm) #bg .ba-wave{animation:bawave 10s linear infinite}
@@ -728,7 +723,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.9';
+const VERSION = '3.9.1';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -739,7 +734,7 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on', bgArt: 'mix' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -767,7 +762,7 @@ function loadState() {
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
   delete s.prefs.resumeFx; delete s.prefs.bonusPos; // opções de teste da 3.7, já decididas
   if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
-  if (!['mix', 'screen', 'off'].includes(s.prefs.bgArt)) s.prefs.bgArt = 'mix'; // desenhos no fundo: misturados aos símbolos, um por tela ou desligados
+  delete s.prefs.bgArt; // opção de teste da 3.9 (desenhos misturados, um por tela ou desligados), já decidida: misturados
   s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
@@ -825,7 +820,7 @@ pt: {
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
   cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada',
-  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema', cfg_art:'Desenhos no fundo', cfg_artD:'Desenhos matemáticos no fundo animado, na cor dos símbolos: círculo trigonométrico, órbitas, onda, parábola, Pitágoras e transferidor. Misturados caem junto com os símbolos; Um por tela mostra um desenho grande para cada tela.', art_mix:'Misturados', art_screen:'Um por tela', art_off:'Desligados',
+  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
@@ -888,7 +883,7 @@ en: {
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
   cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace',
-  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system', cfg_art:'Background drawings', cfg_artD:'Math drawings in the animated background, in the color of the symbols: unit circle, orbits, wave, parabola, Pythagoras and protractor. Mixed fall along with the symbols; One per screen shows one large drawing for each screen.', art_mix:'Mixed', art_screen:'One per screen', art_off:'Off',
+  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
@@ -1441,7 +1436,6 @@ const RENDER = { home: renderHome, game: renderGame, result: renderResult, stats
 function show(name) {
   stopPreviewCycle();
   UI.screen = name;
-  setBgArt(name);
   app.innerHTML = '';
   RENDER[name]();
   renderTop(); fitText();
@@ -2204,7 +2198,6 @@ function renderSettings() {
         <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
         ${reducedMotion() ? `<p class="note">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_art')}</h3><p class="d">${t('cfg_artD')}</p>${seg('setbgart', P.bgArt, [['mix', t('art_mix')], ['screen', t('art_screen')], ['off', t('art_off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
@@ -2360,7 +2353,6 @@ document.addEventListener('click', e => {
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setmotion': S.prefs.motion = v; save(); applyPrefs(); renderSettings(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
-    case 'setbgart': S.prefs.bgArt = v; save(); buildBackground(); renderSettings(); break;
     case 'setghost': S.prefs.ghost = v === 'on'; save(); renderSettings(); break;
     case 'ghostpref': S.prefs.ghost = !S.prefs.ghost; updateHome('[data-act=ghostpref]'); break;
     case 'ghostcmp': {
@@ -2446,7 +2438,7 @@ function buildBackground() {
     }
   });
   // desenhos: dois em cada profundidade, espalhados na largura e no tempo, para nunca chegarem juntos
-  if (S.prefs.bgArt === 'mix') {
+  {
     const arts = [['circulo', 0], ['senoide', 0], ['orbitas', 1], ['parabola', 1], ['pitagoras', 2], ['transferidor', 2]];
     const AL = [{ size: [20, 24], o: .1, blur: .8, period: [170, 200] }, { size: [27, 31], o: .12, blur: .3, period: [135, 155] }, { size: [34, 38], o: .1, blur: 0, period: [110, 125] }];
     const xs = [-4, 58, 14, 66, 2, 50], ys = [6, 64, 34, 80, 52, 18];
@@ -2456,8 +2448,6 @@ function buildBackground() {
     });
   }
   bg.innerHTML = h;
-  UI.bgArtName = null;
-  if (S.prefs.bgArt === 'screen' && UI.screen) setBgArt(UI.screen);
 }
 /* ========================= Desenhos do fundo ============================ */
 /** Desenhos do protótipo (assets/arte/desenhos/), redesenhados com um traço só, na cor dos símbolos (currentColor).
@@ -2484,29 +2474,6 @@ const BG_ART = (() => {
     transferidor: svg(`<g class="ba-rock"><g transform="rotate(-12 140 75)" stroke="currentColor" fill="currentColor"><path d="M45 85a57 57 0 0 1 114 0h-25a32 32 0 0 0-64 0Z" fill-opacity=".14" stroke-width="2.2" stroke-linejoin="round"/><path d="${ticks}" fill="none" stroke-width="1.6"/><path d="M99 90h127L99 139Zm14 9v23l61-23Z" fill-rule="evenodd" fill-opacity=".14" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 75a69 69 0 0 1 106-49" fill="none" stroke-width="1.6"/><circle cx="201" cy="69" r="9" fill-opacity=".3" stroke-width="2"/><text x="94" y="79" font-size="22" stroke="none" ${serif}>θ</text></g></g>`)
   };
 })();
-/** Qual desenho cada tela mostra em "Um por tela". O menu alterna entre órbitas e Pitágoras a cada volta. */
-const BG_ART_SCREEN = { game: 'circulo', result: 'parabola', stats: 'senoide', settings: 'transferidor' };
-/** Em "Um por tela", troca o desenho grande do canto quando a tela muda: o atual esmaece e o novo aparece. */
-function setBgArt(screen) {
-  if (S.prefs.bgArt !== 'screen') return;
-  const bg = $('#bg');
-  let name = BG_ART_SCREEN[screen];
-  if (screen === 'home') { UI.homeArt = (UI.homeArt || 0) + 1; name = UI.homeArt % 2 ? 'orbitas' : 'pitagoras'; }
-  if (!name || name === UI.bgArtName) return;
-  UI.bgArtName = name;
-  const old = bg.querySelector('.art.solo');
-  const el = document.createElement('span');
-  el.className = 'art solo';
-  el.style.cssText = '--o:.1;--blur:0px';
-  el.innerHTML = BG_ART[name];
-  if (old && !reducedMotion()) {
-    el.classList.add('out');
-    old.classList.add('out');
-    setTimeout(() => old.remove(), 520);
-    bg.appendChild(el);
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('out')));
-  } else { old && old.remove(); bg.appendChild(el); }
-}
 function setBgHue(op) { $('#bg').className = op ? 'op-' + op : ''; }
 
 /* ============================== Inicialização =========================== */
