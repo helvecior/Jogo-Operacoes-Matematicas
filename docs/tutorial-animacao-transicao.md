@@ -137,7 +137,7 @@ Antes de dar a mudança por pronta, confira:
 - [ ] **Pontuação legível.** Confira com `boomFrame(0.3)`.
 - [ ] **Fim da partida.** Jogue uma partida curta, ou rode `demoGhost()`, e veja a passagem para o resumo.
 
-Se o sistema estiver com **movimento reduzido** ativado (um ajuste de acessibilidade do Windows, macOS, iOS e Android), o jogo não mostra a animação e troca as telas na hora. Nesse caso, `testBoom()` avisa no console. Para testar, desative o ajuste ou use outro aparelho.
+Se as animações estiverem desligadas, o jogo não mostra a animação e troca as telas na hora, e `testBoom()` avisa no console. Desde a versão 3.6, isso só acontece com **Configurações → Animações → Desligado**, ou com **Seguir o sistema** num aparelho com **movimento reduzido** ativado (um ajuste de acessibilidade do Windows, macOS, iOS e Android). Para testar, escolha **Ligado**.
 
 ## 5. Adicionar, trocar ou remover símbolos
 
@@ -287,7 +287,7 @@ BOOM.stretch = 1.8
 | O que acontece | Causa provável | Como resolver |
 | --- | --- | --- |
 | A página ficou em branco depois de editar. | Erro de digitação no código. | Abra o console e leia o erro em vermelho. Confira as vírgulas e as aspas da linha indicada. |
-| A animação não aparece. | Movimento reduzido ativo no sistema. | Veja a seção 4.4. |
+| A animação não aparece. | **Animações** em **Desligado**, ou em **Seguir o sistema** com movimento reduzido no sistema. | Escolha **Ligado** em Configurações. Veja a seção 4.4. |
 | Um símbolo aparece como □. | A fonte não tem esse símbolo. | Troque o símbolo ou a fonte (seção 5). |
 | Mudei no console e a mudança sumiu. | O console vale só até recarregar. | Passe o valor para o arquivo (seção 4.3). |
 | O resumo aparece antes de a tela do jogo sumir. | `revealAt` menor que `swapAt`. | Deixe `swapAt` menor que `revealAt`. |

@@ -79,7 +79,7 @@ Acerto e erro usam `#3DDC97` e `#FF5A5F` no escuro, e `#0D9A5F` e `#D42F35` no c
 ## Tipografia e movimento
 
 - **Tipografia.** O jogo oferece quatro opções. No protótipo, os rótulos são Sistema, DM Sans, Source Sans 3, Playfair Display. Ao comparar as famílias, observe a distinção entre `1` e `7`, a vírgula decimal e o sinal de menos, inclusive em uma operação longa.
-- **Abertura e navegação.** A animação acompanha a entrada e a saída do menu principal e do menu de fim da partida. No primeiro acesso, a introdução vem primeiro. As questões usam o feedback breve de resposta. Com movimento reduzido no sistema, a navegação entre telas é imediata.
+- **Abertura e navegação.** A animação acompanha a entrada e a saída do menu principal e do menu de fim da partida. No primeiro acesso, a introdução vem primeiro. As questões usam o feedback breve de resposta. Com movimento reduzido no sistema, a navegação entre telas é imediata. Na edição Pro, isso só acontece com **Animações → Seguir o sistema** ou **Desligado**; no padrão, as animações aparecem mesmo com os efeitos de animação do sistema desligados.
 - **Troca de tema.** Fundo, texto, painéis e contornos passam suavemente entre as cores dos temas claro e escuro. As letras trocam de cor juntas e ficam em contraste com o fundo de cor enquanto trocam de fundo. As palavras não podem se misturar com a cor de fundo ao fazer a troca, para não desaparecem.
 - **Fundo da página.** Símbolos matemáticos grandes atravessam lentamente o fundo, com baixa opacidade. Ficam atrás das questões e dos controles.
 
@@ -96,7 +96,7 @@ Retoma o céu de símbolos da versão anterior, que caem devagar de cima para ba
 - No tema escuro, todos os símbolos ficam no verde-lima da marca (`#D7FF4A`), com opacidade de 16 a 21%: a opacidade da tabela vezes 1,6.
 - Um brilho suave no canto superior direito acompanha a cor da operação em uso: a escolhida no menu, a da partida ou a do resumo. Um segundo brilho, no canto inferior esquerdo, completa a composição.
 - No tema claro, todos os símbolos ficam em azul (`#5F9BD6`), com opacidade de 30 a 39%: a opacidade da tabela vezes 3. Assim eles se destacam do papel sem disputar atenção com o menu. O brilho usa tons mais escuros, para não manchar o papel.
-- Com movimento reduzido no sistema, os símbolos ficam parados em posições espalhadas.
+- Com as animações desligadas, os símbolos ficam parados em posições espalhadas. Isso acontece com **Animações → Desligado**, ou com **Seguir o sistema** num aparelho com movimento reduzido.
 
 ### Troca de tema na edição Pro
 
@@ -187,6 +187,7 @@ O resumo da partida mostra as questões de dois jeitos, à escolha do jogador nu
 | Erros | Uma questão com tentativa errada ganha uma faixa vermelha no topo da barra. |
 | Grade | Linhas tracejadas em 0, 5 e 10, com os valores à esquerda. |
 | Média | Uma linha tracejada atrás das barras, que aparece nos vãos entre elas. O valor vai no título do gráfico, ao lado da mesma linha em miniatura. |
+| Cursor | No computador, a barra sob o cursor do mouse ganha a mesma borda da barra selecionada: um contorno fino da cor do painel e, por fora, um contorno escuro de 2 px na cor do texto (preto no tema claro, branco no escuro). Numa barra com erro, a faixa vermelha do topo continua visível. |
 | Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os erros e a velocidade. Com 20 ou 30 questões, as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
 
 Ao aparecer, as barras sobem do chão em cascata, uma depois da outra, cada uma em 0,7 s. Entre uma barra e a seguinte há 70 ms numa partida de 10 questões, e menos em partidas maiores, para a última barra sempre começar a subir antes de 0,7 s. O tempo de cada barra surge logo depois que ela sobe, e a linha da média se estende da esquerda para a direita depois da última barra. Com movimento reduzido no sistema, o gráfico aparece pronto.
@@ -197,6 +198,9 @@ Ao aparecer, as barras sobem do chão em cascata, uma depois da outra, cada uma 
 | --- | --- | --- |
 | Acerto | Os números da operação ficam verdes antes do avanço | Sino |
 | Tentativa incorreta confirmada | Os números ficam vermelhos por **350 ms** e voltam à cor normal | Onda quadrada à 295 Hz |
+| Bônus do acerto (edição Pro) | `+pontos` em verde e o tempo em cinza sobem 1,1 s acima do contador **Pontos** e somem | Nenhum |
+| Pausa (edição Pro) | A conta, o campo e o teclado na tela ficam com 22% a 45% de opacidade; um aviso escuro e arredondado, com o ícone ⏸, aparece acima da conta | Nenhum |
+| Retomada (edição Pro) | A transparência se desfaz em 0,25 s, sem outro movimento | Nenhum |
 
 A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
 
@@ -217,6 +221,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] No resumo, escolher **Velocidade** e conferir as barras subindo em cascata, nas cores das operações, com a mais rápida marcada por ★. Tocar numa barra e conferir o detalhe abaixo do gráfico. Concluir outra partida e conferir que o resumo abre de novo no gráfico. Com 30 questões, no celular, arrastar o dedo sobre o gráfico e conferir a seleção.
 - [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.
 - [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
+- [ ] Na edição Pro, pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
 ## Em aberto

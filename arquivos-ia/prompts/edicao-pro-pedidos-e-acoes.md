@@ -340,13 +340,184 @@ O jogo passou para a versão 3.5.
 - **Fantasma.** Desligado num estado novo e num estado antigo sem o ajuste. Desligado, o registro é gravado sem aparecer na partida. O botão abre e fecha a comparação, e a primeira abertura mostra o nascimento. Ligado, aparecem o marcador e a vantagem, e o resumo abre com a comparação à vista. O interruptor do menu e o ajuste das configurações mudam o mesmo valor. A troca de idioma mantém a comparação aberta. O Foco não tem botão. O `demoGhost()` não grava nada.
 - **Regressão.** Os testes anteriores passaram de novo: geração, pontuação, partidas nos três modos, pausa e retomada, estatísticas, backup, teclado no celular, troca de tema sincronizada, explosão, gráfico de velocidade, migração da duração e comandos do tutorial.
 
+## Pedido 7 · Animações no computador e borda no gráfico
+
+> Tendo em vista as diferentes demandas entre a versão de desktop e de aparelho móvel, será que não é melhor separar as versões do site para cada tipo de aparelho ? Como os programadores profissionais fazem nos seus projetos ?
+>
+> Dito isso, requisito as seguintes modificações que precisam ser corrigidas no desktop:
+>
+> No menu de partida concluída:
+>
+> * ao passar o cursor do mouse sobre as colunas do gráfico, a borda da coluna sobre a qual o mouse está em cima deve ficar com a borda preta (aproveite o efeito que você construiu para o mesmo efeito de borda no celular)
+>
+> Não estão ocorrendo:
+>
+> * as transições entre os diferentes menus
+> * transição suave da troca de texto
+> * transição do tema claro/escuro
+> * a animação dos símbolos do fundo
+> * a animação dos símbolos da animação da caixa de tutorial "como funciona o jogo?" (a animação de constelação)
+> * a aniamação de explosão.
+>
+> Por quê as animações não estão aparecendo ?
+
+Logo depois, sobre o branch:
+
+> Lembre-se que já há uma branch para inserir essas modificações , você sabe qual é né?
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.6.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Borda preta na coluna sob o cursor | No computador (aparelhos com mouse), a barra sob o cursor ganha a mesma borda da barra selecionada no toque do celular: um contorno fino da cor do painel e, por fora, um contorno de 2 px na cor do texto, preto no tema claro. Numa barra com erro, a faixa vermelha do topo continua visível. | [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados) e [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) |
+| Animações que não apareciam | **Causa:** o jogo obedecia ao aviso de "reduzir movimento" que o sistema manda aos sites. Esse aviso é ligado quando os **efeitos de animação** do Windows (Configurações › Acessibilidade › Efeitos visuais) ou o **Reduzir movimento** do macOS estão ativos. Com ele, o jogo desligava de uma vez o fundo, as trocas de tela, de texto e de tema, a constelação da ajuda e a explosão. O celular não mandava o aviso, por isso lá tudo funcionava. **Correção:** novo ajuste **Configurações → Animações**, com **Ligado** (padrão), **Seguir o sistema** e **Desligado**. As regras de CSS que dependiam do aviso do sistema passaram a depender de uma classe na raiz da página, ligada só quando o jogador escolhe desligar as animações. | [Configurações](../../docs/modulos/configuracoes.md), [Interface · Percursos com animação](../../docs/modulos/interface.md#percursos-com-animação), [Arte · Tipografia e movimento](../../docs/arte/README.md#tipografia-e-movimento) e [tutorial da animação](../../docs/tutorial-animacao-transicao.md) |
+
+### O que não pertence a nenhum módulo
+
+- **Separar as versões para computador e celular.** A pergunta foi respondida na conversa principal do projeto, e não neste pedido. O jogo continua num único arquivo, que se adapta ao aparelho.
+- **Por que as animações não apareciam.** A explicação em linguagem simples, dada na conversa, está na tabela acima.
+- **Branch.** O trabalho foi feito no branch `claude/quirky-allen-mxm14t`, como pedido. Um branch temporário com o mesmo commit, `claude/project-thread-nkhtgi`, ficou no GitHub porque a exclusão foi recusada; pode ser apagado.
+- **Publicação.** A página privada do jogo foi atualizada no mesmo endereço.
+
+### Verificação
+
+- **Causa confirmada.** Num navegador de computador simulando o movimento reduzido do sistema, a versão 3.5 ficou sem as animações do fundo; a 3.6, com **Animações** em **Ligado**, manteve as 39 animações do fundo. Com **Seguir o sistema**, a classe que desliga as animações foi aplicada; sem o aviso do sistema, não.
+- **Capturas de tela.** Feitas em 1366 × 820, com o movimento reduzido simulado: o menu com o fundo animado, a explosão no meio, a borda na barra sob o cursor e o novo ajuste nas Configurações.
+- **Erros.** Nenhum erro no console.
+
+## Pedido 8 · Pausa, Espaço, campo de resposta e bônus do acerto
+
+> Modificações para a versão de desktop:
+>
+> No desktop, o campo "digite aqui" (dentro de onde se dever colocar a resposta) está descentralizado (conforme print em anexo), por favor, centralize-o
+>
+> Coloque para que o botão espaço, na versão de desktop, pause o jogo, ao invés do esc
+>
+> Modificações para ambas versões:
+>
+> Ao apertar o botão de pausar a partida está indo de volta para o menu do jogo, ele deve apenas pausa o timer
+>
+> Se a pessoa pausar a partida, o timer para, se ela digitar novamente ou clicar dentro do campo para digitar, a partida deve recomeçar
+>
+> A partida em pausa deve causar uma transparência nos elementos que apresentam as operações na tela,  sinalizando que a partida está pausada.
+>
+> Ao retornar esse efeito deve desaparecer. (sugira efeitos que indiquem que a partida foi retomada)
+>
+> O efeito que mostra os valores do bônus e tempo de resposta após a resposta correta estão surgindo no meio das operações da vez atual, eles não devem ficar por baixo do texto ou sobrepor o texto da operação atual.
+>
+> Coloque num lugar diferente (me mostre opções para que eu possa escolher a melhor)
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.7. As opções pedidas ficaram em teste nas Configurações até a escolha do pedido 9.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Centralizar o campo | O campo passou para o centro do painel, embaixo da conta, com **Conferir resposta** ao lado. Esta solução foi desfeita no pedido 9. | [Interface · Durante a partida](../../docs/modulos/interface.md#durante-a-partida) |
+| Espaço pausa no computador | **Espaço** pausa e retoma; **Esc** só fecha janelas. As dicas da partida e da ajuda passaram a mostrar **Espaço**. | [Partida · Digitação e conferência](../../docs/modulos/partida.md#digitação-e-conferência) |
+| Pausa só congela o timer | O botão ⏸ deixou de levar ao menu. Ele congela os dois relógios e vira ▶. | [Partida · Pausa e retomada](../../docs/modulos/partida.md#pausa-e-retomada) |
+| Retomar digitando ou clicando no campo | Digitar, clicar ou tocar no campo, apertar **Espaço** ou tocar em ▶ retoma a partida; o número digitado entra no campo. | [Partida · Pausa e retomada](../../docs/modulos/partida.md#pausa-e-retomada) |
+| Transparência na pausa | A conta, o campo e o teclado na tela ficam transparentes, e um aviso **Pausado** aparece acima da conta. | [Arte · Sinais durante a partida](../../docs/arte/README.md#sinais-durante-a-partida) |
+| Efeitos de retomada (opções) | Três opções para escolher em **Configurações → Efeito ao retomar**: **Foco** (a conta sai de um desfoque e cresce até o tamanho normal), **Pulso** (um anel na cor da operação se expande em volta do painel) e **Valendo!** (um selo aparece e some). | Substituídas no pedido 9 |
+| Bônus fora da conta (opções) | Três posições em **Configurações → Bônus do acerto**: **Nos pontos** (acima do contador de pontos), **Ao lado** (à direita da conta) e **Embaixo** (um selo abaixo do campo). | Escolha registrada no pedido 9 |
+
+### O que não pertence a nenhum módulo
+
+- **Medida do "digite aqui".** Na captura enviada, o texto estava centralizado na horizontal, mas um pouco abaixo do meio da caixa, e o cursor piscava no meio dele. A primeira leitura do pedido foi que o campo inteiro estava fora do centro da conta.
+- **Prévias no chat.** Capturas do computador mostraram o campo, a pausa, as três posições do bônus e o selo **Valendo!**, e uma do celular mostrou a pausa.
+
+### Verificação
+
+- **Pausa.** Em computador e celular, o tempo da questão ficou parado durante a pausa e voltou a correr ao digitar. O número digitado entrou no campo.
+- **Centralização.** Os centros do painel, da conta e do campo coincidiram em 1366 px e em 390 px.
+- **Erros.** Nenhum erro no console.
+
+## Pedido 9 · Escolhas da pausa e do bônus
+
+> Centralização:
+>
+> * Não gostei da centralização da caixa de resposta, volte a como estava antes
+> * Centralize apenas o texto (digite aqui) dentro da caixa de resposta com a própria caixa em que o texto está
+>
+> Modelos do bônus do acerto:
+>
+> * Gostei do modelo de bônus acima do indicador de pontos
+>
+> Efeito da pausa:
+>
+> * Gostei da caixinha de aviso acima da operação e do efeito de transparência
+>
+> Efeito de retomar:
+>
+> * Tem um lugar que se eu clicar fora dele, o botão de pausar (espaço), não permite que eu retome a partida. (print da área falada em anexo)
+> * o efeito atual está fazendo um movimento de crescer rapidamente até o tamanho atual, não é necessário.
+> * apenas volte à transparência que estava quando a partida está em vigor
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.7.1.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Caixa de resposta como antes | O campo voltou a ficar ao lado de **Conferir resposta**, com os dois centralizados juntos. | [Interface · Durante a partida](../../docs/modulos/interface.md#durante-a-partida) |
+| Centralizar só o texto **digite aqui** | Vazio, o campo usa o tamanho de letra do texto **digite aqui**, que fica no centro exato da caixa, também na vertical. O cursor só aparece ao digitar, para não cortar o texto ao meio. | [Interface · Durante a partida](../../docs/modulos/interface.md#durante-a-partida) |
+| Bônus acima do indicador de pontos | Ficou só esta posição. No celular, aparecem só os pontos, dentro do contador. As opções **Ao lado** e **Embaixo** foram retiradas. | [Interface · Durante a partida](../../docs/modulos/interface.md#durante-a-partida), [Pontuação · Onde os pontos aparecem](../../docs/modulos/pontuacao.md#onde-os-pontos-aparecem) e [Arte · Sinais durante a partida](../../docs/arte/README.md#sinais-durante-a-partida) |
+| Aviso e transparência da pausa | Mantidos como na versão 3.7. | [Partida · Pausa e retomada](../../docs/modulos/partida.md#pausa-e-retomada) |
+| Espaço não retomava depois de clicar fora | Ao clicar no fundo, a própria área do jogo recebia o foco e o **Espaço** só era aceito com o foco no campo ou na página. Agora ele vale com o foco em qualquer lugar, menos em outros botões e campos. A borda azul que aparecia em volta da área do jogo foi retirada. | [Partida · Pausa e retomada](../../docs/modulos/partida.md#pausa-e-retomada) |
+| Retomar sem movimento | Os três efeitos de retomada e o ajuste **Efeito ao retomar** foram retirados. A conta só volta da transparência, em 0,25 s. | [Arte · Sinais durante a partida](../../docs/arte/README.md#sinais-durante-a-partida) |
+
+### O que não pertence a nenhum módulo
+
+- **Preferências de teste.** Os ajustes **Efeito ao retomar** e **Bônus do acerto** saíram das Configurações. Quem já os tinha guardado os perde ao abrir o jogo, sem efeito no restante.
+
+### Verificação
+
+- **Espaço depois de clicar fora.** Clique no fundo, **Espaço** pausou, **Espaço** retomou; clique no fundo, **Espaço** pausou e digitar `3` retomou com `3` no campo; clique em ⏸ e **Espaço** retomou.
+- **Texto centralizado.** Em 1366 px, o centro do texto **digite aqui** coincidiu com o centro da caixa nas duas direções.
+- **Erros.** Nenhum erro no console.
+
+## Pedido 10 · Registrar os pedidos nos módulos
+
+> Cara, você se esqueceu ou não viu que no outro chat eu pedi para que todo novo pedido fosse inserir.
+>
+> Está numa das mensagens que mandei na seção que não está aqui nesse projeto, infelizmente não consegui colocar a seção aqui nesse projeto.
+>
+> Aqui está o que pedi lá, siga a estrutura do arquivo que você tinha criado lá:
+>
+> Já que houveram novas adições aos conteúdos do jogo, adeque os arquivos dos módulos que descrevem as áreas que tiveram novas adições para que eles reflitam as modificações.
+>
+> Acrescente os pedidos feitos aqui dentro das áreas corretas dos módulos de acordo com a área que você detectar que o pedido pertence. O que não pertencer a nenhum modo, acrescente um documento dentro de arquivos-ia que registre os prompts feitos aqui.
+>
+> Escreva nesse documento o que eu pedi e as atitudes que você realizou.
+>
+> Aqui foi uma das coisas que você respondeu:
+>
+> * Os sete módulos e a seção de arte: receberam parágrafos "Na edição Pro" com tudo o que a edição Pro trouxe, incluindo os novos modos, o fantasma e o backup. Cada ajuste deste pedido foi para o módulo da sua área.
+> * Registro em `arquivos-ia`: o documento arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md traz os dois pedidos que você fez nesta conversa, palavra por palavra. Para cada pedido, ele diz o que foi feito e em qual módulo ficou registrado, e separa o que não pertence a nenhum módulo.
+>
+> Preciso que você me diga se você quer que eu peça as regras que a ia que memorizou algumas regras que pedi na memória dela faça um resumo para você.
+>
+> Faça uma orientação em texto para eu colocar para você no menu de contexto, ela deve refletir a regras e práticas que estamos fazendo aqui, para que você siga-as.
+>
+> Faça as atualizações que pedi nos documentos que você deixou de atualizar.
+
+### O que foi feito
+
+- **Módulos.** Os pedidos 7 a 9 foram registrados em [Configurações](../../docs/modulos/configuracoes.md), [Partida](../../docs/modulos/partida.md), [Interface](../../docs/modulos/interface.md), [Pontuação](../../docs/modulos/pontuacao.md) e na [seção de arte](../../docs/arte/README.md), cada um na área a que pertence, com novos itens em **Como verificar**.
+- **Notas e tutorial.** As [notas da edição Pro](../../docs/edicao-pro.md) ganharam as seções das versões 3.6 e 3.7. O [tutorial da animação](../../docs/tutorial-animacao-transicao.md) explica o novo ajuste **Animações**. O `README.md` passou a citar a versão 3.7.1.
+- **Este documento.** Os pedidos 7 a 10 foram acrescentados aqui, palavra por palavra, na mesma estrutura dos anteriores, em vez de criar um documento novo, porque continuam a mesma série de trabalho na edição Pro.
+- **Resumo das regras da outra conversa.** Foi pedido ao jogador que trouxesse o resumo das regras memorizadas na outra conversa, para conferir se alguma ainda não está sendo seguida.
+- **Orientação para as instruções do projeto.** Foi entregue na conversa um texto com as regras e práticas deste projeto, para ser colado nas instruções. As mesmas regras foram guardadas na memória do projeto.
+
 ## Arquivos alterados
 
 - `game_versions/Operacoes-Pro.html`
-- `docs/modulos/*.md` (os sete módulos)
+- `docs/modulos/*.md` (os sete módulos; nos pedidos 7 a 10, configurações, partida, interface e pontuação)
 - `docs/arte/README.md`
 - `docs/edicao-pro.md`
-- `docs/tutorial-animacao-transicao.md` (criado no pedido 3)
+- `docs/tutorial-animacao-transicao.md` (criado no pedido 3, atualizado no pedido 10)
 - `assets/Previa-transicoes-fim-de-partida.html` (criado no pedido 4)
 - `README.md`
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (este documento)

@@ -1,4 +1,4 @@
-# Edição Pro (v3.5)
+# Edição Pro (v3.7.1)
 
 `game_versions/Operacoes-Pro.html` é uma versão nova do jogo, escrita do zero. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
@@ -15,6 +15,25 @@
 | **Backup** | **Configurações → Dados e backup** exporta o histórico em JSON, como arquivo ou texto copiado. A importação aceita um arquivo ou o texto colado, valida os campos e pede confirmação. |
 | **Compartilhar resultado** | Usa o compartilhamento do sistema ou copia um resumo da partida. |
 | **Gráfico de velocidade** | No resumo, a opção **Velocidade** troca a tabela das questões por um gráfico de barras. Cada barra é uma questão, na cor da operação, e a altura é o bônus de velocidade, de 0 a 10: quanto mais alta, mais rápida a resposta. |
+
+## Novidades da versão 3.7
+
+A versão 3.7.1 traz os ajustes escolhidos pelo jogador depois de testar as opções da 3.7.
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Pausa sem sair da partida | O botão ⏸ do topo só congela o tempo da questão e o da partida. A conta, o campo e o teclado na tela ficam transparentes e um aviso acima da conta diz que a partida está pausada. O botão vira ▶. [Detalhes](modulos/partida.md#pausa-e-retomada) |
+| Espaço pausa no computador | A barra de **Espaço** pausa e retoma, com o foco em qualquer lugar da tela, inclusive depois de clicar fora do campo. O **Escape** só fecha janelas. [Detalhes](modulos/partida.md#digitação-e-conferência) |
+| Retomar digitando | Digitar um número, clicar ou tocar no campo, apertar **Espaço** ou tocar em ▶ retoma a partida. A transparência se desfaz em 0,25 s, sem outro movimento. [Detalhes](arte/README.md#sinais-durante-a-partida) |
+| Texto **digite aqui** centralizado | O campo continua ao lado de **Conferir resposta**. Vazio, ele usa o tamanho de letra do texto **digite aqui**, que fica no centro exato da caixa, e o cursor só aparece ao digitar. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Bônus do acerto fora da conta | Os pontos e o tempo do acerto sobem acima do contador **Pontos**, e não mais sobre a conta. [Detalhes](modulos/pontuacao.md#onde-os-pontos-aparecem) |
+
+## Novidades da versão 3.6
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Animações sumindo no computador | O jogo seguia o ajuste de movimento reduzido do sistema e, com os efeitos de animação do Windows desligados, desligava o fundo, as trocas de tela, de tema e de idioma, a constelação e a explosão. O novo ajuste **Configurações → Animações** vem em **Ligado** e mostra as animações em qualquer aparelho. **Seguir o sistema** e **Desligado** continuam disponíveis. [Detalhes](modulos/configuracoes.md) |
+| Borda na barra sob o cursor | No gráfico de velocidade do resumo, a barra sob o cursor do mouse ganha a mesma borda escura da barra selecionada no toque. [Detalhes](arte/README.md#gráfico-de-velocidade) |
 
 ## Novidades da versão 3.5
 
@@ -80,7 +99,7 @@
 - **Partida.** As tentativas são ilimitadas e o acerto é reconhecido automaticamente. Conferir uma entrada parcial (vazia, `-` ou `12,`) não conta como tentativa. O relógio pausa com a ajuda aberta, ao sair para o menu e com a aba oculta. Uma partida interrompida pode ser retomada, inclusive depois de recarregar a página.
 - **Pontuação.** A base vai de 10 a 30 por nível (18 e 28 nas variações 2; 20 a 35 na divisão Especial), mais o bônus `B(t) = 10 / (1 + t/5)` arredondado ao décimo, com empate para cima.
 - **Estatísticas.** Inclui os indicadores gerais, os cartões por operação, o detalhe por dificuldade com os subtotais das variações, o domínio da tabuada (45 fatos na adição e multiplicação, 81 na subtração e divisão, com limiar de 80%), o desempenho dos números de 1 a 9 com mínimo de 5 tentativas, o calendário de um ano com as sequências e a reinicialização em três confirmações. Os cartões e o detalhe por dificuldade usam o modo Clássico. As questões dos modos novos também contam para a tabuada e para os números.
-- **Interface e configurações.** A ajuda aparece no primeiro acesso, antes da animação, com a ilustração animada da abertura. As trocas de tela usam um esmaecer. No fim da partida, a passagem para o resumo usa a explosão de pontos, enquanto a tela do jogo esmaece por baixo. A troca acontece aos 45% e o resumo começa a aparecer aos 52%. O esmaecer dura de 0,5 a 5 s (padrão 1 s), e a explosão, 40% a mais. Com movimento reduzido no sistema, a troca é imediata. Há tema claro e escuro, com troca suave e sincronizada, quatro fontes do sistema, PT-BR e EN-US com fusão suave dos textos, sino no acerto e onda quadrada de 295 Hz no erro, com o sinal vermelho de 350 ms.
+- **Interface e configurações.** A ajuda aparece no primeiro acesso, antes da animação, com a ilustração animada da abertura. As trocas de tela usam um esmaecer. No fim da partida, a passagem para o resumo usa a explosão de pontos, enquanto a tela do jogo esmaece por baixo. A troca acontece aos 45% e o resumo começa a aparecer aos 52%. O esmaecer dura de 0,5 a 5 s (padrão 1 s), e a explosão, 40% a mais. Com as animações desligadas (**Configurações → Animações**), a troca é imediata; no padrão, as animações aparecem mesmo com movimento reduzido no sistema. Há tema claro e escuro, com troca suave e sincronizada, quatro fontes do sistema, PT-BR e EN-US com fusão suave dos textos, sino no acerto e onda quadrada de 295 Hz no erro, com o sinal vermelho de 350 ms.
 
 ## O que ficou de fora
 
