@@ -304,7 +304,7 @@ BOOM.stretch = 1.8
 
 A explosão foi escolhida entre quatro alternativas à constelação de símbolos, que fechava a partida até a versão 3.3. As quatro estão na [prévia das transições do fim da partida](../assets/Previa-transicoes-fim-de-partida.html). Cada uma é uma função curta (`fxCronometro`, `fxChegada`, `fxBarras`, `fxExplosao`), feita com o mesmo roteiro: a tela do jogo some, o conteúdo troca e o resumo aparece. A prévia toca a versão de 1 s; no jogo, a explosão ficou 40% mais lenta.
 
-O código da constelação (`const VEIL`) saiu do jogo, mas continua no histórico do Git, no commit `e2be402`.
+O código da constelação (`const VEIL`) saiu do jogo, mas continua no histórico do Git, no commit `c8c4b90` (versão 3.3).
 
 ## 11. As outras animações, pelo mesmo caminho
 

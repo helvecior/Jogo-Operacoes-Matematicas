@@ -511,13 +511,45 @@ O jogo passou para a versão 3.7.1.
 - **Resumo das regras da outra conversa.** Foi pedido ao jogador que trouxesse o resumo das regras memorizadas na outra conversa, para conferir se alguma ainda não está sendo seguida.
 - **Orientação para as instruções do projeto.** Foi entregue na conversa um texto com as regras e práticas deste projeto, para ser colado nas instruções. As mesmas regras foram guardadas na memória do projeto.
 
+## Pedido 11 · Co-autoria no histórico e junção ao main
+
+> Ok, vamos colacor o documento da regras no repositorio que você achar melhor quando o documento estiver revisado e pronto.
+>
+> Quero que você reescreva o historico da branch mantendo as coisas como estão.
+>
+> Pode acrescentar a regra da versão estável, inclusive, já pode fazer a junção da versão atual com a main. (rebase é melhor né ?)
+>
+> Preciso de exemplos das vantagens das outras regras que você sugeriu.
+>
+> Preciso entender melhor como funciona essa sugestão aqui: "Usar um pedido por mensagem sempre que possível, para cada um virar um registro e um commit separados."
+
+| Pedido | O que foi feito | Onde está registrado |
+|---|---|---|
+| Documento de regras no repositório quando estiver revisado | Ainda não foi enviado. O documento espera a revisão do jogador. | Arquivo de regras do projeto (fora do repositório) |
+| Reescrever o histórico do branch mantendo as coisas como estão | Os sete commits que tinham o Claude como autor passaram a ter o jogador como autor. A linha de co-autoria do Claude e a linha da sessão continuaram em todos. Datas, mensagens e arquivos ficaram iguais. | Histórico do branch `claude/quirky-allen-mxm14t` |
+| Regra da versão estável | Entrou no documento de regras: versão estável e aprovada é juntada ao `main` por pull request. | Arquivo de regras do projeto (fora do repositório) |
+| Juntar a versão atual ao `main` (rebase?) | A versão 3.7.1 foi juntada ao `main` pelo pull request 6, com merge normal, e não com rebase. | Este documento |
+| Exemplos das vantagens das regras sugeridas e explicação de "um pedido por mensagem" | Respondido na conversa. | Conversa do projeto |
+
+### O que não pertence a nenhum módulo
+
+- **Histórico reescrito.** Os códigos de todos os commits do branch mudaram, porque o código de um commit depende do autor e do commit anterior. O conteúdo de cada commit foi comparado com o antigo, um a um, e é idêntico. Links antigos para commits, como os citados nas conversas, deixam de funcionar. O único código citado nos documentos atuais, no [tutorial da animação](../../docs/tutorial-animacao-transicao.md), foi trocado pelo novo. Registros antigos em `arquivos-ia/relatorios` não foram alterados.
+- **Cópia de segurança.** O histórico antigo foi guardado num arquivo de backup do Git (`historico-antes-coautoria.bundle`) nos arquivos do projeto, fora do repositório.
+- **Por que merge e não rebase.** O merge junta o branch ao `main` sem mudar nenhum commit e deixa registrado o momento da junção, que pode ser desfeito com um único passo. O rebase reescreveria os commits de novo, e o ganho de um histórico em linha reta não compensa aqui.
+
+### Verificação
+
+- `git diff` entre o histórico antigo e o novo: vazio. A árvore de arquivos de cada um dos dez commits é igual à do commit antigo correspondente.
+- Os dez commits do branch têm `helvecior` como autor e as linhas `Co-Authored-By` do Claude e `Claude-Session`.
+- Depois da junção, o `main` contém o último commit do branch.
+
 ## Arquivos alterados
 
 - `game_versions/Operacoes-Pro.html`
 - `docs/modulos/*.md` (os sete módulos; nos pedidos 7 a 10, configurações, partida, interface e pontuação)
 - `docs/arte/README.md`
 - `docs/edicao-pro.md`
-- `docs/tutorial-animacao-transicao.md` (criado no pedido 3, atualizado no pedido 10)
+- `docs/tutorial-animacao-transicao.md` (criado no pedido 3, atualizado nos pedidos 10 e 11)
 - `assets/Previa-transicoes-fim-de-partida.html` (criado no pedido 4)
 - `README.md`
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (este documento)
