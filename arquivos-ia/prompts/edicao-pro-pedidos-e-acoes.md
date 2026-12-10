@@ -24,6 +24,7 @@ A versão é a do jogo depois do pedido. Um traço indica que o pedido não mudo
 | 12 | [Gráfico do resumo, tabela e tema escuro](#pedido-12--gráfico-do-resumo-tabela-e-tema-escuro) | 3.8 |
 | 13 | [Um único arquivo de pedidos](#pedido-13--um-único-arquivo-de-pedidos) | — |
 | 14 | [Clique nas colunas do gráfico](#pedido-14--clique-nas-colunas-do-gráfico) | 3.8.1 |
+| 15 | [Releases, padrão de commits e limpeza do repositório](#pedido-15--releases-padrão-de-commits-e-limpeza-do-repositório) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -659,6 +660,43 @@ O jogo passou para a versão 3.8.1.
 - **Arrasto e teclado.** Com 30 questões, arrastar da coluna 3 até a 11 selecionou a 11. **Enter** numa coluna mostrou a questão e um segundo **Enter** voltou ao texto padrão.
 - **Erros.** Nenhum erro no console.
 
+## Pedido 15 · Releases, padrão de commits e limpeza do repositório
+
+> Sobre as dúvidas que você respondeu:
+>
+> Faça:
+>
+> * Criar uma release: eu não sabia que funcionava assim, eu deveria fazer uma release de quais versões ? Será que nós conseguimos fazer pelo menos 6 releases ? 3 da época que usei o chatgpt (a primeira, uma do meio e última do processo) e 3 duas (a primeira, uma do meio e última do processo)...
+> * Quais são os documentos que estão repetindo as novidades ?
+> * Eu aceito o esquema de padronização que você ofereceu (pode ajustar isso e fazer a partir de agora).
+> * Limpar arquivos duplicados, nomes com espaço ou acento e um link quebrado no README.
+
+O pedido responde à avaliação da organização do repositório feita na conversa.
+
+### O que foi feito
+
+O jogo não mudou e continua na versão 3.8.1.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Releases | Foram escolhidas seis versões. Do protótipo feito com o ChatGPT: a primeira (`v1.0`, commit `5a43665`, 13/11), uma do meio (`v1.2`, `1d48c86`, 24/11, a versão feita para o iPhone, que passou a ser o `Codigo-do-jogo.html`) e a última (`v1.3`, `5a25747`, 30/11, com as estatísticas novas e a transição dos menus). Da edição Pro: a primeira (`v3.0`, `6e7957e`), uma do meio (`v3.5`, `0c7a76e`) e a última (`v3.8.1`, `db03afa`). O GitHub não deixa esta sessão criar releases, então os links prontos e os textos foram entregues na conversa para o jogador criar. | Na conversa |
+| Documentos que repetem as novidades | Respondido na conversa: o `README.md`, `docs/edicao-pro.md`, este registro, os módulos e as mensagens de commit. | Na conversa |
+| Padrão de commits | Adotado a partir deste pedido: `feat:` para novidade no jogo, `fix:` para correção, `docs:` para documentação e `chore:` para arrumação de arquivos, com a versão no fim quando ela muda, por exemplo `feat: pausa só congela o timer (v3.7)`. | Mensagem do commit deste pedido |
+| Arquivos repetidos | Apagadas as cópias `assets/abertura.svg` e `assets/previa-nos-dois-temas.svg`. As versões usadas pelos documentos ficam em `assets/arte/`. | — |
+| Nomes com espaço ou acento | `assets/referências/` virou `assets/referencias/`, `legacy-files/Código do jogo executavel.html` virou `legacy-files/codigo-do-jogo-executavel.html` e `legacy-files/Documento Piloto` virou `legacy-files/documento-piloto.md`. Nenhum documento apontava para esses caminhos. | — |
+| Link quebrado no README | O item "Experimentar o jogo" apontava para `game_versions/Código do jogo executavel.html`, que não existe mais. Agora se chama "Experimentar o protótipo" e leva a `game_versions/Codigo-do-jogo.html`. | [README](../../README.md#trabalhar-no-projeto) |
+
+### O que não pertence a nenhum módulo
+
+- **Nomes das versões do protótipo.** O protótipo não tinha números de versão constantes: a primeira página se chamava "Teste 3.0" e as de 24 e 30 de novembro mostravam "v1.2 · dev" no rodapé. As releases usam `v1.0`, `v1.2` e `v1.3` para não se confundir com a edição Pro, que começa em 3.0.
+- **Última versão como pré-lançamento.** A `v3.8.1` ainda não foi juntada ao `main`, por isso a sugestão é marcá-la como pré-lançamento até ser aprovada.
+- **Caminho do jogo publicado.** `game_versions/Operacoes-Pro.html` não mudou, porque é o arquivo publicado no link do jogo.
+
+### Verificação
+
+- Nenhum arquivo ou pasta do repositório tem espaço ou acento no nome.
+- Todos os links dos documentos `.md` levam a arquivos que existem e a títulos que existem.
+
 ## Histórico: antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -817,6 +855,7 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `docs/tutorial-animacao-transicao.md` (criado no pedido 3, atualizado nos pedidos 10 e 11)
 - `assets/Previa-transicoes-fim-de-partida.html` (criado no pedido 4)
 - `README.md`
+- `assets/` e `legacy-files/` (no pedido 15, cópias repetidas apagadas e nomes sem espaço nem acento)
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (este documento; no pedido 13, recebeu o histórico e os outros arquivos de `arquivos-ia/prompts/` e `arquivos-ia/relatorios/` foram apagados)
 
 [Voltar ao mapa dos módulos](../../README.md)
