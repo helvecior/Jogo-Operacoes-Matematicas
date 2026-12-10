@@ -13,14 +13,15 @@
    e todos os elementos (inclusive os recém-desenhados, os degradês e os ícones) mudam no mesmo ritmo. */
 @property --bg{syntax:'<color>';inherits:true;initial-value:#0b0d12}
 @property --dot{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.04)}
-@property --surface{syntax:'<color>';inherits:true;initial-value:#131821}
-@property --surface-2{syntax:'<color>';inherits:true;initial-value:#192029}
-@property --surface-3{syntax:'<color>';inherits:true;initial-value:#212a36}
-@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.075)}
-@property --line-2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.14)}
+@property --surface{syntax:'<color>';inherits:true;initial-value:#1a212c}
+@property --surface-2{syntax:'<color>';inherits:true;initial-value:#222a37}
+@property --surface-3{syntax:'<color>';inherits:true;initial-value:#2c3646}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.11)}
+@property --line-2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.2)}
 @property --text{syntax:'<color>';inherits:true;initial-value:#eef1f6}
 @property --muted{syntax:'<color>';inherits:true;initial-value:#9aa3b2}
-@property --faint{syntax:'<color>';inherits:true;initial-value:#5f6878}
+@property --faint{syntax:'<color>';inherits:true;initial-value:#6f7889}
+@property --gold{syntax:'<color>';inherits:true;initial-value:#ffcf4d}
 @property --primary{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
 @property --on-primary{syntax:'<color>';inherits:true;initial-value:#0b0d12}
 @property --ok{syntax:'<color>';inherits:true;initial-value:#3ddc97}
@@ -44,15 +45,16 @@
 @property --glow-2p{syntax:'<percentage>';inherits:true;initial-value:8%}
 @property --focus{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
 :root{
-  --bg:#0b0d12;--dot:rgba(255,255,255,.04);--surface:#131821;--surface-2:#192029;--surface-3:#212a36;
-  --line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.14);
-  --text:#eef1f6;--muted:#9aa3b2;--faint:#5f6878;
+  /* tema escuro: os painéis ficam bem mais claros que o fundo, com contorno visível, para as caixas se destacarem */
+  --bg:#0b0d12;--dot:rgba(255,255,255,.045);--surface:#1a212c;--surface-2:#222a37;--surface-3:#2c3646;
+  --line:rgba(255,255,255,.11);--line-2:rgba(255,255,255,.2);
+  --text:#eef1f6;--muted:#a3acbb;--faint:#6f7889;--gold:#ffcf4d;
   --primary:#d7ff4a;--on-primary:#0b0d12;--ok:#3ddc97;--bad:#ff5a5f;--warn:#ffb547;
   --c-add:#ffb547;--c-sub:#5cc8ff;--c-mul:#ff6fa8;--c-div:#a98bff;--c-mix:#d7ff4a;
   --start-bg:#d7ff4a;--start-sym:rgba(0,0,0,.2);--bg-ink:#d7ff4a;--chalk-o:1.6;
   --check-bg:#c2e7da;--check-fg:#17382e;--check-edge:#719d89;
   --glow-1:#d7ff4a;--glow-2:#5cc8ff;--glow-1p:13%;--glow-2p:8%;--focus:#d7ff4a;
-  --shadow:0 24px 60px -28px rgba(0,0,0,.75);--r:20px;--r-s:12px;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -28px rgba(0,0,0,.85);--r:20px;--r-s:12px;
   --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
@@ -60,7 +62,7 @@
 [data-theme=light]{
   --bg:#f3f1ea;--dot:rgba(20,22,27,.07);--surface:#fffefb;--surface-2:#f7f5ef;--surface-3:#ebe8df;
   --line:rgba(20,22,27,.085);--line-2:rgba(20,22,27,.17);
-  --text:#14161b;--muted:#565d69;--faint:#8b919b;
+  --text:#14161b;--muted:#565d69;--faint:#8b919b;--gold:#a26c00;
   --primary:#14161b;--on-primary:#d7ff4a;--ok:#0d9a5f;--bad:#d42f35;--warn:#b86a00;
   --c-add:#b86a00;--c-sub:#0072b0;--c-mul:#cc2c68;--c-div:#6643dc;--c-mix:#4f6a00;
   --start-bg:#2a3039;--start-sym:rgba(0,0,0,.55);--bg-ink:#5f9bd6;--chalk-o:3;
@@ -405,6 +407,26 @@ tbody tr:hover{background:var(--surface-2)}
 td.e1{color:var(--bad);font-weight:750}
 td.pt{font-weight:700}
 tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
+/* tabela do resumo: número da questão num selo da cor da operação, conta com o sinal colorido, medidor de velocidade
+   ao lado do bônus, erros em selo vermelho e a resposta mais rápida destacada em ouro */
+.qtab thead th{background:var(--surface-2);border-bottom:1px solid var(--line-2);padding-top:13px;padding-bottom:13px}
+.qtab tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+.qtab tbody tr:hover{background:var(--surface-3)}
+.qtab td{padding-top:10px;padding-bottom:10px}
+.qtab .qn{display:inline-grid;place-items:center;line-height:1;min-width:26px;height:26px;padding:0 6px;border-radius:9px;font-size:.78rem;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.qtab .qx{font-weight:600}.qtab .qx .o{color:var(--c);font-weight:800}.qtab .qx b{font-weight:800}
+.qtab .z{color:var(--faint)}
+.qtab .ep{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad);font-weight:800;font-size:.8rem}
+.qtab .bo{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.qtab .mt{width:42px;height:6px;border-radius:9px;background:var(--surface-3);overflow:hidden}
+.qtab .mt i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--c)}
+.qtab td.pt{font-size:.98rem}
+.qtab tr.best td{background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.qtab tr.best .qn{color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--gold) 40%,transparent)}
+.qtab tr.best .tm{color:var(--gold);font-weight:800}
+.qtab tfoot td{border-top:2px solid var(--line-2);padding-top:13px;padding-bottom:13px;font-size:.95rem}
+@media (max-width:480px){.qtab .mt{display:none}.qtab td.pt,.qtab tfoot td{font-size:.9rem}.qtab .qn{min-width:22px;height:22px;padding:0 4px;font-size:.72rem;border-radius:7px}}
+@media (min-width:381px) and (max-width:480px){.qtab th,.qtab td{padding-left:.45em;padding-right:.45em}}
 .res-right{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .resview{justify-self:start}
 .resview button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
@@ -426,9 +448,11 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sbar.err.sel .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}
 /* com mouse: a coluna sob o cursor ganha a mesma borda da coluna selecionada no toque */
 @media (hover:hover) and (pointer:fine){.sbar:hover .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}.sbar.err:hover .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}}
-.sbar .sv{position:absolute;left:50%;bottom:calc(var(--h) + 5px);translate:-50% 0;font-size:.7rem;font-weight:750;white-space:nowrap;color:var(--text);animation:svin .35s ease-out both;animation-delay:calc(var(--i) * var(--st) + .45s);pointer-events:none}
-.sbar.best .sv{color:var(--c)}
-.sbar:first-child .sv{left:0;translate:0 0}.sbar:last-child .sv{left:auto;right:0;translate:0 0}
+.sbar .sv{position:absolute;left:50%;bottom:calc(var(--h) + 5px);translate:-50% 0;font-size:.7rem;font-weight:750;white-space:nowrap;color:var(--text);z-index:1;padding:1px 5px;border-radius:7px;background:var(--surface);line-height:1.35;animation:svin .35s ease-out both;animation-delay:calc(var(--i) * var(--st) + .45s);pointer-events:none}
+/* o rótulo tem fundo da cor do painel: a linha da média passa por trás dele sem embolar o número */
+/* a resposta mais rápida: estrela e tempo em ouro, num selo que brilha de leve */
+.sbar.best .sv{color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 0 12px color-mix(in srgb,var(--gold) 45%,transparent);animation:svin .35s ease-out both,goldglow 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * var(--st) + .45s),calc(var(--i) * var(--st) + .8s)}
+@keyframes goldglow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 0 18px color-mix(in srgb,var(--gold) 65%,transparent)}}
 .sbars.dense .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}
 .sbars.dense .sbar .sf{border-radius:4px 4px 0 0}
 .savg{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed color-mix(in srgb,var(--text) 55%,transparent);pointer-events:none;transform-origin:0 50%;animation:avgin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * var(--st) + .2s)}
@@ -677,7 +701,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.7.1';
+const VERSION = '3.8.0';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1872,9 +1896,15 @@ function qText(q, html = true) {
 function resPanel(r) { return S.prefs.resView === 'speed' ? speedChart(r) : resTable(r); }
 function resTable(r) {
   const err = r.qs.reduce((s, q) => s + q.e, 0);
-  const rows = r.qs.map((q, i) => `<tr><td>${i + 1}</td><td class="tnum">${qText(q)}</td>
-    <td class="tnum">${fmtSec(q.t)}</td><td class="tnum${q.e ? ' e1' : ''}">${q.e}</td><td class="tnum">${fmtPts(q.bT)}</td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`).join('');
-  return `<section class="panel tablewrap"><table>
+  const best = r.qs.reduce((b, q, i) => q.bT > r.qs[b].bT ? i : b, 0);
+  const rows = r.qs.map((q, i) => {
+    const b = q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b);
+    return `<tr${i === best ? ' class="best"' : ''} style="--c:var(--c-${q.op})"><td><span class="qn tnum">${i === best ? '★ ' : ''}${i + 1}</span></td>
+    <td class="tnum qx">${fmtOperand(q.a)} <span class="o">${SYM[q.op]}</span> ${b} = <b>${fmtMilli(q.ansM, q.dec)}</b></td>
+    <td class="tnum tm">${fmtSec(q.t)}</td><td class="tnum">${q.e ? `<span class="ep">${q.e}</span>` : '<span class="z">—</span>'}</td>
+    <td class="tnum"><span class="bo"><span class="mt" aria-hidden="true"><i style="--w:${q.bT}%"></i></span>${fmtPts(q.bT)}</span></td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`;
+  }).join('');
+  return `<section class="panel tablewrap"><table class="qtab">
         <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
@@ -1920,6 +1950,12 @@ function scrubBars(e) {
   if (e.type === 'pointerdown' || e.buttons & 1) selectBar(bars[i]);
 }
 document.addEventListener('pointerdown', scrubBars);
+/* clicar ou tocar fora das barras desfaz a seleção e volta ao texto que explica o gráfico */
+document.addEventListener('pointerdown', e => {
+  if (UI.screen !== 'result' || (e.target.closest && e.target.closest('.sbars'))) return;
+  const sel = document.querySelectorAll('.sbar.sel'); if (!sel.length) return;
+  sel.forEach(b => b.classList.remove('sel')); const pi = $('#spi'); if (pi) pi.textContent = t('sp_tap');
+});
 document.addEventListener('pointermove', scrubBars);
 async function shareResult() {
   const r = UI.last && UI.last.rec; if (!r) return;

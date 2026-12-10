@@ -1,4 +1,4 @@
-# Edição Pro (v3.7.1)
+# Edição Pro (v3.8)
 
 `game_versions/Operacoes-Pro.html` é uma versão nova do jogo, escrita do zero. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
@@ -15,6 +15,17 @@
 | **Backup** | **Configurações → Dados e backup** exporta o histórico em JSON, como arquivo ou texto copiado. A importação aceita um arquivo ou o texto colado, valida os campos e pede confirmação. |
 | **Compartilhar resultado** | Usa o compartilhamento do sistema ou copia um resumo da partida. |
 | **Gráfico de velocidade** | No resumo, a opção **Velocidade** troca a tabela das questões por um gráfico de barras. Cada barra é uma questão, na cor da operação, e a altura é o bônus de velocidade, de 0 a 10: quanto mais alta, mais rápida a resposta. |
+
+## Novidades da versão 3.8
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Tempos embolando com a linha da média | Os tempos em cima das barras ganharam um fundo da cor do painel; a linha passa por trás deles. [Detalhes](arte/README.md#gráfico-de-velocidade) |
+| Tempos das pontas desalinhados | Os tempos da primeira e da última barra voltaram a ficar centralizados sobre elas. |
+| Melhor resultado em ouro | A estrela e o tempo da resposta mais rápida ficam em ouro, num selo que brilha de leve, no gráfico e na tabela. |
+| Sair da barra selecionada | Clicar ou tocar fora das barras desfaz a seleção e volta ao texto que explica o gráfico. |
+| Tabela mais bonita | Selos com o número da questão na cor da operação, sinal colorido na conta, medidor do bônus, erros em selo vermelho, linhas alternadas e a linha da mais rápida em dourado. [Detalhes](arte/README.md#tabela-do-resumo) |
+| Tema escuro com pouco contraste | Painéis, campos e contornos ficaram mais claros; o fundo continua quase preto. [Detalhes](arte/README.md#paleta) |
 
 ## Novidades da versão 3.7
 

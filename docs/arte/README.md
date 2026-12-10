@@ -63,7 +63,7 @@ As duas amostras vetoriais representam o componente de pré-visualização do pr
 | `#EA371F` · vermelho | Números da operação após o erro |
 | `#F5F5F5` · branco suave | Texto de referência sobre fundo escuro |
 
-**Na edição Pro.** A edição Pro tem paleta própria. O tema escuro usa fundo `#0B0D12`, painéis `#131821` e destaque lima `#D7FF4A`. O tema claro usa papel `#F3F1EA`, painéis `#FFFEFB` e destaque grafite `#14161B` com texto lima. Cada operação tem uma cor:
+**Na edição Pro.** A edição Pro tem paleta própria. O tema escuro usa fundo `#0B0D12`, painéis `#1A212C` e destaque lima `#D7FF4A`. Até a versão 3.7, os painéis eram `#131821`, quase da cor do fundo, e as caixas se confundiam com a página; desde a 3.8, painéis, campos (`#222A37` e `#2C3646`) e contornos (11% e 20% de branco) ficaram mais claros, e cada painel ganhou um fio de luz na borda de cima. O tema claro usa papel `#F3F1EA`, painéis `#FFFEFB` e destaque grafite `#14161B` com texto lima. Cada operação tem uma cor:
 
 | Operação | Escuro | Claro |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ As duas amostras vetoriais representam o componente de pré-visualização do pr
 | Multiplicação | `#FF6FA8` | `#CC2C68` |
 | Divisão | `#A98BFF` | `#6643DC` |
 
-Acerto e erro usam `#3DDC97` e `#FF5A5F` no escuro, e `#0D9A5F` e `#D42F35` no claro.
+Acerto e erro usam `#3DDC97` e `#FF5A5F` no escuro, e `#0D9A5F` e `#D42F35` no claro. O ouro da resposta mais rápida é `#FFCF4D` no escuro e `#A26C00` no claro.
 
 **No protótipo.** O tema claro usa `#F1F5F3` como fundo da página, `#192621` como texto e `#E4EFFB` como fundo da pré-visualização. Esses valores servem de amostra para a definição final do tema.
 
@@ -183,14 +183,31 @@ O resumo da partida mostra as questões de dois jeitos, à escolha do jogador nu
 | Elemento | Aparência |
 | --- | --- |
 | Barras | Uma por questão, na cor da operação da questão. A altura é a velocidade da resposta: o bônus de velocidade da questão, de 0 a 10 pontos. Quanto mais rápida a resposta, mais alta a barra. |
-| Rótulo | Em cima de cada barra, o tempo da resposta em segundos. A barra mais rápida ganha uma estrela (★) e o rótulo na cor dela. |
+| Rótulo | Em cima de cada barra, o tempo da resposta em segundos, centralizado sobre a barra, também nas barras das pontas. O rótulo tem um fundo da cor do painel, então a linha da média passa por trás dele sem embolar com o número. |
+| Mais rápida | A estrela (★) e o tempo da resposta mais rápida ficam em ouro, num selo com fundo dourado claro e um brilho que pulsa devagar. |
 | Erros | Uma questão com tentativa errada ganha uma faixa vermelha no topo da barra. |
 | Grade | Linhas tracejadas em 0, 5 e 10, com os valores à esquerda. |
 | Média | Uma linha tracejada atrás das barras, que aparece nos vãos entre elas. O valor vai no título do gráfico, ao lado da mesma linha em miniatura. |
 | Cursor | No computador, a barra sob o cursor do mouse ganha a mesma borda da barra selecionada: um contorno fino da cor do painel e, por fora, um contorno escuro de 2 px na cor do texto (preto no tema claro, branco no escuro). Numa barra com erro, a faixa vermelha do topo continua visível. |
+| Fora do gráfico | Clicar ou tocar fora das barras desfaz a seleção, e o texto abaixo do gráfico volta a explicar a estrela e o toque nas barras. |
 | Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os erros e a velocidade. Com 20 ou 30 questões, as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
 
 Ao aparecer, as barras sobem do chão em cascata, uma depois da outra, cada uma em 0,7 s. Entre uma barra e a seguinte há 70 ms numa partida de 10 questões, e menos em partidas maiores, para a última barra sempre começar a subir antes de 0,7 s. O tempo de cada barra surge logo depois que ela sobe, e a linha da média se estende da esquerda para a direita depois da última barra. Com movimento reduzido no sistema, o gráfico aparece pronto.
+
+### Tabela do resumo
+
+A opção **Tabela** do resumo mostra uma linha por questão.
+
+| Coluna | Aparência |
+| --- | --- |
+| **#** | O número da questão num selo arredondado, com a cor da operação em fundo claro. A resposta mais rápida ganha ★ e o selo em ouro, com brilho. |
+| **Questão** | A conta com o sinal da operação colorido e o resultado em negrito. |
+| **Tempo** | O tempo da resposta; o da mais rápida fica em ouro. |
+| **Erros** | Um traço cinza quando não houve erro; com erro, o número num selo vermelho. |
+| **Bônus** | Um medidor curto, na cor da operação, cheio até a velocidade da resposta, ao lado do valor. Some em telas de até 480 px. |
+| **Pontos** | Em negrito, um pouco maior. |
+
+O cabeçalho tem fundo próprio, as linhas se alternam em dois tons, a linha da mais rápida tem um fundo dourado bem leve e o total fica numa faixa separada por um fio mais grosso. Nenhuma coluna alarga a tela do celular.
 
 ## Sinais durante a partida
 
@@ -221,6 +238,9 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] No resumo, escolher **Velocidade** e conferir as barras subindo em cascata, nas cores das operações, com a mais rápida marcada por ★. Tocar numa barra e conferir o detalhe abaixo do gráfico. Concluir outra partida e conferir que o resumo abre de novo no gráfico. Com 30 questões, no celular, arrastar o dedo sobre o gráfico e conferir a seleção.
 - [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.
 - [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
+- [ ] Na edição Pro, no resumo, conferir que os tempos em cima das barras não se misturam com a linha da média, que os das pontas ficam centralizados sobre as barras e que a mais rápida aparece em ouro, brilhando. Tocar numa barra, tocar fora do gráfico e conferir que o texto explicativo volta.
+- [ ] Na edição Pro, conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, erros em vermelho e a linha dourada da mais rápida.
+- [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] Na edição Pro, pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 

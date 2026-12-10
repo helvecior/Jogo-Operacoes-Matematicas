@@ -543,6 +543,43 @@ O jogo passou para a versão 3.7.1.
 - Os dez commits do branch têm `helvecior` como autor e as linhas `Co-Authored-By` do Claude e `Claude-Session`.
 - Depois da junção, o `main` contém o último commit do branch.
 
+## Pedido 12 · Gráfico do resumo, tabela e tema escuro
+
+> Gostaria de corrigir um detalhe:
+>
+> 1. no gráfico do fim da partida:
+>    1. Quando os números do valor de tempo-resposta se alinham com a linha da média, está embolando o texto com a linha. por favor faça uma solução para isso.
+>    2. No gráfico do resultado, os números das colunas que ficam nos cantos não estão alinhados com sua colunas.
+>    3. Coloque o texto e a estrela em ouro com o fundo brilhando um pouco do melhor resultado da partida
+>    4. quando a pessoa clicar dentro da coluna do resultado, ao clicar fora ela deve conseguir sair da amostra do resultado e voltar para o texto que explica a estrela e que se pode consultar as questões de cada operação.
+>
+> 2. Faça um tabela bonita para os resultados da partida, ela está muito simples.
+> 3. O tema escuro está muito escuro, pouco contraste entre o fundo e os componente (caixas) que tem informações.
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.8.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tempo embolando com a linha da média | Cada tempo em cima das barras ganhou um fundo arredondado da cor do painel, acima da linha; a linha passa por trás do número. | [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) |
+| Tempos das pontas desalinhados | Os tempos da primeira e da última barra eram encostados nas bordas do gráfico, para não sair dele. Agora ficam centralizados sobre a barra, como os demais. | [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) |
+| Melhor resultado em ouro | A estrela e o tempo da resposta mais rápida ficam em ouro (`#FFCF4D` no escuro, `#A26C00` no claro), num selo com fundo dourado claro e um brilho que pulsa devagar. Na tabela, a mesma questão tem o número em ouro com ★ e a linha levemente dourada. | [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados) e [Arte · Paleta](../../docs/arte/README.md#paleta) |
+| Sair da barra selecionada | Clicar ou tocar em qualquer lugar fora das barras desfaz a seleção, e o texto abaixo do gráfico volta a explicar a estrela e o toque nas barras. | [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados) e [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) |
+| Tabela mais bonita | Número da questão num selo da cor da operação, sinal da conta colorido, resultado em negrito, traço cinza quando não há erro e selo vermelho quando há, medidor da velocidade ao lado do bônus, linhas alternadas, cabeçalho com fundo próprio e total numa faixa separada. | [Arte · Tabela do resumo](../../docs/arte/README.md#tabela-do-resumo) |
+| Tema escuro com pouco contraste | Os painéis passaram de `#131821` para `#1A212C`, os campos e botões também clarearam, os contornos ficaram mais visíveis e cada painel ganhou um fio de luz na borda de cima. O fundo continua `#0B0D12`. | [Arte · Paleta](../../docs/arte/README.md#paleta) |
+
+### O que não pertence a nenhum módulo
+
+- **Medidor do bônus no celular.** Em telas de até 480 px, o medidor some e as colunas ficam mais justas, para a tabela não alargar a tela, regra da versão 3.5.
+- **Prévias no chat.** Capturas do gráfico e da tabela nos dois temas e do menu no tema escuro.
+
+### Verificação
+
+- **Clique fora.** Tocar na barra 4 mostrou a questão; clicar fora do gráfico voltou ao texto explicativo e não deixou barra selecionada.
+- **Largura.** Resumo com 30 questões de pior caso (`678 − (−12 345) = 13 023`, 59 s, 9 erros) em 320, 375 e 390 px, nas fontes Sistema e Humanista: a página e a tabela não ficaram mais largas que a tela.
+- **Erros.** Nenhum erro no console.
+
 ## Arquivos alterados
 
 - `game_versions/Operacoes-Pro.html`
