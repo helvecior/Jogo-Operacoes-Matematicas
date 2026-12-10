@@ -44,6 +44,6 @@ flowchart TD
 - **Comparar as transições do fim da partida.** As quatro alternativas que concorreram com a constelação, de 1 s cada, para ver nos dois temas e em câmera lenta. A explosão de pontos foi a escolhida. [Prévia das transições do fim da partida](assets/Previa-transicoes-fim-de-partida.html)
 - **Planejar uma entrega.** Consulte as plataformas, as decisões técnicas em aberto e os critérios de distribuição. [Distribuição e plataformas](docs/distribuicao.md)
 - **Descrever uma mudança.** Use o módulo responsável, um exemplo de entrada e o resultado esperado. Há um modelo de pedido e um exemplo preenchido. [Guia para tarefas com IA](docs/tarefas-com-ia.md)
-- **Consultar pedidos anteriores.** A pasta `arquivos-ia` guarda os pedidos feitos às IAs e os relatórios do que foi entregue. [Pedidos e ações da edição Pro](arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md)
+- **Consultar pedidos anteriores.** Um único documento guarda todos os pedidos feitos às IAs, palavra por palavra, com o que foi feito em cada um e um índice no topo. [Pedidos e ações da edição Pro](arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md)
 
 Os módulos descrevem o comportamento previsto para o produto. As caixas de verificação indicam como testá-lo. O título **Em aberto** identifica decisões de produto ou implementação que ainda dependem de escolha. Os exemplos identificados como **No protótipo** descrevem escolhas já experimentadas no HTML. Os parágrafos **Na edição Pro** descrevem como `Operacoes-Pro.html` aplica ou amplia cada regra.

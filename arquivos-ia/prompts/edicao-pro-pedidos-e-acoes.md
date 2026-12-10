@@ -2,7 +2,30 @@
 
 **9 e 10 de dezembro de 2026 · Jogo Operações Matemáticas · `game_versions/Operacoes-Pro.html`**
 
-Este documento registra os pedidos feitos ao Claude Code na criação da edição Pro e o que foi feito em cada um. Os pedidos estão transcritos como foram escritos. As mudanças que descrevem o jogo foram registradas nos módulos de cada área. Aqui ficam os pedidos completos e o que não pertence a nenhum módulo.
+Este documento é o único registro de pedidos do projeto. Ele traz os pedidos feitos ao Claude Code na criação da edição Pro e o que foi feito em cada um, e no fim, o histórico dos pedidos anteriores à edição Pro. Os pedidos estão transcritos como foram escritos. As mudanças que descrevem o jogo foram registradas nos módulos de cada área. Aqui ficam os pedidos completos e o que não pertence a nenhum módulo.
+
+## Índice
+
+A versão é a do jogo depois do pedido. Um traço indica que o pedido não mudou o jogo.
+
+| Pedido | Assunto | Versão |
+| --- | --- | --- |
+| 1 | [Criar a edição Pro](#pedido-1--criar-a-edição-pro) | 3.0 |
+| 2 | [Ajustes e atualização dos módulos](#pedido-2--ajustes-e-atualização-dos-módulos) | 3.1 |
+| 3 | [Constelação, fantasma, ícones e tutorial](#pedido-3--constelação-fantasma-ícones-e-tutorial) | 3.2 |
+| 4 | [Transições, fantasma do menu, botão Conferir e alternativas à constelação](#pedido-4--transições-fantasma-do-menu-botão-conferir-e-alternativas-à-constelação) | 3.3 |
+| 5 | [Explosão de pontos no fim da partida e gráfico de velocidade](#pedido-5--explosão-de-pontos-no-fim-da-partida-e-gráfico-de-velocidade) | 3.4 |
+| 6 | [Tabela sem a base, tela sem arrastar para os lados e fantasma opcional](#pedido-6--tabela-sem-a-base-tela-sem-arrastar-para-os-lados-e-fantasma-opcional) | 3.5 |
+| 7 | [Animações no computador e borda no gráfico](#pedido-7--animações-no-computador-e-borda-no-gráfico) | 3.6 |
+| 8 | [Pausa, Espaço, campo de resposta e bônus do acerto](#pedido-8--pausa-espaço-campo-de-resposta-e-bônus-do-acerto) | 3.7 |
+| 9 | [Escolhas da pausa e do bônus](#pedido-9--escolhas-da-pausa-e-do-bônus) | 3.7.1 |
+| 10 | [Registrar os pedidos nos módulos](#pedido-10--registrar-os-pedidos-nos-módulos) | — |
+| 11 | [Co-autoria no histórico e junção ao main](#pedido-11--co-autoria-no-histórico-e-junção-ao-main) | — |
+| 12 | [Gráfico do resumo, tabela e tema escuro](#pedido-12--gráfico-do-resumo-tabela-e-tema-escuro) | 3.8 |
+| 13 | [Um único arquivo de pedidos](#pedido-13--um-único-arquivo-de-pedidos) | — |
+| Antes da Pro | [Pontuação](#pontuação) | protótipo |
+| Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
+| Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
 
 ## Pedido 1 · Criar a edição Pro
 
@@ -580,6 +603,184 @@ O jogo passou para a versão 3.8.
 - **Largura.** Resumo com 30 questões de pior caso (`678 − (−12 345) = 13 023`, 59 s, 9 erros) em 320, 375 e 390 px, nas fontes Sistema e Humanista: a página e a tabela não ficaram mais largas que a tela.
 - **Erros.** Nenhum erro no console.
 
+## Pedido 13 · Um único arquivo de pedidos
+
+> Você recomenda um único arquivo do prompt da versão pro ?
+>
+> Então aqueles outros arquivos de prompts são desnecessários ? Pode apagar os outros documentos dentro de prompts e os relatorios também já que encontramos um modelo que junta os prompts com os relatorios e fica em um lugar só.
+
+O pedido veio depois de uma avaliação da organização do repositório, feita na conversa, que recomendou um único arquivo de pedidos com índice no topo.
+
+### O que foi feito
+
+O jogo não mudou e continua na versão 3.8.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Um único arquivo de prompts da edição Pro? | Sim. Este documento passa a ser o único registro de pedidos do projeto. Ele ganhou um índice no topo, com o número, o assunto e a versão de cada pedido. | [Índice](#índice) |
+| Apagar os outros documentos de `prompts` | Os três pedidos anteriores à edição Pro (pontuação, estatísticas e animação de abertura) foram copiados palavra por palavra para a seção de histórico. Depois, os três arquivos foram apagados. | [Histórico: antes da edição Pro](#histórico-antes-da-edição-pro) |
+| Apagar os `relatorios` | O que só existia nos dois relatórios foi levado para o histórico: os recursos descartados das estatísticas e os motivos, as decisões sobre a leitura dos números e as etapas e testes da transição dos menus. O que já estava nos módulos virou link. Depois, a pasta foi apagada. | [Histórico: antes da edição Pro](#histórico-antes-da-edição-pro) |
+
+### O que não pertence a nenhum módulo
+
+- **README.** O item "Consultar pedidos anteriores" agora diz que todos os pedidos estão neste documento.
+- **Links corrigidos no texto copiado.** O relatório das estatísticas apontava para `estatisticas.md` na mesma pasta, e o da transição para `assets/arte/Previa-dos-menus.html`. No histórico, os links levam a `docs/modulos/estatisticas.md` e `assets/Previa-dos-menus.html`, onde os arquivos estão.
+- **Regras do projeto.** A regra sobre a pasta `arquivos-ia/relatorios` no arquivo de regras ficou sem efeito. Ela será revista junto com as outras regras.
+
+### Verificação
+
+- Nenhum arquivo do repositório aponta para os arquivos apagados (busca por `relatorio`, `criando-animacao`, `modificando-estatistica` e `remodelar-pontuacao`).
+- Os links do índice e do histórico levam aos títulos certos deste documento e a arquivos que existem.
+
+## Histórico: antes da edição Pro
+
+Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
+
+### Pontuação
+
+Pedido que originou o [módulo de pontuação](../../docs/modulos/pontuacao.md).
+
+> vamos mudar o esquema de pontuacão do jogo para torná-lo mais interessante e desafiador. Atualmente, os jogadores recebem pontos apenas por completar operações matemáticas corretamente.
+>
+> A nova proposta é adicionar a pontuação baseada tanto tempo de resposta (aspecto de velocidade) quanto na dificuldade das operações realizadas.
+>
+> Organize um novo esquema de pontuação para o jogo, considerando os seguintes fornecidos.
+>
+> Altere o arquivo enviado parap a refletir as mudanças no esquema de pontuação.
+
+### Estatísticas
+
+Pedido que originou o [módulo de estatísticas](../../docs/modulos/estatisticas.md), a partir do site TabuadaPro.
+
+> # Modificação do Módulo Estatística.
+>
+> Seu papel como I.A.: programador de jogos e sites.
+>
+> Arquivo a ser modificado: estatísticas.md
+>
+> Site a ser consultado: <https://tabuadapro.com.br/>
+>
+> O que fazer:
+>
+> - Consulte a seção "ver meu progresso & conquistas"
+> - Refaça o documento enviado para que ele corresponda às características consultadas no site do tabuada pro.
+> - Descreva as regras que estão no site e as funcionalidades. (esse arquivo será usado como referência para o desenvolvimento do módulo estatísticas do jogo em um prompt para o chat gpt)
+>
+> > nota: As regras do site serão adaptadas para se adequar aos modos de jogo do nosso projeto. Basicamente estamos copiado as regras
+> > e adaptando-as para o nosso contexto.
+>
+> O que considerar:
+>
+> - A seção de estatísticas por categoria
+> - A seção de Estatisticas por categoria de operação e dificuldade.
+> - A seção de Estatísticas gerais
+> - A seção de Domínio por Operação e Tabuada
+> - A seção de Frequência de estudo
+>
+> O que não considerar:
+>
+> - modos que não tem no meu jogo.
+> - A seção de conquistas
+> - A seção de Resumo do Modo Progressivo
+> - A seção de domínio de regra tres
+> - Funcionalidades que não oferecemos
+>
+> > Faça um relatório separado que fale o que foi descartado na apropriação.  
+
+#### Relatório de descartes e adaptações (29 de novembro de 2026)
+
+A consulta partiu de **Ver Meu Progresso & Conquistas**, na página inicial do TabuadaPro. Foram abertos os detalhes das quatro operações e uma tabuada de cada uma. A implementação pública do painel permitiu verificar os cálculos de domínio, os critérios para comparar tabuadas e a regra da sequência de dias. [TabuadaPro](https://tabuadapro.com.br/) · [Código público consultado, versão indicada pelo site](https://tabuadapro.com.br/script.js?v=4.6.0)
+
+**O que ficou fora do módulo**
+
+| Recurso da referência | O que foi descartado | Motivo |
+| --- | --- | --- |
+| Conquistas | Catálogo, medalhas, prévia, contagem de desbloqueios e requisitos de cada conquista. | O escopo pedido é acompanhar o treino. O domínio de uma conta é um indicador que pode subir ou cair. |
+| Modo Progressivo e seus recordes | Resumo, evolução de nível, desafios de 1 e 3 minutos, Sobrevivência, vidas, sequências de acertos e recordes dessas modalidades. | As partidas do projeto terminam após resolver a quantidade escolhida. A dificuldade Especial tem regras próprias e não corresponde ao Progressivo. |
+| Regra de três | Resumo, detalhes de proporção direta e inversa, níveis e estatísticas dessa categoria. | O gerador do projeto oferece quatro operações aritméticas. |
+| Nível de perfil e combos | Nível atual do jogador, multiplicadores de sequência e recorde de combo. | O projeto já define os pontos por acerto e o bônus por velocidade. A sequência de **dias de estudo** permanece no calendário. |
+| Tabuada Focada e formatos de resposta do site | Entrada de treino exclusivo de uma tabuada, alternativas e fatores ocultos como modalidades ou dimensões do histórico. | As configurações do jogo são operação, dificuldade, variação quando aplicável e quantidade. Abrir uma tabuada no painel serve para consultar contas. |
+| Dificuldades e cronômetros do site | Rótulos Fácil, Normal e Difícil, suas faixas de números, limites de tempo e fórmulas próprias de bônus. | O gerador e o módulo de pontuação do projeto já definem esses comportamentos. O tempo medido para as estatísticas continua incluindo tentativas incorretas. |
+| Bloco autônomo de recordes pessoais | Um painel extra repetindo tempos, pontos e comparações já exibidos. | Melhor tempo e pontuação ficam nos cartões e no detalhe por dificuldade. Os destaques dos números ficam no domínio. |
+| Ações de limpeza do site | Dois comandos separados de limpeza e seu efeito sobre o perfil. | O arquivo enviado já define uma única ação para reiniciar estatísticas, com três confirmações. |
+| Outros recursos de treino | Gráfico de velocidade do resumo da sessão e priorização de perguntas para treinos futuros. | O pedido trata do histórico. A consulta de domínio oferece dados para revisão sem modificar o gerador nem o resumo da partida. |
+
+**Como as cinco áreas foram aproveitadas**
+
+| Área solicitada | Regra verificada na referência | Decisão para o nosso jogo |
+| --- | --- | --- |
+| Estatísticas gerais | O painel reúne volume de respostas e partidas, pontos, precisão e duração média. A precisão usa respostas corretas sobre o total respondido. | Cada conferência válida é uma tentativa. O painel distingue tentativas de questões resolvidas, pois o jogador pode errar várias vezes antes de acertar. O histórico consolida partidas concluídas. |
+| Categoria | Cada cartão mostra a precisão, o total de respostas, o recorde de pontos e o melhor tempo. O recorde é o maior placar final. O melhor tempo exige uma sessão que chegou à quantidade prevista de respostas. | O melhor tempo exige que o jogador resolva todas as questões. Uma nova tentativa não elimina a partida da disputa. Identificamos a quantidade de questões junto ao tempo e ao recorde de pontos. |
+| Operação e dificuldade | O quadro comum observado resume cada operação. No painel consultado, os detalhes por dificuldade aparecem associados a recursos específicos, como os recordes progressivos e a regra de três. | O detalhe clássico por operação e dificuldade é uma adaptação solicitada. Contém os seis modos do projeto e distingue as variações internas da divisão. As dificuldades da referência não têm correspondência direta com as nossas. |
+| Domínio | O site abre operação, tabuada e fato. Em cada operação, avalia 100 posições de 1 a 10. A partir da primeira tentativa, um fato com precisão de pelo menos 80% conta como dominado. A barra da operação mede quantas posições atingiram esse limiar. | Mantivemos o limiar e a navegação, com tabuadas de 1 a 9. O percentual da operação usa fatos distintos. Pares invertidos se referem ao mesmo histórico na soma e na multiplicação. |
+| Frequência | O calendário apresenta atividade por data, total de dias distintos e sequências atual e máxima. A sequência permanece ativa se houve treino ontem. Os contadores consideram também datas que já saíram da grade anual. | A data local de conclusão marca o dia, uma vez, para qualquer operação. Datas futuras completam a semana visualmente. As estatísticas de calendário funcionam com o histórico salvo no dispositivo. |
+
+**Decisões que afetam a leitura dos números**
+
+- **Domínio e destaque usam critérios diferentes.** No mapa do site, um único acerto já pode dominar um fato. Para escolher a tabuada de multiplicação mais forte ou mais fraca, o site só compara números com pelo menos cinco respostas. Mantivemos esses dois critérios e estendemos a comparação por número às quatro operações. No caso de empate, o projeto mostra todos os empatados.
+- **O denominador acompanha a unidade contada.** O arquivo enviado exige um registro para o par `7 × 8` e `8 × 7`. Aplicamos o mesmo princípio a `7 + 8` e `8 + 7`, que também são espelhados no site. Assim, o domínio global considera 45 fatos distintos na adição e na multiplicação e 81 na subtração e na divisão. Cada tabuada individual continua exibindo nove contas.
+- **O número de referência depende da operação.** O arquivo enviado deixava a atribuição em aberto. Adotamos as parcelas e os fatores entre 1 e 9, contados uma vez por valor. Nas operações inversas, seguimos as famílias do site: o subtraendo identifica a família da subtração e o divisor identifica a da divisão. O resultado determina se há uma célula correspondente no mapa básico. Resultados negativos, quocientes decimais e operandos maiores continuam válidos nas estatísticas da partida.
+- **Dados insuficientes ficam visíveis.** Na tela inicial do site, alguns indicadores sem histórico aparecem zerados. O jogo conserva zero para contagens e para a cobertura inicial do mapa. Para precisão, médias ou recordes ainda sem observação, o documento determina uma indicação de ausência de dados.
+
+Os casos com resultados esperados estão no final do [módulo de estatísticas](../../docs/modulos/estatisticas.md).
+
+### Animação de abertura e transição dos menus
+
+Pedido que originou a animação de abertura e a transição dos menus do protótipo (v1.2 · dev).
+
+> # Criando a animação de abertura do menu principal
+>
+> ### O que vamos criar é a animação que ocorre logo ao abrir o jogo ou menu principal (não a partida), ela sempre ocorrerá ao abrir o jogo. Vamos para suas características
+>
+> - é uma transição que vai transparecendo aos poucos, até ficar invisível
+> - terão símbolos matemáticos diversos em movimento
+> - esse símbolos crescerão se aglitinando em direção à tela.
+> - deverá ter uma duração ajustável, para que eu possa testar diferentes durações
+>
+> ### Regras para você na entrega
+>
+> - Você deverá me entregar uma versão da animação que eu possa testar, com os valores ajustáveis para que eu possa escolher a versão que mais me agrada.
+> - Faça uma caixa que eu possa manipular os valores na sua resposta para que eu teste versões diferentes
+> - Essa caixa deverá ter um botão de criar saves da versão que eu gostei dos valores que escolhi
+> - Deverá ter obrigatoriamente, uma versão para tema escuro e outra para tema claro.
+>
+> ### Restrições
+>
+> - Você não deverá integrar a animação no meu código antes de eu aprovar a versão que você me enviar, então não faça nenhuma integração no código do projeto antes de eu aprovar a versão que você me enviar.
+> - Ignore a pasta legacy-files e o iphonepromptversion.
+>
+> ### Regras que vão ser usadas no aplicativo (para você entender o que é o aplicativo e como a animação vai se comportar)
+>
+> - Essa animação deverá ser executada todas as vezes em que o usuário abre o aplicativo.
+> - Não deverá ser executada antes da introdução que explica o jogo. Deverá ser executada apenas depois que esse menu for fechado. (esse menu só aparece uma vez no jogo sem que o usuário peça, que é na primeira vez que ele acessa o site).
+
+#### Relatório da transição dos menus (30 de novembro de 2026)
+
+**Do primeiro pedido à integração**
+
+| Etapa da conversa | Pedido e decisão |
+| --- | --- |
+| Prévia isolada | Experimentar símbolos que crescem, convergem e desaparecem, regular a duração, comparar temas e salvar combinações. A primeira entrega ficou separada do jogo para avaliação. |
+| Correção dos destinos | Aplicar o efeito à abertura do menu principal e ao menu de fim da partida. A introdução do primeiro acesso tem precedência. A troca entre questões conserva o feedback habitual do jogo. |
+| Direção de arte | Dar identidade própria ao tema claro. A referência passou a ser uma prancha geométrica em marfim, cobalto e laranja queimado. O escuro preservou a referência às órbitas, em azul-noite e menta. |
+| Pedido de integração | Implementar a entrada e a saída no código mais recente para todos os aparelhos, criar mais desenhos e entregar as pastas de arte, os módulos e este relatório. |
+
+**Onde está o resultado.** O código está em [`game_versions/Codigo-do-jogo.html`](../../game_versions/Codigo-do-jogo.html). A ordem da apresentação e os percursos com animação estão em [Interface](../../docs/modulos/interface.md). A duração, o código ORB1 e os valores iniciais (3,2 s, 36 símbolos, ampliação de 4,6×, concentração de 78% e espera de 35%) estão em [Configurações](../../docs/modulos/configuracoes.md). As séries de ilustrações e as fases do movimento, com a cobertura completa aos 42% da duração, estão em [Arte](../../docs/arte/README.md). A [prévia](../../assets/Previa-dos-menus.html) permite trocar o desenho e salvar versões. A base usada foi a revisão `0db95c6` do branch `dev-interface`.
+
+**Verificação feita na época**
+
+Os testes automatizados executaram o JavaScript do HTML com eventos, relógio, armazenamento e dimensões de tela simulados.
+
+| Cenário exercitado | Resultado |
+| --- | --- |
+| Primeira abertura, fechamento pelo botão, toque fora ou Escape e reabertura da ajuda | A animação esperou o primeiro fechamento. A ajuda manual voltou à tela em uso. |
+| Início, pausa no menu, retomada e conclusão de dez questões | As dez respostas produziram um registro no histórico. O relógio excluiu os períodos cobertos e a troca entre questões passou sem o efeito dos menus. |
+| Repetir, escolher outra partida e voltar do resumo | Uma única transição por troca. Escolher outra partida devolveu o foco à operação selecionada. |
+| Cliques repetidos, perda de visibilidade e preferência por movimento reduzido | A navegação terminou sem sobrepor animações e o jogo aceitou respostas após a revelação. |
+| Temas, duração, série, códigos e prévia | Os desenhos mudaram por tema e série. A prévia salvou e recuperou uma combinação nomeada. O jogo aplicou um código válido e informou o erro em um código inválido. |
+
+Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeção visual em navegador e o teste em aparelho físico ficaram pendentes.
+
 ## Arquivos alterados
 
 - `game_versions/Operacoes-Pro.html`
@@ -589,6 +790,6 @@ O jogo passou para a versão 3.8.
 - `docs/tutorial-animacao-transicao.md` (criado no pedido 3, atualizado nos pedidos 10 e 11)
 - `assets/Previa-transicoes-fim-de-partida.html` (criado no pedido 4)
 - `README.md`
-- `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (este documento)
+- `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (este documento; no pedido 13, recebeu o histórico e os outros arquivos de `arquivos-ia/prompts/` e `arquivos-ia/relatorios/` foram apagados)
 
 [Voltar ao mapa dos módulos](../../README.md)
