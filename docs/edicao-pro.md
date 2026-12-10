@@ -1,4 +1,4 @@
-# Edição Pro (v3.4)
+# Edição Pro (v3.5)
 
 `game_versions/Operacoes-Pro.html` é uma versão nova do jogo, escrita do zero. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
@@ -8,13 +8,23 @@
 | --- | --- |
 | **Modo Corrente** | Mistura as quatro operações. O resultado de cada conta vira o primeiro número da próxima, como em `24 × 3 → 72 ÷ 8 → 9 + 27`. Há cinco ritmos, de Iniciante a Master. Uma fita no topo mostra a corrente formada. |
 | **Modo Foco** | Monta a partida com as contas da tabuada que o jogador mais erra. Primeiro entram os fatos em **Revisar**, do menor para o maior aproveitamento, depois os **não estudados**, e só então os dominados com menos tentativas. A prévia mostra as próximas contas. |
-| **Fantasma** | O melhor tempo de cada configuração (modo, operação, dificuldade efetiva e quantidade) é gravado questão a questão. Na partida seguinte, um marcador tracejado corre na barra de progresso e o jogo mostra a vantagem ou o atraso a cada acerto. O resumo informa se o fantasma foi superado. |
+| **Fantasma** | O melhor tempo de cada configuração (modo, operação, dificuldade efetiva e quantidade) é gravado questão a questão. É opcional e vem desligado. Ligado, um marcador tracejado corre na barra de progresso, o jogo mostra a vantagem ou o atraso a cada acerto e o resumo informa se o fantasma foi superado. Desligado, os tempos continuam gravados e o resumo oferece o botão **Comparar com o fantasma**. |
 | **Mapa de calor da tabuada** | Uma grade 9 × 9 por operação. Cada célula mostra o estado do fato (não estudada, revisar ou dominada) com cor e símbolo. Tocar em uma linha abre a tabuada correspondente. |
 | **Teclado numérico na tela** | Aparece automaticamente em telas de toque. Tem as teclas `−` e vírgula, para respostas negativas e decimais sem depender do teclado do sistema. Pode ser fixado em **Sempre** ou **Nunca**. |
 | **Sequência de primeira** | Um indicador mostra quantos acertos seguidos saíram sem erro. É só visual e não altera a pontuação. |
 | **Backup** | **Configurações → Dados e backup** exporta o histórico em JSON, como arquivo ou texto copiado. A importação aceita um arquivo ou o texto colado, valida os campos e pede confirmação. |
 | **Compartilhar resultado** | Usa o compartilhamento do sistema ou copia um resumo da partida. |
 | **Gráfico de velocidade** | No resumo, a opção **Velocidade** troca a tabela das questões por um gráfico de barras. Cada barra é uma questão, na cor da operação, e a altura é o bônus de velocidade, de 0 a 10: quanto mais alta, mais rápida a resposta. |
+
+## Novidades da versão 3.5
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Tirar a coluna da base da tabela do resumo | A tabela mostra, por questão, a conta, o tempo, os erros, o bônus e os pontos. O total da base continua no quadro de pontuação. [Detalhes](modulos/pontuacao.md#onde-os-pontos-aparecem) |
+| Tela sem arrastar para os lados | A página foi travada na largura do aparelho. As colunas das grades não crescem mais além da tela. Os títulos, os números grandes, a conta da partida, os botões de escolha e a tabela do resumo diminuem a letra quando não cabem. No celular, a tabela usa espaçamentos menores e a coluna **#** some em telas de até 380 px. As abas das estatísticas viraram quatro colunas iguais. O calendário das estatísticas continua rolando para os lados dentro da própria caixa, como antes, sem mover a página. |
+| Fonte humanista no celular | No iPhone, a **Humanista** usa a Gill Sans. Nos pesos mais grossos (UltraBold) ela é muito mais larga e alargava a tela da partida e o resumo. A conta da partida e os números do resumo agora se ajustam à largura, as teclas do teclado na tela dividem a largura por igual e o texto **Conferir resposta** quebra em duas linhas se precisar. Os números da tabela passaram a usar o negrito comum. [Detalhes](modulos/configuracoes.md) |
+| Fantasma opcional | O fantasma vem desligado. Um interruptor na linha do fantasma, acima de **Iniciar jogo**, e o ajuste **Configurações → Fantasma** ligam e desligam o mesmo ajuste. Desligado, a barra de progresso não mostra o fantasma nem a vantagem, mas os melhores tempos continuam gravados. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
+| Botão de comparação | No resumo, o botão **Comparar com o fantasma**, com o fantasminha do menu, mostra e esconde a mensagem da partida atual contra a melhor. Com o fantasma desligado, o resumo abre com a comparação escondida; ligado, abre com ela à vista. Na primeira partida de uma configuração, abrir a comparação mostra o nascimento do fantasma. [Detalhes](arte/README.md#interruptor-do-fantasma) |
 
 ## Novidades da versão 3.4
 
@@ -94,6 +104,8 @@ Testes automatizados com Playwright, em 1366 × 860, iPhone 13 e iPhone SE:
 
 - Versão 3.4: a explosão foi tocada pelo botão, pelo console e no fim de partidas reais e de exemplo. Com a duração em 1 s, ela durou cerca de 1,45 s, a troca e a revelação aconteceram depois de 45% e 52% do tempo, e ao fim não sobrou nenhuma animação nem peça na tela. Quadros congelados com `boomFrame` e gravações em câmera lenta foram conferidos nos dois temas. No gráfico de velocidade, foram conferidos a alternância com a tabela, o detalhe de cada barra pelo toque e pelo teclado, a seleção arrastando o dedo com 30 questões, a escolha guardada (um valor inválido volta para **Tabela**) e a ausência de estouro horizontal no iPhone 13 e no iPhone SE, em português e inglês. Com movimento reduzido, o resumo aparece na hora. Os testes anteriores foram repetidos e continuam passando.
 
-O teste em aparelhos físicos ainda está pendente.
+- Versão 3.5: a largura de cada tela (menu nos três modos, partida com as contas mais longas de cada dificuldade, resumo com tabela e gráfico, nascimento do fantasma, estatísticas, configurações e ajuda) foi medida em 320 px, iPhone SE e iPhone 13, nas quatro fontes, em português e inglês, com resumos de pior caso tirados das regras de geração (como `678 − 12 345 = −11 667` e `29 997 ÷ 8 = 3 749,625`, com 59 s e 9 erros). Para simular a Gill Sans larga do iPhone, que não existe no ambiente de testes, a **Humanista** foi trocada por uma fonte de teste alargada em até 45% nos pesos grossos. Em nenhum caso a página ficou mais larga que a tela, e nenhum texto ficou cortado; só o calendário rola dentro da própria caixa, de propósito. O fantasma foi testado desligado num estado novo e num estado antigo sem o ajuste, com o registro gravado sem aparecer na partida, o botão abrindo e fechando a comparação, o nascimento ao abrir, o interruptor do menu e o ajuste das configurações mudando o mesmo valor, a troca de idioma mantendo a comparação aberta, o Foco sem botão e o `demoGhost()` sem gravar nada. Os testes anteriores foram repetidos e continuam passando.
+
+O teste em aparelhos físicos ainda está pendente, inclusive com a Gill Sans real do iPhone.
 
 [Voltar ao mapa dos módulos](../README.md)

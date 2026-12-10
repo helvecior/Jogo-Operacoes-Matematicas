@@ -139,7 +139,7 @@ Na edição Pro, o botão de conferir da partida voltou ao estilo da versão ant
 
 ### Nascimento do fantasma
 
-Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasceu com uma pequena cena, que começa quando a tela aparece:
+Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasceu com uma pequena cena. Na edição Pro, a cena começa quando a comparação com o fantasma aparece: logo ao abrir o resumo, com o fantasma ligado, ou ao tocar no botão **Comparar com o fantasma**, com ele desligado:
 
 | Momento | Movimento |
 | --- | --- |
@@ -149,9 +149,20 @@ Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasce
 | 2,1 a 2,6 s | Ele se achata um pouco no pouso e volta ao formato. |
 | Depois | Ele levita devagar, subindo 5 px e balançando 2°. A sombra diminui quando ele sobe. |
 
-O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, na cor verde de acerto, com um brilho verde suave e uma sombra verde no chão. O aviso ao lado tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com movimento reduzido no sistema, o fantasma aparece parado no chão e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, o fantasma já aparece levitando.
+O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, na cor verde de acerto, com um brilho verde suave e uma sombra verde no chão. O aviso ao lado tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com movimento reduzido no sistema, o fantasma aparece parado no chão e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, ou se a comparação for fechada e aberta de novo, o fantasma já aparece levitando.
 
-No menu principal, o fantasma da linha acima de **Iniciar jogo** fica em repouso levitando: sobe 2,5 px e balança 4° num ciclo de 3,4 s.
+No menu principal, com o fantasma ligado, o fantasma da linha acima de **Iniciar jogo** fica em repouso levitando: sobe 2,5 px e balança 4° num ciclo de 3,4 s. Com ele desligado, o ícone fica parado e apagado.
+
+### Interruptor do fantasma
+
+Na edição Pro, o fantasma é opcional e começa desligado. Dois controles cuidam dele:
+
+| Controle | Onde fica | Aparência |
+| --- | --- | --- |
+| Interruptor | Na linha do fantasma, acima de **Iniciar jogo**, à direita do texto. | Trilho de 42 × 24 px com uma bolinha. Desligado: trilho na cor das superfícies, com contorno, e bolinha cinza à esquerda. Ligado: trilho na cor de destaque do tema (verde-lima no escuro, quase preto no claro) e bolinha à direita, na cor do fundo. A bolinha desliza em 0,22 s. A área de toque passa das bordas do trilho, para facilitar o toque no celular. |
+| **Comparar com o fantasma** | No quadro de pontuação do resumo, abaixo dos números da partida. | Botão em forma de pílula com o mesmo fantasminha do menu, o texto e uma seta. Fechado: contorno e texto discretos, seta para baixo. Aberto: texto na cor principal, contorno esverdeado e seta virada para cima. A mensagem da comparação aparece logo abaixo, com uma entrada curta de 0,3 s. |
+
+Com o fantasma desligado, a linha do menu fica com o ícone apagado e o texto avisa que os melhores tempos continuam guardados. No modo Foco, que não tem fantasma, o botão de comparação não aparece.
 
 ### Ícones dos modos
 
@@ -201,6 +212,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
 - [ ] Concluir partidas nos dois temas e comparar o símbolo desfocado da caixa de pontuação.
 - [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, dando a volta e pousando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
+- [ ] Com o fantasma desligado, conferir o interruptor desligado e o ícone parado no menu. Concluir uma partida, tocar em **Comparar com o fantasma** e conferir a seta virando e a mensagem aparecendo. Ligar o interruptor e conferir a bolinha deslizando e o fantasma do menu voltando a levitar, nos dois temas.
 - [ ] Observar os ícones dos três modos por alguns segundos, nos dois temas.
 - [ ] No resumo, escolher **Velocidade** e conferir as barras subindo em cascata, nas cores das operações, com a mais rápida marcada por ★. Tocar numa barra e conferir o detalhe abaixo do gráfico. Concluir outra partida e conferir que o resumo abre de novo no gráfico. Com 30 questões, no celular, arrastar o dedo sobre o gráfico e conferir a seleção.
 - [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.

@@ -77,6 +77,8 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--font);
   background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;overflow-x:hidden}
+/* a página nunca rola para os lados, mesmo que uma fonte larga estoure algum elemento */
+@supports (overflow:clip){html,body{overflow-x:clip}}
 /* troca de tema: durante a classe .theming, a raiz anima as cores (curva rápida no meio, para o instante em que texto e
    fundo têm tons próximos durar o mínimo) e os demais elementos ficam sem transição própria, para não se atrasarem */
 html.theming{transition:--bg .55s cubic-bezier(.65,0,.35,1),--dot .55s cubic-bezier(.65,0,.35,1),--surface .55s cubic-bezier(.65,0,.35,1),--surface-2 .55s cubic-bezier(.65,0,.35,1),--surface-3 .55s cubic-bezier(.65,0,.35,1),--line .55s cubic-bezier(.65,0,.35,1),--line-2 .55s cubic-bezier(.65,0,.35,1),--text .55s cubic-bezier(.65,0,.35,1),--muted .55s cubic-bezier(.65,0,.35,1),--faint .55s cubic-bezier(.65,0,.35,1),--primary .55s cubic-bezier(.65,0,.35,1),--on-primary .55s cubic-bezier(.65,0,.35,1),--ok .55s cubic-bezier(.65,0,.35,1),--bad .55s cubic-bezier(.65,0,.35,1),--warn .55s cubic-bezier(.65,0,.35,1),--c-add .55s cubic-bezier(.65,0,.35,1),--c-sub .55s cubic-bezier(.65,0,.35,1),--c-mul .55s cubic-bezier(.65,0,.35,1),--c-div .55s cubic-bezier(.65,0,.35,1),--c-mix .55s cubic-bezier(.65,0,.35,1),--start-bg .55s cubic-bezier(.65,0,.35,1),--start-sym .55s cubic-bezier(.65,0,.35,1),--bg-ink .55s cubic-bezier(.65,0,.35,1),--check-bg .55s cubic-bezier(.65,0,.35,1),--check-fg .55s cubic-bezier(.65,0,.35,1),--check-edge .55s cubic-bezier(.65,0,.35,1),--chalk-o .55s cubic-bezier(.65,0,.35,1),--glow-1 .55s cubic-bezier(.65,0,.35,1),--glow-2 .55s cubic-bezier(.65,0,.35,1),--glow-1p .55s cubic-bezier(.65,0,.35,1),--glow-2p .55s cubic-bezier(.65,0,.35,1),--focus .55s cubic-bezier(.65,0,.35,1)}
@@ -191,10 +193,10 @@ main[inert]{pointer-events:none}
 .resume div{flex:1;min-width:160px}
 .resume b{display:block}.resume span{font-size:.85rem;color:var(--muted)}
 .config{padding:24px;display:grid;gap:22px}
-.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .opt{position:relative;padding:14px 8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);display:grid;justify-items:center;gap:4px;transition:transform .15s,border-color .2s,background .2s}
 .opt .s{font-size:2rem;font-weight:800;line-height:1;color:var(--hue)}
-.opt small{font-size:.76rem;color:var(--muted);font-weight:650}
+.opt small{font-size:.76rem;color:var(--muted);font-weight:650;justify-self:stretch;text-align:center;white-space:nowrap}
 .opt[aria-pressed=true]{background:color-mix(in srgb,var(--hue) 14%,var(--surface-2));border-color:var(--hue);box-shadow:inset 0 0 0 1px var(--hue)}
 .opt[aria-pressed=true] small{color:var(--text)}
 .opt:active{transform:scale(.97)}
@@ -206,8 +208,8 @@ main[inert]{pointer-events:none}
 .chip .vr{display:inline-flex;gap:3px;background:color-mix(in srgb,var(--bg) 18%,transparent);padding:3px;border-radius:99px}
 .chip .vr button{min-width:34px;height:32px;border-radius:99px;font-size:.8rem;font-weight:800;color:inherit;opacity:.65}
 .chip .vr button[aria-pressed=true]{background:var(--bg);color:var(--text);opacity:1}
-.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;min-width:240px}
-.seg button{min-height:40px;border-radius:10px;font-weight:750;color:var(--muted);padding:0 14px}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;min-width:240px}
+.seg button{min-height:40px;border-radius:10px;font-weight:750;color:var(--muted);padding:0 14px;min-width:0;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 2px 10px -4px rgba(0,0,0,.4),inset 0 0 0 1px var(--line-2)}
 .row2{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
 .preview{position:relative;border-radius:18px;padding:22px 20px 16px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);
@@ -232,6 +234,24 @@ main[inert]{pointer-events:none}
 .fc.rv{border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
 .ghostline{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted);padding:10px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
 .ghostline b{color:var(--text)}
+.ghostline .gtx{flex:1;min-width:0}
+.ghostline.off .gidle{animation:none;opacity:.5}
+/* interruptor do fantasma: desligado por padrão; ligado, mostra o fantasma na partida e a comparação no resumo */
+.gsw{flex:none;position:relative;width:42px;height:24px;border-radius:99px;background:var(--surface-3);border:1px solid var(--line-2);transition:background .2s,border-color .2s}
+.gsw::before{content:"";position:absolute;inset:-10px -8px}
+.gsw .gk{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s}
+.gsw[aria-checked=true]{background:var(--primary);border-color:transparent}
+.gsw[aria-checked=true] .gk{transform:translateX(18px);background:var(--bg)}
+.gcmpw{display:grid;gap:10px}
+.gcmp{justify-self:start;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 12px 8px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--muted);font-weight:700;font-size:.86rem;transition:color .15s,border-color .15s}
+.gcmp:hover,.gcmp[aria-pressed=true]{color:var(--text)}
+.gcmp[aria-pressed=true]{border-color:color-mix(in srgb,var(--ok) 50%,var(--line-2))}
+.gcmp .gidle svg{width:18px;height:18px}
+.gcmp .chev{width:16px;height:16px;flex:none;transition:rotate .2s}
+.gcmp[aria-pressed=true] .chev{rotate:180deg}
+#gv[hidden]{display:none}
+#gv>.verdict{animation:gvin .3s ease-out both}
+@keyframes gvin{from{opacity:0;translate:0 -4px}}
 /* fantasma do menu em repouso: levita devagar, com um leve balanço do corpo */
 .gidle{display:inline-grid;flex:none;animation:gidle 3.4s ease-in-out infinite}
 .gidle svg{display:block}
@@ -254,6 +274,7 @@ main[inert]{pointer-events:none}
 .mk.gh{border:2px dashed var(--muted);background:var(--surface);color:var(--muted);transition:left .25s linear}
 .mk.gh svg{width:12px;height:12px}
 .track .tl{font-size:.72rem;color:var(--muted);font-weight:700;margin-left:14px;white-space:nowrap;min-width:64px;text-align:right}
+.track .tl:empty{display:none}
 .stage{position:relative;container-type:inline-size;padding:clamp(28px,6vw,56px) 18px clamp(22px,4vw,34px);text-align:center;overflow:hidden}
 .stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);pointer-events:none}
 .carry{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:750;color:var(--muted);margin-bottom:6px;min-height:22px}
@@ -285,11 +306,13 @@ main[inert]{pointer-events:none}
 .ribbon span{flex:none;font-weight:750;font-size:.85rem;padding:5px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 .ribbon i{flex:none;font-style:normal;color:var(--faint);font-size:.8rem}
 .ribbon span:last-child{border-color:var(--primary)}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;user-select:none;-webkit-user-select:none}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;user-select:none;-webkit-user-select:none}
+.kp button{min-width:0}
 .kp button{height:58px;border-radius:15px;background:var(--surface);border:1px solid var(--line);font-size:1.45rem;font-weight:750;display:grid;place-items:center;transition:transform .08s,background .15s}
 .kp button:active{transform:scale(.95);background:var(--surface-3)}
 .kp .fn{color:var(--muted);font-size:1.2rem}
-.kp .ok{grid-column:span 2;font-size:1rem;gap:6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.kp .ok{grid-column:span 2;font-size:1rem;gap:6px;display:flex;align-items:center;justify-content:center;line-height:1.1;text-align:center;text-wrap:balance;padding:0 6px}
+.kp .ok svg{flex:none}
 @media (max-width:360px){.kp .ok{font-size:.88rem;gap:4px}.kp .ok svg{width:17px;height:17px}}
 .kp .z{grid-column:span 2}
 .game-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.82rem}
@@ -297,7 +320,7 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
 
 /* results */
 .res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
-.scorecard{padding:28px;display:grid;gap:18px;position:relative;overflow:hidden}
+.scorecard{padding:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;position:relative;overflow:hidden}
 .scorecard>*{position:relative;z-index:1}
 .scorecard>.res-sym{position:absolute;z-index:0;right:.02em;top:-.14em;font:400 clamp(8rem,17vw,11rem)/1 Georgia,"Cambria Math","Times New Roman",serif;color:var(--hue);
   opacity:.3;filter:blur(5px);transform:rotate(var(--r,-12deg));pointer-events:none;user-select:none;mix-blend-mode:screen;animation:symin .6s cubic-bezier(.2,.8,.2,1) both}
@@ -352,22 +375,23 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
 .wave .ww{display:inline-block;white-space:nowrap}
 .wave .ww>span{display:inline-block;animation:wave 4s ease-in-out infinite;animation-delay:calc(var(--i) * 90ms - 40s)}
 @keyframes wave{0%,100%{transform:translateY(0)}25%{transform:translateY(-1.6px)}75%{transform:translateY(1.6px)}}
-.kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kpis3 div{padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2)}
 .kpis3 span{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.kpis3 b{font-size:1.05rem}
+.kpis3 b{display:block;font-size:1.05rem;white-space:nowrap}
+.kpis3 div{min-width:0}
 .res-actions{display:grid;gap:10px}
 .tablewrap{overflow:auto;border-radius:var(--r);max-height:min(62vh,620px)}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
-th{position:sticky;top:0;background:var(--surface);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:750;z-index:1}
+th{position:sticky;top:0;background:var(--surface);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;z-index:1}
 td:nth-child(2),th:nth-child(2){text-align:left}
 td:first-child,th:first-child{text-align:left;color:var(--faint);width:1%}
 tbody tr:hover{background:var(--surface-2)}
 td.e1{color:var(--bad);font-weight:750}
-td.pt{font-weight:800}
-tfoot td{font-weight:800;border-bottom:0;background:var(--surface-2)}
-.res-right{display:grid;gap:12px}
+td.pt{font-weight:700}
+tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
+.res-right{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .resview{justify-self:start}
 .resview button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .resview svg.i{width:17px;height:17px}
@@ -406,18 +430,20 @@ tfoot td{font-weight:800;border-bottom:0;background:var(--surface-2)}
 /* stats */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;font-weight:850}
+.sec-head>div{min-width:0;max-width:100%}
 .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:4px;border-radius:14px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .tabs button{min-height:40px;padding:0 15px;border-radius:10px;font-weight:700;color:var(--muted);white-space:nowrap;font-size:.92rem}
 .tabs button[aria-selected=true]{background:var(--text);color:var(--bg)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .kpi{padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .kpi span{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
 .kpi b{display:block;font-size:1.9rem;letter-spacing:-.04em;margin-top:6px;line-height:1.1}
 .kpi small{color:var(--muted);font-size:.82rem}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-.ocard{text-align:left;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px;transition:border-color .2s,transform .15s;position:relative;overflow:hidden}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.ocard{text-align:left;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:12px;transition:border-color .2s,transform .15s;position:relative;overflow:hidden}
 .ocard:hover{border-color:var(--hue);transform:translateY(-2px)}
 .ocard .h{display:flex;align-items:center;gap:10px;font-weight:800}
+.ocard .h span{min-width:0;white-space:nowrap}
 .ocard .h i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--hue) 16%,transparent);color:var(--hue);font-size:1.3rem}
 .ocard dl{margin:0;display:grid;gap:8px}
 .ocard dt{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
@@ -481,11 +507,11 @@ details.fact .body{padding:0 4px 14px;color:var(--muted);font-size:.88rem;displa
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:18px}
 
 /* settings */
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .sbox{padding:22px}
 .sbox h3{font-size:1.05rem;margin-bottom:4px}
 .sbox p.d{color:var(--muted);font-size:.86rem;margin-bottom:14px}
-.fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fonts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .fonts button{padding:12px;border-radius:14px;border:1px solid var(--line-2);text-align:left}
 .fonts button b{display:block;font-size:1.25rem;letter-spacing:-.02em}
 .fonts button small{color:var(--muted);font-size:.78rem;font-family:var(--font)}
@@ -530,7 +556,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 @keyframes mbox{from{opacity:0;transform:translateY(16px) scale(.98)}}
 .mbox .x{position:absolute;right:14px;top:14px;z-index:3;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--text);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mbox h2{font-size:1.6rem;letter-spacing:-.03em;margin-bottom:6px;padding-right:44px}
-.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.help-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0}
 .hcard{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
 .hcard h3{font-size:.98rem;margin-bottom:6px;display:flex;gap:8px;align-items:center}
 .hcard p,.hcard li{color:var(--muted);font-size:.9rem}
@@ -558,10 +584,10 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 .wm b{font-weight:700}
 
 @media (max-width:980px){
-  .home,.res,.facts{grid-template-columns:1fr}
+  .home,.res,.facts{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:4px}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .sgrid{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgrid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   main{padding-top:14px}
@@ -578,16 +604,21 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
   .chip{min-height:40px;padding:0 13px;font-size:.88rem}
   .seg{min-width:0;width:100%}
   .tile{width:28px;height:40px;font-size:1.05rem}.grp.sm .tile{width:24px;height:34px}
-  .kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:1.5rem}
-  .cards{grid-template-columns:1fr 1fr;gap:8px}.ocard{padding:14px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:1.5rem}
+  .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.ocard{padding:14px}
   .hud{grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px}.counters,.hud-r{display:contents}.badge{grid-column:1/-1;grid-row:2;justify-self:start}
   .ctr{min-width:0;padding:6px 9px}.ctr b{font-size:.98rem;display:block;overflow:hidden;text-overflow:ellipsis}.ctr span{font-size:.58rem;letter-spacing:.08em}
   .ans{height:62px;font-size:1.8rem}
   .kp button{height:54px}
-  .help-grid{grid-template-columns:1fr}
+  .help-grid{grid-template-columns:minmax(0,1fr)}
+  .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;overflow:visible}
+  .tabs button{white-space:normal;line-height:1.15;padding:5px 6px;font-size:.84rem;text-wrap:balance;overflow-wrap:anywhere}
+  /* tabela do resumo no celular: mais compacta, e a conta pode quebrar antes do = para a tabela caber sem rolar */
+  table{font-size:.84rem}th,td{padding:.7em .4em}th{font-size:.74em;letter-spacing:.02em}
+  td:nth-child(2){white-space:normal;min-width:5.5em}td:first-child,th:first-child{padding-left:.8em}td:last-child,th:last-child{padding-right:.8em}
   .mscroll{padding:22px 18px}.intro-art{margin:-22px -18px 18px}
   .mbox.help{width:100%;height:auto;max-height:86vh}
-  .fonts{grid-template-columns:1fr 1fr}
+  .fonts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .wm{margin-top:-60px}
   .kpis3{grid-template-columns:1fr 1fr 1fr}
   .scorecard{padding:22px}
@@ -609,7 +640,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 }
 @media (max-width:640px) and (max-height:640px){main{padding-top:8px}.kp button{height:44px;border-radius:12px}.ans{height:48px}.stage{padding-top:12px}.ansrow{margin-top:10px}.track{height:32px}}
 @media (max-width:430px){.brand-t{display:none}.tools{gap:0}}
-@media (max-width:380px){.quick{grid-template-columns:1fr 1fr}.quick .qk:last-child{display:none}.cards{grid-template-columns:1fr}}
+@media (max-width:380px){td:first-child,th:first-child{display:none}th,td{padding-left:.3em;padding-right:.3em}td:nth-child(2),th:nth-child(2){padding-left:.6em}td:last-child,th:last-child{padding-right:.6em}td:nth-child(2){min-width:4.6em}.quick{grid-template-columns:1fr 1fr}.quick .qk:last-child{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 </style>
 </head>
@@ -630,7 +661,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.4.0';
+const VERSION = '3.5.0';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -641,7 +672,7 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -667,6 +698,7 @@ function loadState() {
   const d = Number(s.prefs.dur);
   s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
+  s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
   return s;
@@ -682,7 +714,7 @@ pt: {
   op_add:'Adição', op_sub:'Subtração', op_mul:'Multiplicação', op_div:'Divisão', op_mix:'Operações mistas',
   d_ini:'Iniciante', d_int:'Intermediário', d_int2:'Intermediário 2', d_ava:'Avançado', d_esp:'Especialista', d_esp2:'Especialista 2', d_mas:'Master', d_spe:'Especial', d_focus:'Foco',
   mode_classic:'Clássico', mode_chain:'Corrente', mode_focus:'Foco', new:'NOVO',
-  mode_classic_d:'Seis níveis por operação e um fantasma com o seu melhor tempo.',
+  mode_classic_d:'Seis níveis por operação e um fantasma opcional com o seu melhor tempo.',
   mode_chain_d:'Cada resultado vira o primeiro número da próxima conta.',
   mode_focus_d:'Treino sob medida com as contas da tabuada que você mais erra.',
   eyebrow:'Treino de cálculo mental', heroTitle:'Cálculo mental<br><em>em ritmo de jogo.</em>',
@@ -693,7 +725,7 @@ pt: {
   pv_title:'Prévia', pv_base:'<b>{b} pts</b> por acerto', pv_baseRange:'<b>{a}–{b} pts</b> por acerto', pv_bonus:'+ até <b>10</b> de velocidade',
   pv_level:'Nível {i}/5 · {n}', pv_cycle:'Alterna os cinco níveis', pv_chain:'O resultado de cada conta abre a próxima.', pv_dec:'Até 3 casas decimais',
   pv_focus:'{r} para revisar · {n} não estudadas · {d} dominadas', pv_focusEmpty:'Ainda sem histórico: o Foco começa pelas contas não estudadas.',
-  ghost_none:'Sem recorde nesta configuração. Seu primeiro tempo vira o <b>fantasma</b>.', ghost_has:'Fantasma: <b>{t}</b> · {p} pts em {d}', ghost_focus:'No Foco as contas mudam a cada partida, então não há fantasma.',
+  ghost_none:'Sem recorde nesta configuração. Seu primeiro tempo vira o <b>fantasma</b>.', ghost_has:'Fantasma: <b>{t}</b> · {p} pts em {d}', ghost_focus:'No Foco as contas mudam a cada partida, então não há fantasma.', ghost_off:'Fantasma desligado. Seus melhores tempos continuam guardados.', ghost_sw:'Mostrar o fantasma na partida',
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
   rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
   sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
@@ -704,7 +736,7 @@ pt: {
   ahead:'{t} à frente', behind:'{t} atrás', firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', carry:'Resultado anterior', chainStart:'Início da corrente',
   correctLive:'Correto: {v}.', wrongLive:'Incorreto.',
   res_title:'Partida concluída', res_total:'Pontuação total:', res_base:'Base', res_bonus:'Velocidade', res_time:'Tempo total', res_acc:'Precisão', res_avg:'Média por questão',
-  res_newGhost:'Novo recorde de tempo — agora o fantasma é você.', res_beat:'Você venceu o fantasma por {t}.', res_lost:'O fantasma chegou {t} antes. Repita para alcançá-lo.', res_first:'Primeiro registro desta configuração: o fantasma nasceu.', res_focus:'As contas desta partida atualizaram o seu mapa da tabuada.', res_newPts:'Novo recorde de pontos!',
+  res_newGhost:'Novo recorde de tempo — agora o fantasma é você.', res_beat:'Você venceu o fantasma por {t}.', res_lost:'O fantasma chegou {t} antes. Repita para alcançá-lo.', res_first:'Primeiro registro desta configuração: o fantasma nasceu.', res_focus:'As contas desta partida atualizaram o seu mapa da tabuada.', res_newPts:'Novo recorde de pontos!', res_cmp:'Comparar com o fantasma',
   col_n:'#', col_q:'Questão', col_t:'Tempo', col_e:'Erros', col_b:'Base', col_bo:'Bônus', col_p:'Pontos', col_sum:'Total',
   btn_repeat:'Repetir partida', btn_other:'Escolher outra partida', btn_menu:'Voltar ao menu', btn_share:'Compartilhar resultado', copied:'Resultado copiado para a área de transferência.',
   share_txt:'Operações · {cfg} · {n} questões — {p} pts em {t}',
@@ -726,13 +758,14 @@ pt: {
   cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente.',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
+  cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
   cfg_data:'Dados e backup', cfg_dataD:'Leve seu histórico para outro aparelho.', export:'Exportar backup', import:'Importar backup', imported:'Backup importado.', importErr:'Arquivo inválido. Nada foi alterado.', cfg_intro:'Rever apresentação',
   help_title:'Como funciona o jogo?', help_sub:'Treine as quatro operações no seu ritmo. Tudo fica salvo neste aparelho, mesmo sem internet.', gotIt:'Entendi', close:'Fechar',
   h_play:'Como jogar', h_play1:'Escolha modo, operação, dificuldade e 10, 20 ou 30 questões.', h_play2:'Digite a resposta: ao completar o valor certo, o jogo avança sozinho.', h_play3:'<b>Conferir</b> com um valor errado registra um erro. Tente quantas vezes quiser.', h_play4:'Use <code>−</code> para negativos e vírgula para decimais.',
   h_modes:'Modos de jogo', h_m1:'<b>Clássico</b> — a operação e o nível que você escolher.', h_m2:'<b>Corrente</b> — operações misturadas; o resultado de uma conta é o primeiro número da próxima.', h_m3:'<b>Foco</b> — monta a partida com as contas da tabuada que você mais erra ou nunca treinou.',
   h_levels:'Níveis', h_l1:'Iniciante a Master aumentam a quantidade de algarismos.', h_l2:'<b>Especial</b> alterna os cinco níveis; na divisão, traz quocientes com até 3 casas decimais.', h_l3:'Na divisão, Intermediário e Especialista têm uma variação <b>2</b> com um algarismo a mais no dividendo.',
   h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr. No resumo, escolha <b>Velocidade</b> para ver o bônus de cada resposta num gráfico de barras.',
-  h_ghost:'O fantasma', h_g1:'Seu melhor tempo em cada configuração vira um fantasma que corre ao seu lado na barra de progresso. Ultrapasse-o para criar um novo recorde.',
+  h_ghost:'O fantasma', h_g1:'Seu melhor tempo em cada configuração vira um fantasma. Ele começa desligado: ligue-o no menu, acima de <b>Iniciar jogo</b>, ou em Configurações, e ele corre ao seu lado na barra de progresso. Desligado, o jogo continua guardando os recordes, e o botão com o fantasminha no resumo mostra a comparação quando você quiser.',
   h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Esc</code> pausa ou fecha janelas · o tempo pausa se você sair da aba.',
   imp_confirm:'Substituir o histórico atual pelo backup?', ok:'OK',
   exp_d:'Copie o texto abaixo e guarde-o, ou baixe o arquivo. Para restaurar, use Importar backup em outro aparelho.', exp_file:'Baixar arquivo', exp_copy:'Copiar', exp_copied:'Backup copiado.', exp_manual:'Selecione o texto e copie manualmente.',
@@ -744,7 +777,7 @@ en: {
   op_add:'Addition', op_sub:'Subtraction', op_mul:'Multiplication', op_div:'Division', op_mix:'Mixed operations',
   d_ini:'Beginner', d_int:'Intermediate', d_int2:'Intermediate 2', d_ava:'Advanced', d_esp:'Expert', d_esp2:'Expert 2', d_mas:'Master', d_spe:'Special', d_focus:'Focus',
   mode_classic:'Classic', mode_chain:'Chain', mode_focus:'Focus', new:'NEW',
-  mode_classic_d:'Six levels per operation and a ghost of your best time.',
+  mode_classic_d:'Six levels per operation and an optional ghost of your best time.',
   mode_chain_d:'Each answer becomes the first number of the next problem.',
   mode_focus_d:'Tailored practice with the times-table facts you miss most.',
   eyebrow:'Mental math training', heroTitle:'Mental math<br><em>at game speed.</em>',
@@ -755,7 +788,7 @@ en: {
   pv_title:'Preview', pv_base:'<b>{b} pts</b> per correct answer', pv_baseRange:'<b>{a}–{b} pts</b> per correct answer', pv_bonus:'+ up to <b>10</b> for speed',
   pv_level:'Level {i}/5 · {n}', pv_cycle:'Cycles through the five levels', pv_chain:'Each answer opens the next problem.', pv_dec:'Up to 3 decimal places',
   pv_focus:'{r} to review · {n} not studied · {d} mastered', pv_focusEmpty:'No history yet: Focus starts with facts you have not studied.',
-  ghost_none:'No record for this setup yet. Your first time becomes the <b>ghost</b>.', ghost_has:'Ghost: <b>{t}</b> · {p} pts on {d}', ghost_focus:'Focus problems change every game, so there is no ghost.',
+  ghost_none:'No record for this setup yet. Your first time becomes the <b>ghost</b>.', ghost_has:'Ghost: <b>{t}</b> · {p} pts on {d}', ghost_focus:'Focus problems change every game, so there is no ghost.', ghost_off:'Ghost off. Your best times are still saved.', ghost_sw:'Show the ghost during games',
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
   rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
   sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
@@ -766,7 +799,7 @@ en: {
   ahead:'{t} ahead', behind:'{t} behind', firstTry:'{n} first-try', pauseHome:'Pause and go home', carry:'Previous answer', chainStart:'Chain start',
   correctLive:'Correct: {v}.', wrongLive:'Incorrect.',
   res_title:'Game complete', res_total:'Total score:', res_base:'Base', res_bonus:'Speed', res_time:'Total time', res_acc:'Accuracy', res_avg:'Average per question',
-  res_newGhost:'New time record — you are the ghost now.', res_beat:'You beat the ghost by {t}.', res_lost:'The ghost finished {t} earlier. Play again to catch it.', res_first:'First record for this setup: the ghost is born.', res_focus:'This game updated your times-table map.', res_newPts:'New points record!',
+  res_newGhost:'New time record — you are the ghost now.', res_beat:'You beat the ghost by {t}.', res_lost:'The ghost finished {t} earlier. Play again to catch it.', res_first:'First record for this setup: the ghost is born.', res_focus:'This game updated your times-table map.', res_newPts:'New points record!', res_cmp:'Compare with the ghost',
   col_n:'#', col_q:'Problem', col_t:'Time', col_e:'Errors', col_b:'Base', col_bo:'Bonus', col_p:'Points', col_sum:'Total',
   btn_repeat:'Play again', btn_other:'Choose another game', btn_menu:'Back to menu', btn_share:'Share result', copied:'Result copied to clipboard.',
   share_txt:'Operations · {cfg} · {n} questions — {p} pts in {t}',
@@ -788,13 +821,14 @@ en: {
   cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly.',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
+  cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
   cfg_data:'Data and backup', cfg_dataD:'Move your history to another device.', export:'Export backup', import:'Import backup', imported:'Backup imported.', importErr:'Invalid file. Nothing was changed.', cfg_intro:'Show introduction again',
   help_title:'How does the game work?', help_sub:'Practise the four operations at your own pace. Everything is saved on this device, even offline.', gotIt:'Got it', close:'Close',
   h_play:'How to play', h_play1:'Choose mode, operation, difficulty and 10, 20 or 30 questions.', h_play2:'Type the answer: once the right value is complete, the game moves on by itself.', h_play3:'<b>Check</b> with a wrong value records an error. Try as many times as you like.', h_play4:'Use <code>−</code> for negatives and a point for decimals.',
   h_modes:'Game modes', h_m1:'<b>Classic</b> — the operation and level you pick.', h_m2:'<b>Chain</b> — mixed operations; each answer is the first number of the next problem.', h_m3:'<b>Focus</b> — builds the game from times-table facts you miss most or never practised.',
   h_levels:'Levels', h_l1:'Beginner to Master add more digits.', h_l2:'<b>Special</b> cycles the five levels; in division it brings quotients with up to 3 decimal places.', h_l3:'In division, Intermediate and Expert have a <b>2</b> variation with one extra digit in the dividend.',
   h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run. In the summary, choose <b>Speed</b> to see each answer\'s bonus as a bar chart.',
-  h_ghost:'The ghost', h_g1:'Your best time in each setup becomes a ghost that races beside you on the progress bar. Overtake it to set a new record.',
+  h_ghost:'The ghost', h_g1:'Your best time in each setup becomes a ghost. It starts switched off: turn it on in the menu, above <b>Start game</b>, or in Settings, and it races beside you on the progress bar. While it is off, the game still saves your records, and the little ghost button in the summary shows the comparison whenever you want.',
   h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Esc</code> pauses or closes dialogs · time pauses when you leave the tab.',
   imp_confirm:'Replace the current history with the backup?', ok:'OK',
   exp_d:'Copy the text below and keep it, or download the file. To restore, use Import backup on another device.', exp_file:'Download file', exp_copy:'Copy', exp_copied:'Backup copied.', exp_manual:'Select the text and copy it manually.',
@@ -1061,7 +1095,7 @@ const IC = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>',
   chart: '<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>',
-  rows: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  rows: '<path d="M4 6h16M4 12h16M4 18h16"/>', chev: '<path d="M6 9.5l6 6 6-6"/>',
   sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.3M12 17.6v.01"/>',
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
@@ -1199,6 +1233,8 @@ function buildBoom(scoreText) {
   }
   boom.style.setProperty('--bf', B.font);
   boom.innerHTML = `<div class="boom-c">${h}</div>`;
+  const big = boom.querySelector('.big'), maxW = innerWidth * .9;
+  if (big && big.offsetWidth > maxW) big.style.fontSize = (parseFloat(getComputedStyle(big).fontSize) * maxW / big.offsetWidth).toFixed(2) + 'px';
 }
 /** Cria as animações da explosão com duração D (ms). Cada etapa está marcada em fração do tempo (offset). */
 function animateBoom(D) {
@@ -1296,13 +1332,44 @@ function boomFrame(p = .3) {
   boom.addEventListener('click', close); addEventListener('keydown', close);
   return 'Quadro em ' + Math.round(p * 100) + '%: clique na tela ou tecle Esc para fechar.';
 }
+/* Ajuste ao espaço. Com fontes largas (como a Gill Sans do iPhone, cujos pesos mais fortes são bem largos), alguns
+ * textos grandes não cabem na largura do celular. Os elementos com a classe .fit diminuem até caber, sem cortar nem
+ * quebrar palavras; a conta da partida faz o mesmo em fitExpr. Assim a tela nunca fica mais larga que o aparelho. */
+function fitText() {
+  app.querySelectorAll('.fit, .seg button').forEach(el => {
+    el.style.fontSize = '';
+    const room = el.clientWidth, need = el.scrollWidth;
+    if (room && need > room + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / need * .98).toFixed(2) + 'px';
+  });
+  fitExpr(); fitTable();
+}
+/** A tabela do resumo diminui por inteiro (fonte e espaçamentos, que são medidos em em) até caber na largura. */
+function fitTable() {
+  const w = app.querySelector('.tablewrap'), tb = w && w.querySelector('table'); if (!tb) return;
+  tb.style.fontSize = '';
+  for (let i = 0; i < 4 && w.scrollWidth > w.clientWidth + 1; i++) {
+    const fs = parseFloat(getComputedStyle(tb).fontSize), next = Math.max(10.5, fs * w.clientWidth / w.scrollWidth * .98);
+    if (next >= fs - .05) break;
+    tb.style.fontSize = next.toFixed(2) + 'px';
+  }
+}
+function fitExpr() {
+  const ex = $('#ex'); if (!ex || !ex.children.length) return;
+  ex.style.fontSize = '';
+  const a = ex.firstElementChild, z = ex.lastElementChild, room = ex.clientWidth;
+  const need = z.offsetLeft + z.offsetWidth - a.offsetLeft;
+  if (room && need > room) ex.style.fontSize = (parseFloat(getComputedStyle(ex).fontSize) * room / need * .97).toFixed(2) + 'px';
+}
+let fitRaf = 0;
+addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitText); });
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => fitText());
 const RENDER = { home: renderHome, game: renderGame, result: renderResult, stats: renderStats, settings: renderSettings };
 function show(name) {
   stopPreviewCycle();
   UI.screen = name;
   app.innerHTML = '';
   RENDER[name]();
-  renderTop();
+  renderTop(); fitText();
   window.scrollTo(0, 0);
 }
 /** Navega entre telas. fx: 'fade' (esmaecer, padrão) ou 'boom' (explosão de pontos, só no fim da partida).
@@ -1317,7 +1384,7 @@ async function navigate(name, { after, instant, fx = 'fade' } = {}) {
 }
 /** Animações que devem começar quando a tela aparece (e não enquanto ela ainda está invisível). */
 function revealed() { app.querySelectorAll('.await-reveal').forEach(e => e.classList.add('go')); }
-function rerender() { if (UI.screen) { const y = scrollY; RENDER[UI.screen](); renderTop(); window.scrollTo(0, y); } }
+function rerender() { if (UI.screen) { const y = scrollY; RENDER[UI.screen](); renderTop(); fitText(); window.scrollTo(0, y); } }
 
 /* ================================ Início ================================ */
 /** Ícones dos modos, com partes separadas para os movimentos singelos do CSS (Arte → Ícones dos modos). */
@@ -1346,7 +1413,7 @@ function renderHome() {
   const totalPts = S.matches.reduce((s, m) => s + (m.pts || 0), 0);
   const modeBtn = (id, isNew) => `<button class="mode" data-act="mode" data-v="${id}" aria-pressed="${c.mode === id}">
       <span class="mi">${MODE_SVG[id]}</span><span><b>${t('mode_' + id)}${isNew ? `<span class="new">${t('new')}</span>` : ''}</b><span>${t('mode_' + id + '_d')}</span></span></button>`;
-  const opsHtml = OPS.map(o => `<button class="opt op-${o}" data-act="op" data-v="${o}" aria-pressed="${c.op === o}"><span class="s">${SYM[o]}</span><small>${t('op_' + o)}</small></button>`).join('');
+  const opsHtml = OPS.map(o => `<button class="opt op-${o}" data-act="op" data-v="${o}" aria-pressed="${c.op === o}"><span class="s">${SYM[o]}</span><small class="fit">${t('op_' + o)}</small></button>`).join('');
   let diffHtml = '';
   if (c.mode === 'classic') {
     diffHtml = DIFFS.map(d => {
@@ -1362,14 +1429,15 @@ function renderHome() {
   } else if (c.mode === 'chain') {
     diffHtml = LEVELS.map(d => `<button class="chip" data-act="chainlvl" data-v="${d}" aria-pressed="${c.chainLvl === d}">${t('d_' + d)}</button>`).join('');
   }
-  const g = currentGhost();
-  const ghostHtml = c.mode === 'focus' ? `${ic('target')}<span>${t('ghost_focus')}</span>`
-    : g ? `<span class="gidle">${ic('ghost')}</span><span>${t('ghost_has', { t: fmtClockTenth(g.dur), p: fmtPts(g.pts), d: fmtDate(g.date) })}</span>`
-      : `<span class="gidle">${ic('ghost')}</span><span>${t('ghost_none')}</span>`;
+  const g = currentGhost(), gOn = S.prefs.ghost;
+  const ghostTxt = !gOn ? t('ghost_off') : c.mode === 'focus' ? t('ghost_focus')
+    : g ? t('ghost_has', { t: fmtClockTenth(g.dur), p: fmtPts(g.pts), d: fmtDate(g.date) }) : t('ghost_none');
+  const ghostHtml = `<span class="gidle">${ic(gOn && c.mode === 'focus' ? 'target' : 'ghost')}</span><span class="gtx">${ghostTxt}</span>
+      <button type="button" class="gsw" role="switch" aria-checked="${gOn}" data-act="ghostpref" aria-label="${t('ghost_sw')}" title="${t('ghost_sw')}"><span class="gk"></span></button>`;
   app.innerHTML = `<div class="screen home">
     <section class="hero">
       <p class="eyebrow">${t('eyebrow')}</p>
-      <h1>${t('heroTitle')}</h1>
+      <h1 class="fit">${t('heroTitle')}</h1>
       <p class="lede">${t('heroLede')}</p>
       ${a ? `<div class="resume op-${a.op}"><div><b>${t('resume_t')}</b><span>${t('resume_d', { d: cfgLabel(a.mode, a.op, a.eff), i: a.qs.length + 1, n: a.count })}</span></div>
         <button class="btn ghost" data-act="discard">${t('discard')}</button><button class="btn primary" data-act="resume">${ic('play')}${t('resume_btn')}</button></div>` : ''}
@@ -1388,7 +1456,7 @@ function renderHome() {
       <div class="row2"><div><span class="label" id="lct">${t('lbl_count')}</span>
         <div class="seg" role="group" aria-labelledby="lct">${[10, 20, 30].map(n => `<button data-act="count" data-v="${n}" aria-pressed="${c.count === n}">${n}</button>`).join('')}</div></div></div>
       <div class="preview" id="pv" aria-live="polite"></div>
-      <div class="ghostline">${ghostHtml}</div>
+      <div class="ghostline${S.prefs.ghost ? '' : ' off'}">${ghostHtml}</div>
       <button class="btn primary big wide startbtn" data-act="start" data-f="start">${startSymbols()}<span class="blabel">${ic('play')}${t('start')}</span></button>
     </section>
   </div>`;
@@ -1459,7 +1527,7 @@ function stopPreviewCycle() { clearInterval(UI.pvTimer); UI.pvTimer = null; }
 function updateHome(focusSel) {
   const f = focusSel || (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.act
     ? `[data-act="${document.activeElement.dataset.act}"][data-v="${document.activeElement.dataset.v}"]` : null);
-  stopPreviewCycle(); renderHome(); save();
+  stopPreviewCycle(); renderHome(); fitText(); save();
   if (f) { const el = $(f, app); if (el) el.focus({ preventScroll: true }); }
 }
 
@@ -1515,7 +1583,7 @@ function renderGame() {
     </div>
     <div class="track" aria-hidden="true">
       <div class="rail"><div class="fill" id="tf"></div>
-        ${m.ghost ? `<div class="mk gh" id="tg" title="${t('ghost')}">${ic('ghost')}</div>` : ''}
+        ${m.ghost && S.prefs.ghost ? `<div class="mk gh" id="tg" title="${t('ghost')}">${ic('ghost')}</div>` : ''}
         <div class="mk me" id="tm" title="${t('you')}"></div></div>
       <span class="tl" id="tl"></span>
     </div>
@@ -1548,7 +1616,7 @@ function paintQuestion(animate) {
   const m = G.m, q = m.cur, ex = $('#ex'); if (!ex) return;
   ex.className = 'expr' + (animate ? ' enter' : '');
   ex.style.setProperty('--len', Math.max(7, exprLen(q)));
-  ex.innerHTML = exprHTML(q);
+  ex.innerHTML = exprHTML(q); fitExpr();
   const cr = $('#cr');
   if (cr) cr.innerHTML = m.mode === 'chain' ? (q.chained ? `${ic('link')}<span>${t('carry')}: ${fmtOperand(q.a)}</span>` : `${ic('link')}<span>${t('chainStart')}</span>`)
     : m.mode === 'focus' && q.review ? `${ic('target')}<span>${t('st_rv')}</span>` : '';
@@ -1581,6 +1649,7 @@ function updateHud() {
 }
 function updateGhost() {
   const m = G.m, tl = $('#tl'); if (!tl) return;
+  if (!S.prefs.ghost) { tl.textContent = ''; return; } // desligado: o recorde é gravado, mas não aparece na partida
   if (!m.ghost) { tl.textContent = t('noGhost'); return; }
   const el = G.mc.ms; let gs = 0; while (gs < m.ghost.cum.length && m.ghost.cum[gs] <= el) gs++;
   const tg = $('#tg'); if (tg) tg.style.left = (gs / m.count * 100) + '%';
@@ -1594,7 +1663,7 @@ function tick() {
   const loop = () => {
     if (!G || UI.screen !== 'game') return;
     const gt = $('#gt'); if (gt) gt.textContent = fmtClockTenth(G.qc.ms);
-    if (G.m.ghost) { const el = G.mc.ms; let gs = 0; while (gs < G.m.ghost.cum.length && G.m.ghost.cum[gs] <= el) gs++; const tg = $('#tg'); if (tg) tg.style.left = (gs / G.m.count * 100) + '%'; }
+    if (G.m.ghost && S.prefs.ghost) { const el = G.mc.ms; let gs = 0; while (gs < G.m.ghost.cum.length && G.m.ghost.cum[gs] <= el) gs++; const tg = $('#tg'); if (tg) tg.style.left = (gs / G.m.count * 100) + '%'; }
     rafId = requestAnimationFrame(loop);
   };
   rafId = requestAnimationFrame(loop);
@@ -1695,7 +1764,7 @@ function demoGhost() {
     return { op: 'add', a, b, ansM: (a + b) * 1000, dec: 0, lvl: 'ini', base: 10, e: 0, t, bT, pT: 100 + bT };
   });
   const sum = k => qs.reduce((x, q) => x + q[k], 0);
-  UI.last = { rec: { id: 'demo', mode: 'classic', op: 'add', diff: 'ini', eff: 'ini', count: 10, dur: sum('t'), pts: sum('pT'), baseT: 1000, bonusT: sum('bT'), date: dayStr(), ts: Date.now(), qs }, ghostInfo: { kind: 'first' }, newPts: false };
+  UI.last = { rec: { id: 'demo', mode: 'classic', op: 'add', diff: 'ini', eff: 'ini', count: 10, dur: sum('t'), pts: sum('pT'), baseT: 1000, bonusT: sum('bT'), date: dayStr(), ts: Date.now(), qs }, ghostInfo: { kind: 'first' }, newPts: false, showGhost: true };
   navigate('result', { fx: 'boom' });
   return 'Resumo de exemplo aberto. Rode demoGhost() de novo para repetir.';
 }
@@ -1706,28 +1775,38 @@ function waveText(txt) {
   const words = txt.split(' ').map(w => `<span class="ww">${Array.from(w).map(ch => `<span style="--i:${i++}">${e(ch)}</span>`).join('')}</span>`).join(' ');
   return `<span class="wave"><span class="sr">${Array.from(txt).map(e).join('')}</span><span aria-hidden="true">${words}</span></span>`;
 }
+/** Mensagem da comparação com o fantasma (a partida atual contra a melhor desta configuração). */
+function verdictHtml(L) {
+  const gi = L.ghostInfo;
+  if (gi.kind === 'focus') return `<div class="verdict">${ic('target')}<span>${t('res_focus')}</span></div>`;
+  if (gi.kind === 'first') {
+    // o fantasma nasce uma vez; se a tela for redesenhada (troca de idioma) ou a comparação reaberta, ele já aparece levitando
+    const settled = L.ghostShown; L.ghostShown = true;
+    return `<div class="verdict win born ${settled ? 'settled go' : 'await-reveal'}">${ghostStage()}${waveText(t('res_first'))}</div>`;
+  }
+  if (gi.kind === 'beat') return `<div class="verdict win">${ic('trophy')}<span>${t('res_newGhost')} ${t('res_beat', { t: fmtSec(gi.diff) })}</span></div>`;
+  return `<div class="verdict">${ic('ghost')}<span>${t('res_lost', { t: fmtSec(gi.diff) })}</span></div>`;
+}
 function renderResult() {
   const L = UI.last; if (!L) { show('home'); return; }
   const r = L.rec, gi = L.ghostInfo; setBgHue(r.op);
   const err = r.qs.reduce((s, q) => s + q.e, 0), att = r.qs.length + err;
-  let verdict = '';
-  if (gi.kind === 'focus') verdict = `<div class="verdict">${ic('target')}<span>${t('res_focus')}</span></div>`;
-  else if (gi.kind === 'first') {
-    // o fantasma nasce uma vez; se a tela for redesenhada (troca de idioma), ele já aparece levitando
-    const settled = L.ghostShown; L.ghostShown = true;
-    verdict = `<div class="verdict win born ${settled ? 'settled go' : 'await-reveal'}">${ghostStage()}${waveText(t('res_first'))}</div>`;
-  }
-  else if (gi.kind === 'beat') verdict = `<div class="verdict win">${ic('trophy')}<span>${t('res_newGhost')} ${t('res_beat', { t: fmtSec(gi.diff) })}</span></div>`;
-  else verdict = `<div class="verdict">${ic('ghost')}<span>${t('res_lost', { t: fmtSec(gi.diff) })}</span></div>`;
+  // comparação com o fantasma: aberta de início só com o fantasma ligado; o botão com o fantasminha mostra e esconde
+  if (L.showGhost == null) L.showGhost = S.prefs.ghost;
+  const canCmp = gi.kind !== 'focus';
+  const cmpHtml = canCmp ? `<div class="gcmpw"><button type="button" class="gcmp" data-act="ghostcmp" aria-pressed="${L.showGhost}" aria-controls="gv">
+          <span class="gidle">${ic('ghost')}</span><span>${t('res_cmp')}</span>${ic('chev', 'i chev')}</button>
+        <div id="gv"${L.showGhost ? '' : ' hidden'}>${L.showGhost ? verdictHtml(L) : ''}</div></div>`
+    : verdictHtml(L); // no Foco não há fantasma: a mensagem do mapa da tabuada aparece sempre
   app.innerHTML = `<div class="screen res op-${r.op}">
     <div style="display:grid;gap:14px">
       <section class="panel scorecard"><span class="res-sym" aria-hidden="true" style="--r:${rnd(-20, 8)}deg">${pick(RES_SYMS)}</span>
         <p class="eyebrow">${t('res_title')} · ${cfgLabel(r.mode, r.op, r.eff)} · ${t('nq', { n: r.count })}</p>
-        <div><div style="font-weight:700;color:var(--muted)">${t('res_total')}</div><div class="total tnum">${fmtPts(r.pts)}</div></div>
+        <div><div style="font-weight:700;color:var(--muted)">${t('res_total')}</div><div class="total tnum fit">${fmtPts(r.pts)}</div></div>
         <div class="parts"><span class="part">${t('res_base')} <b class="tnum">${fmtPts(r.baseT)}</b></span><span class="part">${t('res_bonus')} <b class="tnum">${fmtPts(r.bonusT)}</b></span>
           ${L.newPts ? `<span class="part" style="color:var(--ok);border-color:var(--ok)"><b style="color:inherit">${t('res_newPts')}</b></span>` : ''}</div>
-        <div class="kpis3"><div><span>${t('res_time')}</span><b class="tnum">${fmtClockTenth(r.dur)}</b></div><div><span>${t('res_acc')}</span><b class="tnum">${fmtPct(r.qs.length / att)}</b></div><div><span>${t('res_avg')}</span><b class="tnum">${fmtSec(r.qs.reduce((s, q) => s + q.t, 0) / r.qs.length)}</b></div></div>
-        ${verdict}
+        <div class="kpis3"><div><span class="fit">${t('res_time')}</span><b class="tnum fit">${fmtClockTenth(r.dur)}</b></div><div><span class="fit">${t('res_acc')}</span><b class="tnum fit">${fmtPct(r.qs.length / att)}</b></div><div><span class="fit">${t('res_avg')}</span><b class="tnum fit">${fmtSec(r.qs.reduce((s, q) => s + q.t, 0) / r.qs.length)}</b></div></div>
+        ${cmpHtml}
       </section>
       <div class="res-actions">
         <button class="btn primary big" data-act="repeat">${ic('repeat')}${t('btn_repeat')}</button>
@@ -1752,11 +1831,11 @@ function resPanel(r) { return S.prefs.resView === 'speed' ? speedChart(r) : resT
 function resTable(r) {
   const err = r.qs.reduce((s, q) => s + q.e, 0);
   const rows = r.qs.map((q, i) => `<tr><td>${i + 1}</td><td class="tnum">${qText(q)}</td>
-    <td class="tnum">${fmtSec(q.t)}</td><td class="tnum${q.e ? ' e1' : ''}">${q.e}</td><td class="tnum">${q.base}</td><td class="tnum">${fmtPts(q.bT)}</td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`).join('');
+    <td class="tnum">${fmtSec(q.t)}</td><td class="tnum${q.e ? ' e1' : ''}">${q.e}</td><td class="tnum">${fmtPts(q.bT)}</td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`).join('');
   return `<section class="panel tablewrap"><table>
-        <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_b')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
+        <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
         <tbody>${rows}</tbody>
-        <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.baseT)}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
+        <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
       </table></section>`;
 }
 /** Texto de uma barra do gráfico: questão, conta, tempo, erros e velocidade. */
@@ -1851,7 +1930,7 @@ const recLabel = m => m ? `${fmtClock(m.dur)} <small>· ${t('nq', { n: m.count }
 function renderStats() {
   const tabs = ['overview', 'detail', 'facts', 'calendar'];
   app.innerHTML = `<div class="screen">
-    <div class="sec-head"><div><p class="eyebrow">${t('st_sub')}</p><h2>${t('st_title')}</h2></div>
+    <div class="sec-head"><div><p class="eyebrow">${t('st_sub')}</p><h2 class="fit">${t('st_title')}</h2></div>
       <div class="tabs" role="tablist">${tabs.map(x => `<button role="tab" data-act="stab" data-v="${x}" aria-selected="${UI.statsTab === x}">${t('tab_' + x)}</button>`).join('')}</div></div>
     <div id="stbody"></div>
     <div class="danger-zone"><span>${t('reset_d')}</span><button class="btn danger" data-act="reset">${ic('trash')}${t('reset')}</button></div>
@@ -1874,7 +1953,7 @@ function statsOverview() {
   for (const op of OPS) {
     const a = aggregate(S.matches.filter(m => m.mode === 'classic' && m.op === op));
     h += `<button class="ocard op-${op}" data-act="opcard" data-v="${op}">
-      <div class="h"><i>${SYM[op]}</i>${t('op_' + op)}</div>
+      <div class="h"><i>${SYM[op]}</i><span class="fit">${t('op_' + op)}</span></div>
       <div class="bar"><i style="width:${(a.acc || 0) * 100}%"></i></div>
       <dl><div><dt>${t('card_acc')}</dt><dd class="tnum">${fmtPct(a.acc)}</dd></div>
       <div><dt>${t('card_best')}</dt><dd class="tnum">${recLabel(a.best)}</dd></div>
@@ -1884,7 +1963,7 @@ function statsOverview() {
   h += `</div><h3 class="subtitle">${ic('link')}${t('modes_title')}</h3><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:0">`;
   for (const [mode, icon] of [['chain', 'link'], ['focus', 'target']]) {
     const a = aggregate(S.matches.filter(m => m.mode === mode));
-    h += `<div class="ocard op-mix"><div class="h"><i>${ic(icon)}</i>${t('mode_' + mode)}</div>
+    h += `<div class="ocard op-mix"><div class="h"><i>${ic(icon)}</i><span class="fit">${t('mode_' + mode)}</span></div>
       <dl><div><dt>${t('k_matches')}</dt><dd class="tnum">${fmtInt(a.n)} <small>· ${t('k_acc')} ${fmtPct(a.acc)}</small></dd></div>
       <div><dt>${t('card_best')}</dt><dd class="tnum">${recLabel(a.best)}</dd></div>
       <div><dt>${t('card_rec')}</dt><dd class="tnum">${a.rec ? fmtPts(a.rec.pts) : '—'}</dd></div></dl></div>`;
@@ -1996,7 +2075,7 @@ function renderSettings() {
   const P = S.prefs;
   const seg = (act, cur, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   app.innerHTML = `<div class="screen">
-    <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2>${t('cfg_title')}</h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2 class="fit">${t('cfg_title')}</h2></div></div>
     <div class="sgrid">
       <section class="panel sbox"><h3>${t('cfg_theme')}</h3><p class="d">${t('cfg_themeD')}</p>${seg('settheme', P.theme, [['light', t('theme_light')], ['dark', t('theme_dark')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_lang')}</h3><p class="d">PT-BR · EN-US</p>${seg('setlang', P.lang, [['pt', 'Português (BR)'], ['en', 'English (US)']])}</section>
@@ -2008,7 +2087,8 @@ function renderSettings() {
         ${reducedMotion() ? `<p class="note">${t('cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
-      <section class="panel sbox" style="grid-column:1/-1"><h3>${t('cfg_data')}</h3><p class="d">${t('cfg_dataD')}</p>
+      <section class="panel sbox"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
+      <section class="panel sbox"><h3>${t('cfg_data')}</h3><p class="d">${t('cfg_dataD')}</p>
         <div class="srow" style="justify-content:flex-start"><button class="btn" data-act="export">${ic('down')}${t('export')}</button><button class="btn" data-act="import">${ic('up')}${t('import')}</button>
         <button class="btn ghost" data-act="intro">${ic('help')}${t('cfg_intro')}</button></div>
         <input type="file" id="impf" accept="application/json,.json" hidden></section>
@@ -2156,15 +2236,24 @@ document.addEventListener('click', e => {
     case 'resetnext': if (+v < 3) resetFlow(+v + 1); else { S.matches = []; S.ghosts = {}; S.active = null; G = null; save(); closeModal(); toast(t('reset_done')); renderStats(); } break;
     case 'settheme': setTheme(v, el); break;
     case 'setlang': setLang(v, el); break;
-    case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); break;
+    case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); fitText(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
+    case 'setghost': S.prefs.ghost = v === 'on'; save(); renderSettings(); break;
+    case 'ghostpref': S.prefs.ghost = !S.prefs.ghost; updateHome('[data-act=ghostpref]'); break;
+    case 'ghostcmp': {
+      const L = UI.last, box = $('#gv'); if (!L || !box) break;
+      L.showGhost = !L.showGhost; el.setAttribute('aria-pressed', String(L.showGhost));
+      box.hidden = !L.showGhost; box.innerHTML = L.showGhost ? verdictHtml(L) : '';
+      revealed(); // a tela já está à vista: a cena do nascimento começa na hora
+      break;
+    }
     case 'testboom': testBoom(); break;
     case 'resview': {
       if (S.prefs.resView === v || !UI.last) break;
       S.prefs.resView = v; save();
       document.querySelectorAll('.resview [data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-      const box = $('#rv'); if (box) box.innerHTML = resPanel(UI.last.rec);
+      const box = $('#rv'); if (box) { box.innerHTML = resPanel(UI.last.rec); fitText(); }
       break;
     }
     case 'sbar': selectBar(el); break;

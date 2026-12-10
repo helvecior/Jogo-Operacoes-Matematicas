@@ -38,11 +38,24 @@ Durante o treino, os contadores de operações e acertos ficam visíveis. A [art
 
 Cada configuração tem um fantasma: o melhor tempo já registrado para aquele modo, operação, dificuldade efetiva e quantidade de questões. O jogo guarda o tempo acumulado até cada acerto dessa partida.
 
+**Opcional, desligado por padrão.** Correr contra o próprio recorde pode distrair e deixar a sensação de ter perdido. Por isso, o fantasma só aparece quando o jogador o liga, pelo interruptor da linha do fantasma no menu principal, acima de **Iniciar jogo**, ou em **Configurações → Fantasma**. A escolha vale para todas as configurações e fica guardada. Ligado ou desligado, o jogo continua registrando os recordes e o tempo de cada acerto, de modo que nada se perde ao ligar depois.
+
+Com o fantasma **ligado**:
+
 - Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo.
 - A cada acerto, o jogo informa a vantagem ou o atraso em relação ao fantasma naquela questão, como **1,4 s à frente**.
-- Ao concluir, o resumo diz se o fantasma foi superado e por quanto. Só um tempo menor substitui o fantasma.
-- Na primeira partida de uma configuração, não há fantasma. O tempo dela vira o primeiro, e o resumo mostra o fantasma nascendo. [Interface](interface.md#tela-de-resultados)
-- O Foco não tem fantasma, porque as contas mudam a cada partida.
+- Ao concluir, o resumo já abre com a comparação: diz se o fantasma foi superado e por quanto. O botão da comparação aparece pressionado e pode escondê-la.
+
+Com o fantasma **desligado**:
+
+- A barra de progresso mostra só o jogador, sem o marcador do fantasma e sem a vantagem ou o atraso.
+- O resumo não mostra a comparação. No lugar, há um botão com o desenho do fantasma, **Comparar com o fantasma**. Tocar nele mostra a mesma mensagem da comparação da partida atual com a melhor; tocar de novo a esconde. [Interface](interface.md#tela-de-resultados)
+
+Nos dois casos:
+
+- Só um tempo menor substitui o fantasma.
+- Na primeira partida de uma configuração, não há fantasma. O tempo dela vira o primeiro, e a comparação mostra o fantasma nascendo. [Interface](interface.md#tela-de-resultados)
+- O Foco não tem fantasma, porque as contas mudam a cada partida. Por isso, no Foco o resumo não tem o botão de comparação. No lugar, ele avisa que as contas da partida atualizaram o mapa da tabuada, com o fantasma ligado ou desligado.
 
 ## Sequência de primeira
 
@@ -61,7 +74,8 @@ O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade 
 - [ ] Iniciar partidas de 10, 20 e 30 questões. Em cada uma, exibir o resultado logo após o último acerto.
 - [ ] Informar duas respostas incorretas para uma questão e depois acertar. O resumo deve mostrar dois erros, um único acerto para a questão e o tempo desde sua primeira exibição.
 - [ ] Digitar a resposta certa com o teclado físico e com os controles por toque. A última tecla basta para avançar. Um toque adicional em conferir durante a transição conserva o total de um acerto.
-- [ ] Jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
+- [ ] Com o fantasma ligado, jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
+- [ ] Num aparelho novo, conferir que o fantasma começa desligado. Jogar duas vezes a mesma configuração: na partida não deve haver marcador do fantasma nem vantagem ou atraso, e o resumo deve abrir sem a comparação. Tocar em **Comparar com o fantasma** e conferir a mensagem; tocar de novo e conferir que ela some. Ligar o fantasma e conferir que o recorde das partidas jogadas com ele desligado aparece no menu.
 - [ ] Sair de uma partida no meio, fechar e reabrir o jogo. **Continuar** deve voltar à mesma questão, com os erros e o tempo acumulados.
 - [ ] No celular, resolver `3 − 8` pelo teclado na tela, tocando `5` e depois `−`.
 - [ ] Repetir uma partida de divisão em Intermediário 2 e verificar a mesma configuração. Escolher outra e verificar que é possível mudar operação, dificuldade e quantidade. Acionar Início e verificar o retorno ao menu.

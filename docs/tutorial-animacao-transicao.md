@@ -313,7 +313,7 @@ As demais animações da edição Pro são feitas em CSS, dentro da tag `<style>
 | Animação | Procure por | Como testar |
 | --- | --- | --- |
 | Gráfico de velocidade | `@keyframes sgrow` (barras subindo), `svin` (tempo em cima de cada barra), `avgin` (linha da média). O atraso entre uma barra e a seguinte é a variável `--st`, calculada na função `speedChart`. | Rode `demoGhost()` e, no resumo, toque em **Velocidade**. |
-| Nascimento do fantasma | `@keyframes gbirth` (saída do chão, volta no ar e pouso), `gfloat` (levitação), `gport` (ondulação no chão) | Digite `demoGhost()` no console. Abre um resumo de exemplo e não grava nada no histórico. |
+| Nascimento do fantasma | `@keyframes gbirth` (saída do chão, volta no ar e pouso), `gfloat` (levitação), `gport` (ondulação no chão) | Digite `demoGhost()` no console. Abre um resumo de exemplo, já com a comparação com o fantasma à vista, mesmo com o fantasma desligado, e não grava nada no histórico. Para rever a cena, feche e abra a comparação: ela volta com o fantasma levitando, então rode `demoGhost()` de novo para ver o nascimento. |
 | Fantasma do menu | `@keyframes gidle` (levitação em repouso) | Menu principal, na linha do fantasma acima de **Iniciar jogo**. |
 | Onda do texto do fantasma | `@keyframes wave` e `.wave .ww>span` | `demoGhost()` |
 | Ícones dos modos | `@keyframes mzap` (Clássico), `mlink1` e `mlink2` (Corrente), `mfocus` e `mdot` (Foco) | Menu principal. |

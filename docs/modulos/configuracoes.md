@@ -12,10 +12,12 @@ O jogador pode personalizar o aspecto da interface e o idioma do jogo. As prefer
 | Código de movimento da prévia | Código ORB1 copiado de uma combinação | **Aplicar** recupera o tema e os cinco parâmetros de movimento. Um código inválido mantém os valores anteriores. |
 | Sons | Ligado ou desligado | Liga ou silencia o sino do acerto e o zumbido do erro. Ao ligar, o jogo toca o sino como amostra. |
 | Teclado na tela | Automático, Sempre ou Nunca | **Automático** mostra o teclado numérico do jogo em telas de toque. **Sempre** e **Nunca** fixam a escolha em qualquer aparelho. [Partida](partida.md#digitação-e-conferência) |
+| Fantasma (edição Pro) | Ligado ou desligado. O padrão é desligado. | Mostra ou esconde o fantasma do recorde na barra de progresso e a comparação no resumo. Os melhores tempos são guardados nos dois casos. [Partida](partida.md#fantasma-do-recorde)
 | Dados e backup | Exportar, importar e rever a apresentação | Copia ou baixa o histórico, recupera um backup e reabre a ajuda inicial. [Armazenamento](armazenamento.md#backup-na-edição-pro) |
 
 **Na edição Pro.**
-- **Fontes.** As quatro fontes são famílias já instaladas no sistema, para funcionar sem internet: **Sistema**, **Humanista**, **Serifada** e **Monoespaçada**. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`.
+- **Fontes.** As quatro fontes são famílias já instaladas no sistema, para funcionar sem internet: **Sistema**, **Humanista**, **Serifada** e **Monoespaçada**. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`. Como cada aparelho tem a sua versão de cada família, a largura dos textos muda de um aparelho para outro. No iPhone, por exemplo, a **Humanista** usa a Gill Sans, que nos pesos mais grossos é bem mais larga que as outras. Por isso, nenhuma tela pode ficar mais larga que a do aparelho: os títulos, os números grandes, a conta da partida e a tabela do resumo diminuem um pouco a letra quando não cabem, e a página nunca pode ser arrastada para os lados.
+- **Fantasma.** Fica desligado até o jogador ligá-lo, aqui ou no interruptor da linha do fantasma, acima de **Iniciar jogo**. Os dois controles mudam o mesmo ajuste. [Partida](partida.md#fantasma-do-recorde)
 - **Transições.** Tem o ajuste de duração, de 0,5 a 5 s, e os botões **Testar esmaecer** e **Testar explosão**. A duração vale para as duas transições: o esmaecer entre as telas e a explosão de pontos no fim da partida. A explosão dura 40% a mais que o valor escolhido: 1,4 s no padrão de 1 s, e 7 s no máximo de 5 s. O padrão é de 1 s. Quem já usava o jogo com um padrão antigo (3,2 s ou 2 s) passa para 1 s automaticamente; quem escolheu outro valor o mantém, limitado a 5 s. As séries de desenhos e o código ORB1 não fazem parte desta edição. Os demais parâmetros da animação ficam no código e estão explicados no [tutorial da animação de transição](../tutorial-animacao-transicao.md).
 - **Troca de tema.** As cores passam suavemente de um tema para o outro, em 0,55 s. Texto, fundo, painéis e ícones mudam juntos, no mesmo ritmo, e o fundo animado continua se movendo. [Arte](../arte/README.md#troca-de-tema-na-edição-pro)
 - **Troca de idioma.** Os textos se fundem em 0,4 s: o antigo esmaece enquanto o novo aparece no mesmo lugar. [Arte](../arte/README.md#troca-de-idioma-na-edição-pro)
@@ -40,7 +42,8 @@ Exemplo de código: `ORB1/claro/3.2/36/4.6/78/35`. O tema vem primeiro, seguido 
 ## Como verificar
 
 - [ ] Alternar entre claro e escuro nos dois sentidos. Conferir legibilidade da pré-visualização e dos controles durante e depois da transição.
-- [ ] Selecionar cada uma das quatro fontes. Conferir algarismos, sinais matemáticos e textos acentuados.
+- [ ] Selecionar cada uma das quatro fontes. Conferir algarismos, sinais matemáticos e textos acentuados. Na edição Pro, num celular, conferir com cada fonte o menu, a partida, o resumo, as estatísticas e as configurações: nenhuma tela deve poder ser arrastada para os lados.
+- [ ] Na edição Pro, ligar o fantasma nas configurações e conferir o interruptor ligado no menu. Desligar pelo interruptor do menu e conferir **Desligado** nas configurações.
 - [ ] Alternar entre os dois idiomas. Conferir o menu, a ajuda, a partida e o resultado. Na edição Pro, conferir a fusão suave dos textos.
 - [ ] Reabrir o aplicativo e conferir as preferências escolhidas, inclusive a duração e a série de desenhos.
 - [ ] Na edição Pro, tocar em **Testar esmaecer** e **Testar explosão** com 0,5 s, 1 s e 5 s. A explosão deve durar 40% a mais que o esmaecer.

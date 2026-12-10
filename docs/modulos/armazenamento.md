@@ -8,10 +8,10 @@ Salvar automaticamente no dispositivo os resultados e as preferências. Ao fecha
 | --- | --- | --- |
 | Partida concluída | Operação, dificuldade e variação, quantidade de questões e pontuação total com os bônus | Resultado e estatísticas |
 | Questão resolvida | Operandos, operação, acerto, tentativas incorretas, tempo de resposta e pontuação com bônus | Tempos individuais, médias, aproveitamento e tabuada |
-| Preferências | Tema, fonte e idioma escolhidos. Na edição Pro, também a duração das transições, os sons, o teclado na tela e a visualização do resumo (**Tabela** ou **Velocidade**) | Interface e configurações |
+| Preferências | Tema, fonte e idioma escolhidos. Na edição Pro, também a duração das transições, os sons, o teclado na tela, a visualização do resumo (**Tabela** ou **Velocidade**) e se o fantasma aparece (desligado por padrão) | Interface e configurações |
 | Apresentação inicial | Indicador de que a introdução já foi exibida | Inicialização e ajuda |
 | Modo de jogo | Clássico, Corrente ou Foco de cada partida concluída | Estatísticas e cartões dos modos |
-| Fantasmas | Para cada configuração, o tempo total, os pontos, a data e o tempo acumulado até cada acerto da partida mais rápida | Barra de progresso e resumo da partida |
+| Fantasmas | Para cada configuração, o tempo total, os pontos, a data e o tempo acumulado até cada acerto da partida mais rápida. São gravados mesmo com o fantasma desligado. | Barra de progresso e resumo da partida, quando o fantasma está ligado ou a comparação é aberta |
 | Partida em andamento | Questões já resolvidas, questão atual com seus erros, tempo acumulado e configuração | Cartão **Partida em andamento** no menu |
 | Última configuração | Modo, operação, dificuldade, variação, ritmo e quantidade escolhidos | Menu principal |
 

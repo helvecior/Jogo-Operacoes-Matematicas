@@ -295,6 +295,51 @@ O jogo passou para a versão 3.4.
 - **Gráfico.** Alternância com a tabela, detalhe de cada barra pelo toque e pelo teclado, seleção arrastando o dedo com 30 questões, escolha guardada depois de recarregar e valor inválido corrigido para **Tabela**. Sem estouro horizontal no iPhone 13 e no iPhone SE, em português e inglês.
 - **Regressão.** Os testes anteriores passaram de novo: geração, pontuação, partidas nos três modos, fantasma, pausa e retomada, estatísticas, backup, teclado no celular, troca de tema sincronizada, migração da duração e comandos do tutorial.
 
+## Pedido 6 · Tabela sem a base, tela sem arrastar para os lados e fantasma opcional
+
+> Modificações pedidas:
+>
+> Na tabela do resultado do jogo, retirar a coluna da base. Não é necessária para o jogador.
+>
+> Motivo: o tamanho da tabela está fazendo a tela poder ser arrastada para os lados, não quero que a tela seja arrastável para os lados para facilitar o manuseio do aplicativo.
+>
+> Ao aplicar a fonte humanista, a tela do jogo expande mais que a resolução do meu celular, ela deve ficar no mesmo tamanho para evitar ter que arrastar para os lados. Apenas ela está acontecendo isso.
+>
+> Vamos tornar a feature do fantasma uma opção escolhível (desligada por padrão). Percebi que ela me distrai e me faz senti que perdi, esse sentimento não faz a pessoa querer mais o jogo. Adicione um botão alternavel que liga o modo de visualização do progresso do fantasma na partida e nos resultados dela.
+>
+> Quando o modo fantasma estiver desligado, ele continua registrando o progresso, mas, não mostra na barra de progresso para não distrair e também não mostra a comparação da partida da atual com a melhor partida do fantasma. Para a comparação no final da partida, coloque um botão alternavel que mostra a comparação caso o jogador queira.  (Esse botão deve ter um fantasminha igual ao que geralmente tem, e ao apertar ele, em mostra a mensagem da comparação partida atual vs melhor, igual você fez antes).
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.5.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tirar a coluna da base | A tabela do resumo mostra a conta, o tempo, os erros, o bônus e os pontos de cada questão. O total da base continua no quadro de pontuação, ao lado do total de velocidade. | [Pontuação · Onde os pontos aparecem](../../docs/modulos/pontuacao.md#onde-os-pontos-aparecem) e [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados) |
+| A tela não pode ser arrastada para os lados | A página foi travada na largura do aparelho. As grades do menu, do resumo, das estatísticas e das configurações deixaram de crescer além da tela. No celular, a tabela usa espaçamentos menores, a coluna da conta quebra em duas linhas quando precisa e a coluna **#** some em telas de até 380 px. Se mesmo assim a tabela não couber, a letra dela diminui. As abas das estatísticas viraram quatro colunas iguais. | [Interface · Durante a partida](../../docs/modulos/interface.md#durante-a-partida) e [Configurações](../../docs/modulos/configuracoes.md) |
+| A fonte humanista alarga a tela | A conta da partida, os títulos, os números grandes e os botões de escolha diminuem a letra só o necessário para caber. As quatro teclas de cada linha do teclado na tela dividem a largura por igual, e **Conferir resposta** quebra em duas linhas se não couber. Os números da tabela passaram do negrito extra para o negrito comum. | [Configurações](../../docs/modulos/configuracoes.md) e [Interface · Durante a partida](../../docs/modulos/interface.md#durante-a-partida) |
+| Fantasma opcional, desligado por padrão | Um interruptor na linha do fantasma, acima de **Iniciar jogo**, e o ajuste **Configurações → Fantasma** ligam e desligam o fantasma. Desligado, a barra de progresso não mostra o marcador nem a vantagem ou o atraso, o ícone do menu fica parado e apagado e o texto avisa que os melhores tempos continuam guardados. O jogo continua gravando o melhor tempo de cada configuração. | [Partida · Fantasma do recorde](../../docs/modulos/partida.md#fantasma-do-recorde), [Configurações](../../docs/modulos/configuracoes.md) e [Armazenamento](../../docs/modulos/armazenamento.md) |
+| Botão para ver a comparação | No quadro de pontuação do resumo, o botão **Comparar com o fantasma**, com o mesmo fantasminha do menu e uma seta, mostra e esconde a mensagem da partida atual contra a melhor, com os mesmos textos de antes: a vitória e por quanto, o atraso ou o nascimento do fantasma. | [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados) e [Arte · Interruptor do fantasma](../../docs/arte/README.md#interruptor-do-fantasma) |
+
+### O que não pertence a nenhum módulo
+
+- **Causa provável da fonte humanista.** No iPhone, a **Humanista** usa a Gill Sans. Os textos mais grossos do jogo, como a conta da partida, pediam um peso que o iPhone atende com a Gill Sans UltraBold, que é muito mais larga que as outras fontes. A conta e os números do resumo passavam da largura da tela. Isso não aparecia nos testes porque a Gill Sans não existe no ambiente de testes, que usava no lugar uma fonte estreita.
+- **Como foi testado sem o iPhone.** Para simular a Gill Sans larga, foi criada uma fonte de teste com as letras alargadas em até 45% nos pesos grossos, mais larga que a Gill Sans real. Com ela, cada tela foi medida em 320 px, iPhone SE e iPhone 13, em português e inglês. Ainda falta conferir num iPhone de verdade.
+- **Problemas encontrados pelas medições.** Além da tabela, as medições acharam outras telas que já passavam da largura em celulares pequenos, em qualquer fonte: as configurações e o menu em 320 px, as abas das estatísticas e a caixa de pontuação do resumo. Todas foram corrigidas, porque o pedido era que nenhuma tela pudesse ser arrastada para os lados.
+- **Calendário das estatísticas.** O calendário continua rolando para os lados dentro da própria caixa, como antes, porque mostra vários meses lado a lado. A página não se move.
+- **Interpretação do botão de comparação.** O botão existe com o fantasma ligado e desligado. Desligado, o resumo abre com a comparação escondida; ligado, abre com ela à vista, e o botão pode escondê-la. Assim o jogador sempre decide se quer ver.
+- **Interpretação de "botão alternável que liga o modo de visualização".** O interruptor ficou na linha do fantasma do menu, ao lado do texto sobre o fantasma, e também nas Configurações. Os dois mudam o mesmo ajuste, guardado com as outras preferências.
+- **Modo Foco.** O Foco não tem fantasma, então o resumo do Foco não tem o botão de comparação. O aviso de que as contas da partida atualizaram o mapa da tabuada não é uma comparação com o fantasma, por isso continua aparecendo com o fantasma ligado ou desligado.
+- **Nascimento do fantasma.** Na primeira partida de uma configuração, com o fantasma desligado, a cena do nascimento acontece quando o jogador abre a comparação. Se ele fechar e abrir de novo, o fantasma já aparece levitando. O comando `demoGhost()` do tutorial abre o resumo de exemplo com a comparação à vista, mesmo com o fantasma desligado.
+- **Partidas e preferências antigas.** Quem já usava o jogo passa a ter o fantasma desligado, como pedido. Os melhores tempos já gravados continuam guardados e voltam a aparecer ao ligar o fantasma.
+- **Prévias no chat.** Capturas de tela do celular foram mostradas no chat: o menu com o interruptor, o resumo com a comparação fechada e aberta, a tabela sem a base e a partida com a fonte humanista.
+
+### Verificação
+
+- **Largura.** Menu nos três modos, partida com as contas mais longas de cada dificuldade, resumo com tabela e gráfico, nascimento do fantasma, estatísticas, configurações e ajuda, medidos em 320 px, iPhone SE e iPhone 13, nas quatro fontes, em português e inglês, com resumos de pior caso como `678 − 12 345 = −11 667` e `29 997 ÷ 8 = 3 749,625`, com 59 s e 9 erros. Nenhuma página ficou mais larga que a tela e nenhum texto ficou cortado, só o calendário rola dentro da própria caixa.
+- **Fantasma.** Desligado num estado novo e num estado antigo sem o ajuste. Desligado, o registro é gravado sem aparecer na partida. O botão abre e fecha a comparação, e a primeira abertura mostra o nascimento. Ligado, aparecem o marcador e a vantagem, e o resumo abre com a comparação à vista. O interruptor do menu e o ajuste das configurações mudam o mesmo valor. A troca de idioma mantém a comparação aberta. O Foco não tem botão. O `demoGhost()` não grava nada.
+- **Regressão.** Os testes anteriores passaram de novo: geração, pontuação, partidas nos três modos, pausa e retomada, estatísticas, backup, teclado no celular, troca de tema sincronizada, explosão, gráfico de velocidade, migração da duração e comandos do tutorial.
+
 ## Arquivos alterados
 
 - `game_versions/Operacoes-Pro.html`
