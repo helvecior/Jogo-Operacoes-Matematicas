@@ -108,10 +108,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #bg i{position:absolute;top:var(--y);left:var(--x);font:400 var(--size)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:var(--bg-ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
 #bg i.it{font-style:italic}
 /* cor e força dos símbolos do fundo: --bg-ink e --chalk-o, definidas em cada tema (verde-lima no escuro, azul no claro) */
-@media (prefers-reduced-motion:no-preference){
-  #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
-  @keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
-}
+/* movimento: a classe .rm na raiz desliga as animações (escolha do jogador ou, em "Seguir o sistema", o pedido do Windows/macOS) */
+html:not(.rm) #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
+@keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
@@ -151,7 +150,7 @@ main[inert]{pointer-events:none}
 .bsyms i{position:absolute;bottom:-1.3em;left:var(--x);font:700 var(--s)/1 Georgia,"Cambria Math","Times New Roman",serif;font-style:normal;color:var(--start-sym);animation:brise var(--t) linear var(--d) infinite}
 @keyframes brise{from{transform:translateY(0) rotate(0)}to{transform:translateY(calc(-60px - 2.6em)) rotate(var(--r))}}
 .blabel{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;padding:4px 14px;border-radius:99px;background:var(--sb);box-shadow:0 0 12px 12px var(--sb)}
-@media (prefers-reduced-motion:reduce){.bsyms i{animation:none!important;bottom:auto;top:var(--y)}}
+.rm .bsyms i{animation:none!important;bottom:auto;top:var(--y)}
 .btn.ghost{background:transparent}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent);background:transparent}
 .btn.wide{width:100%}
@@ -410,6 +409,8 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sbar.sel .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
 .sbar.err .sf{box-shadow:inset 0 4px 0 var(--bad)}
 .sbar.err.sel .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}
+/* com mouse: a coluna sob o cursor ganha a mesma borda da coluna selecionada no toque */
+@media (hover:hover) and (pointer:fine){.sbar:hover .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}.sbar.err:hover .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}}
 .sbar .sv{position:absolute;left:50%;bottom:calc(var(--h) + 5px);translate:-50% 0;font-size:.7rem;font-weight:750;white-space:nowrap;color:var(--text);animation:svin .35s ease-out both;animation-delay:calc(var(--i) * var(--st) + .45s);pointer-events:none}
 .sbar.best .sv{color:var(--c)}
 .sbar:first-child .sv{left:0;translate:0 0}.sbar:last-child .sv{left:auto;right:0;translate:0 0}
@@ -641,7 +642,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 @media (max-width:640px) and (max-height:640px){main{padding-top:8px}.kp button{height:44px;border-radius:12px}.ans{height:48px}.stage{padding-top:12px}.ansrow{margin-top:10px}.track{height:32px}}
 @media (max-width:430px){.brand-t{display:none}.tools{gap:0}}
 @media (max-width:380px){td:first-child,th:first-child{display:none}th,td{padding-left:.3em;padding-right:.3em}td:nth-child(2),th:nth-child(2){padding-left:.6em}td:last-child,th:last-child{padding-right:.6em}td:nth-child(2){min-width:4.6em}.quick{grid-template-columns:1fr 1fr}.quick .qk:last-child{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.rm,.rm *,.rm *::before,.rm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 </style>
 </head>
 <body>
@@ -661,7 +662,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.5.0';
+const VERSION = '3.6.0';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -672,7 +673,7 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -698,6 +699,7 @@ function loadState() {
   const d = Number(s.prefs.dur);
   s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
+  if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
   s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
@@ -755,7 +757,7 @@ pt: {
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
   cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada',
-  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente.',
+  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
@@ -818,7 +820,7 @@ en: {
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
   cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace',
-  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly.',
+  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
@@ -1116,13 +1118,17 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 /* ========================== Estado da interface ========================== */
 const UI = { screen: null, busy: false, statsTab: 'overview', statsOp: 'mul', factOp: 'mul', factTable: 7, calSel: null, last: null, pvTimer: null, pvTick: 0 };
 let G = null; // partida ativa em memória: { m, qc, mc, locked }
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sysReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Movimento reduzido só quando o jogador desliga as animações, ou escolhe "Seguir o sistema" e o Windows/macOS pede menos movimento */
+const reducedMotion = () => S.prefs.motion === 'off' || (S.prefs.motion === 'auto' && sysReduced());
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => { applyPrefs(); if (UI.screen === 'settings') renderSettings(); });
 const coarse = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && !matchMedia('(hover: hover)').matches);
 const useKeypad = () => S.prefs.keypad === 'on' || (S.prefs.keypad === 'auto' && coarse());
 const app = $('#app');
 
 function applyPrefs() {
   const root = document.documentElement;
+  root.classList.toggle('rm', reducedMotion());
   root.dataset.theme = S.prefs.theme; root.dataset.font = S.prefs.font; root.lang = S.prefs.lang === 'pt' ? 'pt-BR' : 'en-US';
   $('meta[name=theme-color]').content = S.prefs.theme === 'light' ? '#f3f1ea' : '#0b0d12';
   document.title = t('appName') + ' · ' + t('appSub');
@@ -2084,7 +2090,8 @@ function renderSettings() {
       <section class="panel sbox"><h3>${t('cfg_motion')}</h3><p class="d">${t('cfg_motionD')}</p>
         <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><span class="tbtns"><button class="btn" data-act="testfade">${ic('play')}${t('cfg_testfade')}</button><button class="btn" data-act="testboom">${ic('play')}${t('cfg_test')}</button></span></div>
         <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
-        ${reducedMotion() ? `<p class="note">${t('cfg_reduced')}</p>` : ''}</section>
+        ${reducedMotion() ? `<p class="note">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
+      <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
@@ -2238,6 +2245,7 @@ document.addEventListener('click', e => {
     case 'setlang': setLang(v, el); break;
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); fitText(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
+    case 'setmotion': S.prefs.motion = v; save(); applyPrefs(); renderSettings(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
     case 'setghost': S.prefs.ghost = v === 'on'; save(); renderSettings(); break;
     case 'ghostpref': S.prefs.ghost = !S.prefs.ghost; updateHome('[data-act=ghostpref]'); break;
