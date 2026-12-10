@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -28,6 +28,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 14 | [Clique nas colunas do gráfico](#pedido-14--clique-nas-colunas-do-gráfico) | [3.8.1](#novidades-da-versão-38) |
 | 15 | [Releases, padrão de commits e limpeza do repositório](#pedido-15--releases-padrão-de-commits-e-limpeza-do-repositório) | — |
 | 16 | [Documento único de versões e pedidos e módulos com as regras atuais](#pedido-16--documento-único-de-versões-e-pedidos-e-módulos-com-as-regras-atuais) | — |
+| 17 | [Desenhos do protótipo no fundo animado](#pedido-17--desenhos-do-protótipo-no-fundo-animado) | [3.9](#novidades-da-versão-39) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -37,6 +38,20 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.9
+
+**Pedidos:** [Pedido 17](#pedido-17--desenhos-do-protótipo-no-fundo-animado).
+
+Os desenhos do protótipo voltaram ao jogo, agora no fundo animado. Como há mais de um jeito razoável de mostrá-los, a versão traz opções para testar em **Configurações → Desenhos no fundo**; depois da escolha, as outras saem.
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Desenhos no fundo, como os símbolos | Círculo trigonométrico, órbitas, onda senoidal, parábola, Pitágoras e transferidor aparecem no fundo, na cor dos símbolos (verde-lima no escuro, azul no claro), cada um com um movimento lento próprio. [Detalhes](arte/README.md#desenhos-no-fundo) |
+| Opções para testar | **Misturados** (padrão): os desenhos caem com os símbolos, dois em cada profundidade. **Um por tela**: um desenho grande no canto de cada tela, trocando com um esmaecer. **Desligados**: só os símbolos. [Detalhes](modulos/configuracoes.md) |
+| Desenhos na pasta de arte | Os originais saíram de `assets/menus/` e foram para `assets/arte/desenhos/`. |
+
+**Testes.** Menu, partida, resumo, estatísticas e configurações no computador (1366 × 860) e no celular (390 × 844), nos dois temas e nas três opções; troca de opção pelas configurações, escolha guardada ao reabrir e desenhos parados com **Animações → Desligado**. Nenhum erro no console.
 
 ### Novidades da versão 3.8
 
@@ -931,6 +946,40 @@ Regras que o código já seguia e que não estavam escritas: a chave única onde
 - Todos os links dos documentos `.md` levam a arquivos e títulos que existem.
 - Nenhum módulo tem mais "Na edição Pro" nem "No protótipo".
 - Cada regra que ficou nos módulos foi conferida no código de `game_versions/Operacoes-Pro.html`.
+
+### Pedido 17 · Desenhos do protótipo no fundo animado
+
+**Versão do jogo:** [3.9](#novidades-da-versão-39).
+
+> 1. Sabe que eu gostaria que esses desenhos e animações fossem usados aparecendo no fundo da tela igual aos símbolos que já estão implementados ?...
+>    1. Se você achar melhor, pode colocar eles na pasta de arte (se isso fizer sentido)
+>
+> 2. Nesse documento Versões e pedidos, tire os dois títulos 1 que estão dentro de alguns dos prompts que estão registrados, eles estão atrapalhando a ferramenta Outline.
+
+O pedido responde à sugestão de apagar os desenhos sem uso do protótipo, feita no [Pedido 16](#pedido-16--documento-único-de-versões-e-pedidos-e-módulos-com-as-regras-atuais): o jogador preferiu reaproveitá-los.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.9.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Desenhos e animações no fundo, como os símbolos | Os seis desenhos do protótipo (círculo trigonométrico, órbitas, onda senoidal, parábola, Pitágoras e transferidor) foram redesenhados no código do jogo com um traço só, sem o fundo, as estrelas e a malha dos originais, e usam a cor e a força dos símbolos do fundo. Cada um ganhou um movimento lento: o raio gira no círculo, as órbitas giram, a onda desliza, o ponto percorre a parábola, os quadrados de Pitágoras se acendem e o transferidor balança. | [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) |
+| Opções para testar | Em **Configurações → Desenhos no fundo**: **Misturados** (padrão), com os desenhos caindo entre os símbolos nas três profundidades; **Um por tela**, com um desenho grande no canto inferior esquerdo de cada tela; e **Desligados**. Depois da escolha do jogador, as opções não escolhidas saem. | [Configurações](modulos/configuracoes.md) e [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) |
+| Desenhos na pasta de arte | `assets/menus/` virou `assets/arte/desenhos/`, ao lado da ilustração de abertura. Nenhum documento atual apontava para a pasta antiga, então não havia link a corrigir. | [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) |
+| Títulos dentro dos pedidos citados | Os títulos `#` e `###` dentro das citações dos pedidos antigos de estatísticas e da animação de abertura viraram negrito, com as mesmas palavras (commit `edd2aec`). | [Parte 3](#parte-3--antes-da-edição-pro) |
+
+#### O que não pertence a nenhum módulo
+
+- **Prévia dos menus.** `assets/Previa-dos-menus.html` continua em `assets/`, junto da prévia das transições do fim da partida. Ela guarda a transição em espiral do protótipo e as cópias dos desenhos coloridos, e os relatos antigos apontam para ela.
+- **Imagem da pré-visualização.** `assets/arte/previa-nos-dois-temas.svg` mostra a tela do protótipo e não é um desenho de fundo; continua sem uso no jogo.
+
+#### Verificação
+
+- **Telas.** Menu, partida, resumo, estatísticas e configurações, no computador e no celular, nos dois temas, com **Misturados** e **Um por tela**. Os desenhos ficam atrás dos painéis e não disputam a leitura.
+- **Opções.** A troca em **Configurações** muda o fundo na hora e fica guardada ao reabrir. Em **Um por tela**, cada tela troca o desenho, e o menu alterna entre órbitas e Pitágoras.
+- **Animações desligadas.** Com **Animações → Desligado**, os desenhos aparecem parados.
+- **Erros.** Nenhum erro no console.
 
 ## Parte 3 · Antes da edição Pro
 

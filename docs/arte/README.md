@@ -57,6 +57,31 @@ Símbolos matemáticos com serifa caem devagar pelo fundo da página, de cima pa
 - No tema claro, todos os símbolos ficam em azul (`#5F9BD6`), com opacidade de 30 a 39%: a opacidade da tabela vezes 3. Assim eles se destacam do papel sem disputar atenção com o menu. O brilho usa tons mais escuros, para não manchar o papel.
 - Com as animações desligadas, os símbolos ficam parados em posições espalhadas. Isso acontece com **Animações → Desligado**, ou com **Seguir o sistema** num aparelho com movimento reduzido.
 
+### Desenhos no fundo
+
+Seis desenhos matemáticos aparecem no fundo junto com os símbolos: **círculo trigonométrico**, **órbitas**, **onda senoidal**, **parábola**, **Pitágoras** e **transferidor**. Os originais coloridos estão em `assets/arte/desenhos/`; o jogo recria cada um no próprio código, com um traço só, sem o retângulo de fundo, as estrelas e a malha dos originais, para funcionar sem internet. Eles usam a mesma cor e a mesma força dos símbolos: verde-lima no tema escuro e azul no claro, com a opacidade multiplicada por 1,6 no escuro e por 3 no claro. As partes cheias (quadrados, transferidor, esquadro) têm só um véu de 10 a 14% da cor, para o desenho continuar leve.
+
+Cada desenho tem um movimento próprio e lento:
+
+| Desenho | Movimento |
+| --- | --- |
+| Círculo trigonométrico | O raio e o ponto dão a volta no círculo em 26 s, no sentido anti-horário. |
+| Órbitas | As duas elipses giram em sentidos opostos (90 s e 120 s) e uma pequena lua percorre o círculo tracejado em 16 s. |
+| Onda senoidal | A onda desliza para a esquerda, um período a cada 10 s, sem sair do eixo. |
+| Parábola | O ponto vai e volta pela curva, passando pelo vértice, em 8 s. |
+| Pitágoras | Os quadrados a², b² e c² se acendem um depois do outro, num ciclo de 4,5 s. |
+| Transferidor | O transferidor e o esquadro balançam devagar, 6° para cada lado, em 7 s. |
+
+O jogador escolhe como eles aparecem em **Configurações → Desenhos no fundo**:
+
+| Opção | Como aparece |
+| --- | --- |
+| **Misturados** (padrão) | Os desenhos caem com os símbolos, dois em cada profundidade: círculo e onda longe (20 a 24% da menor dimensão da tela, levemente desfocados, opacidade 10%), órbitas e parábola no meio (27 a 31%, opacidade 12%) e Pitágoras e transferidor perto (34 a 38%, nítidos, opacidade 10%). Giram menos que os símbolos, no máximo 9° na queda inteira, para as letras dos desenhos continuarem legíveis. Começam em alturas e posições espalhadas, para nunca chegarem juntos. |
+| **Um por tela** | Cada tela mostra um desenho grande no canto inferior esquerdo, com 70% da menor dimensão da tela (até 680 px; 92% da largura no celular em pé), opacidade 10% e uma flutuação lenta. Menu: órbitas e Pitágoras, alternando a cada volta ao menu. Partida: círculo trigonométrico. Resumo: parábola. Estatísticas: onda senoidal. Configurações: transferidor. Na troca de tela, o desenho antigo esmaece e o novo aparece em 0,5 s. Os símbolos continuam caindo. |
+| **Desligados** | Só os símbolos, como antes dos desenhos. |
+
+Com as animações desligadas, os desenhos ficam parados: em **Misturados**, espalhados pela tela; em **Um por tela**, no canto, trocando na hora.
+
 ## Troca de tema
 
 As cores passam suavemente de um tema para o outro, em 0,55 s. Todas as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. Assim, fundo, texto, painéis, ícones, degradês e os símbolos do fundo mudam juntos, no mesmo ritmo, inclusive os elementos redesenhados durante a troca. A curva de tempo acelera no meio, para que o instante em que texto e fundo têm tons próximos seja o mais curto possível. O fundo animado continua se movendo durante a troca. Com as animações desligadas, a troca é imediata.
@@ -193,6 +218,8 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir o esmaecer até o menu. Concluir uma partida e conferir a explosão de pontos: a pontuação salta no centro, o confete explode nas cores das operações e cai, e o resumo aparece por baixo, com o fundo animado visível. Com a duração em 1 s, a explosão deve durar 1,4 s.
 - [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos.
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
+- [ ] Com **Desenhos no fundo → Misturados**, deixar o menu aberto e conferir os desenhos caindo entre os símbolos, cada um com seu movimento (raio girando, órbitas, onda deslizando, ponto na parábola, quadrados acendendo, transferidor balançando), nos dois temas e na mesma cor dos símbolos. Eles não devem chamar mais atenção que o menu.
+- [ ] Com **Um por tela**, passar por menu, partida, resumo, estatísticas e configurações e conferir o desenho de cada tela no canto inferior esquerdo, trocando com um esmaecer. Voltar ao menu duas vezes e conferir a troca entre órbitas e Pitágoras. Com **Animações → Desligado**, conferir os desenhos parados.
 - [ ] Concluir partidas nos dois temas e comparar o símbolo desfocado da caixa de pontuação.
 - [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, dando a volta e pousando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
 - [ ] Com o fantasma desligado, conferir o interruptor desligado e o ícone parado no menu. Concluir uma partida, tocar em **Comparar com o fantasma** e conferir a seta virando e a mensagem aparecendo. Ligar o interruptor e conferir a bolinha deslizando e o fantasma do menu voltando a levitar, nos dois temas.
