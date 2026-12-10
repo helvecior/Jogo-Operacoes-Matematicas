@@ -94,6 +94,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:8px}
+#app:focus,#app:focus-visible{outline:none} /* a área das telas recebe foco por código ou ao clicar no vazio: sem contorno */
 h1,h2,h3,p{margin:0}
 .num,.tnum{font-variant-numeric:tabular-nums lining-nums}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -292,20 +293,17 @@ main[inert]{pointer-events:none}
   font-variant-numeric:tabular-nums;outline:none;caret-color:var(--primary);transition:border-color .2s,box-shadow .2s}
 .ans:focus{border-color:var(--hue);box-shadow:0 0 0 5px color-mix(in srgb,var(--hue) 18%,transparent)}
 .ans::placeholder{color:var(--faint);font-weight:600;font-size:1.1rem;letter-spacing:0}
+/* vazio: o campo usa o tamanho do "digite aqui", que assim fica no centro exato da caixa; o cursor só aparece ao digitar */
+.ans:placeholder-shown{font-size:1.1rem;caret-color:transparent}
 .ans.good{border-color:var(--ok);color:var(--ok)}.ans.bad{border-color:var(--bad)}
 .hint{min-height:24px;margin-top:12px;font-size:.88rem;color:var(--muted);font-weight:600}
 .hint.err{color:var(--bad)}
 .float{position:absolute;font-weight:850;color:var(--ok);pointer-events:none;white-space:nowrap;z-index:3}
 .float small{font-size:.72rem;color:var(--muted);font-weight:700}
-/* posição do bônus (+pontos e tempo) depois do acerto; o jogador escolhe em Configurações enquanto testamos */
+/* bônus do acerto (+pontos e tempo): sobe acima do contador de pontos, longe da conta */
 .float.f-hud{right:0;bottom:calc(100% + 3px);font-size:.95rem;line-height:1;display:inline-flex;gap:6px;align-items:baseline;animation:fhud 1.1s ease-out forwards}
 @media (max-width:759px){.float.f-hud{bottom:8px;right:8px;font-size:.8rem}.float.f-hud small{display:none}}
 @keyframes fhud{from{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:none}75%{opacity:1}to{opacity:0;transform:translateY(-6px)}}
-.float.f-side{right:clamp(14px,4%,48px);top:38%;font-size:1.6rem;text-align:right;line-height:1.1;animation:fside 1.1s ease-out forwards}
-.float.f-side small{display:block}
-@keyframes fside{from{opacity:0;transform:translate(12px,-50%)}18%{opacity:1;transform:translate(0,-50%)}70%{opacity:1}to{opacity:0;transform:translate(0,-90%)}}
-.float.f-below{left:50%;bottom:10px;font-size:1rem;display:inline-flex;gap:8px;align-items:baseline;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--ok) 14%,var(--surface));animation:fbelow 1.1s ease-out forwards}
-@keyframes fbelow{from{opacity:0;transform:translate(-50%,8px)}18%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}to{opacity:0;transform:translate(-50%,-4px)}}
 .ctr.pts{position:relative}
 /* pausa: o timer para e a área da conta fica transparente até o jogador digitar, clicar no campo ou tocar em continuar */
 .stage .expr,.stage .carry,.stage .ansrow,.stage .hint{transition:opacity .25s,filter .25s}
@@ -314,19 +312,7 @@ main[inert]{pointer-events:none}
 .pausetag{position:absolute;left:50%;top:14px;translate:-50% 0;display:none;align-items:center;gap:7px;padding:5px 13px;border-radius:99px;background:var(--text);color:var(--bg);font-size:.8rem;font-weight:750;z-index:4;white-space:nowrap}
 .pausetag svg.i{width:15px;height:15px}
 .game.paused .pausetag{display:inline-flex}
-/* efeitos ao retomar (opções em teste) */
-.game.rs-focus .stage .expr,.game.rs-focus .stage .ansrow{animation:rsfocus .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes rsfocus{from{opacity:.22;filter:blur(6px);transform:scale(.96)}}
-.game.rs-pulse .stage{animation:rspulse .6s ease-out}
-.game.rs-pulse .stage .expr,.game.rs-pulse .stage .ansrow{animation:rsfade .3s ease-out}
-@keyframes rspulse{from{box-shadow:var(--shadow),0 0 0 0 color-mix(in srgb,var(--hue) 55%,transparent)}to{box-shadow:var(--shadow),0 0 0 18px transparent}}
-@keyframes rsfade{from{opacity:.22}}
-.gotag{position:absolute;left:50%;top:14px;translate:-50% 0;padding:5px 14px;border-radius:99px;background:var(--hue);color:#fff;font-size:.85rem;font-weight:800;z-index:4;pointer-events:none;animation:gotag .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes gotag{from{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.08)}40%{transform:scale(1)}75%{opacity:1}to{opacity:0;transform:translateY(-8px)}}
-.game.rs-tag .stage .expr,.game.rs-tag .stage .ansrow{animation:rsfade .3s ease-out}
-/* no desktop o campo de resposta fica no centro, embaixo da conta; o botão Conferir fica ao lado, sem empurrar o campo */
-@media (min-width:760px){.ansrow.cbtn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:12px}
-  .ansrow.cbtn .ans{grid-column:2;width:100%}.ansrow.cbtn .btn{grid-column:3;justify-self:start}}
+
 .combo{position:absolute;right:16px;top:14px;font-size:.78rem;font-weight:800;color:var(--warn);display:flex;gap:5px;align-items:center;opacity:0;transition:opacity .3s}
 .combo.on{opacity:1}
 .ribbon{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:4px 2px;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 30px)}
@@ -691,7 +677,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.7.0';
+const VERSION = '3.7.1';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -702,7 +688,7 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on', resumeFx: 'focus', bonusPos: 'hud' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -728,8 +714,7 @@ function loadState() {
   const d = Number(s.prefs.dur);
   s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
-  if (!['focus', 'pulse', 'tag'].includes(s.prefs.resumeFx)) s.prefs.resumeFx = 'focus';
-  if (!['hud', 'side', 'below'].includes(s.prefs.bonusPos)) s.prefs.bonusPos = 'hud';
+  delete s.prefs.resumeFx; delete s.prefs.bonusPos; // opções de teste da 3.7, já decididas
   if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
   s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -766,7 +751,7 @@ pt: {
   sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'sem erros', sp_e1:'1 erro', sp_eN:'{n} erros',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
   needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
-  ahead:'{t} à frente', behind:'{t} atrás', firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', pauseT:'Pausar', resumeT:'Continuar', pausedKey:'Pausado · digite ou aperte Espaço para continuar', pausedTap:'Pausado · toque para continuar', pausedLive:'Partida pausada.', resumedLive:'Partida retomada.', resumedTag:'Valendo!', cfg_rfx:'Efeito ao retomar', cfg_rfxD:'Como a conta volta quando você sai da pausa. Escolha o que preferir; depois deixamos só um.', rfx_focus:'Foco', rfx_pulse:'Pulso', rfx_tag:'Valendo!', cfg_bpos:'Bônus do acerto', cfg_bposD:'Onde aparecem os pontos e o tempo depois de cada acerto. No celular, Ao lado vira Embaixo.', bp_hud:'Nos pontos', bp_side:'Ao lado', bp_below:'Embaixo', carry:'Resultado anterior', chainStart:'Início da corrente',
+  ahead:'{t} à frente', behind:'{t} atrás', firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', pauseT:'Pausar', resumeT:'Continuar', pausedKey:'Pausado · digite ou aperte Espaço para continuar', pausedTap:'Pausado · toque para continuar', pausedLive:'Partida pausada.', resumedLive:'Partida retomada.', carry:'Resultado anterior', chainStart:'Início da corrente',
   correctLive:'Correto: {v}.', wrongLive:'Incorreto.',
   res_title:'Partida concluída', res_total:'Pontuação total:', res_base:'Base', res_bonus:'Velocidade', res_time:'Tempo total', res_acc:'Precisão', res_avg:'Média por questão',
   res_newGhost:'Novo recorde de tempo — agora o fantasma é você.', res_beat:'Você venceu o fantasma por {t}.', res_lost:'O fantasma chegou {t} antes. Repita para alcançá-lo.', res_first:'Primeiro registro desta configuração: o fantasma nasceu.', res_focus:'As contas desta partida atualizaram o seu mapa da tabuada.', res_newPts:'Novo recorde de pontos!', res_cmp:'Comparar com o fantasma',
@@ -829,7 +814,7 @@ en: {
   sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'no mistakes', sp_e1:'1 mistake', sp_eN:'{n} mistakes',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
   needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
-  ahead:'{t} ahead', behind:'{t} behind', firstTry:'{n} first-try', pauseHome:'Pause and go home', pauseT:'Pause', resumeT:'Resume', pausedKey:'Paused · type or press Space to resume', pausedTap:'Paused · tap to resume', pausedLive:'Match paused.', resumedLive:'Match resumed.', resumedTag:'Go!', cfg_rfx:'Resume effect', cfg_rfxD:'How the problem comes back when you leave the pause. Pick your favourite; later we keep only one.', rfx_focus:'Focus', rfx_pulse:'Pulse', rfx_tag:'Go!', cfg_bpos:'Correct-answer bonus', cfg_bposD:'Where the points and time appear after each correct answer. On phones, Beside becomes Below.', bp_hud:'On points', bp_side:'Beside', bp_below:'Below', carry:'Previous answer', chainStart:'Chain start',
+  ahead:'{t} ahead', behind:'{t} behind', firstTry:'{n} first-try', pauseHome:'Pause and go home', pauseT:'Pause', resumeT:'Resume', pausedKey:'Paused · type or press Space to resume', pausedTap:'Paused · tap to resume', pausedLive:'Match paused.', resumedLive:'Match resumed.', carry:'Previous answer', chainStart:'Chain start',
   correctLive:'Correct: {v}.', wrongLive:'Incorrect.',
   res_title:'Game complete', res_total:'Total score:', res_base:'Base', res_bonus:'Speed', res_time:'Total time', res_acc:'Accuracy', res_avg:'Average per question',
   res_newGhost:'New time record — you are the ghost now.', res_beat:'You beat the ghost by {t}.', res_lost:'The ghost finished {t} earlier. Play again to catch it.', res_first:'First record for this setup: the ghost is born.', res_focus:'This game updated your times-table map.', res_newPts:'New points record!', res_cmp:'Compare with the ghost',
@@ -1630,7 +1615,7 @@ function renderGame() {
       <div class="pausetag" aria-hidden="true">${ic('pause')}<span>${t(kp ? 'pausedTap' : 'pausedKey')}</span></div>
       <div class="carry" id="cr"></div>
       <div class="expr" id="ex" aria-live="off"></div>
-      <form class="ansrow${kp ? '' : ' cbtn'}" id="af" autocomplete="off" onsubmit="return false">
+      <form class="ansrow" id="af" autocomplete="off" onsubmit="return false">
         <label class="sr" for="ans">${t('answer')}</label>
         <input class="ans" id="ans" ${kp ? 'readonly inputmode="none"' : 'inputmode="decimal"'} enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t('answer_ph')}" aria-describedby="hint">
         ${kp ? '' : `<button class="btn checkbtn big" data-act="check" type="button">${ic('check')}${t('check')}</button>`}
@@ -1745,8 +1730,7 @@ function onCorrect() {
   ex.classList.remove('enter', 'shake', 'bad'); ex.classList.add('good'); inp.classList.add('good');
   inp.value = fmtMilli(q.ansM, q.dec);
   bell(); $('#live').textContent = t('correctLive', { v: fmtMilli(q.ansM, q.dec) });
-  let fp = S.prefs.bonusPos; if (fp === 'side' && innerWidth < 760) fp = 'below'; // no celular não há margem ao lado da conta
-  const host = fp === 'hud' ? $('#gpc') : $('.stage'), f = document.createElement('div'); f.className = 'float tnum f-' + fp;
+  const host = $('#gpc'), f = document.createElement('div'); f.className = 'float tnum f-hud';
   f.innerHTML = `+${fmtPts(pT)}<small>${fmtSec(ms)}</small>`; host.appendChild(f); setTimeout(() => f.remove(), 1150);
   $('#hint').textContent = ''; $('#hint').className = 'hint';
   updateHud();
@@ -1800,12 +1784,6 @@ function pauseGame() {
 function resumeGame() {
   if (!G || !G.paused) return;
   G.paused = false; setPausedUI(false); resumeClocks();
-  const g = $('.screen.game'), fx = S.prefs.resumeFx;
-  if (g && !reducedMotion()) {
-    g.classList.remove('rs-focus', 'rs-pulse', 'rs-tag'); void g.offsetWidth; g.classList.add('rs-' + fx);
-    clearTimeout(UI.rsT); UI.rsT = setTimeout(() => g.classList.remove('rs-' + fx), 900);
-    if (fx === 'tag') { const st = $('.stage'), tg = document.createElement('div'); tg.className = 'gotag'; tg.textContent = t('resumedTag'); st.appendChild(tg); setTimeout(() => tg.remove(), 950); }
-  }
   const inp = $('#ans'); if (inp && !useKeypad() && document.activeElement !== inp) inp.focus({ preventScroll: true });
   $('#live').textContent = t('resumedLive');
 }
@@ -2150,8 +2128,6 @@ function renderSettings() {
         <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
         ${reducedMotion() ? `<p class="note">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_rfx')}</h3><p class="d">${t('cfg_rfxD')}</p>${seg('setresfx', P.resumeFx, [['focus', t('rfx_focus')], ['pulse', t('rfx_pulse')], ['tag', t('rfx_tag')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_bpos')}</h3><p class="d">${t('cfg_bposD')}</p>${seg('setbonus', P.bonusPos, [['hud', t('bp_hud')], ['side', t('bp_side')], ['below', t('bp_below')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
@@ -2284,8 +2260,6 @@ document.addEventListener('click', e => {
     case 'key': keypad(el.dataset.k); break;
     case 'check': onCheck(); break;
     case 'pause': togglePause(); break;
-    case 'setresfx': S.prefs.resumeFx = v; save(); renderSettings(); break;
-    case 'setbonus': S.prefs.bonusPos = v; save(); renderSettings(); break;
     case 'repeat': {
       const r = UI.last.rec;
       if (r.mode === 'classic') { c.mode = 'classic'; c.op = r.op; c.diff = r.diff; if (r.eff === 'int2') c.vari.int = 2; else if (r.eff === 'int') c.vari.int = 1; if (r.eff === 'esp2') c.vari.esp = 2; else if (r.eff === 'esp') c.vari.esp = 1; }
@@ -2359,7 +2333,9 @@ document.addEventListener('keydown', e => {
   }
   // espaço pausa e retoma no computador (no celular, o botão de pausa no topo)
   if ((e.key === ' ' || e.code === 'Space') && UI.screen === 'game' && G && !G.done && !UI.busy && !$('#modals').children.length && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const a = document.activeElement; if (!a || a === document.body || a.id === 'ans' || a.id === 'pbtn') { e.preventDefault(); if (!e.repeat) togglePause(); return; }
+    // vale com o foco em qualquer lugar (inclusive depois de clicar no vazio), menos em outros botões e campos
+    const a = document.activeElement, ctl = a && a.matches('button,a[href],input,select,textarea,[contenteditable]') && a.id !== 'ans' && a.id !== 'pbtn';
+    if (!ctl) { e.preventDefault(); if (!e.repeat) togglePause(); return; }
   }
   if (UI.screen === 'game' && G && G.paused && !$('#modals').children.length && /^[0-9]$|^[-−,.]$/.test(e.key) && document.activeElement !== $('#ans')) resumeGame();
   if (UI.screen === 'game' && G && !G.locked && !$('#modals').children.length) {
