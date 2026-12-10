@@ -10,7 +10,16 @@ A referência é o painel de progresso do TabuadaPro. As regras abaixo já incor
 - **Questão resolvida** é uma questão encerrada pelo acerto. O reconhecimento automático registra esse acerto uma vez, inclusive quando o jogador também toca em conferir durante o avanço. Dois erros seguidos de um acerto produzem **três tentativas, dois erros e uma questão resolvida**.
 - **Partida concluída** é a que chega ao último acerto da quantidade escolhida. Durante o treino, a partida mantém os contadores. Ao concluí-la, incorpora seu resultado ao histórico uma única vez. Sair antes do fim descarta essa sessão dos cinco painéis. Reabrir o resumo conserva os totais.
 - **Tempo da questão** vai da apresentação ao acerto, incluindo as novas tentativas. **Duração da partida** vai da apresentação da primeira questão ao último acerto. Usar o tempo de cada questão para calcular a média por questão e a duração registrada da partida para a média por partida.
+- Cada partida registra também o **modo de jogo** (Clássico, Corrente ou Foco). A tabela abaixo mostra em quais painéis cada modo entra.
 - Cada partida fornece operação, dificuldade escolhida, variação efetiva, quantidade de questões, duração, pontos finais e data local de conclusão. Para cada questão, guardar dados suficientes para recuperar operandos na ordem exibida, acerto, quantidade de erros e tempo até o acerto. Os pontos vêm do módulo de pontuação. [Partida](partida.md) · [Pontuação](pontuacao.md) · [Armazenamento](armazenamento.md)
+
+| Painel | Clássico | Corrente e Foco |
+| --- | --- | --- |
+| 1. Estatísticas gerais | Entra | Entra |
+| 2. Cartões por operação e 3. Detalhe por dificuldade | Entra | Não entra, pois a partida não tem uma única operação e dificuldade |
+| Cartões **Modos novos** | — | Um cartão para cada modo |
+| 4. Domínio da tabuada e desempenho dos números | Entra | Cada questão conta para a sua própria operação |
+| 5. Frequência de estudo | Entra | Entra |
 
 ## 1. Estatísticas gerais
 
@@ -39,6 +48,10 @@ Exibir um cartão para **Adição**, **Subtração**, **Multiplicação** e **Di
 | Questões resolvidas | Total de questões finalizadas. O detalhe do cartão apresenta também tentativas e erros. |
 
 Os recordes abrangem os três tamanhos de partida. Um tempo de 50 s em 10 questões aparece como **00:50 · 10 questões**. Essa identificação permite interpretar o resultado ao lado de uma partida com 30.
+
+### Modos novos
+
+Abaixo dos quatro cartões, um cartão para **Corrente** e outro para **Foco** mostra as partidas concluídas, a precisão, o melhor tempo com a quantidade de questões e o recorde de pontos daquele modo.
 
 ## 3. Estatísticas por operação e dificuldade
 
@@ -80,6 +93,12 @@ Recalcular o estado após incorporar cada partida. **4 acertos em 5 tentativas**
 
 A barra da operação mede **cobertura**: fatos distintos dominados divididos pelo total de fatos distintos do mapa. São **45** na adição e na multiplicação, pois os pares invertidos compartilham registro, e **81** na subtração e na divisão. Uma única ocorrência correta de `7 × 8` dá 100% de precisão àquele par, **1 de 9** em cada uma das duas tabuadas e **1 de 45** no domínio da multiplicação. Na ausência de treino, a cobertura é 0% porque o conjunto de fatos possíveis já é conhecido.
 
+### Mapa de calor
+
+Ao lado da lista, uma grade 9 × 9 resume a operação inteira. Cada linha é uma tabuada e cada coluna, uma posição `k`. A célula mostra o estado do fato com cor e símbolo: `·` não estudada, `!` revisar, `✓` dominada. Tocar no número de uma linha abre a tabuada correspondente, e a linha aberta fica destacada na grade. Na adição e na multiplicação, as células simétricas mostram o mesmo fato.
+
+O modo [Foco](geracao-de-operacoes.md#modo-foco) usa esse mesmo mapa para escolher as contas da partida.
+
 ### Desempenho dos números de 1 a 9
 
 Além do mapa fixo, calcular a precisão dos números usando **todas as tentativas da operação**, inclusive as questões com mais algarismos. Em adição e multiplicação, atribuir a tentativa a cada operando inteiro entre 1 e 9, uma vez por valor distinto. Em subtração, usar o subtraendo. Em divisão, usar o divisor. Para destacar os números de melhor e pior precisão de cada operação, exigir ao menos cinco tentativas por número. Exibir todos os empatados e informar quando a amostra ainda for insuficiente.
@@ -106,7 +125,7 @@ As datas devem continuar corretas após reabrir o jogo. Se um registro antigo ca
 
 ## Reiniciar as estatísticas
 
-A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Cancelar em qualquer etapa preserva o histórico inteiro. Após a terceira confirmação, limpar em conjunto os resultados usados pelo painel, os recordes, o domínio e as datas de treino. As preferências de tema, fonte, idioma e a informação de primeira abertura continuam disponíveis.
+A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Cancelar em qualquer etapa preserva o histórico inteiro. Após a terceira confirmação, limpar em conjunto os resultados usados pelo painel, os recordes, os fantasmas, uma partida em andamento, o domínio e as datas de treino. As preferências de tema, fonte, idioma e a informação de primeira abertura continuam disponíveis.
 
 ## Critérios de aceitação
 
@@ -115,6 +134,8 @@ A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Ca
 - [ ] Registrar um acerto de primeira em `7 × 8` e um acerto após um erro em `8 × 7`. Ambas as vistas exibem o mesmo fato em revisão, com 2/3. Registrar também `7 × 7` e confirmar uma tentativa para o par. Verificar a classificação de um fato com 4/5 e a distinção entre precisão e cobertura.
 - [ ] Conferir as quatro linhas da tabela de exemplos por número. Uma conta válida fora do mapa atualiza a operação e sua dificuldade. Um número só participa do destaque de desempenho a partir da quinta tentativa.
 - [ ] Concluir duas partidas no domingo e uma na segunda. Na terça, antes de treinar, esperar 2 dias treinados, sequência atual 2 e máxima 2. Na quarta, ainda sem novo treino, esperar 2, 0 e 2. Reabrir o painel deve produzir os mesmos valores para a mesma data.
+- [ ] Concluir uma partida no Corrente com `7 + 5` e outra no Foco com `8 × 7`. As duas aumentam as partidas gerais e os cartões **Modos novos**, sem alterar os cartões por operação. No mapa, `7 + 5` atualiza o fato 5 + 7 da adição e `8 × 7` atualiza o fato 7 × 8 da multiplicação.
+- [ ] No mapa de calor da multiplicação, dominar `7 × 8` e conferir o `✓` nas células (7, 8) e (8, 7). Tocar na linha 8 e conferir a tabuada do 8 aberta.
 - [ ] Cancelar na terceira confirmação e conferir os dados ao reabrir o jogo sem internet. Depois, confirmar as três etapas e verificar os cinco painéis no estado inicial, com as preferências preservadas.
 
 [Voltar ao mapa dos módulos](../../README.md)
