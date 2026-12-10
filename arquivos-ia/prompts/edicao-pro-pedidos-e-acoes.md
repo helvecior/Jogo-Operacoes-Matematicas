@@ -23,6 +23,7 @@ A versão é a do jogo depois do pedido. Um traço indica que o pedido não mudo
 | 11 | [Co-autoria no histórico e junção ao main](#pedido-11--co-autoria-no-histórico-e-junção-ao-main) | — |
 | 12 | [Gráfico do resumo, tabela e tema escuro](#pedido-12--gráfico-do-resumo-tabela-e-tema-escuro) | 3.8 |
 | 13 | [Um único arquivo de pedidos](#pedido-13--um-único-arquivo-de-pedidos) | — |
+| 14 | [Clique nas colunas do gráfico](#pedido-14--clique-nas-colunas-do-gráfico) | 3.8.1 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -631,6 +632,32 @@ O jogo não mudou e continua na versão 3.8.
 
 - Nenhum arquivo do repositório aponta para os arquivos apagados (busca por `relatorio`, `criando-animacao`, `modificando-estatistica` e `remodelar-pontuacao`).
 - Os links do índice e do histórico levam aos títulos certos deste documento e a arquivos que existem.
+
+## Pedido 14 · Clique nas colunas do gráfico
+
+> 1. Sobre o menu de conclusão da partida:
+>    1. colocar para que ao clicar na coluna, ela alterne entre mostrar os dados da questão e mostrar a informação padrão.
+>    2. a área clicável da coluna corresponde a sua área de existência.
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.8.1.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Clicar alterna entre a questão e o texto padrão | Clicar numa coluna mostra a questão dela; clicar de novo na mesma coluna volta ao texto que explica a estrela e o toque. Pelo teclado, **Enter** faz o mesmo. O texto padrão passou a dizer **Toque numa barra para ver a questão e de novo para voltar**. | [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados) e [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) |
+| Área clicável igual à coluna | Antes, cada coluna ocupava a altura toda do gráfico, e clicar no vão acima dela também a selecionava. Agora só a parte colorida responde ao clique, ao toque e ao cursor; o vão acima conta como fora do gráfico e desfaz a seleção. | [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) |
+
+### O que não pertence a nenhum módulo
+
+- **Arrastar com 20 ou 30 questões.** A seleção arrastando o dedo continua, mas agora precisa começar numa coluna. O clique que encerra um arrasto não desfaz a seleção feita arrastando.
+
+### Verificação
+
+- **Cliques.** Clicar na coluna 9 mostrou a questão; clicar de novo voltou ao texto padrão; clicar no vão acima dela não selecionou nada; com uma coluna selecionada, clicar no vão acima de outra desfez a seleção.
+- **Cursor.** A borda escura aparece com o cursor sobre a parte colorida e some no vão acima dela.
+- **Arrasto e teclado.** Com 30 questões, arrastar da coluna 3 até a 11 selecionou a 11. **Enter** numa coluna mostrou a questão e um segundo **Enter** voltou ao texto padrão.
+- **Erros.** Nenhum erro no console.
 
 ## Histórico: antes da edição Pro
 

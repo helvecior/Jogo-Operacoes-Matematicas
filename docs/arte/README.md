@@ -189,8 +189,9 @@ O resumo da partida mostra as questões de dois jeitos, à escolha do jogador nu
 | Grade | Linhas tracejadas em 0, 5 e 10, com os valores à esquerda. |
 | Média | Uma linha tracejada atrás das barras, que aparece nos vãos entre elas. O valor vai no título do gráfico, ao lado da mesma linha em miniatura. |
 | Cursor | No computador, a barra sob o cursor do mouse ganha a mesma borda da barra selecionada: um contorno fino da cor do painel e, por fora, um contorno escuro de 2 px na cor do texto (preto no tema claro, branco no escuro). Numa barra com erro, a faixa vermelha do topo continua visível. |
-| Fora do gráfico | Clicar ou tocar fora das barras desfaz a seleção, e o texto abaixo do gráfico volta a explicar a estrela e o toque nas barras. |
-| Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os erros e a velocidade. Com 20 ou 30 questões, as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
+| Área clicável | Só a parte colorida de cada barra responde ao clique, ao toque e ao cursor. O vão acima da barra conta como fora do gráfico. |
+| Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os erros e a velocidade. Tocar de novo na mesma barra desfaz a seleção e volta ao texto padrão. Com 20 ou 30 questões, as barras ficam finas: depois de tocar numa barra, arrastar o dedo para os lados seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
+| Fora das barras | Clicar ou tocar fora da parte colorida das barras desfaz a seleção, e o texto abaixo do gráfico volta a explicar a estrela e o toque nas barras. |
 
 Ao aparecer, as barras sobem do chão em cascata, uma depois da outra, cada uma em 0,7 s. Entre uma barra e a seguinte há 70 ms numa partida de 10 questões, e menos em partidas maiores, para a última barra sempre começar a subir antes de 0,7 s. O tempo de cada barra surge logo depois que ela sobe, e a linha da média se estende da esquerda para a direita depois da última barra. Com movimento reduzido no sistema, o gráfico aparece pronto.
 
@@ -238,7 +239,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] No resumo, escolher **Velocidade** e conferir as barras subindo em cascata, nas cores das operações, com a mais rápida marcada por ★. Tocar numa barra e conferir o detalhe abaixo do gráfico. Concluir outra partida e conferir que o resumo abre de novo no gráfico. Com 30 questões, no celular, arrastar o dedo sobre o gráfico e conferir a seleção.
 - [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.
 - [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
-- [ ] Na edição Pro, no resumo, conferir que os tempos em cima das barras não se misturam com a linha da média, que os das pontas ficam centralizados sobre as barras e que a mais rápida aparece em ouro, brilhando. Tocar numa barra, tocar fora do gráfico e conferir que o texto explicativo volta.
+- [ ] Na edição Pro, no resumo, conferir que os tempos em cima das barras não se misturam com a linha da média, que os das pontas ficam centralizados sobre as barras e que a mais rápida aparece em ouro, brilhando. Tocar numa barra, tocar de novo nela e conferir que o texto explicativo volta. Tocar numa barra e depois no vão acima de outra: nada deve ser selecionado e o texto explicativo deve voltar.
 - [ ] Na edição Pro, conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, erros em vermelho e a linha dourada da mais rápida.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] Na edição Pro, pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.

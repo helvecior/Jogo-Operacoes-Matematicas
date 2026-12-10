@@ -440,7 +440,9 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sgl.base{border-top:1px solid var(--line-2)}
 .sgl b{position:absolute;left:-24px;top:-.5em;width:18px;text-align:right;font-size:.66rem;font-weight:700;color:var(--faint);line-height:1}
 .sbars{position:absolute;inset:0;touch-action:pan-y;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,1.4%,10px);align-items:stretch}
-.sbar{position:relative;height:100%;display:flex;align-items:flex-end;border-radius:8px 8px 0 0;min-width:0}
+.sbar{position:relative;height:100%;display:flex;align-items:flex-end;border-radius:8px 8px 0 0;min-width:0;pointer-events:none}
+/* a área clicável é só a parte colorida da barra; o vão acima dela é do gráfico */
+.sbar .sf{pointer-events:auto;cursor:pointer}
 .sbar .sf{display:block;width:100%;height:var(--h);border-radius:inherit;background:var(--c);opacity:.88;transform-origin:50% 100%;animation:sgrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * var(--st));transition:opacity .15s}
 .sbar:hover .sf,.sbar.sel .sf{opacity:1}
 .sbar.sel .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
@@ -701,7 +703,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.8.0';
+const VERSION = '3.8.1';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -771,7 +773,7 @@ pt: {
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
   rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
   sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
-  sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
+  sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão e de novo para voltar. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
   sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'sem erros', sp_e1:'1 erro', sp_eN:'{n} erros',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
   needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
@@ -834,7 +836,7 @@ en: {
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
   rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
   sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
-  sp_avg:'average {v}', sp_tap:'Tap a bar to see the question. ★ marks the fastest; a red top means a wrong attempt.',
+  sp_avg:'average {v}', sp_tap:'Tap a bar to see the question, and again to go back. ★ marks the fastest; a red top means a wrong attempt.',
   sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'no mistakes', sp_e1:'1 mistake', sp_eN:'{n} mistakes',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
   needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
@@ -1941,22 +1943,33 @@ function selectBar(el) {
   el.parentNode.querySelectorAll('.sbar.sel').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel'); $('#spi').innerHTML = speedInfo(q, i).replace(/^([^:]+):/, '<b>$1:</b>');
 }
-/* Com 20 ou 30 questões as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima. */
-function scrubBars(e) {
-  const box = e.target.closest && e.target.closest('.sbars'); if (!box) return;
-  if (e.type === 'pointermove' && !(e.buttons & 1) && e.pointerType !== 'mouse') return;
+/** Desfaz a seleção e volta ao texto que explica o gráfico. */
+function clearBars() {
+  document.querySelectorAll('.sbar.sel').forEach(b => b.classList.remove('sel'));
+  const pi = $('#spi'); if (pi) pi.textContent = t('sp_tap');
+}
+/** Clique (ou Enter) numa barra: mostra a questão dela; clicar de novo na mesma barra volta ao texto padrão. */
+function toggleBar(el) {
+  if (UI.barDrag) { UI.barDrag = false; return; } // o clique que encerra um arrasto não desfaz a seleção feita arrastando
+  if (el.classList.contains('sel')) clearBars(); else selectBar(el);
+}
+/* Só a parte colorida da barra é clicável (Arte → Gráfico de velocidade). Com 20 ou 30 questões as barras ficam
+   finas: depois de tocar numa barra, arrastar o dedo para os lados seleciona a barra mais próxima. */
+document.addEventListener('pointerdown', e => {
+  UI.barDrag = false;
+  const onBar = e.target.closest && e.target.closest('.sbar .sf');
+  UI.barDown = onBar ? e.clientX : null;
+  // clicar ou tocar fora da parte colorida das barras desfaz a seleção
+  if (!onBar && UI.screen === 'result' && document.querySelector('.sbar.sel')) clearBars();
+});
+document.addEventListener('pointermove', e => {
+  if (UI.barDown == null || !(e.buttons & 1) || Math.abs(e.clientX - UI.barDown) < 6) return;
+  const box = $('.sbars'); if (!box) return;
   const bars = box.children, r = box.getBoundingClientRect();
   const i = Math.max(0, Math.min(bars.length - 1, Math.floor((e.clientX - r.left) / r.width * bars.length)));
-  if (e.type === 'pointerdown' || e.buttons & 1) selectBar(bars[i]);
-}
-document.addEventListener('pointerdown', scrubBars);
-/* clicar ou tocar fora das barras desfaz a seleção e volta ao texto que explica o gráfico */
-document.addEventListener('pointerdown', e => {
-  if (UI.screen !== 'result' || (e.target.closest && e.target.closest('.sbars'))) return;
-  const sel = document.querySelectorAll('.sbar.sel'); if (!sel.length) return;
-  sel.forEach(b => b.classList.remove('sel')); const pi = $('#spi'); if (pi) pi.textContent = t('sp_tap');
+  UI.barDrag = true; selectBar(bars[i]);
 });
-document.addEventListener('pointermove', scrubBars);
+document.addEventListener('pointerup', () => { UI.barDown = null; setTimeout(() => { UI.barDrag = false; }); }); // o clique do fim do arrasto vem antes
 async function shareResult() {
   const r = UI.last && UI.last.rec; if (!r) return;
   const text = t('share_txt', { cfg: cfgLabel(r.mode, r.op, r.eff), n: r.count, p: fmtPts(r.pts), t: fmtClockTenth(r.dur) });
@@ -2336,7 +2349,7 @@ document.addEventListener('click', e => {
       const box = $('#rv'); if (box) { box.innerHTML = resPanel(UI.last.rec); fitText(); }
       break;
     }
-    case 'sbar': selectBar(el); break;
+    case 'sbar': toggleBar(el); break;
     case 'testfade': testFade(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;
