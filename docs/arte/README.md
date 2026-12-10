@@ -37,9 +37,11 @@ No claro, o papel marfim (`#FBF1DB`) recebe cobalto (`#2846B5`) e laranja queima
 2. Aos 42% da duração total, a camada cobre a tela. O jogo troca o conteúdo nesse ponto.
 3. A camada perde opacidade até revelar completamente o destino. Em um percurso que liga dois menus, a mesma passagem cobre a saída de um e a entrada do outro.
 
-**Na edição Pro.** As trocas de tela usam só um esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda metade. Isso vale para a abertura do jogo, a entrada e a saída dos menus e o começo da partida. A constelação de símbolos fica reservada para o fim da partida, na passagem do jogo para o resumo. Esmaecer e constelação duram 1 s por padrão. Nos dois, só a área das telas muda de opacidade, e o fundo animado continua se movendo por baixo.
+**Na edição Pro.** As trocas de tela usam só um esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda metade. Isso vale para a abertura do jogo, a entrada e a saída dos menus e o começo da partida. A explosão de pontos fica reservada para o fim da partida, na passagem do jogo para o resumo. O esmaecer dura 1 s por padrão, e a explosão dura 40% a mais: 1,4 s. Nos dois, só a área das telas muda de opacidade, e o fundo animado continua se movendo por baixo.
 
-A constelação tem 12 símbolos com serifa, sorteados entre `π ÷ Σ × √ ∞ + ∫ − θ ≠ Δ ± ≈ % φ = ∂` e espalhados pela tela, cada um ligado ao vizinho mais próximo por uma linha fina. Ela se aproxima devagar do centro (36% do caminho), gira levemente e os símbolos crescem até 1,3×. Os símbolos nunca se encostam: o jogo calcula a menor distância entre eles e, se faltar espaço, reduz todos os tamanhos. Ao fundo, três órbitas aparecem como elipses no tema escuro e como arcos no tema claro. Os símbolos usam as quatro cores das operações. A camada não tem fundo próprio: enquanto a constelação aparece, a tela do jogo esmaece por baixo dela, e o resumo aparece enquanto ela se dissolve. Para modificar e testar a animação, siga o [tutorial da animação de transição](../tutorial-animacao-transicao.md). Quatro alternativas à constelação, também de 1 s, estão na [prévia das transições do fim da partida](../../assets/Previa-transicoes-fim-de-partida.html): **Cronômetro**, **Linha de chegada**, **Gráfico de barras** e **Explosão de pontos**.
+Na explosão de pontos, os pontos da partida saltam no centro da tela com um sinal de mais na frente, na cor principal do tema. Um anel fino se espalha a partir deles, e 34 peças de confete explodem em volta: símbolos com serifa (`+ − × ÷ = √ π ∑ % ∞`) e, a cada três peças, uma fita. Confete e fitas usam as quatro cores das operações. As peças se espalham numa elipse mais larga que alta, giram e caem como papel picado, enquanto a tela do jogo esmaece e recua um pouco. Aos 45% do tempo, o conteúdo troca; aos 52%, o resumo começa a aparecer por baixo do confete que ainda cai. A pontuação brilha no tema escuro e tem uma sombra discreta no tema claro. A camada não tem fundo próprio, então o fundo animado continua à vista. A cena é sempre a mesma, sem sorteio, para ficar equilibrada em toda partida. Com movimento reduzido no sistema, o resumo aparece na hora.
+
+A explosão foi escolhida entre quatro alternativas, que continuam na [prévia das transições do fim da partida](../../assets/Previa-transicoes-fim-de-partida.html): **Cronômetro**, **Linha de chegada**, **Gráfico de barras** e **Explosão de pontos**. Na prévia, todas duram 1 s; no jogo, a explosão ficou 40% mais lenta. Ela substituiu a constelação de símbolos, usada no fim da partida até a versão 3.3. A animação do gráfico de barras foi aproveitada no resumo, no [gráfico de velocidade](#gráfico-de-velocidade). Para modificar e testar a explosão, siga o [tutorial da animação de transição](../tutorial-animacao-transicao.md).
 
 No protótipo, a duração inicial é de 3,2 s. Para comparar as duas paletas e guardar combinações de duração, densidade, escala, concentração e revelação, abra a [prévia interativa](../../assets/Previa-dos-menus.html). As preferências disponíveis no jogo estão em [Configurações](../modulos/configuracoes.md).
 
@@ -163,6 +165,21 @@ Os ícones dos modos no menu principal têm movimentos curtos, que se repetem a 
 
 Com movimento reduzido no sistema, os ícones ficam parados.
 
+### Gráfico de velocidade
+
+O resumo da partida mostra as questões de dois jeitos, à escolha do jogador num seletor acima delas: **Tabela**, com os números de cada questão, e **Velocidade**, um gráfico de barras com a velocidade de cada resposta. O jogo lembra a escolha nas partidas seguintes.
+
+| Elemento | Aparência |
+| --- | --- |
+| Barras | Uma por questão, na cor da operação da questão. A altura é a velocidade da resposta: o bônus de velocidade da questão, de 0 a 10 pontos. Quanto mais rápida a resposta, mais alta a barra. |
+| Rótulo | Em cima de cada barra, o tempo da resposta em segundos. A barra mais rápida ganha uma estrela (★) e o rótulo na cor dela. |
+| Erros | Uma questão com tentativa errada ganha uma faixa vermelha no topo da barra. |
+| Grade | Linhas tracejadas em 0, 5 e 10, com os valores à esquerda. |
+| Média | Uma linha tracejada atrás das barras, que aparece nos vãos entre elas. O valor vai no título do gráfico, ao lado da mesma linha em miniatura. |
+| Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os erros e a velocidade. Com 20 ou 30 questões, as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
+
+Ao aparecer, as barras sobem do chão em cascata, uma depois da outra, cada uma em 0,7 s. Entre uma barra e a seguinte há 70 ms numa partida de 10 questões, e menos em partidas maiores, para a última barra sempre começar a subir antes de 0,7 s. O tempo de cada barra surge logo depois que ela sobe, e a linha da média se estende da esquerda para a direita depois da última barra. Com movimento reduzido no sistema, o gráfico aparece pronto.
+
 ## Sinais durante a partida
 
 | Evento | Sinal visual | Sinal sonoro |
@@ -179,12 +196,13 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Alternar as três séries nos dois temas. Conferir as seis figuras no título do menu principal e no resumo, em largura estreita e ampla.
 - [ ] Conferir a cobertura e a revelação ao iniciar, concluir e repetir a partida. Entre duas questões, observar apenas o feedback da resposta.
 - [ ] Trocar de tema e verificar se as cores não são iguais ao fundo enquanto troca o fundo. Na edição Pro, conferir que textos, cartões, botões e os símbolos do fundo mudam de cor juntos e que o fundo continua se movendo.
-- [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir o esmaecer até o menu. Concluir uma partida e conferir a constelação de símbolos: poucos símbolos, ligados por linhas, que se aproximam do centro sem se encostar, com o fundo animado visível.
+- [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir o esmaecer até o menu. Concluir uma partida e conferir a explosão de pontos: a pontuação salta no centro, o confete explode nas cores das operações e cai, e o resumo aparece por baixo, com o fundo animado visível. Com a duração em 1 s, a explosão deve durar 1,4 s.
 - [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos.
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
 - [ ] Concluir partidas nos dois temas e comparar o símbolo desfocado da caixa de pontuação.
 - [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, dando a volta e pousando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
 - [ ] Observar os ícones dos três modos por alguns segundos, nos dois temas.
+- [ ] No resumo, escolher **Velocidade** e conferir as barras subindo em cascata, nas cores das operações, com a mais rápida marcada por ★. Tocar numa barra e conferir o detalhe abaixo do gráfico. Concluir outra partida e conferir que o resumo abre de novo no gráfico. Com 30 questões, no celular, arrastar o dedo sobre o gráfico e conferir a seleção.
 - [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.
 - [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.

@@ -54,6 +54,7 @@ O jogo calcula o bônus uma vez por acerto e o arredonda para o décimo mais pr�
 - A prévia da dificuldade mostra a base por acerto ou a faixa de bases do modo Especial.
 - Na ajuda **Como funciona o jogo?**, a fórmula do bônus aparece escrita como fração: o 10 fica acima do traço de divisão e `1 + t/5` fica abaixo dele, com `t` sobre `5` também em forma de fração.
 - Ao acertar, o jogador vê os pontos ganhos naquela questão, que sobem sobre a conta junto com o tempo. O resumo final mostra a base, o bônus de velocidade e os pontos de cada questão, além das duas parcelas do total.
+- Na edição Pro, a opção **Velocidade** do resumo desenha o bônus de velocidade de cada questão como uma barra, de 0 a 10. Como o bônus cai com o tempo, a barra mais alta é a resposta mais rápida: uma resposta em 0 s chegaria ao topo, uma em 5 s fica na metade e uma em 15 s fica em um quarto. [Interface](interface.md#tela-de-resultados)
 - Ao concluir a partida, o jogo registra o total nas estatísticas e o considera para o recorde da operação e da dificuldade.
 
 ## Partidas anteriores
@@ -69,5 +70,6 @@ O novo cálculo vale para partidas iniciadas após a atualização. Uma partida 
 - [ ] No Corrente Avançado, resolver duas questões aos 5 s, uma de soma e outra de divisão. Ambas rendem **25,0**.
 - [ ] Abrir a ajuda e conferir a fórmula do bônus em forma de fração, com o divisor abaixo do traço.
 - [ ] Somar a coluna **Pontos** no resumo. O resultado deve coincidir com **Pontuação total** e com o acréscimo nas estatísticas.
+- [ ] Na edição Pro, abrir **Velocidade** no resumo e comparar cada barra com a coluna **Bônus** da tabela. Uma questão com bônus 5,0 deve ter a barra na linha do meio.
 
 [Voltar ao mapa dos módulos](../../README.md)

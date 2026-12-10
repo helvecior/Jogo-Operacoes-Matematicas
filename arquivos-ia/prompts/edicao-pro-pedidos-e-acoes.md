@@ -1,6 +1,6 @@
 # Edição Pro: pedidos e ações
 
-**9 de dezembro de 2026 · Jogo Operações Matemáticas · `game_versions/Operacoes-Pro.html`**
+**9 e 10 de dezembro de 2026 · Jogo Operações Matemáticas · `game_versions/Operacoes-Pro.html`**
 
 Este documento registra os pedidos feitos ao Claude Code na criação da edição Pro e o que foi feito em cada um. Os pedidos estão transcritos como foram escritos. As mudanças que descrevem o jogo foram registradas nos módulos de cada área. Aqui ficam os pedidos completos e o que não pertence a nenhum módulo.
 
@@ -257,6 +257,43 @@ O jogo passou para a versão 3.3.
 - **Duração.** Migração conferida: 3,2 s (versão 1) e 2 s (versão 2) viram 1 s; 5 s e 2,5 s continuam; 8 s vira 5 s.
 - **Alternativas.** As quatro animações foram capturadas quadro a quadro nos dois temas, sem erros no console.
 - **Regressão.** Os testes anteriores passaram de novo: geração, pontuação, partidas nos três modos, fantasma, pausa e retomada, estatísticas, backup, teclado no celular, comandos do tutorial e movimento reduzido.
+
+## Pedido 5 · Explosão de pontos no fim da partida e gráfico de velocidade
+
+> Gostei da quarta animação. Ela será a animação de conclusão da partida.
+>
+> Modificações da animação:
+> - deixar um pouco mais lenta
+>
+> Utilize a animação do gráfico para representar a velocidade com a qual o jogador respondeu cada pergunta.
+>
+> Ela será uma opção para visualizar a velocidade das respostas do usuário.
+
+### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.4.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| A quarta animação conclui a partida | A explosão de pontos da prévia foi levada para o jogo e substituiu a constelação na passagem do jogo para o resumo. A pontuação da partida salta no centro, um anel se espalha e 34 peças de confete, entre símbolos e fitas nas cores das operações, explodem, giram e caem. A tela do jogo esmaece e recua; aos 45% do tempo o conteúdo troca e aos 52% o resumo começa a aparecer, por baixo do confete. O fundo animado continua à vista. O código da constelação saiu do jogo e continua no histórico do Git. | [Arte · Movimento de entrada e saída](../../docs/arte/README.md#movimento-de-entrada-e-saída) e [Interface · Percursos com animação](../../docs/modulos/interface.md#percursos-com-animação) |
+| Um pouco mais lenta | A explosão dura 40% a mais que a duração de Configurações: 1,4 s no padrão de 1 s, contra 1 s na prévia. O esmaecer das outras telas não mudou. O botão de Configurações virou **Testar explosão**, e o texto da duração explica a diferença. | [Configurações](../../docs/modulos/configuracoes.md) |
+| O gráfico representa a velocidade de cada resposta | A animação do gráfico de barras virou um gráfico no resumo: uma barra por questão, na cor da operação, subindo do chão em cascata. A altura é o bônus de velocidade da questão, de 0 a 10. O tempo da resposta fica em cima de cada barra, a mais rápida ganha uma estrela, as questões com erro ganham uma faixa vermelha no topo e uma linha tracejada marca a média. Tocar numa barra mostra a conta, o tempo, os erros e a velocidade dela. | [Arte · Gráfico de velocidade](../../docs/arte/README.md#gráfico-de-velocidade) e [Pontuação · Onde os pontos aparecem](../../docs/modulos/pontuacao.md#onde-os-pontos-aparecem) |
+| Uma opção para ver a velocidade | Acima das questões do resumo, um seletor oferece **Tabela** e **Velocidade**. A tabela continua como antes. A escolha fica guardada nas preferências e vale para os próximos resumos. | [Interface · Tela de resultados](../../docs/modulos/interface.md#tela-de-resultados), [Configurações](../../docs/modulos/configuracoes.md) e [Armazenamento](../../docs/modulos/armazenamento.md) |
+
+### O que não pertence a nenhum módulo
+
+- **Interpretação de "velocidade".** A altura da barra é o bônus de velocidade, e não o tempo. Assim, a barra mais alta é a resposta mais rápida, como a palavra pede. Na prévia, as barras subiam até o tempo de cada resposta, ou seja, a mais alta era a mais lenta. O tempo em segundos continua visível, em cima de cada barra.
+- **Interpretação de "uma opção".** Entendida como uma escolha dentro do resumo, ao lado da tabela, e não como mais uma transição. A transição do fim da partida é só a explosão.
+- **Interpretação de "um pouco mais lenta".** 40% a mais, por um fator ajustável (`BOOM.stretch`), para que a explosão acompanhe a duração escolhida em Configurações. Com o máximo de 5 s, ela dura 7 s.
+- **Partidas longas.** Com 20 ou 30 questões, as barras ficam finas no celular. Para não exigir toques precisos, arrastar o dedo sobre o gráfico seleciona a barra mais próxima. Só os rótulos da barra mais rápida e da selecionada ficam visíveis, e a linha de números embaixo mostra a primeira questão e as múltiplas de 5.
+- **Tutorial.** O [tutorial da animação de transição](../../docs/tutorial-animacao-transicao.md) foi reescrito para a explosão: testar com `testBoom()` e `boomFrame(p)`, adicionar símbolos ao confete, mudar os componentes e o movimento, com receitas prontas. Ganhou também uma seção sobre a animação do gráfico de velocidade.
+- **Prévias no chat.** Duas gravações em GIF foram mostradas no chat: a explosão no fim de uma partida, nos dois temas, e o gráfico de velocidade, com as barras subindo e a seleção de barras.
+
+### Verificação
+
+- **Explosão.** Tocada pelo botão, pelo console e no fim de partidas reais e de exemplo. Com a duração em 1 s, durou cerca de 1,45 s, e ao fim não sobrou nenhuma animação nem peça na tela. Quadros congelados e gravações em câmera lenta conferidos nos dois temas. Com movimento reduzido, o resumo aparece na hora.
+- **Gráfico.** Alternância com a tabela, detalhe de cada barra pelo toque e pelo teclado, seleção arrastando o dedo com 30 questões, escolha guardada depois de recarregar e valor inválido corrigido para **Tabela**. Sem estouro horizontal no iPhone 13 e no iPhone SE, em português e inglês.
+- **Regressão.** Os testes anteriores passaram de novo: geração, pontuação, partidas nos três modos, fantasma, pausa e retomada, estatísticas, backup, teclado no celular, troca de tema sincronizada, migração da duração e comandos do tutorial.
 
 ## Arquivos alterados
 

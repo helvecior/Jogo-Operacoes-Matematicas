@@ -368,6 +368,40 @@ td.e1{color:var(--bad);font-weight:750}
 td.pt{font-weight:800}
 tfoot td{font-weight:800;border-bottom:0;background:var(--surface-2)}
 .res-right{display:grid;gap:12px}
+.resview{justify-self:start}
+.resview button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.resview svg.i{width:17px;height:17px}
+/* gráfico de velocidade: uma barra por questão; a altura é o bônus de velocidade (0 a 10), o rótulo é o tempo */
+.speed{padding:16px 18px 14px;display:grid;gap:8px}
+.speed header h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:1rem}
+.speed header p{font-size:.82rem;color:var(--muted);margin-top:4px}
+.splot{position:relative;height:clamp(190px,36vh,300px);margin:22px 0 0 24px}
+.sgl{position:absolute;left:0;right:0;bottom:var(--y);border-top:1px dashed var(--line-2)}
+.sgl.base{border-top:1px solid var(--line-2)}
+.sgl b{position:absolute;left:-24px;top:-.5em;width:18px;text-align:right;font-size:.66rem;font-weight:700;color:var(--faint);line-height:1}
+.sbars{position:absolute;inset:0;touch-action:pan-y;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,1.4%,10px);align-items:stretch}
+.sbar{position:relative;height:100%;display:flex;align-items:flex-end;border-radius:8px 8px 0 0;min-width:0}
+.sbar .sf{display:block;width:100%;height:var(--h);border-radius:inherit;background:var(--c);opacity:.88;transform-origin:50% 100%;animation:sgrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * var(--st));transition:opacity .15s}
+.sbar:hover .sf,.sbar.sel .sf{opacity:1}
+.sbar.sel .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
+.sbar.err .sf{box-shadow:inset 0 4px 0 var(--bad)}
+.sbar.err.sel .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}
+.sbar .sv{position:absolute;left:50%;bottom:calc(var(--h) + 5px);translate:-50% 0;font-size:.7rem;font-weight:750;white-space:nowrap;color:var(--text);animation:svin .35s ease-out both;animation-delay:calc(var(--i) * var(--st) + .45s);pointer-events:none}
+.sbar.best .sv{color:var(--c)}
+.sbar:first-child .sv{left:0;translate:0 0}.sbar:last-child .sv{left:auto;right:0;translate:0 0}
+.sbars.dense .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}
+.sbars.dense .sbar .sf{border-radius:4px 4px 0 0}
+.savg{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed color-mix(in srgb,var(--text) 55%,transparent);pointer-events:none;transform-origin:0 50%;animation:avgin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * var(--st) + .2s)}
+/* a linha da média fica atrás das barras (aparece nos vãos); o valor vai no cabeçalho, com a mesma linha tracejada */
+.savgk{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:750;color:var(--muted)}
+.savgk::before{content:"";width:18px;border-top:2px dashed color-mix(in srgb,var(--text) 55%,transparent)}
+.sxl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,1.4%,10px);margin-left:24px;font-size:.68rem;color:var(--faint);text-align:center;font-variant-numeric:tabular-nums}
+.sxl .hide{visibility:hidden}
+.sinfo{font-size:.86rem;color:var(--muted);min-height:2.7em;border-top:1px solid var(--line);padding-top:8px}
+.sinfo b{color:var(--text)}
+@keyframes sgrow{from{transform:scaleY(0)}}
+@keyframes svin{from{opacity:0;transform:translateY(5px)}}
+@keyframes avgin{from{transform:scaleX(0);opacity:0}}
 
 /* stats */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
@@ -509,8 +543,15 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 .dots i{width:28px;height:5px;border-radius:5px;background:var(--surface-3)}.dots i.on{background:var(--bad)}
 
 /* misc */
-#veil{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;width:100%;height:100%}
-#veil.on{display:block;pointer-events:auto}
+/* explosão de pontos do fim da partida: camada sem fundo, o fundo animado continua visível */
+#boom{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;overflow:hidden}
+#boom.on{display:block}
+#boom .boom-c{position:absolute;left:50%;top:50%;width:0;height:0}
+#boom .big{position:absolute;left:0;top:0;translate:-50% -50%;font-size:clamp(2.6rem,10vmin,4.4rem);font-weight:850;line-height:1;letter-spacing:-.03em;color:var(--primary);white-space:nowrap;text-shadow:0 0 30px color-mix(in srgb,var(--primary) 50%,transparent)}
+[data-theme=light] #boom .big{text-shadow:0 3px 18px rgba(20,22,27,.16)}
+#boom .ring{position:absolute;left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;border:3px solid var(--primary)}
+#boom .p{position:absolute;left:0;top:0;translate:-50% -50%;font:700 var(--fs)/1 var(--bf);color:var(--c);will-change:transform,opacity}
+#boom .p.fita{width:8px;height:12px;border-radius:2px;background:var(--c)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:70;padding:12px 18px;border-radius:14px;background:var(--text);color:var(--bg);font-weight:700;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .wm{position:relative;max-width:1180px;margin:-70px auto 0;padding:0 max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom));z-index:2;font-size:.7rem;color:var(--faint);letter-spacing:.04em;pointer-events:none;text-align:right}
@@ -577,7 +618,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 <header class="top"><div class="top-in" id="topbar"></div></header>
 <main id="app" tabindex="-1"></main>
 <div class="wm" id="wm"></div>
-<canvas id="veil" aria-hidden="true"></canvas>
+<div id="boom" aria-hidden="true"></div>
 <div id="modals"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr" id="live" aria-live="assertive"></div>
@@ -589,7 +630,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.3.0';
+const VERSION = '3.4.0';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -600,7 +641,7 @@ const storage = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] ?? null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
 };
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto' };
+const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -625,6 +666,7 @@ function loadState() {
   } catch (e) { /* dados corrompidos: começa limpo, sem quebrar o jogo */ }
   const d = Number(s.prefs.dur);
   s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
+  if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
   return s;
@@ -653,6 +695,10 @@ pt: {
   pv_focus:'{r} para revisar · {n} não estudadas · {d} dominadas', pv_focusEmpty:'Ainda sem histórico: o Foco começa pelas contas não estudadas.',
   ghost_none:'Sem recorde nesta configuração. Seu primeiro tempo vira o <b>fantasma</b>.', ghost_has:'Fantasma: <b>{t}</b> · {p} pts em {d}', ghost_focus:'No Foco as contas mudam a cada partida, então não há fantasma.',
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
+  rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
+  sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
+  sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
+  sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'sem erros', sp_e1:'1 erro', sp_eN:'{n} erros',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Esc</kbd> pausa',
   needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
   ahead:'{t} à frente', behind:'{t} atrás', firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', carry:'Resultado anterior', chainStart:'Início da corrente',
@@ -677,7 +723,7 @@ pt: {
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
   cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada',
-  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e constelação de símbolos no fim da partida (0,5 a 5 s).', cfg_test:'Testar constelação', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente.',
+  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente.',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_data:'Dados e backup', cfg_dataD:'Leve seu histórico para outro aparelho.', export:'Exportar backup', import:'Importar backup', imported:'Backup importado.', importErr:'Arquivo inválido. Nada foi alterado.', cfg_intro:'Rever apresentação',
@@ -685,7 +731,7 @@ pt: {
   h_play:'Como jogar', h_play1:'Escolha modo, operação, dificuldade e 10, 20 ou 30 questões.', h_play2:'Digite a resposta: ao completar o valor certo, o jogo avança sozinho.', h_play3:'<b>Conferir</b> com um valor errado registra um erro. Tente quantas vezes quiser.', h_play4:'Use <code>−</code> para negativos e vírgula para decimais.',
   h_modes:'Modos de jogo', h_m1:'<b>Clássico</b> — a operação e o nível que você escolher.', h_m2:'<b>Corrente</b> — operações misturadas; o resultado de uma conta é o primeiro número da próxima.', h_m3:'<b>Foco</b> — monta a partida com as contas da tabuada que você mais erra ou nunca treinou.',
   h_levels:'Níveis', h_l1:'Iniciante a Master aumentam a quantidade de algarismos.', h_l2:'<b>Especial</b> alterna os cinco níveis; na divisão, traz quocientes com até 3 casas decimais.', h_l3:'Na divisão, Intermediário e Especialista têm uma variação <b>2</b> com um algarismo a mais no dividendo.',
-  h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr.',
+  h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr. No resumo, escolha <b>Velocidade</b> para ver o bônus de cada resposta num gráfico de barras.',
   h_ghost:'O fantasma', h_g1:'Seu melhor tempo em cada configuração vira um fantasma que corre ao seu lado na barra de progresso. Ultrapasse-o para criar um novo recorde.',
   h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Esc</code> pausa ou fecha janelas · o tempo pausa se você sair da aba.',
   imp_confirm:'Substituir o histórico atual pelo backup?', ok:'OK',
@@ -711,6 +757,10 @@ en: {
   pv_focus:'{r} to review · {n} not studied · {d} mastered', pv_focusEmpty:'No history yet: Focus starts with facts you have not studied.',
   ghost_none:'No record for this setup yet. Your first time becomes the <b>ghost</b>.', ghost_has:'Ghost: <b>{t}</b> · {p} pts on {d}', ghost_focus:'Focus problems change every game, so there is no ghost.',
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
+  rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
+  sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
+  sp_avg:'average {v}', sp_tap:'Tap a bar to see the question. ★ marks the fastest; a red top means a wrong attempt.',
+  sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'no mistakes', sp_e1:'1 mistake', sp_eN:'{n} mistakes',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Esc</kbd> pauses',
   needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
   ahead:'{t} ahead', behind:'{t} behind', firstTry:'{n} first-try', pauseHome:'Pause and go home', carry:'Previous answer', chainStart:'Chain start',
@@ -735,7 +785,7 @@ en: {
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
   cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace',
-  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and symbol constellation at the end of a match (0.5 to 5 s).', cfg_test:'Test constellation', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly.',
+  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly.',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_data:'Data and backup', cfg_dataD:'Move your history to another device.', export:'Export backup', import:'Import backup', imported:'Backup imported.', importErr:'Invalid file. Nothing was changed.', cfg_intro:'Show introduction again',
@@ -743,7 +793,7 @@ en: {
   h_play:'How to play', h_play1:'Choose mode, operation, difficulty and 10, 20 or 30 questions.', h_play2:'Type the answer: once the right value is complete, the game moves on by itself.', h_play3:'<b>Check</b> with a wrong value records an error. Try as many times as you like.', h_play4:'Use <code>−</code> for negatives and a point for decimals.',
   h_modes:'Game modes', h_m1:'<b>Classic</b> — the operation and level you pick.', h_m2:'<b>Chain</b> — mixed operations; each answer is the first number of the next problem.', h_m3:'<b>Focus</b> — builds the game from times-table facts you miss most or never practised.',
   h_levels:'Levels', h_l1:'Beginner to Master add more digits.', h_l2:'<b>Special</b> cycles the five levels; in division it brings quotients with up to 3 decimal places.', h_l3:'In division, Intermediate and Expert have a <b>2</b> variation with one extra digit in the dividend.',
-  h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run.',
+  h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run. In the summary, choose <b>Speed</b> to see each answer\'s bonus as a bar chart.',
   h_ghost:'The ghost', h_g1:'Your best time in each setup becomes a ghost that races beside you on the progress bar. Overtake it to set a new record.',
   h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Esc</code> pauses or closes dialogs · time pauses when you leave the tab.',
   imp_confirm:'Replace the current history with the backup?', ok:'OK',
@@ -1011,6 +1061,7 @@ const IC = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>',
   chart: '<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>',
+  rows: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.3M12 17.6v.01"/>',
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
@@ -1104,163 +1155,103 @@ function renderTop() {
 }
 
 /* ============================ Navegação/Transição ======================== */
-/* As telas trocam com um esmaecer simples (fadeSwap). A constelação (runVeil) aparece só no fim da partida,
+/* As telas trocam com um esmaecer simples (fadeSwap). A explosão de pontos (runBoom) aparece só no fim da partida,
  * na passagem do jogo para o resumo. Nas duas, só a área das telas (#app) muda de opacidade: o fundo animado
- * continua se movendo por baixo. A duração das duas vem de Configurações → Transições (padrão 1 s). */
-/* ===================== Transição com símbolos (constelação) =====================
+ * continua se movendo por baixo. A duração vem de Configurações → Transições (padrão 1 s); a explosão dura
+ * BOOM.stretch vezes esse valor (1,4 s no padrão). */
+/* ======================= Explosão de pontos (fim da partida) =======================
  * Tutorial para modificar e testar: docs/tutorial-animacao-transicao.md
- * Tudo o que dá forma à animação está em VEIL. Para experimentar sem editar o arquivo,
- * abra o console do navegador (F12) e digite, por exemplo:  VEIL.count = 9; testVeil()
- * Para congelar um quadro e examiná-lo:  veilFrame(0.5)   (clique ou Esc para fechar)
+ * Tudo o que dá forma à animação está em BOOM. Para experimentar sem editar o arquivo,
+ * abra o console do navegador (F12) e digite, por exemplo:  BOOM.count = 50; testBoom()
+ * Para congelar um quadro e examiná-lo:  boomFrame(0.3)   (clique ou Esc para fechar)
  */
-const VEIL = {
-  glyphs: 'π÷Σ×√∞+∫−θ≠Δ±≈%φ=∂', // símbolos sorteados: cada caractere é um símbolo (ou use uma lista: ['x²', 'π'])
-  count: 12,             // quantos símbolos formam a constelação
-  inks: ['--c-sub', '--c-mul', '--c-div', '--c-add'], // cores em rodízio: variáveis do tema ou cores fixas ('#3b82f6')
+const BOOM = {
+  glyphs: '+−×÷=√π∑%∞',  // símbolos do confete: cada caractere é um símbolo (ou use uma lista: ['x²', 'π'])
+  count: 34,             // quantas peças de confete
+  ribbonEvery: 3,        // a cada quantas peças uma vira fita colorida em vez de símbolo (0 = só símbolos)
+  inks: ['--c-add', '--c-sub', '--c-mul', '--c-div'], // cores em rodízio: variáveis do tema ou cores fixas ('#3b82f6')
   font: 'Georgia, "Cambria Math", "Times New Roman", serif',
-  italicEvery: 4,        // a cada quantos símbolos um fica em itálico (0 = nenhum)
-  size: [30, 48],        // tamanho inicial dos símbolos, do menor ao maior, em px (diminui sozinho em telas pequenas)
-  zoom: 1.3,             // quanto cada símbolo cresce até o fim (1 = não cresce)
-  gather: .36,           // quanto a constelação se aproxima do centro (0 = nada, 1 = tudo no centro)
-  gap: 1.5,              // folga mínima entre dois símbolos no fim, medida em tamanhos de símbolo
-  spin: .35,             // giro da constelação inteira, em radianos (negativo gira ao contrário)
-  tilt: .5,              // inclinação inicial máxima de cada símbolo, em radianos; ela se desfaz durante a animação
-  drift: .05,            // balanço individual de cada símbolo, em fração da folga (0 = parado)
-  spread: [.92, .82],    // tamanho da área inicial: fração da largura e da altura da tela
-  links: 1,              // linhas da constelação: quantos vizinhos cada símbolo liga (0 = sem linhas)
-  linkAlpha: .22,        // opacidade máxima das linhas
-  orbits: 3,             // órbitas ao fundo (0 = sem órbitas)
-  orbitAlpha: .2,        // opacidade das órbitas
-  swapAt: .42,           // instante (0 a 1) em que a tela antiga já sumiu e a tela de destino entra por baixo
-  hold: .35,             // fração do tempo restante em que os símbolos ficam sozinhos antes de revelar o destino
-  backdrop: 0            // cobertura lisa atrás dos símbolos, com a cor do fundo (0 = nenhuma: o fundo animado continua visível; 1 = cobre)
+  size: [16, 31],        // tamanho dos símbolos, do menor ao maior, em px
+  reach: .62,            // alcance da explosão, em fração da menor dimensão da tela
+  spread: [.45, 1],      // distância de cada peça ao centro, em fração do alcance (da mais perto à mais longe)
+  flatten: .8,           // achatamento vertical da explosão (1 = círculo perfeito, menor = mais larga que alta)
+  spin: [120, 360],      // giro de cada peça até o fim, em graus (metade das peças gira para cada lado)
+  fall: [90, 210],       // quanto cada peça cai depois de explodir, em px
+  ring: true,            // onda circular que se espalha do centro (false = sem onda)
+  score: true,           // a pontuação da partida salta no centro (false = sem número)
+  stretch: 1.4,          // quanto a explosão dura em relação à duração de Configurações (1,4 = 40% a mais)
+  swapAt: .45,           // instante (0 a 1) em que a tela do jogo já sumiu e o resumo entra por baixo
+  revealAt: .52          // instante (0 a 1) em que o resumo começa a aparecer
 };
-const veil = $('#veil'); const vctx = veil.getContext('2d');
-const smooth = x => { const p = Math.max(0, Math.min(1, x)); return p * p * (3 - 2 * p); };
-/** Sorteia posições bem espalhadas (amostragem do melhor candidato) dentro de uma elipse de raios rx e ry. */
-function spreadPoints(n, rx, ry) {
-  const pts = [];
+const boom = $('#boom');
+const lerp = (r, u) => r[0] + (r[1] - r[0]) * u;
+/** Valor de 0 a 1 que varia de peça para peça sem sorteio: a mesma explosão se repete igual a cada partida. */
+const spreadOf = (i, k, m) => ((i * k) % m) / (m - 1);
+/** Monta as peças: onda, pontuação e confete (símbolos e fitas nas cores das operações). */
+function buildBoom(scoreText) {
+  const B = BOOM, n = Math.max(0, Math.round(B.count)), pool = Array.isArray(B.glyphs) ? B.glyphs : Array.from(B.glyphs);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  let h = (B.ring ? '<span class="ring"></span>' : '') + (B.score && scoreText ? `<b class="big tnum">${esc(scoreText)}</b>` : '');
   for (let i = 0; i < n; i++) {
-    let best = null, bestD = -1;
-    for (let k = 0; k < 40; k++) {
-      const a = Math.random() * Math.PI * 2, r = Math.sqrt(.04 + .96 * Math.random());
-      const c = { x: Math.cos(a) * r * rx, y: Math.sin(a) * r * ry };
-      let d = Infinity; for (const q of pts) d = Math.min(d, Math.hypot(c.x - q.x, c.y - q.y));
-      if (d > bestD) { bestD = d; best = c; }
-    }
-    pts.push(best);
+    const ink = B.inks[i % B.inks.length], c = ink.startsWith('--') ? `var(${ink})` : ink;
+    h += B.ribbonEvery > 0 && i % B.ribbonEvery === B.ribbonEvery - 1 ? `<span class="p fita" style="--c:${c}"></span>`
+      : `<span class="p" style="--c:${c};--fs:${lerp(B.size, spreadOf(i, 7, 16)).toFixed(1)}px">${esc(pool[i % pool.length])}</span>`;
   }
-  return pts;
+  boom.style.setProperty('--bf', B.font);
+  boom.innerHTML = `<div class="boom-c">${h}</div>`;
 }
-/** Monta a constelação: posições, tamanhos que nunca se encostam, cores e ligações entre vizinhos. */
-function buildConstellation(W, H, inks) {
-  const V = VEIL, n = Math.max(1, Math.round(V.count));
-  const pool = Array.isArray(V.glyphs) ? V.glyphs.slice() : Array.from(V.glyphs);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  const pts = spreadPoints(n, W * V.spread[0] / 2, H * V.spread[1] / 2);
-  // menor distância entre dois símbolos; no fim ela encolhe pelo fator (1 − gather)
-  let dmin = Infinity;
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) dmin = Math.min(dmin, Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y));
-  if (!isFinite(dmin)) dmin = Math.min(W, H);
-  const endGap = dmin * (1 - Math.min(.95, V.gather)) * (1 - 2 * V.drift);
-  const fit = Math.min(1, endGap / (V.size[1] * V.zoom * V.gap)); // reduz todos os tamanhos se faltar espaço
-  const parts = pts.map((p, i) => ({
-    x: p.x, y: p.y, glyph: pool[i % pool.length],
-    size: (V.size[0] + (V.size[1] - V.size[0]) * Math.random()) * fit,
-    ink: inks[i % inks.length], italic: V.italicEvery > 0 && i % V.italicEvery === 0,
-    tilt: (Math.random() * 2 - 1) * V.tilt, phase: Math.random() * Math.PI * 2, alpha: .72 + .28 * Math.random()
-  }));
-  const links = [], seen = new Set();
-  if (V.links > 0) parts.forEach((a, i) => {
-    parts.map((b, j) => [j, Math.hypot(a.x - b.x, a.y - b.y)]).filter(([j]) => j !== i).sort((u, v) => u[1] - v[1]).slice(0, V.links)
-      .forEach(([j]) => { const key = Math.min(i, j) + '-' + Math.max(i, j); if (!seen.has(key)) { seen.add(key); links.push([i, j]); } });
+/** Cria as animações da explosão com duração D (ms). Cada etapa está marcada em fração do tempo (offset). */
+function animateBoom(D) {
+  const B = BOOM, list = [], R = Math.min(innerWidth, innerHeight) * B.reach, out = 'cubic-bezier(.15,.8,.3,1)';
+  const A = (el, frames) => { const a = el.animate(frames, { duration: D, fill: 'both' }); list.push(a); return a; };
+  const parts = [...boom.querySelectorAll('.p')], n = parts.length;
+  parts.forEach((p, i) => {
+    const a = (i / n) * Math.PI * 2 + (i % 5) * .11;                 // direção: peças distribuídas em volta do centro
+    const r = R * lerp(B.spread, spreadOf(i, 37, 55));                // distância alcançada
+    const x = Math.cos(a) * r, y = Math.sin(a) * r * B.flatten;
+    const spin = (i % 2 ? 1 : -1) * lerp(B.spin, spreadOf(i, 31, 240)), fall = lerp(B.fall, spreadOf(i, 13, 120));
+    const st = .06 + (i % 6) * .012;                                  // pequena diferença de partida entre as peças
+    A(p, [
+      { transform: 'translate(0,0) rotate(0) scale(.2)', opacity: 0, offset: 0 },
+      { transform: 'translate(0,0) rotate(0) scale(.2)', opacity: 0, offset: st, easing: out },                  // explode
+      { transform: `translate(${x}px,${y}px) rotate(${spin * .6}deg) scale(1)`, opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,.9,.6)' }, // cai
+      { transform: `translate(${x * 1.08}px,${y + fall}px) rotate(${spin}deg) scale(.9)`, opacity: 0, offset: 1 }]);
   });
-  return { parts, links, wob: dmin * V.drift };
+  const big = boom.querySelector('.big'), ring = boom.querySelector('.ring');
+  if (big) A(big, [{ scale: .3, opacity: 0, offset: 0, easing: 'cubic-bezier(.3,1.6,.5,1)' }, { scale: 1, opacity: 1, offset: .22 },
+    { scale: 1, opacity: 1, offset: .4, easing: 'ease-in' }, { scale: 1.5, opacity: 0, offset: .62 }, { scale: 1.5, opacity: 0, offset: 1 }]);
+  if (ring) A(ring, [{ scale: .2, opacity: 0, offset: 0 }, { scale: .2, opacity: .9, offset: .08, easing: out },
+    { scale: R / 25, opacity: 0, offset: .62 }, { scale: R / 25, opacity: 0, offset: 1 }]);
+  return list;
 }
-/** Desenha um quadro da constelação no instante p (0 a 1). */
-function drawVeil(C, p, W, H, look) {
-  const V = VEIL, span = Math.min(W, H), cx = W / 2, cy = H / 2;
-  const travel = smooth(p);                          // 0 → 1, devagar no começo e no fim (curva de aceleração)
-  const k = 1 - Math.min(.95, V.gather) * travel;    // fator de aproximação do centro
-  const rot = V.spin * travel;                       // giro acumulado da constelação
-  const cr = Math.cos(rot), sr = Math.sin(rot);
-  vctx.clearRect(0, 0, W, H);
-  if (V.backdrop > 0) { vctx.globalAlpha = Math.min(1, V.backdrop); vctx.fillStyle = look.paper; vctx.fillRect(0, 0, W, H); }
-  vctx.lineWidth = Math.max(1, span * .0018); vctx.strokeStyle = look.line;
-  for (let j = 0; j < V.orbits; j++) {
-    const rad = span * (.36 + j * .17) * (1 - .3 * V.gather * travel);
-    vctx.globalAlpha = V.orbitAlpha; vctx.beginPath();
-    if (look.light) vctx.arc(cx, cy, rad, Math.PI * (1 + j * .08), Math.PI * (1.88 + j * .06));
-    else vctx.ellipse(cx, cy, rad * 1.32, rad * .68, -.37 + travel * .12, 0, Math.PI * 2);
-    vctx.stroke();
-  }
-  const pos = C.parts.map(a => {
-    const wx = Math.cos(p * 5 + a.phase) * C.wob, wy = Math.sin(p * 4 + a.phase) * C.wob;
-    const x = a.x * k + wx, y = a.y * k + wy;     // posição encolhida + balanço individual
-    return { x: cx + x * cr - y * sr, y: cy + x * sr + y * cr, s: a.size * (1 + (V.zoom - 1) * travel) };
-  });
-  const la = V.linkAlpha * smooth((p - .05) / .4);
-  if (la > 0) {
-    vctx.globalAlpha = la; vctx.beginPath();
-    C.links.forEach(([i, j]) => {
-      const A = pos[i], B = pos[j], d = Math.hypot(B.x - A.x, B.y - A.y), ra = A.s * .62, rb = B.s * .62;
-      if (d <= ra + rb) return; // linha só no espaço livre entre os dois símbolos
-      const ux = (B.x - A.x) / d, uy = (B.y - A.y) / d;
-      vctx.moveTo(A.x + ux * ra, A.y + uy * ra); vctx.lineTo(B.x - ux * rb, B.y - uy * rb);
-    });
-    vctx.stroke();
-  }
-  vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
-  C.parts.forEach((a, i) => {
-    const P = pos[i];
-    vctx.save(); vctx.translate(P.x, P.y); vctx.rotate(a.tilt * (1 - travel * .85) + rot * .5);
-    vctx.globalAlpha = a.alpha; vctx.fillStyle = a.ink;
-    vctx.font = (a.italic ? 'italic ' : '') + P.s.toFixed(1) + 'px ' + V.font;
-    vctx.fillText(a.glyph, 0, 0); vctx.restore();
-  });
+/** A tela esmaece (com um leve recuo) até swapAt e volta a aparecer a partir de revealAt. */
+function animateApp(D) {
+  const B = BOOM, outEnd = B.swapAt * .8, inEnd = B.revealAt + (1 - B.revealAt) * .8;
+  app.style.transformOrigin = `50% ${Math.round(scrollY + innerHeight / 2 - app.offsetTop)}px`;
+  return app.animate([{ opacity: 1, scale: 1, offset: 0, easing: 'ease-in' }, { opacity: 0, scale: .97, offset: outEnd },
+    { opacity: 0, scale: 1.03, offset: B.revealAt, easing: 'cubic-bezier(.2,.8,.2,1)' }, { opacity: 1, scale: 1, offset: inEnd },
+    { opacity: 1, scale: 1, offset: 1 }], { duration: D, fill: 'both' });
 }
-function veilLook() {
-  const cs = getComputedStyle(document.documentElement);
-  const color = c => c.startsWith('--') ? cs.getPropertyValue(c).trim() : c;
-  return { light: S.prefs.theme === 'light', paper: color('--bg'), line: color('--muted'), inks: VEIL.inks.map(color) };
+function endBoom(anims) {
+  anims.forEach(a => a.cancel()); boom.classList.remove('on'); boom.innerHTML = ''; boom.style.pointerEvents = '';
+  app.style.transformOrigin = ''; app.classList.remove('fading');
 }
-function sizeVeil() {
-  const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1); // 1,5 basta para símbolos nítidos e poupa o celular
-  veil.width = Math.round(W * dpr); veil.height = Math.round(H * dpr); vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return [W, H];
+/** Explosão de pontos (Arte → Movimento de entrada e saída). Usada no fim da partida.
+ *  A pontuação salta no centro, a onda se espalha e o confete explode enquanto a tela do jogo esmaece. Em
+ *  BOOM.swapAt, onSwap troca o conteúdo; em BOOM.revealAt, onReveal é chamado e o resumo aparece enquanto o
+ *  confete cai. Os instantes são marcados por animações vazias, que seguem o mesmo relógio das demais. */
+function runBoom(onSwap, onReveal, scoreText) {
+  const D = S.prefs.dur * 1000 * BOOM.stretch;
+  buildBoom(scoreText); boom.classList.add('on'); app.classList.add('fading');
+  const anims = animateBoom(D); anims.push(animateApp(D));
+  const once = fn => { let done = false; return () => { if (!done) { done = true; try { fn && fn(); } catch (err) { console.error(err); } } }; };
+  const swap = once(onSwap), reveal = once(onReveal);
+  const at = (p, fn) => { const m = new Animation(new KeyframeEffect(null, [], { duration: D * p })); anims.push(m); m.play(); m.finished.then(fn, () => {}); };
+  at(BOOM.swapAt, swap); at(BOOM.revealAt, reveal);
+  return anims[0] ? Promise.all(anims.slice(0, -2).map(a => a.finished)).catch(() => {}).then(() => { swap(); reveal(); endBoom(anims); }) : Promise.resolve();
 }
-/** Quanto a constelação está visível no instante p (0 a 1). A tela fica com o complemento: some enquanto os
- *  símbolos aparecem e volta enquanto eles se dissolvem. */
-function veilCover(p) {
-  const swapAt = VEIL.swapAt, fadeFrom = swapAt + (1 - swapAt) * VEIL.hold;
-  return p < swapAt ? smooth(p / swapAt) : 1 - smooth((p - fadeFrom) / (1 - fadeFrom));
-}
-/** Camada de símbolos (Arte → Movimento de entrada e saída). Usada no fim da partida.
- *  A constelação converge devagar para o centro enquanto a tela do jogo esmaece. Aos VEIL.swapAt a tela já sumiu
- *  e onSwap troca o conteúdo; os símbolos ficam sozinhos por VEIL.hold do restante, onReveal é chamado e o resumo
- *  aparece enquanto os símbolos se dissolvem. O fundo animado nunca é coberto (VEIL.backdrop = 0). */
-function runVeil(onSwap, onReveal) {
-  return new Promise(resolve => {
-    const D = S.prefs.dur * 1000, fadeFrom = VEIL.swapAt + (1 - VEIL.swapAt) * VEIL.hold;
-    const [W, H] = sizeVeil(), look = veilLook(), C = buildConstellation(W, H, look.inks);
-    veil.style.opacity = '0'; veil.classList.add('on'); app.classList.add('fading');
-    let swapped = false, revealed = false; const t0 = performance.now();
-    const swap = () => { if (!swapped) { swapped = true; try { onSwap && onSwap(); } catch (err) { console.error(err); } } };
-    const reveal = () => { if (!revealed) { revealed = true; try { onReveal && onReveal(); } catch (err) { console.error(err); } } };
-    function frame(now) {
-      const p = Math.min(1, (now - t0) / D), o = veilCover(p);
-      drawVeil(C, p, W, H, look);
-      veil.style.opacity = String(o); app.style.opacity = String(1 - o);
-      if (p >= VEIL.swapAt) swap();
-      if (p >= fadeFrom) reveal();
-      if (p >= 1) {
-        vctx.clearRect(0, 0, W, H); veil.classList.remove('on'); veil.style.opacity = '';
-        app.style.opacity = ''; app.classList.remove('fading'); swap(); reveal(); resolve();
-      } else requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  });
-}
+/** Pontuação mostrada no centro: a da última partida (ou um exemplo, nos testes). */
+const boomScore = () => '+' + fmtPts(UI.last && UI.last.rec ? UI.last.rec.pts : 1664);
 /** Esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda.
  *  A animação roda no compositor (Web Animations), sem disputar o processador com o fundo animado. */
 function fadeSwap(onSwap, onReveal) {
@@ -1275,12 +1266,12 @@ function fadeSwap(onSwap, onReveal) {
     return inn.finished.catch(() => {});
   }).then(() => app.classList.remove('fading'));
 }
-/** Testa a transição sem trocar de tela (botão "Testar transição" e console). */
-function testVeil() {
+/** Testa a explosão sem trocar de tela (botão "Testar explosão" e console). */
+function testBoom() {
   if (UI.busy) return;
   if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
   UI.busy = true; app.inert = true;
-  return runVeil(() => {}).then(() => { UI.busy = false; app.inert = false; });
+  return runBoom(() => {}, () => {}, boomScore()).then(() => { UI.busy = false; app.inert = false; });
 }
 /** Testa o esmaecer sem trocar de tela (botão "Testar esmaecer" e console). */
 function testFade() {
@@ -1289,19 +1280,20 @@ function testFade() {
   UI.busy = true; app.inert = true;
   return fadeSwap(() => {}).then(() => { UI.busy = false; app.inert = false; });
 }
-/** Congela a constelação no instante p (0 a 1) para examinar um quadro. Clique ou Esc para fechar.
- *  Os símbolos aparecem com opacidade total e a tela some, para o quadro ficar fácil de ver. */
-function veilFrame(p = .5) {
+/** Congela a explosão no instante p (0 a 1) para examinar um quadro. Clique ou Esc para fechar. */
+function boomFrame(p = .3) {
   if (UI.busy) return;
-  const [W, H] = sizeVeil(), look = veilLook(), C = buildConstellation(W, H, look.inks);
-  drawVeil(C, Math.max(0, Math.min(1, p)), W, H, look);
-  veil.style.opacity = '1'; veil.classList.add('on'); veil.style.pointerEvents = 'auto'; app.style.opacity = '0'; UI.busy = true;
+  p = Math.max(0, Math.min(1, p));
+  buildBoom(boomScore()); boom.classList.add('on'); boom.style.pointerEvents = 'auto'; app.classList.add('fading');
+  const anims = animateBoom(1000); anims.push(animateApp(1000));
+  anims.forEach(a => { a.pause(); a.currentTime = p * 1000; });
+  UI.busy = true;
   const close = e => {
     if (e.type === 'keydown' && e.key !== 'Escape') return;
-    veil.classList.remove('on'); veil.style.opacity = ''; veil.style.pointerEvents = ''; app.style.opacity = ''; UI.busy = false;
-    veil.removeEventListener('click', close); removeEventListener('keydown', close);
+    endBoom(anims); UI.busy = false;
+    boom.removeEventListener('click', close); removeEventListener('keydown', close);
   };
-  veil.addEventListener('click', close); addEventListener('keydown', close);
+  boom.addEventListener('click', close); addEventListener('keydown', close);
   return 'Quadro em ' + Math.round(p * 100) + '%: clique na tela ou tecle Esc para fechar.';
 }
 const RENDER = { home: renderHome, game: renderGame, result: renderResult, stats: renderStats, settings: renderSettings };
@@ -1313,17 +1305,17 @@ function show(name) {
   renderTop();
   window.scrollTo(0, 0);
 }
-/** Navega entre telas. fx: 'fade' (esmaecer, padrão) ou 'veil' (constelação, só no fim da partida).
+/** Navega entre telas. fx: 'fade' (esmaecer, padrão) ou 'boom' (explosão de pontos, só no fim da partida).
  *  Os controles ficam bloqueados até a nova tela aparecer. */
 async function navigate(name, { after, instant, fx = 'fade' } = {}) {
   if (UI.busy) return;
   if (instant || reducedMotion()) { show(name); revealed(); after && after(); return; }
   UI.busy = true; app.inert = true;
-  await (fx === 'veil' ? runVeil : fadeSwap)(() => show(name), revealed);
+  await (fx === 'boom' ? runBoom(() => show(name), revealed, boomScore()) : fadeSwap(() => show(name), revealed));
   app.inert = false; UI.busy = false;
   after && after();
 }
-/** Animações que devem começar quando a tela aparece (e não por baixo da camada de símbolos). */
+/** Animações que devem começar quando a tela aparece (e não enquanto ela ainda está invisível). */
 function revealed() { app.querySelectorAll('.await-reveal').forEach(e => e.classList.add('go')); }
 function rerender() { if (UI.screen) { const y = scrollY; RENDER[UI.screen](); renderTop(); window.scrollTo(0, y); } }
 
@@ -1676,7 +1668,7 @@ function finishMatch() {
   G.done = true; S.active = null; save();
   UI.last = { rec, ghostInfo, newPts: prevBest != null && rec.pts > prevBest };
   G.locked = true;
-  setTimeout(() => navigate('result', { fx: 'veil', after: () => { G = null; } }), 700);
+  setTimeout(() => navigate('result', { fx: 'boom', after: () => { G = null; } }), 700);
 }
 function bestPointsFor(m) {
   let best = null;
@@ -1704,7 +1696,7 @@ function demoGhost() {
   });
   const sum = k => qs.reduce((x, q) => x + q[k], 0);
   UI.last = { rec: { id: 'demo', mode: 'classic', op: 'add', diff: 'ini', eff: 'ini', count: 10, dur: sum('t'), pts: sum('pT'), baseT: 1000, bonusT: sum('bT'), date: dayStr(), ts: Date.now(), qs }, ghostInfo: { kind: 'first' }, newPts: false };
-  navigate('result', { fx: 'veil' });
+  navigate('result', { fx: 'boom' });
   return 'Resumo de exemplo aberto. Rode demoGhost() de novo para repetir.';
 }
 /** Texto com onda lenta: cada letra sobe e desce um pouco, com atraso crescente. O texto inteiro fica para leitores de tela. */
@@ -1727,8 +1719,6 @@ function renderResult() {
   }
   else if (gi.kind === 'beat') verdict = `<div class="verdict win">${ic('trophy')}<span>${t('res_newGhost')} ${t('res_beat', { t: fmtSec(gi.diff) })}</span></div>`;
   else verdict = `<div class="verdict">${ic('ghost')}<span>${t('res_lost', { t: fmtSec(gi.diff) })}</span></div>`;
-  const rows = r.qs.map((q, i) => `<tr><td>${i + 1}</td><td class="tnum">${fmtOperand(q.a)} ${SYM[q.op]} ${q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b)} = <b>${fmtMilli(q.ansM, q.dec)}</b></td>
-    <td class="tnum">${fmtSec(q.t)}</td><td class="tnum${q.e ? ' e1' : ''}">${q.e}</td><td class="tnum">${q.base}</td><td class="tnum">${fmtPts(q.bT)}</td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`).join('');
   app.innerHTML = `<div class="screen res op-${r.op}">
     <div style="display:grid;gap:14px">
       <section class="panel scorecard"><span class="res-sym" aria-hidden="true" style="--r:${rnd(-20, 8)}deg">${pick(RES_SYMS)}</span>
@@ -1746,15 +1736,70 @@ function renderResult() {
       </div>
     </div>
     <div class="res-right">
-      <section class="panel tablewrap"><table>
-        <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_b')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
-        <tbody>${rows}</tbody>
-        <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.baseT)}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
-      </table></section>
+      <div class="seg resview" role="group" aria-label="${t('rv_label')}">${['table', 'speed'].map(v => `<button type="button" data-act="resview" data-v="${v}" aria-pressed="${S.prefs.resView === v}">${ic(v === 'table' ? 'rows' : 'chart')}${t('rv_' + v)}</button>`).join('')}</div>
+      <div id="rv">${resPanel(r)}</div>
       <button class="btn big" data-act="nav" data-to="home">${ic('home')}${t('btn_menu')}</button>
     </div>
   </div>`;
 }
+/** Conta de uma questão, como aparece na tabela: 5 + 7 = 12. */
+function qText(q, html = true) {
+  const b = q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b), ans = fmtMilli(q.ansM, q.dec);
+  return `${fmtOperand(q.a)} ${SYM[q.op]} ${b} = ${html ? `<b>${ans}</b>` : ans}`;
+}
+/** Painel das questões no resumo: a tabela ou o gráfico de velocidade, conforme a escolha guardada. */
+function resPanel(r) { return S.prefs.resView === 'speed' ? speedChart(r) : resTable(r); }
+function resTable(r) {
+  const err = r.qs.reduce((s, q) => s + q.e, 0);
+  const rows = r.qs.map((q, i) => `<tr><td>${i + 1}</td><td class="tnum">${qText(q)}</td>
+    <td class="tnum">${fmtSec(q.t)}</td><td class="tnum${q.e ? ' e1' : ''}">${q.e}</td><td class="tnum">${q.base}</td><td class="tnum">${fmtPts(q.bT)}</td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`).join('');
+  return `<section class="panel tablewrap"><table>
+        <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_b')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.baseT)}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
+      </table></section>`;
+}
+/** Texto de uma barra do gráfico: questão, conta, tempo, erros e velocidade. */
+function speedInfo(q, i) {
+  return t('sp_info', { n: i + 1, q: qText(q, false), t: fmtSec(q.t), e: q.e ? t(q.e === 1 ? 'sp_e1' : 'sp_eN', { n: q.e }) : t('sp_e0'), v: fmtFixed(q.bT / 10, 1) });
+}
+/** Gráfico de velocidade (Arte → Gráfico de velocidade). Uma barra por questão, na cor da operação. A altura é a
+ *  velocidade da resposta: o bônus de velocidade da questão, de 0 a 10 pontos. Barra mais alta, resposta mais
+ *  rápida. As barras sobem em cascata quando o gráfico aparece. */
+function speedChart(r) {
+  const qs = r.qs, n = qs.length, avg = qs.reduce((s, q) => s + q.bT, 0) / n / 10;
+  const best = qs.reduce((b, q, i) => q.bT > qs[b].bT ? i : b, 0), dense = n > 10;
+  const st = Math.round(Math.min(70, 700 / n)); // atraso entre uma barra e a seguinte, em ms (a cascata toda dura até 0,7 s)
+  const bars = qs.map((q, i) => `<button type="button" class="sbar${i === best ? ' best' : ''}${q.e ? ' err' : ''}" data-act="sbar" data-i="${i}"
+      style="--h:${Math.max(2, q.bT)}%;--c:var(--c-${q.op});--i:${i}" aria-label="${speedInfo(q, i)}"><span class="sf"></span><span class="sv tnum" aria-hidden="true">${i === best ? '★ ' : ''}${fmtFixed(q.t / 1000, 1)}</span></button>`).join('');
+  const nums = qs.map((q, i) => `<span${!dense || i === 0 || (i + 1) % 5 === 0 ? '' : ' class="hide"'}>${i + 1}</span>`).join('');
+  return `<section class="panel speed" style="--n:${n};--st:${st}ms">
+      <header><h3>${ic('chart')}${t('sp_title')}<span class="savgk tnum">${t('sp_avg', { v: fmtFixed(avg, 1) })}</span></h3><p>${t('sp_note')}</p></header>
+      <div class="splot">
+        <span class="sgl" style="--y:100%"><b>10</b></span><span class="sgl" style="--y:50%"><b>5</b></span><span class="sgl base" style="--y:0%"><b>0</b></span>
+        <span class="savg" style="--y:${(avg * 10).toFixed(1)}%"></span>
+        <div class="sbars${dense ? ' dense' : ''}">${bars}</div>
+      </div>
+      <div class="sxl" aria-hidden="true">${nums}</div>
+      <p class="sinfo" id="spi" aria-live="polite">${t('sp_tap')}</p>
+    </section>`;
+}
+/** Seleciona uma barra do gráfico e mostra a questão dela abaixo do gráfico. */
+function selectBar(el) {
+  const i = +el.dataset.i, q = UI.last && UI.last.rec.qs[i]; if (!q || el.classList.contains('sel')) return;
+  el.parentNode.querySelectorAll('.sbar.sel').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel'); $('#spi').innerHTML = speedInfo(q, i).replace(/^([^:]+):/, '<b>$1:</b>');
+}
+/* Com 20 ou 30 questões as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima. */
+function scrubBars(e) {
+  const box = e.target.closest && e.target.closest('.sbars'); if (!box) return;
+  if (e.type === 'pointermove' && !(e.buttons & 1) && e.pointerType !== 'mouse') return;
+  const bars = box.children, r = box.getBoundingClientRect();
+  const i = Math.max(0, Math.min(bars.length - 1, Math.floor((e.clientX - r.left) / r.width * bars.length)));
+  if (e.type === 'pointerdown' || e.buttons & 1) selectBar(bars[i]);
+}
+document.addEventListener('pointerdown', scrubBars);
+document.addEventListener('pointermove', scrubBars);
 async function shareResult() {
   const r = UI.last && UI.last.rec; if (!r) return;
   const text = t('share_txt', { cfg: cfgLabel(r.mode, r.op, r.eff), n: r.count, p: fmtPts(r.pts), t: fmtClockTenth(r.dur) });
@@ -1958,7 +2003,7 @@ function renderSettings() {
       <section class="panel sbox"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
         <div class="fonts">${['system', 'humanist', 'serif', 'mono'].map(f => `<button data-act="setfont" data-v="${f}" aria-pressed="${P.font === f}" style="font-family:${fontStack(f)}"><b>1 7 −3${DSEP()}25 ÷ ×</b><small>${t('font_' + f)}</small></button>`).join('')}</div></section>
       <section class="panel sbox"><h3>${t('cfg_motion')}</h3><p class="d">${t('cfg_motionD')}</p>
-        <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><span class="tbtns"><button class="btn" data-act="testfade">${ic('play')}${t('cfg_testfade')}</button><button class="btn" data-act="testveil">${ic('play')}${t('cfg_test')}</button></span></div>
+        <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><span class="tbtns"><button class="btn" data-act="testfade">${ic('play')}${t('cfg_testfade')}</button><button class="btn" data-act="testboom">${ic('play')}${t('cfg_test')}</button></span></div>
         <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
         ${reducedMotion() ? `<p class="note">${t('cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
@@ -2114,7 +2159,15 @@ document.addEventListener('click', e => {
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setkp': S.prefs.keypad = v; save(); renderSettings(); break;
-    case 'testveil': testVeil(); break;
+    case 'testboom': testBoom(); break;
+    case 'resview': {
+      if (S.prefs.resView === v || !UI.last) break;
+      S.prefs.resView = v; save();
+      document.querySelectorAll('.resview [data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+      const box = $('#rv'); if (box) box.innerHTML = resPanel(UI.last.rec);
+      break;
+    }
+    case 'sbar': selectBar(el); break;
     case 'testfade': testFade(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;

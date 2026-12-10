@@ -29,7 +29,7 @@ Nas aberturas seguintes, a transição conduz diretamente ao menu principal. **C
 
 A tela de destino entra quando a camada está opaca. Durante a passagem, os controles aguardam a revelação para aceitar outro comando. A preferência de movimento reduzido do sistema torna a navegação imediata. Os temas, as séries de ilustrações e a sequência visual estão em [Arte gráfica](../arte/README.md#ilustrações-dos-menus).
 
-**Na edição Pro.** Todos os percursos da tabela usam um esmaecer: a tela atual some na primeira metade do tempo e a nova aparece na segunda. A única exceção é **Confirmar o último acerto**: a passagem do jogo para o resumo usa a constelação de símbolos. As duas transições duram 1 s por padrão, ajustável em [Configurações](configuracoes.md). Só a área das telas muda de opacidade; o fundo animado continua se movendo durante as transições. [Arte](../arte/README.md#movimento-de-entrada-e-saída)
+**Na edição Pro.** Todos os percursos da tabela usam um esmaecer: a tela atual some na primeira metade do tempo e a nova aparece na segunda. A única exceção é **Confirmar o último acerto**: a passagem do jogo para o resumo usa a explosão de pontos, com a pontuação da partida no centro e confete nas cores das operações. O esmaecer dura 1 s por padrão, ajustável em [Configurações](configuracoes.md), e a explosão dura 40% a mais. Só a área das telas muda de opacidade; o fundo animado continua se movendo durante as transições. [Arte](../arte/README.md#movimento-de-entrada-e-saída)
 
 ## Menu principal
 
@@ -90,6 +90,7 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 **Na edição Pro.**
 - **Símbolo sorteado.** No canto superior direito da caixa de pontuação aparece um símbolo matemático grande, sorteado a cada resumo entre `+ − × ÷ = √ π Σ ∞ % ∫ Δ ≠ ± θ`. Ele fica levemente desfocado e inclinado, na cor da operação, e se mistura ao fundo da caixa sem atrapalhar a leitura. A tonalidade muda com o tema. [Arte](../arte/README.md#símbolo-do-resultado)
 - **Conteúdo do quadro.** A caixa mostra a base, o bônus de velocidade, o tempo total, a precisão, a média por questão e o resultado contra o fantasma. Abaixo dela fica **Compartilhar resultado**.
+- **Tabela ou Velocidade.** Acima do quadro das questões, um seletor oferece **Tabela** e **Velocidade**. A tabela mostra, por questão, a conta, o tempo, os erros, a base, o bônus e os pontos. **Velocidade** mostra um gráfico de barras: uma barra por questão, na cor da operação, com a altura igual ao bônus de velocidade, de 0 a 10. Quanto mais alta a barra, mais rápida a resposta. Tocar numa barra mostra os dados dela abaixo do gráfico. A escolha fica guardada para os próximos resumos. [Arte](../arte/README.md#gráfico-de-velocidade)
 - **Nascimento do fantasma.** Na primeira partida de uma configuração, o aviso **o fantasma nasceu** traz um fantasma, desenhado como o ícone de contorno do menu, que sai do chão, dá uma volta no ar, pousa e fica levitando. O texto do aviso ondula devagar, sem comprometer a leitura. A cena começa quando a tela aparece, e não por baixo da transição. [Arte](../arte/README.md#nascimento-do-fantasma)
 
 ## Como verificar
@@ -102,11 +103,12 @@ Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de
 - [ ] Alternar de Especialista 2 da divisão para multiplicação e iniciar. Conferir que a operação, a amostra e as regras correspondem à nova configuração.
 - [ ] Na primeira abertura, observar as teclas da abertura caindo e sendo pressionadas antes de fechar a ajuda. Com uma janela baixa, rolar a ajuda até o fim e conferir os quatro cantos arredondados.
 - [ ] No menu, conferir a casinha à esquerda do atalho de tema e a segunda linha do título inteira, em português e inglês, nas quatro fontes.
+- [ ] Na edição Pro, concluir uma partida e alternar entre **Tabela** e **Velocidade** no resumo. No gráfico, tocar em barras e conferir o detalhe. Recarregar a página, concluir outra partida e conferir que o resumo abre na última escolha.
 - [ ] Observar os símbolos no fundo de **Iniciar jogo** nos dois temas. Eles devem ser mais escuros que o botão e nunca passar sobre o texto.
 - [ ] Concluir três partidas e conferir que o símbolo da caixa de pontuação muda. Conferir que ele fica visível, mas discreto, no tema claro e no escuro.
 - [ ] Conferir a posição dos controles em tela ampla. Em largura de iPhone, percorrer menu, partida, resultados, configurações, estatísticas e ajuda sem cortes ou perda de controles.
 - [ ] Concluir a primeira partida de uma configuração nova e conferir o nascimento do fantasma e a onda do aviso, nos dois temas.
 - [ ] Observar os ícones dos modos Clássico, Corrente e Foco no menu principal.
-- [ ] Na edição Pro, percorrer menu, partida, estatísticas e configurações e conferir o esmaecer em cada troca, com o fundo se movendo. Concluir uma partida e conferir a constelação. Conferir o fantasma levitando na linha acima de **Iniciar jogo**.
+- [ ] Na edição Pro, percorrer menu, partida, estatísticas e configurações e conferir o esmaecer em cada troca, com o fundo se movendo. Concluir uma partida e conferir a explosão de pontos. Conferir o fantasma levitando na linha acima de **Iniciar jogo**.
 
 [Voltar ao mapa dos módulos](../../README.md)

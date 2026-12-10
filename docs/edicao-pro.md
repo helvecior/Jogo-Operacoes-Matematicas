@@ -1,4 +1,4 @@
-# Edição Pro (v3.3)
+# Edição Pro (v3.4)
 
 `game_versions/Operacoes-Pro.html` é uma versão nova do jogo, escrita do zero. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
@@ -14,6 +14,16 @@
 | **Sequência de primeira** | Um indicador mostra quantos acertos seguidos saíram sem erro. É só visual e não altera a pontuação. |
 | **Backup** | **Configurações → Dados e backup** exporta o histórico em JSON, como arquivo ou texto copiado. A importação aceita um arquivo ou o texto colado, valida os campos e pede confirmação. |
 | **Compartilhar resultado** | Usa o compartilhamento do sistema ou copia um resumo da partida. |
+| **Gráfico de velocidade** | No resumo, a opção **Velocidade** troca a tabela das questões por um gráfico de barras. Cada barra é uma questão, na cor da operação, e a altura é o bônus de velocidade, de 0 a 10: quanto mais alta, mais rápida a resposta. |
+
+## Novidades da versão 3.4
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Explosão de pontos no fim da partida | A quarta alternativa da prévia substituiu a constelação na passagem do jogo para o resumo. A pontuação da partida salta no centro, um anel se espalha e 34 peças de confete (símbolos e fitas nas cores das operações) explodem, giram e caem enquanto a tela do jogo esmaece. O resumo aparece por baixo do confete. O fundo animado continua à vista. [Detalhes](arte/README.md#movimento-de-entrada-e-saída) |
+| Um pouco mais lenta | A explosão dura 40% a mais que a duração de Configurações: 1,4 s no padrão de 1 s (na prévia, 1 s). O esmaecer das outras telas continua com 1 s. O fator fica no campo `stretch` do objeto `BOOM`. |
+| Gráfico de velocidade | A animação do gráfico de barras foi aproveitada no resumo. Um seletor **Tabela** e **Velocidade** fica acima das questões. Em **Velocidade**, cada barra mostra a velocidade de uma resposta, com o tempo em cima, a mais rápida marcada por ★, uma faixa vermelha nas questões com erro e uma linha tracejada com a média. As barras sobem em cascata. Tocar numa barra mostra os dados dela; com 20 ou 30 questões, arrastar o dedo sobre o gráfico seleciona a barra mais próxima. A escolha fica guardada. [Detalhes](arte/README.md#gráfico-de-velocidade) |
+| Tutorial | O [tutorial da animação de transição](tutorial-animacao-transicao.md) foi reescrito para a explosão, com `testBoom()`, `boomFrame(p)` e os campos do `BOOM`, e ganhou uma seção sobre a animação do gráfico. O botão de Configurações virou **Testar explosão**. |
 
 ## Novidades da versão 3.3
 
@@ -60,11 +70,11 @@
 - **Partida.** As tentativas são ilimitadas e o acerto é reconhecido automaticamente. Conferir uma entrada parcial (vazia, `-` ou `12,`) não conta como tentativa. O relógio pausa com a ajuda aberta, ao sair para o menu e com a aba oculta. Uma partida interrompida pode ser retomada, inclusive depois de recarregar a página.
 - **Pontuação.** A base vai de 10 a 30 por nível (18 e 28 nas variações 2; 20 a 35 na divisão Especial), mais o bônus `B(t) = 10 / (1 + t/5)` arredondado ao décimo, com empate para cima.
 - **Estatísticas.** Inclui os indicadores gerais, os cartões por operação, o detalhe por dificuldade com os subtotais das variações, o domínio da tabuada (45 fatos na adição e multiplicação, 81 na subtração e divisão, com limiar de 80%), o desempenho dos números de 1 a 9 com mínimo de 5 tentativas, o calendário de um ano com as sequências e a reinicialização em três confirmações. Os cartões e o detalhe por dificuldade usam o modo Clássico. As questões dos modos novos também contam para a tabuada e para os números.
-- **Interface e configurações.** A ajuda aparece no primeiro acesso, antes da animação, com a ilustração animada da abertura. As trocas de tela usam um esmaecer. No fim da partida, a passagem para o resumo usa uma constelação de 12 símbolos que converge para o centro sem que eles se encostem, enquanto a tela do jogo esmaece por baixo. A troca acontece aos 42%, os símbolos esperam 35% do restante e se dissolvem. As duas transições duram de 0,5 a 5 s (padrão 1 s). Com movimento reduzido no sistema, a troca é imediata. Há tema claro e escuro, com troca suave e sincronizada, quatro fontes do sistema, PT-BR e EN-US com fusão suave dos textos, sino no acerto e onda quadrada de 295 Hz no erro, com o sinal vermelho de 350 ms.
+- **Interface e configurações.** A ajuda aparece no primeiro acesso, antes da animação, com a ilustração animada da abertura. As trocas de tela usam um esmaecer. No fim da partida, a passagem para o resumo usa a explosão de pontos, enquanto a tela do jogo esmaece por baixo. A troca acontece aos 45% e o resumo começa a aparecer aos 52%. O esmaecer dura de 0,5 a 5 s (padrão 1 s), e a explosão, 40% a mais. Com movimento reduzido no sistema, a troca é imediata. Há tema claro e escuro, com troca suave e sincronizada, quatro fontes do sistema, PT-BR e EN-US com fusão suave dos textos, sino no acerto e onda quadrada de 295 Hz no erro, com o sinal vermelho de 350 ms.
 
 ## O que ficou de fora
 
-- As três séries de ilustrações dos menus e o código ORB1 da prévia não foram portados. Nas configurações, só a duração da transição pode ser ajustada. Os demais parâmetros ficam no objeto `VEIL` do código.
+- As três séries de ilustrações dos menus e o código ORB1 da prévia não foram portados. Nas configurações, só a duração da transição pode ser ajustada. Os demais parâmetros da explosão ficam no objeto `BOOM` do código.
 - O seletor de dificuldade usa botões em vez de listas suspensas. Assim, o problema de a lista reabrir ao toque deixa de existir.
 
 ## Verificação
@@ -81,6 +91,8 @@ Testes automatizados com Playwright, em 1366 × 860, iPhone 13 e iPhone SE:
 - Versão 3.2: quadros congelados da constelação em computador e celular, nos dois temas. Em 1 000 constelações por tamanho de tela, de 320 × 568 a 1920 × 1080, medidas em 21 instantes da animação, a distância entre os centros de dois símbolos nunca ficou abaixo de 1,38 vez o tamanho deles. Também foram verificados o nascimento do fantasma quadro a quadro, os ícones dos modos, a troca de tema pelo círculo nos dois sentidos, a migração da duração antiga e os comandos do tutorial. Com movimento reduzido, tudo aparece parado.
 
 - Versão 3.3: na troca de tema, as cores de dez elementos (fundo da página, título, cartões dos modos e seus textos, linha do fantasma, atalhos do topo, botão Iniciar jogo e símbolos do fundo) foram lidas em 14 instantes, em câmera lenta. A maior diferença de progresso entre eles foi de 0,7%. Também foram conferidos por capturas o esmaecer, a constelação com o fundo visível, a fusão dos textos na troca de idioma, o fantasma de contorno no resumo, o botão Conferir resposta no computador, no iPhone 13 e no iPhone SE, e a migração da duração (3,2 s e 2 s viram 1 s; 8 s vira 5 s). Os testes anteriores foram repetidos e continuam passando.
+
+- Versão 3.4: a explosão foi tocada pelo botão, pelo console e no fim de partidas reais e de exemplo. Com a duração em 1 s, ela durou cerca de 1,45 s, a troca e a revelação aconteceram depois de 45% e 52% do tempo, e ao fim não sobrou nenhuma animação nem peça na tela. Quadros congelados com `boomFrame` e gravações em câmera lenta foram conferidos nos dois temas. No gráfico de velocidade, foram conferidos a alternância com a tabela, o detalhe de cada barra pelo toque e pelo teclado, a seleção arrastando o dedo com 30 questões, a escolha guardada (um valor inválido volta para **Tabela**) e a ausência de estouro horizontal no iPhone 13 e no iPhone SE, em português e inglês. Com movimento reduzido, o resumo aparece na hora. Os testes anteriores foram repetidos e continuam passando.
 
 O teste em aparelhos físicos ainda está pendente.
 
