@@ -726,6 +726,8 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 @media (min-width:641px) and (max-height:560px){
   .stage{padding:10px 18px 6px}.ans,.btn.checkbtn.big{height:50px;min-height:50px}.track{height:32px}.ctr{padding:5px 11px}
 }
+/* na partida, a página não "puxa" nem quica ao arrastar o dedo (o resto do bloqueio está no toque, no script) */
+html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
 @media (max-width:640px){
   [data-screen=game] main{padding-bottom:max(12px,env(safe-area-inset-bottom))}
   .game.haskp{display:flex;flex-direction:column;min-height:calc(100vh - 59px - 26px);min-height:calc(100dvh - 61px - env(safe-area-inset-top) - 14px - max(12px,env(safe-area-inset-bottom)))}
@@ -759,7 +761,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.10.1';
+const VERSION = '3.10.2';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2432,6 +2434,14 @@ function keypad(k) {
   if (navigator.vibrate) navigator.vibrate(6);
   onType();
 }
+/* celular: na partida a tela fica parada. Arrastar o dedo não rola nem "puxa" a página, inclusive no Safari e no Brave do iPhone.
+   Só rolam a fita do Corrente e as janelas abertas; se a partida não couber na janela (celular deitado), a rolagem fica liberada. */
+document.addEventListener('touchmove', e => {
+  if (UI.screen !== 'game' || e.touches.length > 1 || !e.cancelable) return;
+  if (e.target.closest && e.target.closest('.ribbon, #modals')) return;
+  if (document.documentElement.scrollHeight > innerHeight + 1) return;
+  e.preventDefault();
+}, { passive: false });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if ($('#modals').children.length) { e.preventDefault(); closeModal(); return; }

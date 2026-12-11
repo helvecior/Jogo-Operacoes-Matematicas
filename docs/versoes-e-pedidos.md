@@ -36,6 +36,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
 | 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
 | 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](#novidades-da-versão-310) |
+| 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](#novidades-da-versão-310) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -48,7 +49,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.10
 
-**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1).
+**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1) e [Pedido 28](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) (versão 3.10.2).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -57,6 +58,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
 | Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
 | Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#rodapé-e-rolagem) |
+| Partida parada no celular (3.10.2) | Na partida, arrastar o dedo não move mais a tela no celular, nem no efeito de "puxar" do Brave e do Safari do iPhone. [Detalhes](modulos/interface.md#durante-a-partida) |
 
 **Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console. Na 3.10.1, `tests/sem-rolagem-computador.js`: 40 de 40 passaram (cinco janelas, nos dois temas), e `tests/tela-cheia-celular.js` continuou com 10 de 10.
 
@@ -1252,6 +1254,32 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 - **Celular.** `tests/tela-cheia-celular.js`: 10 de 10 passaram; a partida no celular não mudou.
 - **Regressão.** Pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico e largura da tabela em 320, 375 e 390 px continuam como antes.
 - **Aparelho físico.** Pendente, no computador do usuário, pelo Brave. Registrado na Issue #7.
+
+### Pedido 28 · Partida parada ao arrastar o dedo no celular
+
+**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#11](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/11).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no celular", e pedido no chat com "opção 1" (corrigir antes do merge):
+
+> - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio. Em partes: por algum motivo eu consegui, no brave, rolar para cima e para baixo, e a tela foi junto, não ficou parada igual antes.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.10.2.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tela parada ao arrastar o dedo | A partida já cabia na tela, mas o navegador do iPhone deixa a página "quicar" e esconder a barra de endereço quando o dedo arrasta, mesmo sem nada para rolar. Agora, na partida, o jogo cancela o arraste do dedo e a página não quica. Os toques nas teclas continuam normais. A fita do Corrente e as janelas abertas ainda rolam, e, se a partida não couber (celular deitado), a rolagem fica liberada. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa provável.** No iPhone, o Brave e o Safari usam o mesmo motor (WebKit), que deixa arrastar a página além do fim, num efeito de elástico. O ambiente de testes usa o Chromium, que não tem esse efeito; por isso a confirmação final é no aparelho.
+- **Pedido.** O usuário escolheu corrigir antes do merge do pull request #8 ("opção 1"), junto com as Issues #12 e #13. `Closes #11` vai no commit.
+
+#### Verificação
+
+- **Teste automático.** `tests/tela-cheia-celular.js` ganhou duas medidas: o arraste do dedo na partida é cancelado e o toque numa tecla continua digitando. 10 de 10 passaram.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo Brave. Registrado na Issue #7.
 
 ## Parte 3 · Antes da edição Pro
 
