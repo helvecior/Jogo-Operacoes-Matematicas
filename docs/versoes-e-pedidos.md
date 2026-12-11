@@ -48,6 +48,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
 | 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
+| 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -61,15 +62,16 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.11
 
-**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador).
+**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador), [Pedido 39](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Partida parada no modo de app | Com o jogo aberto pelo ícone da Tela de Início do iPhone, a partida não rola mais um pouquinho ao arrastar o dedo. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Bônus do acerto inteiro | No computador, os pontos e o tempo de cada acerto aparecem inteiros acima do contador **Pontos**, sem serem cortados pela barra do topo. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Partida no centro e maior | No computador, a partida ocupa a altura da janela: o painel da conta cresce, a conta, o campo e o botão ficam maiores e no meio dele, e não sobra faixa vazia embaixo. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Fantasma do resumo em movimento | A mensagem da comparação com o fantasma tem sempre um fantasma em movimento e texto em onda, também na vitória e quando ele chega antes. O fantasma agora flutua sem tocar o chão, de um lado para o outro, com a barra do lençol ondulando e os olhos piscando, no lugar da volta completa no ar. [Detalhes](arte/README.md#fantasma-da-comparação) |
 
-**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
+**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Novo `tests/fantasma-do-resumo.js`: o fantasma se mexe e o texto ondula nos três resultados, e tudo para com as animações desligadas, 24 de 24. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
 
@@ -191,7 +193,7 @@ A versão 3.7.1 traz os ajustes escolhidos pelo jogador depois de testar as opç
 | Pedido | O que foi feito |
 | --- | --- |
 | Transição mais leve | A espiral de 36 símbolos virou uma constelação de 12, ligados por linhas finas. Eles se aproximam devagar do centro sem nunca se encostar: o jogo mede a menor distância entre eles e reduz os tamanhos se faltar espaço. A duração padrão caiu de 3,2 s para 2 s. [Detalhes](arte/README.md#movimento-entre-as-telas) |
-| Nascimento do fantasma | Na primeira partida de uma configuração, o fantasma sai do chão, dá uma volta no ar, pousa e fica levitando. O aviso ondula devagar, letra a letra, com 1,6 px de altura. [Detalhes](arte/README.md#nascimento-do-fantasma) |
+| Nascimento do fantasma | Na primeira partida de uma configuração, o fantasma sai do chão, dá uma volta no ar, pousa e fica levitando. O aviso ondula devagar, letra a letra, com 1,6 px de altura. [Detalhes](arte/README.md#fantasma-da-comparação) |
 | Ícones dos modos | O raio do Clássico dá um estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Detalhes](arte/README.md#ícones-dos-modos) |
 | Troca de tema sincronizada | Antes, alguns elementos trocavam de cor na hora e outros em 0,55 s. Os cartões dos modos, por exemplo, ficavam brancos enquanto o texto ainda estava claro. Agora o tema novo é revelado por um círculo que sai do botão tocado, e em cada ponto fundo e texto mudam juntos. [Detalhes](arte/README.md#troca-de-tema) |
 | Fundo no tema claro | Os símbolos do fundo passaram para azul-claro, um pouco mais visíveis, sem competir com o menu. |
@@ -406,7 +408,7 @@ O jogo passou para a versão 3.2.
 | Mais rápida | A duração padrão caiu de 3,2 s para 2 s. Quem estava com o padrão antigo passa para o novo automaticamente, e quem tinha escolhido outro valor o mantém. | [Configurações](modulos/configuracoes.md) |
 | Sem símbolos embolados | As posições são sorteadas bem espalhadas. O jogo mede a menor distância entre dois símbolos e, se faltar espaço, reduz todos os tamanhos. O crescimento caiu de 4,6× para 1,3×. Em 5 000 constelações de teste, em cinco tamanhos de tela, nenhum par de símbolos se aproximou a menos de 1,38 vez o tamanho deles. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas) |
 | Constelação que converge devagar | Cada símbolo se liga ao vizinho mais próximo por uma linha fina. A constelação se aproxima 36% do centro, gira levemente e nenhum símbolo encosta em outro. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas) |
-| Nascimento do fantasma | Uma ondulação se abre no chão, o fantasma sai dele, dá uma volta completa no ar, desce, se achata no pouso e passa a levitar, subindo 5 px e balançando 2°. A cena só começa quando o resumo aparece. O aviso tem uma onda lenta de 1,6 px que percorre as letras, e leitores de tela recebem o texto inteiro. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados), [Arte · Nascimento do fantasma](arte/README.md#nascimento-do-fantasma) e [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) |
+| Nascimento do fantasma | Uma ondulação se abre no chão, o fantasma sai dele, dá uma volta completa no ar, desce, se achata no pouso e passa a levitar, subindo 5 px e balançando 2°. A cena só começa quando o resumo aparece. O aviso tem uma onda lenta de 1,6 px que percorre as letras, e leitores de tela recebem o texto inteiro. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados), [Arte · Nascimento do fantasma](arte/README.md#fantasma-da-comparação) e [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) |
 | Ícones dos modos | O raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem, em ciclos de 3,4 a 4,2 s. | [Interface · Menu principal](modulos/interface.md#menu-principal) e [Arte · Ícones dos modos](arte/README.md#ícones-dos-modos) |
 | Troca de tema sincronizada | Fotos quadro a quadro, com as animações desaceleradas, mostraram a causa: alguns elementos, como os botões da barra do topo (redesenhados na troca) e o fundo dos cartões dos modos, mudavam de cor na hora, enquanto os textos levavam 0,55 s. Por um instante, havia texto claro sobre cartão branco. A troca passou a ser revelada por um círculo que nasce no botão tocado. Em cada ponto da tela, fundo e texto mudam no mesmo instante. | [Arte · Troca de tema na edição Pro](arte/README.md#troca-de-tema) e [Configurações](modulos/configuracoes.md) |
 | Fundo azul-claro no tema claro | Os símbolos do fundo ficaram em azul-claro (`#74A9DE`), com opacidade de 22 a 29%. | [Arte · Fundo dinâmico na edição Pro](arte/README.md#fundo-dinâmico) |
@@ -480,9 +482,9 @@ O jogo passou para a versão 3.3.
 | --- | --- | --- |
 | Troca de tema como antes | O círculo saiu e as cores voltaram a passar suavemente, em 0,55 s. Para que todas mudem juntas, as cores do tema viraram variáveis registradas no CSS (`@property`) e só a raiz da página as anima; durante a troca, os elementos ficam sem transição própria. A classe da troca sai quando as cores terminam de mudar. | [Arte · Troca de tema na edição Pro](arte/README.md#troca-de-tema) e [Configurações](modulos/configuracoes.md) |
 | Tempo menor nos símbolos animados | Os ícones dos modos repetem o movimento a cada 2,6 s, com movimentos de 0,6 a 1 s. O símbolo da caixa de pontuação entra em 0,6 s, em vez de 1,2 s. | [Arte · Ícones dos modos](arte/README.md#ícones-dos-modos) e [Arte · Símbolo do resultado](arte/README.md#símbolo-do-resultado) |
-| Fantasma do menu em repouso | O ícone do fantasma da linha acima de **Iniciar jogo** levita: sobe 2,5 px e balança 4° num ciclo de 3,4 s. | [Interface · Pré-visualização](modulos/interface.md#pré-visualização) e [Arte · Nascimento do fantasma](arte/README.md#nascimento-do-fantasma) |
+| Fantasma do menu em repouso | O ícone do fantasma da linha acima de **Iniciar jogo** levita: sobe 2,5 px e balança 4° num ciclo de 3,4 s. | [Interface · Pré-visualização](modulos/interface.md#pré-visualização) e [Arte · Nascimento do fantasma](arte/README.md#fantasma-da-comparação) |
 | Botão Conferir no estilo antigo | Fundo verde-menta, texto verde-escuro, cantos de 12 px e borda inferior em relevo que afunda ao toque, como em `Codigo-do-jogo.html`. O texto voltou a ser **Conferir resposta**. No iPhone SE, a fonte da tecla diminui um pouco para o texto caber. | [Arte · Botão Conferir resposta](arte/README.md#botão-conferir-resposta), [Interface](modulos/interface.md#durante-a-partida) e [Partida](modulos/partida.md) |
-| Fantasma do resumo no estilo do menu | O fantasma branco com bochechas deu lugar ao mesmo desenho de contorno do ícone do menu, maior e em verde. A cena (sair do chão, volta no ar, pouso e levitação) continua igual. | [Arte · Nascimento do fantasma](arte/README.md#nascimento-do-fantasma) |
+| Fantasma do resumo no estilo do menu | O fantasma branco com bochechas deu lugar ao mesmo desenho de contorno do ícone do menu, maior e em verde. A cena (sair do chão, volta no ar, pouso e levitação) continua igual. | [Arte · Nascimento do fantasma](arte/README.md#fantasma-da-comparação) |
 | Constelação só no fim da partida, 1 s | A constelação aparece apenas na passagem do jogo para o resumo. A duração padrão das transições passou para 1 s, ajustável de 0,5 a 5 s. Quem tinha um padrão antigo (3,2 s ou 2 s) passa para 1 s; outros valores ficam, limitados a 5 s. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas), [Interface · Percursos com animação](modulos/interface.md#percursos-com-animação) e [Configurações](modulos/configuracoes.md) |
 | Fundo sem travar | A constelação não cobre mais a página: a camada é transparente e a tela do jogo esmaece por baixo dela. O esmaecer anima só a opacidade da área das telas, no compositor do navegador. A troca de tema não usa mais uma captura da tela, que congelava o fundo. A constelação passou a ser desenhada em no máximo 1,5× a resolução da tela. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas) |
 | Troca de idioma suave | Os textos se fundem em 0,4 s: o antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo segue ao vivo. | [Arte · Troca de idioma na edição Pro](arte/README.md#troca-de-idioma) e [Configurações](modulos/configuracoes.md) |
@@ -1581,6 +1583,39 @@ Enviado pelo usuário no chat do projeto, com uma captura de tela, como segundo 
 
 - **Teste automático.** `tests/partida-no-computador.js` passou a conferir, em seis janelas e nos dois temas, que o espaço acima e abaixo da partida é parecido, que a página não rola, que o painel ocupa pelo menos 40% da altura e que a conta fica no meio do painel. 24 de 24 passaram. Também conferidos, sem guardar no repositório: as contas mais longas (divisão Especialista 2, Corrente Master e Foco) e a fonte Monoespaçada cabem sem cortes e sem rolar.
 - **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na Issue de teste da versão 3.11.
+
+### Pedido 39 · Fantasma do resumo em movimento e mais natural
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issues:** [#20](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/20) e [#22](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/22).
+
+Enviado pelo usuário no chat do projeto. O terceiro item de "Problemas encontrados versão PC", com uma captura de tela:
+
+> o fantasma da caixa debaixo não está mexendo, nem o texto está com o efeito em vigor
+
+E a ideia do fim da mensagem:
+
+> Ideia: melhore o movimento do fantasma que fala o resultado da partida da pessoa. ele não está com um movimento realista ou usual.
+
+**Interpretação.** "Caixa debaixo" é a mensagem da comparação, abaixo do botão **Comparar com o fantasma**. Na captura, a mensagem era **O fantasma chegou 5,9 s antes**: nesse caso, o jogo mostrava só um ícone parado e o texto sem a onda, porque o movimento existia apenas no nascimento do fantasma. Os dois itens mexem no mesmo fantasma e foram juntados num pedido e num commit, com uma Issue para cada um.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Fantasma e texto em movimento em todas as mensagens | Nas três mensagens da comparação (nasceu, vencido e chegou antes), o fantasma aparece em movimento e o texto ondula. Na vitória, o troféu deu lugar ao fantasma, que agora "é você". | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) e [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Entrada de cada resultado | Nasceu: sai do chão esticado, passa um pouco do ponto e assenta. Vencido: dois pulinhos de alegria. Chegou antes: entra deslizando pela direita. | [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Movimento mais natural | Saiu a volta completa no ar e o pouso no chão. Agora o fantasma nunca toca o chão: sobe e desce devagar, vai de um lado para o outro (os dois juntos desenham um oito deitado), inclina-se para o lado em que vai, a barra do lençol ondula e os olhos acompanham o movimento e piscam. | [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Tutorial da animação | A linha do fantasma ganhou os nomes das novas animações e os comandos `demoGhost('beat')` e `demoGhost('lost')`. | [Tutorial da animação](tutorial-animacao-transicao.md) |
+
+#### O que não pertence a nenhum módulo
+
+- **Referência do movimento.** Fantasmas de desenho animado costumam flutuar num vaivém suave, com o corpo inclinado na direção do movimento e a barra do lençol ondulando, sem encostar no chão. Girar uma volta inteira no ar e pousar lembrava mais uma bola do que um fantasma.
+- **Barra do lençol.** A onda da barra é feita com uma animação do próprio desenho (SVG), calculada no jogo. Com as animações desligadas, ela não é criada.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/fantasma-do-resumo.js`: no computador e no iPhone 13, nos dois temas, nos três resultados, o fantasma muda de lugar, a barra e o texto ondulam e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. 24 de 24 passaram.
+- **Aparelho físico.** Pendente, no computador e no celular do usuário. Registrado na Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro
 

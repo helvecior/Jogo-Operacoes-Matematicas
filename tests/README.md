@@ -12,6 +12,7 @@ node tests/sem-rolagem-computador.js
 node tests/troca-de-idioma.js
 node tests/miniatura-do-link.js
 node tests/partida-no-computador.js
+node tests/fantasma-do-resumo.js
 ```
 
 Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
@@ -25,3 +26,4 @@ Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FAL
 | `troca-de-idioma.js` | No iPhone 13, no iPhone SE e no computador (1366 × 860), nos dois temas: a troca de idioma termina em inglês, o fundo animado continua com os mesmos símbolos em movimento, e a fusão da página inteira só é usada no computador. |
 | `miniatura-do-link.js` | Sem navegador: a linha da miniatura do Claude fica nos primeiros 8 KB do jogo, o `og:image` aponta para a miniatura com o endereço completo do GitHub Pages e a imagem tem 1200 × 630 px e menos de 1 MB. |
 | `partida-no-computador.js` | No computador, em janelas de 1366 × 860, 1536 × 684, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas: o bônus do acerto (+pontos e tempo) aparece inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação; a partida fica no centro da altura da janela, sem rolar, com o painel da conta ocupando pelo menos 40% da altura e a conta no meio dele. |
+| `fantasma-do-resumo.js` | No computador (1366 × 860) e no iPhone 13, nos dois temas, nos três resultados da comparação (nasceu, vencido e chegou antes): com as animações ligadas, o fantasma muda de lugar, a barra do lençol ondula, o texto ondula e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. |
