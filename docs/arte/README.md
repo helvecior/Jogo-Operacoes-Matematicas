@@ -198,6 +198,15 @@ A opção **Tabela** do resumo mostra uma linha por questão.
 
 O cabeçalho tem fundo próprio, as linhas se alternam em dois tons, a linha da mais rápida tem um fundo dourado bem leve e o total fica numa faixa separada por um fio mais grosso. Nenhuma coluna alarga a tela do celular.
 
+## Miniatura de compartilhamento
+
+A miniatura (em inglês, *thumbnail*) é a imagem que aparece quando alguém compartilha o link do jogo, por exemplo numa conversa do WhatsApp, e na galeria de artifacts do Claude. Sem ela, a prévia é uma captura automática da primeira tela, que pode sair em inglês ou cortada.
+
+- **Arquivo.** `game_versions/miniatura.png`, com 1200 × 630 px (o formato usado pelas prévias de links) e menos de 1 MB. O jogo aponta para ela no `<head>`, logo depois do título, com `<link rel="artifact-thumbnail" href="miniatura.png">`. Essa linha precisa ficar nos primeiros 8 KB do arquivo.
+- **Publicação.** A imagem é publicada no artifact junto com o jogo, como um segundo arquivo ao lado do `index.html`.
+- **Imagem atual.** Pôster escuro: o símbolo do jogo e o nome **Operações**, o título **Cálculo mental em ritmo de jogo.** no mesmo degradê do menu, e a conta **7 × 8 = ?** num cartão quadriculado, cercada pelas teclas de adição, subtração e divisão nas cores das operações.
+- **Opções e fonte.** As imagens concorrentes e a página que gera cada uma estão em `assets/miniaturas/`. Para refazer uma miniatura, abrir `miniaturas.html` num navegador com 1200 × 630 de janela e capturar a tela.
+
 ## Sinais durante a partida
 
 | Evento | Sinal visual | Sinal sonoro |
@@ -212,6 +221,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 
 ## Como verificar
 
+- [ ] Colar o link do jogo numa conversa e conferir a miniatura do pôster escuro, em português, sem cortes. Conferir também a imagem na galeria de artifacts do Claude.
 - [ ] Comparar a mesma operação nos dois temas. As incógnitas da pré-visualização e os sinais devem continuar distinguíveis dos símbolos ao fundo.
 - [ ] Conferir o esmaecer ao iniciar e repetir a partida e a explosão ao concluir. Entre duas questões, observar apenas o sinal da resposta.
 - [ ] Trocar de tema e verificar que as letras não ficam da mesma cor do fundo durante a troca. Conferir que textos, cartões, botões e os símbolos do fundo mudam de cor juntos e que o fundo continua se movendo.

@@ -54,6 +54,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 ## 5. Publicação
 
 - **(usuário)** A cada entrega, o jogo é republicado sempre no mesmo artifact, que continua privado: slug `f8e64ed0-cb14-4580-92ba-4e44434a75b6`, link https://claude.ai/artifact/XjeB8kWr4SVQy3fhDt6h3j. O `index.html` é o arquivo `game_versions/Operacoes-Pro.html`. Esse caminho não muda.
+- **(prática)** O artifact tem um segundo arquivo, `miniatura.png` (de `game_versions/miniatura.png`), que é a imagem da prévia do link. Publicar pelos arquivos do disco, mandando os dois juntos.
 - **(prática)** O aviso de download na publicação é esperado: vem do backup do histórico. Dentro do link, o download não funciona, por isso a exportação também oferece "Copiar".
 - **(prática)** Prévias de alternativas ficam num artifact separado e também em `assets/`. Exemplo: `assets/Previa-transicoes-fim-de-partida.html` (slug `02b9e664-f8e8-4a62-8b35-a524a8c34a0a`).
 

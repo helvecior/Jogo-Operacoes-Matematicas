@@ -32,6 +32,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 18 | [Escolha dos desenhos misturados](#pedido-18--escolha-dos-desenhos-misturados) | [3.9.1](#novidades-da-versão-39) |
 | 19 | [Revisão das regras de trabalho](#pedido-19--revisão-das-regras-de-trabalho) | — |
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
+| 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1124,6 +1125,31 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 - **Regras.** A seção 3 do `CLAUDE.md` não cita mais um nome fixo de branch de trabalho.
 - **Links.** Nenhum documento tem link para `claude/quirky-allen-mxm14t`; todos os links e âncoras conferidos.
 
+### Pedido 21 · Miniatura para compartilhar o jogo
+
+**Versão do jogo:** não mudou. Nada muda dentro do jogo: só a imagem que aparece quando o link é compartilhado.
+
+> Vamos criar uma thumbnail melhor para o artefato, pois estou compartilhando ele com meus primos para eles verem. Vamos abrir uma thread para isso.
+
+Interpretação: "thumbnail" é a miniatura que aparece na prévia do link quando ele é compartilhado e na galeria de artifacts. Até aqui não havia miniatura, e a prévia era uma captura automática da primeira tela. Como é uma escolha visual, o Claude fez três opções. A regra de pôr opções em Configurações não se aplica, porque a miniatura não aparece dentro do jogo: as opções foram mostradas no chat, e a recomendada (A) foi publicada enquanto o usuário escolhe.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Miniatura melhor para o link | Imagem de 1200 × 630 px em `game_versions/miniatura.png`, ligada ao jogo por `<link rel="artifact-thumbnail">` e publicada no artifact ao lado do `index.html`. | [Arte → Miniatura de compartilhamento](arte/README.md#miniatura-de-compartilhamento) |
+| Opções para escolher | A · pôster escuro (título do menu e a conta 7 × 8 = ?), B · teclas claras (as quatro operações como teclas coloridas e "quem faz mais pontos?") e C · tela do jogo (capturas reais do menu e da partida). Imagens e página geradora em `assets/miniaturas/`. A escolha está pendente; as outras opções saem depois dela. | [Arte → Miniatura de compartilhamento](arte/README.md#miniatura-de-compartilhamento) |
+
+#### O que não pertence a nenhum módulo
+
+A publicação de um segundo arquivo no artifact ficou anotada no [CLAUDE.md](../CLAUDE.md), seção 5.
+
+#### Verificação
+
+- **Imagens.** As três opções foram geradas com 1200 × 630 px e conferidas a olho: textos em português, sem sobreposição nem cortes. A opção A tem 305 KB, abaixo do limite de 1 MB.
+- **Publicação.** O artifact passou a ter dois arquivos, `index.html` e `miniatura.png`. A linha da miniatura está nos primeiros 8 KB do jogo.
+- **Pendente.** Conferir a prévia num aplicativo de conversa de verdade. Alguns aplicativos guardam a prévia antiga de um link por um tempo.
+
 ## Parte 3 · Antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -1286,5 +1312,6 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (no pedido 16, juntado a este documento; no pedido 13, recebeu o histórico e os outros arquivos de `arquivos-ia/prompts/` e `arquivos-ia/relatorios/` foram apagados)
 - `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
 - `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
+- `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
 
 [Voltar ao mapa dos módulos](../README.md)
