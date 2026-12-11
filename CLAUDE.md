@@ -92,6 +92,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 - **(usuário)** Pendências, ideias e bugs viram Issues no GitHub, em português. Só os rótulos ficam em inglês: `bug` (defeito), `enhancement` (ideia ou melhoria), `documentation` (documentos), `device-test` (teste em aparelho de verdade) e `waiting-for-owner` (espera uma decisão ou ação do usuário).
 - **(usuário)** O que fica pendente numa entrega vira uma Issue, com a descrição do que falta fazer. Antes de começar um trabalho, o Claude consulta as Issues abertas.
 - **(usuário)** Para pedir a solução, o usuário dá a ordem no chat do projeto, por exemplo "resolva a #7". Detalhes a mais vão no chat ou num comentário na Issue.
+- **(usuário)** **Resultado dos testes em aparelho.** O usuário não edita os comentários das Issues de teste. Ele conta no chat, do jeito que quiser, o que conferiu e os problemas que achou. O Claude anota tudo na Issue de teste: marca as caixas conferidas, escreve "Em partes:" ao lado do item que funcionou só em parte, com a explicação, e lista os problemas em "Problemas encontrados", cada um com a Issue `bug` ou `enhancement` que ele abriu.
 - **(usuário)** O commit ou o PR que resolve uma Issue leva `Closes #N` na mensagem; a Issue fecha quando o PR entra no `main`. O pedido em `docs/versoes-e-pedidos.md` cita o número da Issue.
 
 ## 10. Estilo de resposta

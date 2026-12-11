@@ -40,6 +40,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 29 | [Fundo sem tranco ao trocar o idioma no celular](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) | [3.10.2](#novidades-da-versão-310) |
 | 30 | [Miniatura do link também no GitHub Pages](#pedido-30--miniatura-do-link-também-no-github-pages) | [3.10.2](#novidades-da-versão-310) |
 | 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
+| 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1355,6 +1356,29 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`. A mudança f
 #### Verificação
 
 - **Regras.** O `CLAUDE.md` não pede mais capturas em toda entrega; o item 8 do checklist e o modelo de pull request dizem o mesmo.
+
+### Pedido 32 · Resultado dos testes contado no chat
+
+**Versão do jogo:** não mudou (só regras).
+
+O coordenador perguntou se o usuário preferia continuar anotando o teste no comentário da Issue ou contar os problemas no chat para o Claude anotar. Resposta:
+
+> Segunda opção.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| O Claude anota o teste na Issue | O usuário conta no chat o que conferiu e os problemas. O Claude marca as caixas no comentário da Issue de teste, escreve "Em partes:" com a explicação nos itens que funcionaram só em parte e lista os problemas, cada um com a Issue que ele abriu. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+
+#### O que não pertence a nenhum módulo
+
+- **Por que manter a Issue.** O comentário na Issue continua sendo o registro permanente do teste, ligado à versão e ao pull request. Só muda quem escreve.
+- **Pull request #10.** A página `docs/testes-em-aparelho.md` e o modelo de Issue de teste, que estão no pull request #10, foram ajustados para dizer o mesmo.
+
+#### Verificação
+
+- **Regras.** A seção 9 do `CLAUDE.md` diz que o usuário conta o resultado no chat e o Claude anota na Issue.
 
 ## Parte 3 · Antes da edição Pro
 
