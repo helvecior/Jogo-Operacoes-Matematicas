@@ -34,6 +34,8 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | 22 | [Apagar a versão de iPhone](#pedido-22--apagar-a-versão-de-iphone) | — |
+| 23 | [Onde estão as primeiras versões](#pedido-23--onde-estão-as-primeiras-versões) | — |
+| Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1175,7 +1177,71 @@ Os módulos descrevem o jogo e não citavam o arquivo. A regra de manter uma ver
 - **Busca.** Nenhum arquivo do repositório tem link para `iphonepromptversion`.
 - **Conteúdo.** O texto da página apagada foi extraído antes: só tinha os botões do site do ChatGPT.
 
+### Pedido 23 · Onde estão as primeiras versões
+
+**Versão do jogo:** não mudou (só documentos).
+
+> a outra versão é uma versão antiga (feita pelo chat gpt), infelizmente, parece que ela não tem o histórico das primeiras versões do jogo (eu não sei onde es~tao ou qual arquivo tem essas informações ou versões.
+
+Interpretação: "a outra versão" é o `game_versions/Codigo-do-jogo.html`, o protótipo feito com o ChatGPT. O pedido é saber onde estão as versões anteriores a ele e como abri-las. Elas nunca saíram do repositório: estão no histórico do Git. Parecem sumidas porque o arquivo do jogo trocou de nome e de pasta cinco vezes, e o histórico de um arquivo mostra só os commits com o nome atual. Por isso o histórico do `Codigo-do-jogo.html` começa em 24/11, e não em 13/11.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Onde estão as primeiras versões | Nova linha do tempo do protótipo, de 13/11 a 30/11, com o commit de cada versão, o nome que o arquivo tinha e um link para abrir o arquivo como ele era naquele dia. | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) |
+| Como abrir uma versão antiga | Três jeitos: baixar o arquivo pelo link, baixar a release (quando o usuário criar as releases `v1.0`, `v1.2` e `v1.3`) ou usar o Git no computador. | [Como abrir uma versão antiga](#como-abrir-uma-versão-antiga) |
+| Qual arquivo tem essas informações | Este documento, na Parte 3. O `README.md` passou a apontar para a linha do tempo. | [README](../README.md#trabalhar-no-projeto) |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do histórico do projeto, que fica neste documento.
+
+#### Verificação
+
+- **Arquivos.** As quatro versões de jogo da linha do tempo (`5a43665`, `75815f6`, `818bf7f` e `c8a2c6c`) foram tiradas do histórico e abertas no navegador: todas carregam o menu, sem erro no console.
+- **Links.** Os links de commit e de arquivo da linha do tempo foram abertos e respondem.
+- **Conversas com o ChatGPT.** Não estão no repositório. Só o documento piloto e os três pedidos abaixo foram guardados aqui.
+
 ## Parte 3 · Antes da edição Pro
+
+#### Linha do tempo do protótipo
+
+O protótipo foi feito com o ChatGPT entre 13 e 30 de novembro de 2026. Cada linha abaixo é um commit, isto é, uma "foto" do repositório guardada pelo Git com data e descrição. O código curto, como `5a43665`, identifica a foto. O link do código mostra o que mudou nesse commit; o link do arquivo mostra o jogo exatamente como ele era nesse dia.
+
+O arquivo do jogo trocou de nome várias vezes. Por isso a coluna "Nome do arquivo" muda de uma linha para outra.
+
+| Data | Commit | Release | O que é | Nome do arquivo naquele dia |
+| --- | --- | --- | --- | --- |
+| 13/11 | [`b0c2503`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/b0c2503) a [`eb9d938`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/eb9d938) | — | **Documento piloto**, em oito commits ("Versão Original 01" a "03" e "Versão Reestruturada 1.0" a "2.0"). É o plano do jogo, escrito antes do código e usado como pedido ao ChatGPT. Ainda não é o jogo. A última versão é a de `legacy-files/documento-piloto.md`. | `Documento Piloto`: [primeira](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/b0c2503/Documento%20Piloto) e [última](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/eb9d938/Documento%20Piloto) |
+| 13/11 | [`5a43665`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/5a43665) | `v1.0` | **Primeiro jogo em HTML.** O título da página diz "Teste 3.0". Uma cópia igual está em `legacy-files/codigo-do-jogo-executavel.html`. | `Programa/Código do jogo executavel.html`: [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/5a43665/Programa/C%C3%B3digo%20do%20jogo%20executavel.html) |
+| 13/11 | [`75815f6`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/75815f6) | — | **Segunda versão.** A tela mostra "Versão de teste 2 · Windows · Linux · Mobile". | `Programa/Código do jogo executavel.html`: [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/75815f6/Programa/C%C3%B3digo%20do%20jogo%20executavel.html) |
+| 23/11 | [`818bf7f`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/818bf7f) | — | **Versão feita para o iPhone**, que substituiu a anterior. Muda o visual e o título passa a ser "Treino matemático". | `game_versions/Código do jogo executavel.html`: [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/818bf7f/game_versions/C%C3%B3digo%20do%20jogo%20executavel.html) |
+| 24/11 | [`1d48c86`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/1d48c86) | `v1.2` | **A mesma versão do iPhone com o nome definitivo**, e os primeiros módulos em `docs/`. | `game_versions/Codigo-do-jogo.html`: [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/1d48c86/game_versions/Codigo-do-jogo.html) |
+| 30/11 | [`6fbc14d`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/6fbc14d) | — | **Abertura e transição dos menus**, com as ilustrações. | [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/6fbc14d/game_versions/Codigo-do-jogo.html) |
+| 30/11 | [`c8a2c6c`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/c8a2c6c) | — | **Estatísticas novas.** Última mudança no código do protótipo: é o `Codigo-do-jogo.html` de hoje. | [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/c8a2c6c/game_versions/Codigo-do-jogo.html) |
+| 30/11 | [`5a25747`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/5a25747) | `v1.3` | **Último commit do protótipo**, com o módulo de pontuação novo. O código do jogo é o mesmo de `c8a2c6c`. | [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/5a25747/game_versions/Codigo-do-jogo.html) |
+| 08/12 | [`6e7957e`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/6e7957e) | `v3.0` | **Edição Pro**, escrita do zero. Não reaproveita o código do protótipo. Daqui em diante, veja a [Parte 1](#parte-1--novidades-por-versão). | `game_versions/Operacoes-Pro.html` |
+
+A lista completa de commits fica em [Commits do repositório](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commits/main). As releases ainda precisam ser criadas pelo usuário no site.
+
+#### Como abrir uma versão antiga
+
+O GitHub mostra um arquivo HTML como texto, sem rodar o jogo. Para jogar, o arquivo precisa ser baixado e aberto no navegador.
+
+1. **Pelo link do arquivo.** Clique no link da tabela. Na página do arquivo, clique no botão de baixar ("Download raw file", o ícone de seta para baixo, no alto à direita do código). Abra o arquivo baixado com um clique duplo, ou arraste-o para o navegador.
+2. **Pela release.** Depois que as releases `v1.0`, `v1.2` e `v1.3` forem criadas, abra a página de [Releases](https://github.com/helvecior/Jogo-Operacoes-Matematicas/releases), baixe o "Source code (zip)" da versão, descompacte e abra o arquivo do jogo dessa versão.
+3. **Pelo Git no computador.** Com o repositório baixado, o comando abaixo copia o jogo de um commit para um arquivo novo, sem mexer no resto:
+
+   ```
+   git show 5a43665:"Programa/Código do jogo executavel.html" > jogo-v1.0.html
+   ```
+
+   Troque o código do commit e o nome do arquivo pelos da linha que quiser ver.
+
+As conversas com o ChatGPT não estão no repositório: ficam na conta do ChatGPT. O que foi guardado delas aqui é o documento piloto e os três pedidos abaixo.
+
+#### Pedidos e relatórios do protótipo
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
 
