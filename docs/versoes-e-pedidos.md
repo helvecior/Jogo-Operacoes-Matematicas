@@ -1131,14 +1131,14 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 
 > Vamos criar uma thumbnail melhor para o artefato, pois estou compartilhando ele com meus primos para eles verem. Vamos abrir uma thread para isso.
 
-Interpretação: "thumbnail" é a miniatura que aparece na prévia do link quando ele é compartilhado e na galeria de artifacts. Até aqui não havia miniatura, e a prévia era uma captura automática da primeira tela. Como é uma escolha visual, o Claude fez três opções. A regra de pôr opções em Configurações não se aplica, porque a miniatura não aparece dentro do jogo: as opções foram mostradas no chat, e a recomendada (A) foi publicada enquanto o usuário escolhe.
+Interpretação: "thumbnail" é a miniatura que aparece na prévia do link quando ele é compartilhado e na galeria de artifacts. Até aqui não havia miniatura, e a prévia era uma captura automática da primeira tela. Como é uma escolha visual, o Claude fez três opções. A regra de pôr opções em Configurações não se aplica, porque a miniatura não aparece dentro do jogo: as opções foram mostradas no chat, e a recomendada (A) foi publicada enquanto o usuário escolhia. Resposta: **A · Pôster escuro**.
 
 #### Mudanças e onde foram registradas
 
 | Pedido | O que foi feito | Onde está registrado |
 | --- | --- | --- |
 | Miniatura melhor para o link | Imagem de 1200 × 630 px em `game_versions/miniatura.png`, ligada ao jogo por `<link rel="artifact-thumbnail">` e publicada no artifact ao lado do `index.html`. | [Arte → Miniatura de compartilhamento](arte/README.md#miniatura-de-compartilhamento) |
-| Opções para escolher | A · pôster escuro (título do menu e a conta 7 × 8 = ?), B · teclas claras (as quatro operações como teclas coloridas e "quem faz mais pontos?") e C · tela do jogo (capturas reais do menu e da partida). Imagens e página geradora em `assets/miniaturas/`. A escolha está pendente; as outras opções saem depois dela. | [Arte → Miniatura de compartilhamento](arte/README.md#miniatura-de-compartilhamento) |
+| Opções para escolher | A · pôster escuro (título do menu e a conta 7 × 8 = ?), B · teclas claras (as quatro operações como teclas coloridas e "quem faz mais pontos?") e C · tela do jogo (capturas reais do menu e da partida). O usuário escolheu a A num cartão de decisão; B e C foram apagadas. A página que gera a imagem ficou em `assets/miniaturas/`. | [Arte → Miniatura de compartilhamento](arte/README.md#miniatura-de-compartilhamento) |
 
 #### O que não pertence a nenhum módulo
 

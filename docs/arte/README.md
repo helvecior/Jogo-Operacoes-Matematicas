@@ -205,7 +205,7 @@ A miniatura (em inglês, *thumbnail*) é a imagem que aparece quando alguém com
 - **Arquivo.** `game_versions/miniatura.png`, com 1200 × 630 px (o formato usado pelas prévias de links) e menos de 1 MB. O jogo aponta para ela no `<head>`, logo depois do título, com `<link rel="artifact-thumbnail" href="miniatura.png">`. Essa linha precisa ficar nos primeiros 8 KB do arquivo.
 - **Publicação.** A imagem é publicada no artifact junto com o jogo, como um segundo arquivo ao lado do `index.html`.
 - **Imagem atual.** Pôster escuro: o símbolo do jogo e o nome **Operações**, o título **Cálculo mental em ritmo de jogo.** no mesmo degradê do menu, e a conta **7 × 8 = ?** num cartão quadriculado, cercada pelas teclas de adição, subtração e divisão nas cores das operações.
-- **Opções e fonte.** As imagens concorrentes e a página que gera cada uma estão em `assets/miniaturas/`. Para refazer uma miniatura, abrir `miniaturas.html` num navegador com 1200 × 630 de janela e capturar a tela.
+- **Fonte.** A página que gera a imagem está em `assets/miniaturas/miniaturas.html`, com uma cópia da imagem em `poster-escuro.png`. Para refazer a miniatura, abrir a página num navegador com 1200 × 630 de janela, capturar a tela e salvar como `game_versions/miniatura.png`.
 
 ## Sinais durante a partida
 

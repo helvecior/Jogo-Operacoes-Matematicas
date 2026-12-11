@@ -4,7 +4,7 @@
 *{box-sizing:border-box;margin:0}
 body{font-family:Inter,system-ui,sans-serif;background:#333}
 .t{width:1200px;height:630px;position:relative;overflow:hidden;display:none}
-body[data-o=a] #a, body[data-o=b] #b, body[data-o=c] #c{display:block}
+body[data-o=a] #a{display:block}
 .logo{display:grid;grid-template-columns:1fr 1fr;place-items:center;border-radius:22%;font-weight:800;line-height:1}
 em{font-style:normal}
 
@@ -26,31 +26,6 @@ em{font-style:normal}
 #a .eq .x{color:#ff6fa8}#a .eq .q{color:#1a212c;background:#d7ff4a;border-radius:18px;padding:0 22px;font-size:90px}
 #a .chip{position:absolute;width:86px;height:86px;border-radius:22px;display:grid;place-items:center;font-size:52px;font-weight:900;color:#0b0d12;box-shadow:0 14px 28px rgba(0,0,0,.45)}
 
-/* B · Teclas claras: as quatro operações como teclas grandes */
-#b{background:#f3f1ea;color:#14161b}
-#b::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(98,144,195,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(98,144,195,.16) 1px,transparent 1px);background-size:30px 30px}
-#b .keys{position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;gap:34px}
-#b .k{width:176px;height:176px;border-radius:40px;display:grid;place-items:center;font-size:120px;font-weight:900;color:#fff;position:relative}
-#b .k:nth-child(1){background:#e08a12;box-shadow:0 16px 0 #9c5b00,0 30px 40px rgba(0,0,0,.18);transform:rotate(-6deg) translateY(10px)}
-#b .k:nth-child(2){background:#1588c9;box-shadow:0 16px 0 #005687,0 30px 40px rgba(0,0,0,.18);transform:rotate(3deg) translateY(-8px)}
-#b .k:nth-child(3){background:#e0447f;box-shadow:0 16px 0 #a0204f,0 30px 40px rgba(0,0,0,.18);transform:rotate(-3deg) translateY(4px)}
-#b .k:nth-child(4){background:#7b5ae6;box-shadow:0 16px 0 #4c30ad,0 30px 40px rgba(0,0,0,.18);transform:rotate(6deg) translateY(-6px)}
-#b h1{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:110px;font-weight:900;letter-spacing:-.045em;line-height:1}
-#b .sub{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:36px;font-weight:600;color:#565d69}
-#b .sub b{color:#cc2c68}
-
-/* C · Tela do jogo: captura real dentro de uma moldura */
-#c{background:linear-gradient(135deg,#0b0d12 0%,#1b2230 100%);color:#eef1f6}
-#c::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px}
-#c .txt{position:absolute;left:64px;top:0;bottom:0;width:440px;display:flex;flex-direction:column;justify-content:center;gap:22px}
-#c .logo{width:92px;height:92px;background:#d7ff4a;color:#0b0d12;font-size:36px;padding:12px}
-#c h1{font-size:78px;font-weight:900;letter-spacing:-.045em;line-height:1}
-#c .sub{font-size:30px;line-height:1.25;color:#9aa3b2}
-#c .sub em{color:transparent;background:linear-gradient(100deg,#ffb547,#ff6fa8 50%,#a98bff);-webkit-background-clip:text;background-clip:text;font-weight:700}
-#c .shot{position:absolute;left:540px;top:70px;width:760px;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12);transform:perspective(1600px) rotateY(-14deg) rotate(2deg)}
-#c .shot img{display:block;width:100%}
-#c .shot2{position:absolute;left:600px;top:330px;width:480px;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.18);transform:perspective(1600px) rotateY(-14deg) rotate(-2deg)}
-#c .shot2 img{display:block;width:100%}
 </style></head>
 <body data-o="a">
 <section class="t" id="a">
@@ -64,19 +39,5 @@ em{font-style:normal}
   <div class="chip" style="right:30px;top:500px;background:#a98bff;transform:rotate(8deg)">÷</div>
 </section>
 
-<section class="t" id="b">
-  <div class="keys"><div class="k">+</div><div class="k">−</div><div class="k">×</div><div class="k">÷</div></div>
-  <h1>Operações</h1>
-  <p class="sub">Treino de cálculo mental · <b>quem faz mais pontos?</b></p>
-</section>
 
-<section class="t" id="c">
-  <div class="txt">
-    <div class="logo"><span>+</span><span>−</span><span>×</span><span>÷</span></div>
-    <h1>Operações</h1>
-    <p class="sub">Cálculo mental<br><em>em ritmo de jogo.</em></p>
-  </div>
-  <div class="shot"><img src="capturas/menu-escuro.png" alt=""></div>
-  <div class="shot2"><img src="capturas/partida-clara.png" alt=""></div>
-</section>
 </body></html>
