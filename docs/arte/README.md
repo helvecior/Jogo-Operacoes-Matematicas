@@ -204,6 +204,7 @@ A miniatura (em inglês, *thumbnail*) é a imagem que aparece quando alguém com
 
 - **Arquivo.** `game_versions/miniatura.png`, com 1200 × 630 px (o formato usado pelas prévias de links) e menos de 1 MB. O jogo aponta para ela no `<head>`, logo depois do título, com `<link rel="artifact-thumbnail" href="miniatura.png">`. Essa linha precisa ficar nos primeiros 8 KB do arquivo.
 - **Publicação.** A imagem é publicada no artifact junto com o jogo, como um segundo arquivo ao lado do `index.html`.
+- **GitHub Pages.** Fora do Claude, quem diz qual imagem usar na prévia são as marcações `og:image` e `twitter:card`, logo depois da linha da miniatura. O WhatsApp e o Telegram só aceitam o endereço completo da imagem, por isso o `og:image` aponta para `https://helvecior.github.io/Jogo-Operacoes-Matematicas/game_versions/miniatura.png`. Sem essas marcações, a prévia mostrava o ícone verde do jogo. Se o endereço do GitHub Pages mudar, essas linhas mudam junto.
 - **Imagem atual.** Pôster escuro: o símbolo do jogo e o nome **Operações**, o título **Cálculo mental em ritmo de jogo.** no mesmo degradê do menu, e a conta **7 × 8 = ?** num cartão quadriculado, cercada pelas teclas de adição, subtração e divisão nas cores das operações.
 - **Fonte.** A página que gera a imagem está em `assets/miniaturas/miniaturas.html`, com uma cópia da imagem em `poster-escuro.png`. Para refazer a miniatura, abrir a página num navegador com 1200 × 630 de janela, capturar a tela e salvar como `game_versions/miniatura.png`.
 
@@ -221,7 +222,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 
 ## Como verificar
 
-- [ ] Colar o link do jogo numa conversa e conferir a miniatura do pôster escuro, em português, sem cortes. Conferir também a imagem na galeria de artifacts do Claude.
+- [ ] Colar o link do jogo numa conversa e conferir a miniatura do pôster escuro, em português, sem cortes, tanto no link do Claude quanto no do GitHub Pages. Conferir também a imagem na galeria de artifacts do Claude. O teste automático `tests/miniatura-do-link.js` confere as marcações e a imagem.
 - [ ] Comparar a mesma operação nos dois temas. As incógnitas da pré-visualização e os sinais devem continuar distinguíveis dos símbolos ao fundo.
 - [ ] Conferir o esmaecer ao iniciar e repetir a partida e a explosão ao concluir. Entre duas questões, observar apenas o sinal da resposta.
 - [ ] Trocar de tema e verificar que as letras não ficam da mesma cor do fundo durante a troca. Conferir que textos, cartões, botões e os símbolos do fundo mudam de cor juntos e que o fundo continua se movendo.
