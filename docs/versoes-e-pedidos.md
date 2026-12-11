@@ -1183,7 +1183,7 @@ O jogo passou para a versão 3.10.
 - **Interpretação.** "Toda a tela" foi lido como duas coisas: a partida preencher a altura da tela, sem sobra nem rolagem, e o jogo poder abrir sem as barras do navegador. A segunda depende de onde o jogo está publicado.
 - **Link do Claude.** O jogo publicado no Claude abre dentro de uma página do Claude, que tem o próprio topo e não permite tela cheia. Para a tela cheia, o jogo precisa ser servido direto, por exemplo pelo GitHub Pages do repositório, que só o usuário pode ligar, em **Settings → Pages**.
 - **Testes automáticos.** Criada a pasta `tests/`, pedida nas regras de trabalho, com o teste deste pedido e um `README.md` que explica como rodar.
-- **Branch.** Trabalho feito no branch `versao/3.10`, a partir do branch da 3.9.1, porque o pull request da 3.9.1 ainda não entrou no `main`.
+- **Branch e pull request.** Trabalho feito no branch `versao/3.10`, a partir do branch da 3.9.1, porque o pull request da 3.9.1 (#8) ainda não tinha entrado no `main`. Como o usuário estava testando a 3.10 para aprovar a 3.9.1, ele escolheu juntar as duas num pull request só: a 3.10 foi levada ao branch do pull request #8, que passou a se chamar "Versão 3.10 e regras de trabalho". Um único merge leva as duas ao `main`.
 - **Número do pedido.** Os pedidos 22 e 23 estão no branch `chore/versoes-antigas`, ainda não juntado; por isso este é o 24.
 
 #### Verificação
