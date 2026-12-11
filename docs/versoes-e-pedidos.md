@@ -45,6 +45,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
 | 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
+| 34 | [Link do jogo na página do repositório](#pedido-34--link-do-jogo-na-página-do-repositório) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1488,6 +1489,35 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 
 - **Regra.** A seção 3 do `CLAUDE.md` tem a regra do pull request congelado, sem contradizer as regras de branch.
 - **Modelo.** O modelo de pull request mostra a parte **Congelado para teste**.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
+### Pedido 34 · Link do jogo na página do repositório
+
+> Gostaria de pedir uma feat nova: um link para o site na versão mais atual que ficasse disponível na página inicial.
+>
+> Na seção de releases não faria sentido ter apenas o link do site ? (cada versão do site)
+
+**Versão do jogo:** não mudou (o arquivo do jogo não foi alterado). Issue #16.
+
+Interpretação: "página inicial" é a página do repositório no GitHub, que mostra o `README.md`. "O site" é o GitHub Pages do repositório. A pergunta sobre as releases foi respondida no chat, com uma recomendação, e fica para outro pedido depois da resposta.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Link para jogar a versão atual na página inicial | **▶ Jogar a versão mais atual** no topo do `README.md`, logo abaixo do título, apontando para o site. O item **Jogar** de "Trabalhar no projeto" também cita o site. | `README.md` e [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+| Link curto | Nova página `index.html` na raiz do repositório, que leva direto ao jogo. O link do site fica https://helvecior.github.io/Jogo-Operacoes-Matematicas/. A página repete a prévia do link (miniatura escura), porque o WhatsApp e o Telegram não seguem o redirecionamento. | [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+| Link na caixa About | O ambiente do Claude não pode mudar as configurações do repositório. O passo a passo foi passado ao usuário no chat. | [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+| Site sempre na versão estável | O GitHub Pages publicava o branch `versao/3.10`, já apagado. O usuário troca para o `main` em **Settings → Pages**. | [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+
+#### O que não pertence a nenhum módulo
+
+A página `index.html` e o link no `README.md` tratam de onde o jogo é publicado, não de uma regra do jogo. Ficam no documento de [distribuição](distribuicao.md#site-do-jogo).
+
+#### Verificação
+
+- **Teste automático.** `tests/link-do-site.js`: a raiz do site abre o jogo no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas, e o primeiro link do `README.md` é o do site. Os testes anteriores foram repetidos e passaram.
+- **Aparelho físico.** Pendente: depois do merge e da troca do Pages para o `main`, abrir o link curto no computador e no celular e mandá-lo numa conversa para ver a miniatura.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
