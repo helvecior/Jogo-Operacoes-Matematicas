@@ -60,6 +60,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
 - [ ] Nenhuma tela arrasta para os lados, nas quatro fontes
+- [ ] No menu, os nomes das operações (Multiplicação, Subtração...) ficam inteiros dentro dos botões, nas quatro fontes e nos dois idiomas
 - [ ] Pausa e retomada (tocar no campo ou em ▶)
 - [ ] Troca de tema e de idioma, sem travar o fundo animado
 - [ ] Fundo animado com os desenhos misturados aos símbolos

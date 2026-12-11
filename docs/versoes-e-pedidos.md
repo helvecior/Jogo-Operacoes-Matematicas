@@ -49,6 +49,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
+| 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -62,7 +63,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.11
 
-**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador), [Pedido 39](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural).
+**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador), [Pedido 39](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) e [Pedido 40](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -70,8 +71,9 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Bônus do acerto inteiro | No computador, os pontos e o tempo de cada acerto aparecem inteiros acima do contador **Pontos**, sem serem cortados pela barra do topo. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Partida no centro e maior | No computador, a partida ocupa a altura da janela: o painel da conta cresce, a conta, o campo e o botão ficam maiores e no meio dele, e não sobra faixa vazia embaixo. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Fantasma do resumo em movimento | A mensagem da comparação com o fantasma tem sempre um fantasma em movimento e texto em onda, também na vitória e quando ele chega antes. O fantasma agora flutua sem tocar o chão, de um lado para o outro, com a barra do lençol ondulando e os olhos piscando, no lugar da volta completa no ar. [Detalhes](arte/README.md#fantasma-da-comparação) |
+| Nomes das operações no celular | No menu do celular, os botões das operações ficam em duas linhas de dois, e **Multiplicação** não vaza mais para fora do botão, em nenhuma fonte e em nenhum idioma. [Detalhes](modulos/interface.md#menu-principal) |
 
-**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Novo `tests/fantasma-do-resumo.js`: o fantasma se mexe e o texto ondula nos três resultados, e tudo para com as animações desligadas, 24 de 24. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
+**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Novo `tests/fantasma-do-resumo.js`: o fantasma se mexe e o texto ondula nos três resultados, e tudo para com as animações desligadas, 24 de 24. Novo `tests/nomes-das-operacoes.js`: os nomes das operações cabem nos botões em quatro larguras, duas línguas, quatro fontes e dois temas, 64 de 64. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
 
@@ -1616,6 +1618,34 @@ E a ideia do fim da mensagem:
 
 - **Teste automático.** Novo `tests/fantasma-do-resumo.js`: no computador e no iPhone 13, nos dois temas, nos três resultados, o fantasma muda de lugar, a barra e o texto ondulam e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. 24 de 24 passaram.
 - **Aparelho físico.** Pendente, no computador e no celular do usuário. Registrado na Issue de teste da versão 3.11.
+
+### Pedido 40 · Nomes das operações dentro dos botões no celular
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#21](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/21).
+
+Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de celular":
+
+> * o texto da caixa de opção da multiplicação está vazando para fora da caixa
+>    * em algumas fontes esse efeitos é pior
+>    * corrija isso para as duas línguas e dois temas.
+
+**Interpretação.** "Caixa de opção da multiplicação" é o botão **Multiplicação** na escolha da operação, no menu. A correção vale para os quatro botões, nas quatro fontes.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Nome inteiro dentro do botão | No celular, os botões das operações passaram de uma linha de quatro para duas linhas de dois, com o dobro da largura. De 375 px de largura para cima, o símbolo fica à esquerda do nome; abaixo disso, em cima dele. O nome ainda diminui a letra se não couber, e a menor letra medida foi de 11,6 px (Monoespaçada, em inglês, no iPhone 13). | [Interface · Menu principal](modulos/interface.md#menu-principal) e [Interface · Largura das telas](modulos/interface.md#largura-das-telas) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa.** O jogo já tinha uma regra para diminuir a letra quando o nome não cabe, mas, dentro do botão, a coluna crescia junto com o texto. Por isso a medida dizia que o nome cabia, e ele passava da borda. Num botão de 59 px (iPhone SE), **Multiplicação** precisava de 72 px na fonte Sistema e de 85 px na Monoespaçada. Mesmo corrigida a medida, a letra ficaria com menos de 8 px na linha de quatro botões, pequena demais para ler. Por isso os botões passaram para duas linhas.
+- **Temas.** A cor não muda a largura do texto, mas o teste roda nos dois temas, como pedido.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
+- **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro
 

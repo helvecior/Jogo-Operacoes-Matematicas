@@ -41,7 +41,7 @@ O esmaecer dura 1 s por padrão, ajustável em [Configurações](configuracoes.m
 | Coluna da direita | Operação, dificuldade e eventual variação (ou o ritmo, no Corrente), quantidade de questões, pré-visualização, linha do fantasma e botão **Iniciar jogo**. |
 | Canto inferior direito | Marca d’água com **Helvecio Resende Chaves** e a versão do programa. |
 
-- **Celular.** As duas colunas se empilham e só o modo selecionado mostra sua descrição.
+- **Celular.** As duas colunas se empilham e só o modo selecionado mostra sua descrição. Os botões das operações ficam em duas linhas de dois, para o nome inteiro caber em qualquer fonte e idioma. Em telas de 375 px de largura ou mais, o símbolo fica à esquerda do nome; em telas mais estreitas, como a do iPhone SE, fica em cima dele.
 - **Ícones dos modos.** Cada ícone tem um movimento curto, repetido a cada 2,6 s: o raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Arte](../arte/README.md#ícones-dos-modos)
 - **Título.** A segunda linha do título usa um degradê com as cores das operações. Ela deve aparecer inteira, sem cortar a última letra nem o ponto final, em qualquer fonte e largura.
 - **Botão Iniciar jogo.** No fundo do botão, símbolos matemáticos sobem devagar, num tom mais escuro que o do próprio botão. O texto **Iniciar jogo** tem um fundo da mesma cor do botão, com borda suave, que encobre os símbolos quando eles passam atrás dele. Assim, os símbolos nunca se misturam com o texto. [Arte](../arte/README.md#botão-iniciar-jogo)
@@ -98,7 +98,7 @@ O rodapé com o nome do autor fica logo abaixo do conteúdo de cada tela, sem es
 
 ## Largura das telas
 
-Nenhuma tela pode ser arrastada para os lados no celular, em nenhuma das quatro fontes e em nenhum dos dois idiomas. A página fica travada na largura do aparelho, e as colunas das grades não crescem além dela. Os títulos, os números grandes, a conta da partida, os botões de escolha e a tabela do resumo diminuem a letra quando não cabem, sem cortar algarismos. As teclas do teclado na tela dividem a largura por igual e o texto **Conferir resposta** quebra em duas linhas se não couber. No celular, a tabela do resumo usa espaçamentos menores, e a coluna **#** some em telas de até 380 px. A única exceção é o calendário das estatísticas, que rola dentro da própria caixa, sem mover a página.
+Nenhuma tela pode ser arrastada para os lados no celular, em nenhuma das quatro fontes e em nenhum dos dois idiomas. A página fica travada na largura do aparelho, e as colunas das grades não crescem além dela. Os títulos, os números grandes, a conta da partida, os botões de escolha e a tabela do resumo diminuem a letra quando não cabem, sem cortar algarismos. O nome de cada operação fica sempre dentro do botão, com letra de pelo menos 10 px. As teclas do teclado na tela dividem a largura por igual e o texto **Conferir resposta** quebra em duas linhas se não couber. No celular, a tabela do resumo usa espaçamentos menores, e a coluna **#** some em telas de até 380 px. A única exceção é o calendário das estatísticas, que rola dentro da própria caixa, sem mover a página.
 
 ## Como verificar
 
@@ -122,6 +122,7 @@ Nenhuma tela pode ser arrastada para os lados no celular, em nenhuma das quatro 
 - [ ] Concluir a primeira partida de uma configuração nova e conferir o nascimento do fantasma e a onda do aviso, nos dois temas. Com o fantasma desligado, a cena aparece ao tocar em **Comparar com o fantasma**.
 - [ ] Jogar de novo a mesma configuração, uma vez mais rápido e outra mais devagar. Nas duas mensagens da comparação, conferir o fantasma em movimento e o texto ondulando, nos dois temas.
 - [ ] Com o fantasma desligado, jogar uma partida e conferir que a barra de progresso não tem marcador do fantasma nem o texto de vantagem. No resumo, conferir o botão **Comparar com o fantasma** fechado; tocar para ver a comparação e tocar de novo para escondê-la. Ligar o fantasma no menu, jogar de novo e conferir o marcador na barra e a comparação já aberta no resumo. No modo Foco, conferir que o botão não aparece e que o aviso do mapa da tabuada continua no resumo.
+- [ ] Num iPhone e num celular de 320 px, nas quatro fontes, nos dois idiomas e nos dois temas, conferir que **Multiplicação** (**Multiplication**) e os outros nomes de operação ficam inteiros dentro dos botões. O teste automático `tests/nomes-das-operacoes.js` confere isso no iPhone 13, no iPhone SE, em 320 px e no computador.
 - [ ] Num celular de 320 px de largura e num iPhone, com cada uma das quatro fontes, tentar arrastar para os lados o menu, a partida, o resumo com a tabela, as estatísticas e as configurações. Nenhuma tela deve se mover. Conferir que nenhum número fica cortado.
 - [ ] Conferir a posição dos controles em tela ampla. Em largura de iPhone, percorrer menu, partida, resultados, configurações, estatísticas e ajuda sem cortes ou perda de controles.
 
