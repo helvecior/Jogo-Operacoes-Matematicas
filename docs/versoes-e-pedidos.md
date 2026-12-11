@@ -44,6 +44,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 30 | [Miniatura do link também no GitHub Pages](#pedido-30--miniatura-do-link-também-no-github-pages) | [3.10.2](#novidades-da-versão-310) |
 | 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
 | 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
+| 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1461,6 +1462,33 @@ O coordenador perguntou se o usuário preferia continuar anotando o teste no com
 #### Verificação
 
 - **Regras.** A seção 9 do `CLAUDE.md` diz que o usuário conta o resultado no chat e o Claude anota na Issue.
+
+### Pedido 33 · Pull request em teste fica congelado
+
+**Versão do jogo:** não mudou (só regras e o modelo de pull request).
+
+O Claude explicou por que o pull request #8 não parou de crescer: começou como "3.9.1 e regras" e recebeu a miniatura, a 3.10, as correções da 3.10.1 e da 3.10.2 e mais regras, enquanto a Issue #7 testava um alvo que mudava a cada hora. A causa foi pôr cada pedido novo no pull request já aberto, em vez de esperar o merge, somada a três pull requests abertos ao mesmo tempo e a um branch repetido (`versao/3.10`). Ele propôs a regra: quando um pull request entra em teste, fica congelado; pedido novo vira Issue nova, para o próximo ciclo; só entram as correções do que o teste encontrou. E perguntou se devia registrá-la no `CLAUDE.md`. Resposta:
+
+> Sim
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Pull request em teste fica congelado | Regra nova: o ciclo é uma Issue, um branch, um pull request, o teste e o merge. Em teste, o pull request só recebe correções do que o teste encontrou; pedido novo vira Issue para o próximo ciclo, e o Claude avisa no chat. O conteúdo de um pull request aberto não é copiado para outro. | [CLAUDE.md](../CLAUDE.md), seção 3 |
+| Conferência no modelo de pull request | Nova parte **Congelado para teste**, com uma caixa para confirmar que só entraram correções e o número das Issues abertas para os pedidos novos. | `.github/pull_request_template.md` |
+
+Os pull requests #8, #9 e #10 já estavam prontos e não foram mexidos. Este trabalho saiu do branch do #10, que já contém os outros dois, porque nenhum deles tinha entrado no `main` ainda.
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
+
+#### Verificação
+
+- **Regra.** A seção 3 do `CLAUDE.md` tem a regra do pull request congelado, sem contradizer as regras de branch.
+- **Modelo.** O modelo de pull request mostra a parte **Congelado para teste**.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
 
