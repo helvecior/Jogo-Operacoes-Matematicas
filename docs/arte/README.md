@@ -90,7 +90,7 @@ As letras nunca podem ficar da mesma cor do fundo durante a troca, para não des
 
 ## Troca de idioma
 
-Os textos se fundem em 0,4 s: o texto antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo animado segue ao vivo. Em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente. Com as animações desligadas, a troca é imediata.
+No computador, os textos se fundem em 0,4 s: o texto antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo animado segue ao vivo. Em telas de toque (celular e tablet) e em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente, sem a fusão. No celular, a fusão desenhava a página inteira numa cópia do tamanho da tela com as barras do navegador escondidas, e os símbolos do fundo davam um tranco até a troca terminar. Com as animações desligadas, a troca é imediata.
 
 ## Componentes
 
@@ -204,6 +204,7 @@ A miniatura (em inglês, *thumbnail*) é a imagem que aparece quando alguém com
 
 - **Arquivo.** `game_versions/miniatura.png`, com 1200 × 630 px (o formato usado pelas prévias de links) e menos de 1 MB. O jogo aponta para ela no `<head>`, logo depois do título, com `<link rel="artifact-thumbnail" href="miniatura.png">`. Essa linha precisa ficar nos primeiros 8 KB do arquivo.
 - **Publicação.** A imagem é publicada no artifact junto com o jogo, como um segundo arquivo ao lado do `index.html`.
+- **GitHub Pages.** Fora do Claude, quem diz qual imagem usar na prévia são as marcações `og:image` e `twitter:card`, logo depois da linha da miniatura. O WhatsApp e o Telegram só aceitam o endereço completo da imagem, por isso o `og:image` aponta para `https://helvecior.github.io/Jogo-Operacoes-Matematicas/game_versions/miniatura.png`. Sem essas marcações, a prévia mostrava o ícone verde do jogo. Se o endereço do GitHub Pages mudar, essas linhas mudam junto.
 - **Imagem atual.** Pôster escuro: o símbolo do jogo e o nome **Operações**, o título **Cálculo mental em ritmo de jogo.** no mesmo degradê do menu, e a conta **7 × 8 = ?** num cartão quadriculado, cercada pelas teclas de adição, subtração e divisão nas cores das operações.
 - **Fonte.** A página que gera a imagem está em `assets/miniaturas/miniaturas.html`, com uma cópia da imagem em `poster-escuro.png`. Para refazer a miniatura, abrir a página num navegador com 1200 × 630 de janela, capturar a tela e salvar como `game_versions/miniatura.png`.
 
@@ -221,12 +222,12 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 
 ## Como verificar
 
-- [ ] Colar o link do jogo numa conversa e conferir a miniatura do pôster escuro, em português, sem cortes. Conferir também a imagem na galeria de artifacts do Claude.
+- [ ] Colar o link do jogo numa conversa e conferir a miniatura do pôster escuro, em português, sem cortes, tanto no link do Claude quanto no do GitHub Pages. Conferir também a imagem na galeria de artifacts do Claude. O teste automático `tests/miniatura-do-link.js` confere as marcações e a imagem.
 - [ ] Comparar a mesma operação nos dois temas. As incógnitas da pré-visualização e os sinais devem continuar distinguíveis dos símbolos ao fundo.
 - [ ] Conferir o esmaecer ao iniciar e repetir a partida e a explosão ao concluir. Entre duas questões, observar apenas o sinal da resposta.
 - [ ] Trocar de tema e verificar que as letras não ficam da mesma cor do fundo durante a troca. Conferir que textos, cartões, botões e os símbolos do fundo mudam de cor juntos e que o fundo continua se movendo.
 - [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir o esmaecer até o menu. Concluir uma partida e conferir a explosão de pontos: a pontuação salta no centro, o confete explode nas cores das operações e cai, e o resumo aparece por baixo, com o fundo animado visível. Com a duração em 1 s, a explosão deve durar 1,4 s.
-- [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos.
+- [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos. No celular, conferir que os símbolos e os desenhos do fundo continuam o movimento sem tranco durante e depois da troca. O teste automático `tests/troca-de-idioma.js` confere o fundo nos dois casos.
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
 - [ ] Deixar o menu aberto e conferir os desenhos caindo entre os símbolos, cada um com seu movimento (raio girando, órbitas, onda deslizando, ponto na parábola, quadrados acendendo, transferidor balançando), nos dois temas e na mesma cor dos símbolos. Eles não devem chamar mais atenção que o menu.
 - [ ] Com **Animações → Desligado**, conferir os desenhos parados entre os símbolos.

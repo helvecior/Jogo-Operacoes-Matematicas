@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -35,6 +35,14 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | 22 | [Apagar a versão de iPhone](#pedido-22--apagar-a-versão-de-iphone) | — |
 | 23 | [Onde estão as primeiras versões](#pedido-23--onde-estão-as-primeiras-versões) | — |
+| 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
+| 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
+| 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](#novidades-da-versão-310) |
+| 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](#novidades-da-versão-310) |
+| 29 | [Fundo sem tranco ao trocar o idioma no celular](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) | [3.10.2](#novidades-da-versão-310) |
+| 30 | [Miniatura do link também no GitHub Pages](#pedido-30--miniatura-do-link-também-no-github-pages) | [3.10.2](#novidades-da-versão-310) |
+| 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
+| 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -45,6 +53,23 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.10
+
+**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1), [Pedido 28](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular), [Pedido 29](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) e [Pedido 30](#pedido-30--miniatura-do-link-também-no-github-pages) (versão 3.10.2).
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Partida ocupando a tela toda do celular | A partida ocupa a altura visível inteira do celular, sem rolar e sem espaço vazio embaixo; a conta, o campo e o teclado crescem com a altura do aparelho. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
+| Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
+| Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
+| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#rodapé-e-rolagem) |
+| Partida parada no celular (3.10.2) | Na partida, arrastar o dedo não move mais a tela no celular, nem no efeito de "puxar" do Brave e do Safari do iPhone. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Fundo sem tranco ao trocar o idioma (3.10.2) | No celular, a troca de idioma só esmaece as telas e a barra do topo, e os símbolos do fundo não dão mais um tranco. No computador, a fusão dos textos continua. [Detalhes](arte/README.md#troca-de-idioma) |
+| Miniatura no GitHub Pages (3.10.2) | O link do GitHub Pages também mostra a miniatura escura na prévia do WhatsApp e do Telegram, em vez do ícone verde. [Detalhes](arte/README.md#miniatura-de-compartilhamento) |
+
+**Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console. Na 3.10.1, `tests/sem-rolagem-computador.js`: 40 de 40 passaram (cinco janelas, nos dois temas), e `tests/tela-cheia-celular.js` continuou com 10 de 10. Na 3.10.2, `tests/tela-cheia-celular.js` passou a conferir o arraste do dedo e o toque (10 de 10), `tests/troca-de-idioma.js` passou em 6 de 6 e `tests/miniatura-do-link.js` em 4 de 4; o `sem-rolagem-computador.js` continuou com 40 de 40.
 
 ### Novidades da versão 3.9
 
@@ -1203,6 +1228,211 @@ Todo o pedido trata do histórico do projeto, que fica neste documento.
 - **Links.** Os links de commit e de arquivo da linha do tempo foram abertos e respondem.
 - **Conversas com o ChatGPT.** Não estão no repositório. Só o documento piloto e os três pedidos abaixo foram guardados aqui.
 
+### Pedido 24 · Jogo ocupando a tela inteira do celular
+
+**Versão do jogo:** [3.10](#novidades-da-versão-310).
+
+> Eu tenho um pedido a fazer, eu gostaria que o jogo no site ocupasse toda a tela do iphone (toda a tela de todo celular que puder) para ficar bonito.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.10.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Ocupar a tela do iPhone e dos outros celulares | Antes, a partida no celular terminava no meio da tela nos aparelhos altos (no Pixel 7 sobravam cerca de 200 px vazios embaixo) e passava um pouco da tela nos baixos, obrigando a rolar (no iPhone 13, 55 px a mais, por causa do espaço reservado embaixo para o rodapé). Agora a partida ocupa exatamente a altura visível: o painel da conta cresce, o teclado fica embaixo, acima da barra de gestos, e as teclas, o campo e a conta crescem com a altura. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+| Esconder as barras do navegador | Uma página aberta no navegador não pode esconder as barras dele. O jogo agora traz o necessário para abrir em tela cheia quando adicionado à Tela de Início: marcações do iPhone com a barra de status transparente, o manifesto do Android em `game_versions/operacoes-pro.webmanifest` e ícones em `assets/pwa/`. | [Distribuição · Tela cheia no celular](distribuicao.md#tela-cheia-no-celular) |
+
+#### O que não pertence a nenhum módulo
+
+- **Interpretação.** "Toda a tela" foi lido como duas coisas: a partida preencher a altura da tela, sem sobra nem rolagem, e o jogo poder abrir sem as barras do navegador. A segunda depende de onde o jogo está publicado.
+- **Link do Claude.** O jogo publicado no Claude abre dentro de uma página do Claude, que tem o próprio topo e não permite tela cheia. Para a tela cheia, o jogo precisa ser servido direto, por exemplo pelo GitHub Pages do repositório, que só o usuário pode ligar, em **Settings → Pages**.
+- **Testes automáticos.** Criada a pasta `tests/`, pedida nas regras de trabalho, com o teste deste pedido e um `README.md` que explica como rodar.
+- **Branch e pull request.** Trabalho feito no branch `versao/3.10`, a partir do branch da 3.9.1, porque o pull request da 3.9.1 (#8) ainda não tinha entrado no `main`. Como o usuário estava testando a 3.10 para aprovar a 3.9.1, ele escolheu juntar as duas num pull request só: a 3.10 foi levada ao branch do pull request #8, que passou a se chamar "Versão 3.10 e regras de trabalho". Um único merge leva as duas ao `main`.
+- **Número do pedido.** Os pedidos 22 e 23 estão no branch `chore/versoes-antigas`, ainda não juntado; por isso este é o 24.
+
+#### Verificação
+
+- **Altura.** `tests/tela-cheia-celular.js`, na divisão Master: 10 de 10 passaram. Em todos, a página tem a altura da tela e o teclado termina 14 px acima da borda de baixo.
+- **Largura.** A conta mais longa (`685 ÷ 137`) coube em 320 × 568 sem alargar a tela.
+- **Regressão.** Pausa e retomada, bônus, cliques no gráfico, largura da tabela e a partida no computador continuam como antes.
+- **Aparelho físico.** Pendente: a tela cheia pela Tela de Início só pode ser conferida num iPhone e num Android de verdade, com o jogo num endereço próprio. Registrado na Issue #7.
+
+### Pedido 26 · Esc volta ao menu inicial
+
+**Versão do jogo:** [3.10.1](#novidades-da-versão-310).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no computador (usando o github pages) (v.3.10.0)":
+
+> - o esc não faz nada, ele deveria voltar para o menu inicial.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.10.1.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Esc voltar ao menu inicial | Antes, o **Esc** só fechava janelas. Agora, sem janela aberta, ele volta ao menu inicial do resumo, das estatísticas, das configurações e da partida. Na partida, faz o mesmo que a casinha do topo: pausa os relógios e a partida fica no cartão **Partida em andamento**, para **Continuar**. Com uma janela aberta, ele continua fechando só a janela. A ajuda (**Atalhos**) foi atualizada nos dois idiomas. | [Partida · Comandos](modulos/partida.md#digitação-e-conferência) |
+
+#### O que não pertence a nenhum módulo
+
+- **Interpretação.** "Voltar para o menu inicial" foi lido como valendo para todas as telas, e, na partida, como sair sem perder a partida, igual à casinha do topo. Assim um Esc sem querer não apaga a partida.
+- **Onde foi feito.** Correção feita como commit novo no branch do pull request #8 (`claude/quirky-allen-mxm14t`), e o `versao/3.10` foi mantido igual a ele.
+- **Número do pedido.** O pedido 25 está no branch `chore/issues-de-teste`; por isso este é o 26.
+
+#### Verificação
+
+- **Teste automático.** `tests/sem-rolagem-computador.js` confere o Esc na partida, no resumo e nas estatísticas em cinco tamanhos de janela, nos dois temas (veja o [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa)).
+- **Aparelho físico.** Pendente, no computador do usuário, pelo Brave. Registrado na Issue #7.
+
+### Pedido 27 · Telas do computador sem rolar à toa
+
+**Versão do jogo:** [3.10.1](#novidades-da-versão-310).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no computador (usando o github pages) (v.3.10.0)":
+
+> - a tela de conclusão da partida está com possibilidade de descer a tela sem precisar.
+> - a tela de partida também pode rolar o mouse, não quero possa ser rolado o mouse e descer a tela
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Resumo sem descer a tela sem precisar | A página reservava 90 px vazios embaixo de toda tela para o rodapé, que era puxado para cima por cima do conteúdo. No resumo, isso fazia a tela descer cerca de 20 px mesmo com tudo cabendo na janela. Agora o rodapé fica logo abaixo do conteúdo, sem espaço reservado, e a tela só rola quando o conteúdo é maior que a janela. | [Interface · Rodapé e rolagem](modulos/interface.md#rodapé-e-rolagem) |
+| Partida sem rolar com o mouse | O rodapé não aparece mais na partida, também no computador. Em janelas baixas, como o Brave com a barra de favoritos num notebook, a partida fica mais compacta (topo, barra de progresso, conta, campo e botão) e cabe inteira na janela, até 1280 × 560. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Juntados.** Os dois itens viraram um pedido só, porque tinham a mesma causa: o espaço vazio reservado embaixo das telas para o rodapé.
+- **Interpretação.** "Descer a tela sem precisar" foi lido como a tela rolar sem haver conteúdo escondido. Numa janela baixa, o resumo ainda rola, porque o gráfico e a caixa de pontuação não cabem inteiros; aí a rolagem é necessária para ver tudo.
+- **Teste automático.** Criado `tests/sem-rolagem-computador.js`, que confere este pedido e o [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial).
+
+#### Verificação
+
+- **Rolagem.** `tests/sem-rolagem-computador.js`: 40 de 40 passaram, em 1366 × 860, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas. Antes, em 1366 × 860, o resumo descia 20 px sem nada embaixo.
+- **Celular.** `tests/tela-cheia-celular.js`: 10 de 10 passaram; a partida no celular não mudou.
+- **Regressão.** Pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico e largura da tabela em 320, 375 e 390 px continuam como antes.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo Brave. Registrado na Issue #7.
+
+### Pedido 28 · Partida parada ao arrastar o dedo no celular
+
+**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#11](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/11).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no celular", e pedido no chat com "opção 1" (corrigir antes do merge):
+
+> - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio. Em partes: por algum motivo eu consegui, no brave, rolar para cima e para baixo, e a tela foi junto, não ficou parada igual antes.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.10.2.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tela parada ao arrastar o dedo | A partida já cabia na tela, mas o navegador do iPhone deixa a página "quicar" e esconder a barra de endereço quando o dedo arrasta, mesmo sem nada para rolar. Agora, na partida, o jogo cancela o arraste do dedo e a página não quica. Os toques nas teclas continuam normais. A fita do Corrente e as janelas abertas ainda rolam, e, se a partida não couber (celular deitado), a rolagem fica liberada. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa provável.** No iPhone, o Brave e o Safari usam o mesmo motor (WebKit), que deixa arrastar a página além do fim, num efeito de elástico. O ambiente de testes usa o Chromium, que não tem esse efeito; por isso a confirmação final é no aparelho.
+- **Pedido.** O usuário escolheu corrigir antes do merge do pull request #8 ("opção 1"), junto com as Issues #12 e #13. `Closes #11` vai no commit.
+
+#### Verificação
+
+- **Teste automático.** `tests/tela-cheia-celular.js` ganhou duas medidas: o arraste do dedo na partida é cancelado e o toque numa tecla continua digitando. 10 de 10 passaram.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo Brave. Registrado na Issue #7.
+
+### Pedido 29 · Fundo sem tranco ao trocar o idioma no celular
+
+**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#12](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/12).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no celular", e pedido no chat com "opção 1":
+
+> - [ ] Troca de tema e de idioma, sem travar o fundo animado. Em partes: ao trocar a língua, os símbolos estão mexendo um pouquinho depois da troca, daí eles voltam para o lugar certo.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Símbolos parados no lugar durante a troca de idioma | A fusão dos textos usava um recurso do navegador (View Transitions) que, durante a troca, desenha a página inteira numa cópia. No iPhone, essa cópia tem o tamanho da tela com as barras do navegador escondidas, e os símbolos do fundo, que se movem em relação à altura da tela, ficavam um pouco fora do lugar até a troca terminar. Em telas de toque, a troca agora só esmaece a área das telas e a barra do topo, sem a cópia da página, e o fundo nem participa. No computador, a fusão continua igual. | [Arte · Troca de idioma](arte/README.md#troca-de-idioma) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa provável.** Não dá para ver o tranco no ambiente de testes, que usa o Chromium. A causa foi deduzida pelo jeito como o iPhone desenha essa transição; a confirmação é no aparelho.
+- **Troca de tema.** O usuário não viu problema na troca de tema, que não usa esse recurso; ela não mudou.
+- **Teste automático.** Criado `tests/troca-de-idioma.js`.
+
+#### Verificação
+
+- **Teste automático.** `tests/troca-de-idioma.js`: 6 de 6 passaram (iPhone 13, iPhone SE e computador, nos dois temas). O fundo continua com os mesmos símbolos em movimento, e a fusão da página só é usada no computador.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo Brave. Registrado na Issue #7.
+
+### Pedido 30 · Miniatura do link também no GitHub Pages
+
+**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#13](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/13).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no item do [Pedido 21](#pedido-21--miniatura-para-compartilhar-o-jogo) do comentário "Teste no computador", e pedido no chat com "opção 1":
+
+> - [x] Pedido 21 · Ao colar o link do jogo numa conversa (WhatsApp Web, Telegram), a prévia mostra a miniatura escura com o título e a conta 7 × 8 = ? (isso depende do link (se for do github pages mostra um quadrado verde com símbolo matemáticos)). (no caso do compartilhamento do artefato do site pelo claude a afirmação é verdadeira)
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Miniatura escura também no link do GitHub Pages | No link do Claude, a miniatura vem do próprio Claude. No GitHub Pages, a página não dizia qual imagem usar, e o WhatsApp e o Telegram pegavam o ícone do jogo. Agora o jogo traz as marcações de prévia de link (`og:image`, título, descrição e `twitter:card`), com o endereço completo da miniatura no GitHub Pages. | [Arte · Miniatura de compartilhamento](arte/README.md#miniatura-de-compartilhamento) |
+
+#### O que não pertence a nenhum módulo
+
+- **Prévia guardada.** O WhatsApp e o Telegram guardam a prévia de um link por um tempo. Se o link do GitHub Pages já foi enviado antes, a prévia antiga pode continuar aparecendo; para testar, vale mandar o link com algo no fim, como `?v=3.10.2`.
+- **Versão.** Ajuste pequeno, por isso fica na 3.10.2 com as outras duas correções.
+- **Teste automático.** Criado `tests/miniatura-do-link.js`, que roda sem navegador.
+
+#### Verificação
+
+- **Teste automático.** `tests/miniatura-do-link.js`: 4 de 4 passaram.
+- **Aparelho físico.** Pendente: mandar o link do GitHub Pages no WhatsApp e conferir a miniatura escura. Registrado na Issue #7.
+
+### Pedido 31 · Imagens no chat só quando pedidas
+
+**Versão do jogo:** não mudou (só regras).
+
+> não é necessário me mandar imagem sempre, só quando eu pedir, estão fucando muitas imagens
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Imagens só quando o usuário pedir | A regra "cada entrega traz capturas" saiu. O Claude continua tirando capturas do computador e do celular, nos dois temas, para conferir o trabalho, mas só as manda no chat quando o usuário pede. O item 8 do checklist de pronto e o modelo de pull request mudaram junto. | [CLAUDE.md](../CLAUDE.md), seções 7 e 8, e o [modelo de pull request](../.github/pull_request_template.md) |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`. A mudança foi junto no pull request #8, que já leva as regras de trabalho, em vez de um branch `chore/` próprio, para não abrir outro pull request só com três linhas.
+
+#### Verificação
+
+- **Regras.** O `CLAUDE.md` não pede mais capturas em toda entrega; o item 8 do checklist e o modelo de pull request dizem o mesmo.
+
+### Pedido 32 · Resultado dos testes contado no chat
+
+**Versão do jogo:** não mudou (só regras).
+
+O coordenador perguntou se o usuário preferia continuar anotando o teste no comentário da Issue ou contar os problemas no chat para o Claude anotar. Resposta:
+
+> Segunda opção.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| O Claude anota o teste na Issue | O usuário conta no chat o que conferiu e os problemas. O Claude marca as caixas no comentário da Issue de teste, escreve "Em partes:" com a explicação nos itens que funcionaram só em parte e lista os problemas, cada um com a Issue que ele abriu. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+
+#### O que não pertence a nenhum módulo
+
+- **Por que manter a Issue.** O comentário na Issue continua sendo o registro permanente do teste, ligado à versão e ao pull request. Só muda quem escreve.
+- **Pull request #10.** A página `docs/testes-em-aparelho.md` e o modelo de Issue de teste, que estão no pull request #10, foram ajustados para dizer o mesmo.
+
+#### Verificação
+
+- **Regras.** A seção 9 do `CLAUDE.md` diz que o usuário conta o resultado no chat e o Claude anota na Issue.
+
 ## Parte 3 · Antes da edição Pro
 
 #### Linha do tempo do protótipo
@@ -1404,5 +1634,10 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
 - `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
 - `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
+- `game_versions/operacoes-pro.webmanifest`, `assets/pwa/` e `tests/` (criados no pedido 24)
+- `docs/distribuicao.md` (pedido 24)
+- `tests/sem-rolagem-computador.js` (criado no pedido 27)
+- `tests/troca-de-idioma.js` (criado no pedido 29)
+- `tests/miniatura-do-link.js` (criado no pedido 30)
 
 [Voltar ao mapa dos módulos](../README.md)
