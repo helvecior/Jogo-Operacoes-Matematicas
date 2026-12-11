@@ -30,6 +30,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 16 | [Documento único de versões e pedidos e módulos com as regras atuais](#pedido-16--documento-único-de-versões-e-pedidos-e-módulos-com-as-regras-atuais) | — |
 | 17 | [Desenhos do protótipo no fundo animado](#pedido-17--desenhos-do-protótipo-no-fundo-animado) | [3.9](#novidades-da-versão-39) |
 | 18 | [Escolha dos desenhos misturados](#pedido-18--escolha-dos-desenhos-misturados) | [3.9.1](#novidades-da-versão-39) |
+| 19 | [Revisão das regras de trabalho](#pedido-19--revisão-das-regras-de-trabalho) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1002,6 +1003,96 @@ O jogo passou para a versão 3.9.1.
 - **Configurações.** O quadro **Desenhos no fundo** não aparece mais.
 - **Erros.** Nenhum erro no console.
 
+### Pedido 19 · Revisão das regras de trabalho
+
+**Versão do jogo:** não mudou (só documentos).
+
+O pedido veio em várias mensagens, de 10 a 11 de dezembro de 2026. Três práticas sugeridas foram discutidas antes em conversas separadas, e as escolhas foram feitas em cartões de decisão.
+
+> Vamos falar agora sobre as regras que estão no arquivo CLAUDE.md.
+>
+> Primeiramente vamos mudar as intruções do projeto para aquela sugestão antiga sua, algo parecido com: "consulte as regras no arquivo CLAUDE.md."
+>
+> 1. Agora, vamos falar sobre as regras antigas e as atuais;
+>    1. Vamos procurar regras para adicionar que contribuirão com o projeto e que se baseiem em práticas que profissionais fazem, elencando  e entendendo suas as suas vantagens;
+> 2. Vamos ajustar as regras depois que chegarmos a um conjunto de novas regras (se tiverem)
+> 3. Faremos uma junção das regras antigas e novas, colocando as informações mais atualizadas e resolvendo conflitos caso existam
+> 4. Atualizaremos as regras e postaremos no github (precisamos discutir o lugar apropriado para o documento de regras).
+
+Resposta às sugestões (o texto entre parênteses é do usuário; o resto é a lista de sugestões do Claude):
+
+> Legenda:
+>
+> * O que eu não colocar estará recusado.
+> * O que eu colocar o número concordo sem modificações
+> * O que eu colocar o número com texto concordo com o acréscimos das modificações:
+>
+> A. Regras do CLAUDE.md que estão desatualizadas
+>
+> 1.
+> 2.
+> 3.
+> 4.
+> 5. Duas contradições:
+> • Uma regra diz "o Claude não envia este arquivo ao repositório", mas você quer o arquivo no GitHub. (se esse arquivo for a arquivo da regra, então coloque).
+> • Outra diz "nenhum nome de modelo nos commits", mas a linha de co-autoria exigida traz o nome. (não de que modelo você está falando) (não entendi muito bem o que você quis dizer e onde está essa informação)
+> 6. Faltam as decisões das versões 3.8 a 3.9.1 e as releases. (já não foi realizada a decisão do estilo dos desenhos do fundo e realizado o commit ?)
+>
+> B. Práticas profissionais que eu sugiro acrescentar
+>
+> 1. Uma fonte para cada assunto. O CLAUDE.md fica só com o processo: como pedir, documentar, versionar e entregar. As decisões de design (seção 8, hoje com cerca de 40 linhas) saem dele, porque já estão nos módulos.
+> Vantagem: nunca há duas versões da mesma regra. (NÃO SEI COMO FUNCIONARIA, CRIE UMA THREAD PARA DISCUSSÃO DESSA FEATURE ANTES DE IMPLANTARMOS)
+> 2. Checklist de "pronto" antes de cada entrega. Testes passando, módulos e `versoes-e-pedidos` atualizados, links conferidos, versão aumentada, jogo republicado e capturas. (NÃO SEI COMO FUNCIONARIA, CRIE UMA THREAD PARA DISCUSSÃO DESSA FEATURE ANTES DE IMPLANTARMOS)
+> Vantagem: nada é esquecido. Os profissionais chamam isso de "Definition of Done".
+> 3. Testes automáticos guardados no repositório. Hoje eu crio os testes em cada thread e eles se perdem.
+> Vantagem: os mesmos testes rodam sempre, e você vê se algo antigo quebrou.(ÓTIMO)
+> 4. Pendências como Issues no GitHub. Por exemplo: o teste no celular de verdade, ideias e bugs.
+> Vantagem: nada se perde no chat, e cada pendência tem uma página própria. (NÃO SEI COMO FUNCIONARIA, CRIE UMA THREAD PARA DISCUSSÃO DESSA FEATURE ANTES DE IMPLANTARMOS)
+> 5. Ciclo da versão aprovada. O `main` só recebe versões que você aprovou, por um PR. Em seguida, você publica a release. (SIM)
+> Vantagem: o `main` sempre tem um jogo que funciona, e qualquer versão se baixa com um clique.
+> 6. Um branch por versão (ex.: `versao/3.9`). Você ainda não confirmou. Vantagem: o trabalho de cada versão fica separado. Desvantagem: dá mais passos para você. Também pode ser que o ambiente do Claude não deixe enviar para nomes novos, e eu precisaria testar antes. Para um projeto de uma pessoa só, eu ficaria com um branch de trabalho e o `main` estável. (PREFIRO SEGUIR COM O ESQUEMA ATUAL, usando a branch main para guardar a versão estável e uma versão de desenvolvimento que muda constantemente mas faz o PR quando está pronta). (o que você acha?)
+>
+> C. Onde guardar o arquivo: `CLAUDE.md` na raiz do repositório. O Claude Code lê esse arquivo sozinho em toda sessão, e ele fica versionado junto com o jogo. O README ganha um link para ele. (SIM)
+
+Nas conversas de discussão:
+
+> Quero adotar com os rótulos em inglês: o resto do texto em português. Os pedidos para resolver a issue vão ficar na descrição ou eu faço o pedido mais específico aqui no projeto ?
+
+> A terceira resposta eu cliquei sem querer, como faço para mudar minha resposta ?
+
+> Vamos adotar a primeira opção: "uma fonte para cada assunto".
+
+> Adicione também que eu estou começando na programação, que pode usar um pouco de jargão da área. Quero aprender sobre a área.
+
+Escolhas nos cartões de decisão: **Adotar** (uma fonte para cada assunto) e **CLAUDE.md e modelo de PR** (checklist de pronto).
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Instruções do projeto | Agora só mandam responder em português simples e consultar o `CLAUDE.md`. | Configurações do projeto |
+| A1 a A4 · Regras desatualizadas | O arquivo passou a apontar só para `docs/versoes-e-pedidos.md`, a dizer que os módulos têm só as regras atuais, a pedir um commit por item no padrão `feat:/fix:/docs:/chore:` e a explicar qual número da versão sobe. | [CLAUDE.md](../CLAUDE.md), seções 1 a 4 |
+| A5 · Contradições | O arquivo agora fica no repositório. A regra do nome de modelo ficou assim: nenhum nome de modelo de IA no código nem nos documentos; a única exceção é a linha de co-autoria dos commits, que o ambiente exige para o Claude aparecer como co-autor. | [CLAUDE.md](../CLAUDE.md), seções 0 e 3 |
+| A6 · Decisões das versões 3.8 a 3.9.1 | Já estavam nos módulos e no commit. Com a escolha B1, decisões de design não ficam mais no arquivo de regras. As releases entraram na seção 4. | [CLAUDE.md](../CLAUDE.md), seção 4 |
+| B1 · Uma fonte para cada assunto | O `CLAUDE.md` trata só do processo. A antiga seção de decisões de design saiu; cada decisão foi conferida nos módulos, e a única que faltava (jogo num arquivo único, com código próprio, sem reaproveitar o protótipo) foi para o módulo de interface no commit `7abedb2`. No lugar entrou a regra de ler o módulo da área antes de mudar o jogo. Números que mudam sempre (versão atual, último pedido) saíram. | [CLAUDE.md](../CLAUDE.md), seções 0 e 11, e [Interface](modulos/interface.md) |
+| B2 · Checklist de pronto | Lista de nove itens que o Claude mostra preenchida no fim de cada entrega, e o modelo de pull request com a mesma lista e mais "o usuário aprovou esta versão" e "release criada pelo usuário no site". | [CLAUDE.md](../CLAUDE.md), seção 8, e `.github/pull_request_template.md` |
+| B3 · Testes automáticos | Os testes passam a ficar guardados no repositório. A pasta de testes ainda não existe: é o próximo trabalho de testes. | [CLAUDE.md](../CLAUDE.md), seção 6 |
+| B4 · Pendências como Issues | Pendências, ideias e bugs viram Issues em português, com rótulos em inglês (`bug`, `enhancement`, `documentation`, `device-test`, `waiting-for-owner`). O usuário pede a solução no chat, como "resolva a #7". A primeira é a [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), teste em aparelho de verdade. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+| B5 · Ciclo da versão aprovada | O `main` só recebe versões aprovadas, por pull request, e cada uma ganha uma release publicada pelo usuário. | [CLAUDE.md](../CLAUDE.md), seções 3 e 4 |
+| B6 · Branches | Recusado o branch por versão. Fica o esquema atual: `main` estável e um branch de desenvolvimento que vira pull request quando a versão está pronta. | [CLAUDE.md](../CLAUDE.md), seção 3 |
+| Jargão da área | O usuário está começando na programação e quer aprender. As respostas e os documentos podem usar termos da área, explicados em poucas palavras na primeira vez, com exemplo do projeto. A regra antiga "sem jargão: o usuário não é programador" saiu. | [CLAUDE.md](../CLAUDE.md), seções 2 e 10 |
+| C · Lugar do arquivo | `CLAUDE.md` na raiz do repositório, com link no README. | [README](../README.md#trabalhar-no-projeto) |
+
+#### O que não pertence a nenhum módulo
+
+Todo este pedido trata do processo de trabalho, e por isso está no `CLAUDE.md`, e não nos módulos. A versão anterior das regras ficou fora do repositório, guardada só nos arquivos do projeto.
+
+#### Verificação
+
+- **Arquivo de regras.** `CLAUDE.md` na raiz, sem referências a `docs/edicao-pro.md` nem a `arquivos-ia/`, e sem a versão atual nem o último pedido escritos.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+- **Issues.** Os cinco rótulos existem no repositório, e a Issue #7 está aberta com `device-test` e `waiting-for-owner`.
+
 ## Parte 3 · Antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -1163,5 +1254,6 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `assets/` e `legacy-files/` (no pedido 15, cópias repetidas apagadas e nomes sem espaço nem acento)
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (no pedido 16, juntado a este documento; no pedido 13, recebeu o histórico e os outros arquivos de `arquivos-ia/prompts/` e `arquivos-ia/relatorios/` foram apagados)
 - `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
+- `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
 
 [Voltar ao mapa dos módulos](../README.md)
