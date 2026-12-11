@@ -36,7 +36,9 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 
 ## 3. Commits, autoria e branches
 
-- **(usuário)** O `main` guarda só a versão estável. O trabalho acontece no branch de desenvolvimento `claude/quirky-allen-mxm14t`, que muda sempre. Quando uma versão estiver pronta e aprovada pelo usuário, o branch é juntado ao `main` por pull request, com merge normal (não rebase). Não criar branch novo; se o ambiente criar um temporário, avisar o usuário para apagá-lo. Push com `git push -u origin <branch>`, com até 4 tentativas.
+- **(usuário)** O `main` guarda só a versão estável. Existe um único branch de trabalho, que muda sempre e leva o nome da próxima versão, como `versao/3.10`. Quando a versão fica pronta e aprovada pelo usuário, o branch entra no `main` por pull request, com merge normal (não rebase). Depois do merge, o branch antigo é apagado (pelo botão "Delete branch" do pull request) e um branch novo é criado a partir do `main`, com o nome da versão seguinte. Não há um branch para cada versão ao mesmo tempo. Se o ambiente criar um branch temporário, avisar o usuário para apagá-lo. Push com `git push -u origin <branch>`, com até 4 tentativas.
+- **(usuário)** Trabalho de organização (regras, modelos, arrumação de arquivos) vai num branch curto e próprio, com o prefixo `chore/`, como `chore/regras-e-modelos`, e num pull request separado. Assim cada pull request trata de um assunto só e fica fácil de revisar.
+- **(usuário)** Os links dos documentos apontam para o `main`, nunca para o nome de um branch de trabalho, porque esse nome muda a cada versão.
 - **(usuário)** Todo commit é feito em nome do usuário, que aparece como autor (`helvecior`, e-mail noreply do GitHub). O Claude entra como co-autor pelas linhas `Co-Authored-By:` e `Claude-Session:` que o ambiente indicar, com o nome que o ambiente indicar.
 - **(usuário)** Mensagem de commit em português, com um prefixo: `feat:` para novidade no jogo, `fix:` para correção, `docs:` para documentação e `chore:` para arrumação de arquivos. Quando a versão muda, ela vai no fim, como em `feat: pausa só congela o timer (v3.7)`. O corpo da mensagem lista as mudanças. Um commit por pedido.
 - **(ambiente)** Nenhum nome de modelo de IA no código, nos comentários ou nos documentos do repositório. A única exceção é a linha de co-autoria dos commits.
@@ -79,7 +81,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
   3. Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
   4. `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
   5. Links e âncoras dos documentos alterados conferidos.
-  6. Commit enviado ao branch de trabalho.
+  6. Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
   7. Jogo republicado no mesmo artifact.
   8. Capturas do computador e do celular, nos dois temas.
   9. Teste em celular de verdade: pendente, numa Issue com o rótulo `device-test`, com o número citado.

@@ -13,7 +13,7 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 - [ ] Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
 - [ ] `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
 - [ ] Links e âncoras dos documentos alterados conferidos.
-- [ ] Commit enviado ao branch de trabalho.
+- [ ] Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
 - [ ] Jogo republicado no mesmo artifact.
 - [ ] Capturas do computador e do celular, nos dois temas.
 - [ ] Teste em celular de verdade: Issue com o rótulo `device-test` aberta ou resolvida. Número:

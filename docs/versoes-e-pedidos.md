@@ -31,6 +31,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 17 | [Desenhos do protótipo no fundo animado](#pedido-17--desenhos-do-protótipo-no-fundo-animado) | [3.9](#novidades-da-versão-39) |
 | 18 | [Escolha dos desenhos misturados](#pedido-18--escolha-dos-desenhos-misturados) | [3.9.1](#novidades-da-versão-39) |
 | 19 | [Revisão das regras de trabalho](#pedido-19--revisão-das-regras-de-trabalho) | — |
+| 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1092,6 +1093,36 @@ Todo este pedido trata do processo de trabalho, e por isso está no `CLAUDE.md`,
 - **Arquivo de regras.** `CLAUDE.md` na raiz, sem referências a `docs/edicao-pro.md` nem a `arquivos-ia/`, e sem a versão atual nem o último pedido escritos.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 - **Issues.** Os cinco rótulos existem no repositório, e a Issue #7 está aberta com `device-test` e `waiting-for-owner`.
+
+### Pedido 20 · Um branch por versão em andamento e branches de organização
+
+**Versão do jogo:** não mudou (só documentos).
+
+> Não é necessário uma branch para cada versão. No entanto, acredito que faria sentido haver uma mudança no nome da branch quando a versão muda, não é mesmo ?
+>
+> Outra coisa, você acha que a criação das regras, templates para PR e outras coisas que tem a ver com a organização não mereciam uma branch só para isso ?
+
+O Claude propôs: juntar a versão ao `main` por pull request, apagar o branch antigo e criar um novo a partir do `main` com o nome da próxima versão, como `versao/3.10`; e usar branches curtos de organização, como `chore/regras-e-modelos`, a partir do próximo assunto desse tipo, porque as regras desta vez já estavam junto com a 3.9.1. Ele perguntou se podia registrar as regras e abrir o pull request da 3.9.1. Resposta:
+
+> Sim.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Nome do branch acompanha a versão | Um único branch de trabalho, com o nome da próxima versão. Depois do merge no `main`, o branch antigo é apagado e um novo nasce do `main` com o nome da versão seguinte. O próximo é `versao/3.10`. | [CLAUDE.md](../CLAUDE.md), seção 3 |
+| Branch próprio para organização | Regras, modelos e arrumação de arquivos vão num branch curto com prefixo `chore/` e num pull request separado, a partir do próximo assunto de organização. | [CLAUDE.md](../CLAUDE.md), seção 3, e o [modelo de pull request](../.github/pull_request_template.md) |
+| Links que usam o nome do branch | Nenhum link dos documentos aponta para o branch de trabalho. O nome `claude/quirky-allen-mxm14t` só aparece em registros antigos deste histórico, que ficam como estão. Daqui em diante, os links apontam para o `main`. | [CLAUDE.md](../CLAUDE.md), seção 3 |
+| Pull request da 3.9.1 | Aberto do branch `claude/quirky-allen-mxm14t` para o `main`, com o modelo de pull request preenchido. O merge fica com o usuário. | Pull request no GitHub |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
+
+#### Verificação
+
+- **Regras.** A seção 3 do `CLAUDE.md` não cita mais um nome fixo de branch de trabalho.
+- **Links.** Nenhum documento tem link para `claude/quirky-allen-mxm14t`; todos os links e âncoras conferidos.
 
 ## Parte 3 · Antes da edição Pro
 
