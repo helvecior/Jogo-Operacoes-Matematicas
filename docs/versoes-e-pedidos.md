@@ -1403,7 +1403,7 @@ O coordenador perguntou se o usuário preferia continuar anotando o teste no com
 #### O que não pertence a nenhum módulo
 
 - **Por que manter a Issue.** O comentário na Issue continua sendo o registro permanente do teste, ligado à versão e ao pull request. Só muda quem escreve.
-- **Pull request #10.** A página `docs/testes-em-aparelho.md` e o modelo de Issue de teste, que estão no pull request #10, foram ajustados para dizer o mesmo.
+- **Pull request #10.** A página `docs/testes-em-aparelho.md` e o modelo de Issue de teste, que estão no pull request #10, foram ajustados para dizer o mesmo. As listas ganharam também o Esc que volta ao menu (pedido 26) e a partida parada ao arrastar o dedo (pedido 28).
 
 #### Verificação
 

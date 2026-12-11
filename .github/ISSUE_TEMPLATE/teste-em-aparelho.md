@@ -13,6 +13,6 @@ Os testes até agora foram simulados no computador (1366 × 860), no iPhone 13, 
 
 ## Como testar
 
-Logo abaixo há dois comentários prontos: **Teste no computador** e **Teste no celular**. Em cada um, abra **⋯ → Edit**, marque as caixas conferidas e escreva os problemas no fim. Cada problema vira uma Issue `bug` separada. Quando as duas listas estiverem conferidas, esta Issue pode ser fechada.
+Logo abaixo há dois comentários prontos: **Teste no computador** e **Teste no celular**. Depois de testar, conte no chat do projeto o que funcionou e os problemas que achou. O Claude marca as caixas, anota os itens que funcionaram só em parte e abre uma Issue para cada problema. Quando as duas listas estiverem conferidas, esta Issue pode ser fechada.
 
 As listas completas e o porquê de cada item do Brave estão em [docs/testes-em-aparelho.md](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/main/docs/testes-em-aparelho.md).

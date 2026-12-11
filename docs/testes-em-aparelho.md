@@ -2,7 +2,7 @@
 
 Os testes automáticos simulam o computador e o celular, mas não substituem um aparelho de verdade. Cada versão ganha uma Issue de teste no GitHub, com o rótulo `device-test`. Uma Issue é uma página de pendência no GitHub, com comentários e caixas de marcar.
 
-O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSUE_TEMPLATE/teste-em-aparelho.md) e, logo depois, posta os dois comentários abaixo: um para o computador e outro para o celular. Ao postar, ele acrescenta em cada comentário as novidades da versão que precisam de conferência. O usuário marca as caixas no próprio comentário (pelo **⋯ → Edit**) e escreve os problemas no fim dele.
+O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSUE_TEMPLATE/teste-em-aparelho.md) e, logo depois, posta os dois comentários abaixo: um para o computador e outro para o celular. Ao postar, ele acrescenta em cada comentário as novidades da versão que precisam de conferência. O usuário não edita os comentários: ele conta no chat do projeto o que conferiu e os problemas que achou, do jeito que quiser. O Claude anota tudo no comentário certo: marca as caixas conferidas, escreve "Em partes:" ao lado do item que funcionou só em parte, com a explicação, e lista os problemas no fim, cada um com o número da Issue que ele abriu.
 
 **Navegador.** O usuário joga no Brave. No computador e no Android, o Brave usa o mesmo motor do Chrome (Chromium). No iPhone, todo navegador usa o motor do Safari (WebKit), então o Brave do iPhone se comporta como o Safari. O **Brave Shields** (o leão na barra de endereço) bloqueia anúncios e rastreadores e pode impedir que uma página guarde dados. Por isso os testes começam com o Shields ligado, que é o padrão.
 
@@ -27,7 +27,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] Fundo animado com os desenhos misturados aos símbolos
 - [ ] Troca de tema e de idioma, sem travar o fundo
 - [ ] Espaço pausa e retoma de qualquer lugar da tela
-- [ ] Esc fecha as janelas abertas (ajuda, confirmações)
+- [ ] Esc fecha as janelas abertas (ajuda, confirmações) e, sem janela aberta, volta ao menu inicial
 - [ ] Nenhuma tela rola com a roda do mouse quando tudo cabe na janela
 - [ ] Explosão de pontos no fim da partida
 - [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
@@ -55,7 +55,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] A barra de endereço do Brave, ao aparecer e sumir, não corta a partida nem o teclado do jogo
 
 **Jogo**
-- [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio
+- [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
 - [ ] Nenhuma tela arrasta para os lados, nas quatro fontes
 - [ ] Pausa e retomada (tocar no campo ou em ▶)
