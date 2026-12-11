@@ -46,6 +46,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
 | 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
+| 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -59,13 +60,14 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.11
 
-**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone).
+**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Partida parada no modo de app | Com o jogo aberto pelo ícone da Tela de Início do iPhone, a partida não rola mais um pouquinho ao arrastar o dedo. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Bônus do acerto inteiro | No computador, os pontos e o tempo de cada acerto aparecem inteiros acima do contador **Pontos**, sem serem cortados pela barra do topo. [Detalhes](modulos/interface.md#durante-a-partida) |
 
-**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
+**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo em seis janelas, 12 de 12. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
 
@@ -1528,6 +1530,29 @@ O jogo passou para a versão 3.11.
 
 - **Teste automático.** `tests/tela-cheia-celular.js` ganhou três medidas: o iPhone 13 e o iPhone 15 Pro Max como app, com a faixa da hora e a barra de gestos simuladas, e uma sobra de 10 px em que a tela precisa continuar parada. 13 de 13 passaram.
 - **Aparelho físico.** Pendente, no iPhone do usuário, pelo ícone da Tela de Início (Safari). Registrado na Issue de teste da versão 3.11.
+
+### Pedido 37 · Bônus do acerto sem corte no computador
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#18](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/18).
+
+Enviado pelo usuário no chat do projeto, com uma captura de tela, como primeiro item de "Problemas encontrados versão PC" (link usado: o artifact do jogo):
+
+> valor que mostra os pontos e velocidade de resposta no canto direito superior está sendo cortado pelo topo da tela. (imagem 1 em anexo)
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Bônus inteiro acima dos pontos | Na partida, no computador, a área das telas ganhou uma faixa livre de 28 a 30 px acima dos contadores. Antes, em janelas baixas, essa faixa tinha só 12 px, e o texto `+16,6  2,6 s` subia por baixo da barra do topo. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa.** Pela captura, a janela do usuário tem cerca de 1536 × 684 px de área útil (tela Full HD com a escala de 125% do Windows, menos a barra do Claude). Com menos de 700 px de altura, o jogo usava a partida compacta, com só 12 px acima dos contadores. O bônus sobe 3 px acima do contador e ainda mais 6 px na animação, e passava por baixo da barra do topo, que fica por cima de tudo.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/partida-no-computador.js`: em seis janelas, nos dois temas, o bônus fica inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação. 12 de 12 passaram. Antes da correção, os 12 falhavam.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro
 

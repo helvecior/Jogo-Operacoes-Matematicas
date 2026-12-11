@@ -721,11 +721,12 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    O painel da conta cresce para preencher o espaço e o teclado fica embaixo, com teclas que acompanham a altura. */
 /* na partida o rodapé some em qualquer tela; no computador, a partida se ajusta à altura da janela para não rolar */
 [data-screen=game] .wm{display:none}
+/* acima dos contadores fica sempre espaço livre para o bônus do acerto (+pontos e tempo), que não pode passar por baixo da barra do topo */
 @media (min-width:641px){
-  [data-screen=game] main{padding-bottom:22px}
+  [data-screen=game] main{padding-top:30px;padding-bottom:22px}
 }
 @media (min-width:641px) and (max-height:700px){
-  [data-screen=game] main{padding-top:12px;padding-bottom:12px}
+  [data-screen=game] main{padding-top:28px;padding-bottom:12px}
   .game{gap:10px}.track{height:38px}
   .stage{padding:18px 18px 10px}
   .expr{font-size:min(clamp(2.4rem,11dvh,4.6rem),calc(94cqi / (var(--len,8) * .6)))}
