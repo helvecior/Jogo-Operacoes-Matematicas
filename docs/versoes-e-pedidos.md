@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -34,6 +34,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
+| 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -46,13 +47,14 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.10
 
-**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10).
+**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10) e [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) (versão 3.10.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Partida ocupando a tela toda do celular | A partida ocupa a altura visível inteira do celular, sem rolar e sem espaço vazio embaixo; a conta, o campo e o teclado crescem com a altura do aparelho. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
 | Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
+| Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
 
 **Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console.
 
@@ -1192,6 +1194,33 @@ O jogo passou para a versão 3.10.
 - **Largura.** A conta mais longa (`685 ÷ 137`) coube em 320 × 568 sem alargar a tela.
 - **Regressão.** Pausa e retomada, bônus, cliques no gráfico, largura da tabela e a partida no computador continuam como antes.
 - **Aparelho físico.** Pendente: a tela cheia pela Tela de Início só pode ser conferida num iPhone e num Android de verdade, com o jogo num endereço próprio. Registrado na Issue #7.
+
+### Pedido 26 · Esc volta ao menu inicial
+
+**Versão do jogo:** [3.10.1](#novidades-da-versão-310).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no computador (usando o github pages) (v.3.10.0)":
+
+> - o esc não faz nada, ele deveria voltar para o menu inicial.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.10.1.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Esc voltar ao menu inicial | Antes, o **Esc** só fechava janelas. Agora, sem janela aberta, ele volta ao menu inicial do resumo, das estatísticas, das configurações e da partida. Na partida, faz o mesmo que a casinha do topo: pausa os relógios e a partida fica no cartão **Partida em andamento**, para **Continuar**. Com uma janela aberta, ele continua fechando só a janela. A ajuda (**Atalhos**) foi atualizada nos dois idiomas. | [Partida · Comandos](modulos/partida.md#digitação-e-conferência) |
+
+#### O que não pertence a nenhum módulo
+
+- **Interpretação.** "Voltar para o menu inicial" foi lido como valendo para todas as telas, e, na partida, como sair sem perder a partida, igual à casinha do topo. Assim um Esc sem querer não apaga a partida.
+- **Onde foi feito.** Correção feita como commit novo no branch do pull request #8 (`claude/quirky-allen-mxm14t`), e o `versao/3.10` foi mantido igual a ele.
+- **Número do pedido.** O pedido 25 está no branch `chore/issues-de-teste`; por isso este é o 26.
+
+#### Verificação
+
+- **Teste automático.** `tests/sem-rolagem-computador.js` confere o Esc na partida, no resumo e nas estatísticas em cinco tamanhos de janela, nos dois temas (veja o [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa)).
+- **Aparelho físico.** Pendente, no computador do usuário, pelo Brave. Registrado na Issue #7.
 
 ## Parte 3 · Antes da edição Pro
 

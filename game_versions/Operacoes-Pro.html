@@ -744,7 +744,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.10.0';
+const VERSION = '3.10.1';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -852,7 +852,7 @@ pt: {
   h_levels:'Níveis', h_l1:'Iniciante a Master aumentam a quantidade de algarismos.', h_l2:'<b>Especial</b> alterna os cinco níveis; na divisão, traz quocientes com até 3 casas decimais.', h_l3:'Na divisão, Intermediário e Especialista têm uma variação <b>2</b> com um algarismo a mais no dividendo.',
   h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr. No resumo, escolha <b>Velocidade</b> para ver o bônus de cada resposta num gráfico de barras.',
   h_ghost:'O fantasma', h_g1:'Seu melhor tempo em cada configuração vira um fantasma. Ele começa desligado: ligue-o no menu, acima de <b>Iniciar jogo</b>, ou em Configurações, e ele corre ao seu lado na barra de progresso. Desligado, o jogo continua guardando os recordes, e o botão com o fantasminha no resumo mostra a comparação quando você quiser.',
-  h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Espaço</code> pausa e retoma · <code>Esc</code> fecha janelas · o tempo pausa se você sair da aba.',
+  h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Espaço</code> pausa e retoma · <code>Esc</code> fecha janelas ou volta ao menu inicial · o tempo pausa se você sair da aba.',
   imp_confirm:'Substituir o histórico atual pelo backup?', ok:'OK',
   exp_d:'Copie o texto abaixo e guarde-o, ou baixe o arquivo. Para restaurar, use Importar backup em outro aparelho.', exp_file:'Baixar arquivo', exp_copy:'Copiar', exp_copied:'Backup copiado.', exp_manual:'Selecione o texto e copie manualmente.',
   imp_d:'Cole o texto de um backup ou escolha um arquivo .json.', imp_file:'Escolher arquivo', imp_apply:'Importar texto'
@@ -915,7 +915,7 @@ en: {
   h_levels:'Levels', h_l1:'Beginner to Master add more digits.', h_l2:'<b>Special</b> cycles the five levels; in division it brings quotients with up to 3 decimal places.', h_l3:'In division, Intermediate and Expert have a <b>2</b> variation with one extra digit in the dividend.',
   h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run. In the summary, choose <b>Speed</b> to see each answer\'s bonus as a bar chart.',
   h_ghost:'The ghost', h_g1:'Your best time in each setup becomes a ghost. It starts switched off: turn it on in the menu, above <b>Start game</b>, or in Settings, and it races beside you on the progress bar. While it is off, the game still saves your records, and the little ghost button in the summary shows the comparison whenever you want.',
-  h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Space</code> pauses and resumes · <code>Esc</code> closes dialogs · time pauses when you leave the tab.',
+  h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Space</code> pauses and resumes · <code>Esc</code> closes dialogs or goes back to the main menu · time pauses when you leave the tab.',
   imp_confirm:'Replace the current history with the backup?', ok:'OK',
   exp_d:'Copy the text below and keep it, or download the file. To restore, use Import backup on another device.', exp_file:'Download file', exp_copy:'Copy', exp_copied:'Backup copied.', exp_manual:'Select the text and copy it manually.',
   imp_d:'Paste a backup text or choose a .json file.', imp_file:'Choose file', imp_apply:'Import text'
@@ -2420,6 +2420,10 @@ function keypad(k) {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if ($('#modals').children.length) { e.preventDefault(); closeModal(); return; }
+    // sem janela aberta, Esc volta ao menu inicial; da partida, sai pausando o tempo (a partida fica para Continuar)
+    if (UI.busy || UI.screen === 'home' || !UI.screen) return;
+    e.preventDefault();
+    if (UI.screen === 'game') { if (G && !G.done) leaveGame('home'); } else navigate('home');
     return;
   }
   // espaço pausa e retoma no computador (no celular, o botão de pausa no topo)
