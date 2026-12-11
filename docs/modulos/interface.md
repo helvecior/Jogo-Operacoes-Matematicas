@@ -2,6 +2,8 @@
 
 O menu prepara a partida, a tela de jogo recebe as respostas e o resumo permite repetir ou reconfigurar o treino. Os mesmos percursos funcionam com mouse e teclado no computador e por toque no celular, numa única versão que se adapta ao tamanho da tela.
 
+O jogo é um único arquivo HTML, `game_versions/Operacoes-Pro.html`, que funciona sem internet no navegador do computador e do celular. Não há versões separadas por aparelho. O código é próprio, escrito do zero a partir destes módulos, e não reaproveita o código do protótipo feito com o ChatGPT (`game_versions/Codigo-do-jogo.html`), que fica só para consulta.
+
 ## Primeiro acesso e ajuda
 
 No primeiro acesso, a ajuda **Como funciona o jogo?** aparece antes do menu. A caixa ocupa cerca de 80% da tela no computador e quase a tela inteira no celular. Ela explica como jogar, os modos, as dificuldades, a pontuação, o fantasma e os atalhos. O botão **Entendi**, o **×** do canto, o toque fora da caixa ou a tecla **Escape** fecham a ajuda. O jogo registra a leitura ao fechar e só então leva ao menu principal com um esmaecer. Se a pessoa sair antes de fechar, a ajuda aparece de novo no próximo acesso.
