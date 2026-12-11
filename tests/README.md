@@ -9,6 +9,7 @@ Na pasta do repositório, com o Playwright e o Chromium instalados:
 ```
 node tests/tela-cheia-celular.js
 node tests/sem-rolagem-computador.js
+node tests/troca-de-idioma.js
 ```
 
 Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
@@ -19,3 +20,4 @@ Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FAL
 | --- | --- |
 | `tela-cheia-celular.js` | No iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas, a partida ocupa a altura toda da tela: o teclado termina no máximo 30 px acima da borda de baixo, a página não rola e não fica mais larga que a tela; arrastar o dedo na partida não move a página, e o toque numa tecla continua funcionando. |
 | `sem-rolagem-computador.js` | No computador, em janelas de 1366 × 860, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas: a partida não rola, nem com a rodinha do mouse; o resumo só rola o tanto que o conteúdo passa da janela; e o **Esc** volta ao menu inicial da partida (com a partida guardada para Continuar), do resumo e das estatísticas. |
+| `troca-de-idioma.js` | No iPhone 13, no iPhone SE e no computador (1366 × 860), nos dois temas: a troca de idioma termina em inglês, o fundo animado continua com os mesmos símbolos em movimento, e a fusão da página inteira só é usada no computador. |

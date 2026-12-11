@@ -90,7 +90,7 @@ As letras nunca podem ficar da mesma cor do fundo durante a troca, para não des
 
 ## Troca de idioma
 
-Os textos se fundem em 0,4 s: o texto antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo animado segue ao vivo. Em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente. Com as animações desligadas, a troca é imediata.
+No computador, os textos se fundem em 0,4 s: o texto antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo animado segue ao vivo. Em telas de toque (celular e tablet) e em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente, sem a fusão. No celular, a fusão desenhava a página inteira numa cópia do tamanho da tela com as barras do navegador escondidas, e os símbolos do fundo davam um tranco até a troca terminar. Com as animações desligadas, a troca é imediata.
 
 ## Componentes
 
@@ -226,7 +226,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Conferir o esmaecer ao iniciar e repetir a partida e a explosão ao concluir. Entre duas questões, observar apenas o sinal da resposta.
 - [ ] Trocar de tema e verificar que as letras não ficam da mesma cor do fundo durante a troca. Conferir que textos, cartões, botões e os símbolos do fundo mudam de cor juntos e que o fundo continua se movendo.
 - [ ] Abrir o jogo pela primeira vez e acompanhar a queda e o toque das quatro teclas da abertura. Fechar a ajuda e conferir o esmaecer até o menu. Concluir uma partida e conferir a explosão de pontos: a pontuação salta no centro, o confete explode nas cores das operações e cai, e o resumo aparece por baixo, com o fundo animado visível. Com a duração em 1 s, a explosão deve durar 1,4 s.
-- [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos.
+- [ ] Trocar o idioma no menu e na partida e conferir a fusão suave dos textos. No celular, conferir que os símbolos e os desenhos do fundo continuam o movimento sem tranco durante e depois da troca. O teste automático `tests/troca-de-idioma.js` confere o fundo nos dois casos.
 - [ ] Deixar o menu aberto por um minuto e observar os símbolos do fundo caindo em três profundidades. Trocar a operação e conferir a mudança de cor do brilho.
 - [ ] Deixar o menu aberto e conferir os desenhos caindo entre os símbolos, cada um com seu movimento (raio girando, órbitas, onda deslizando, ponto na parábola, quadrados acendendo, transferidor balançando), nos dois temas e na mesma cor dos símbolos. Eles não devem chamar mais atenção que o menu.
 - [ ] Com **Animações → Desligado**, conferir os desenhos parados entre os símbolos.

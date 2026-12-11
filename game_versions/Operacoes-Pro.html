@@ -1253,7 +1253,9 @@ function setTheme(v, from) {
 }
 /** Troca o idioma com os textos se fundindo: o texto antigo esmaece enquanto o novo aparece no mesmo lugar.
  *  Só a área das telas e a barra do topo participam (View Transitions); o resto da página, com o fundo animado,
- *  continua ao vivo. Sem suporte do navegador, as duas áreas esmaecem e voltam rapidamente. */
+ *  continua ao vivo. Em telas de toque e em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente:
+ *  no celular, a fusão desenhava a página inteira numa cópia do tamanho da tela com as barras escondidas,
+ *  e os símbolos do fundo davam um tranco até a troca terminar. */
 function setLang(v, from) {
   if (S.prefs.lang === v) return;
   const sel = from && from.dataset.act ? `[data-act="${from.dataset.act}"]` + (from.dataset.v ? `[data-v="${from.dataset.v}"]` : '') : null;
@@ -1264,7 +1266,7 @@ function setLang(v, from) {
   if (reducedMotion() || UI.busy || UI.langBusy) { go(); return; }
   const root = document.documentElement; UI.langBusy = true;
   const done = () => { root.classList.remove('langfx'); UI.langBusy = false; };
-  if (document.startViewTransition) {
+  if (document.startViewTransition && !matchMedia('(pointer: coarse)').matches) {
     root.classList.add('langfx');
     document.startViewTransition(go).finished.then(done, done);
     return;

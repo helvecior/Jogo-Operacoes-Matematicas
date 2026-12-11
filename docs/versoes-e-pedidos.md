@@ -37,6 +37,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
 | 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](#novidades-da-versão-310) |
 | 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](#novidades-da-versão-310) |
+| 29 | [Fundo sem tranco ao trocar o idioma no celular](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) | [3.10.2](#novidades-da-versão-310) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -49,7 +50,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.10
 
-**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1) e [Pedido 28](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) (versão 3.10.2).
+**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1), [Pedido 28](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) e [Pedido 29](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) (versão 3.10.2).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -59,6 +60,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
 | Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#rodapé-e-rolagem) |
 | Partida parada no celular (3.10.2) | Na partida, arrastar o dedo não move mais a tela no celular, nem no efeito de "puxar" do Brave e do Safari do iPhone. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Fundo sem tranco ao trocar o idioma (3.10.2) | No celular, a troca de idioma só esmaece as telas e a barra do topo, e os símbolos do fundo não dão mais um tranco. No computador, a fusão dos textos continua. [Detalhes](arte/README.md#troca-de-idioma) |
 
 **Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console. Na 3.10.1, `tests/sem-rolagem-computador.js`: 40 de 40 passaram (cinco janelas, nos dois temas), e `tests/tela-cheia-celular.js` continuou com 10 de 10.
 
@@ -1281,6 +1283,31 @@ O jogo passou para a versão 3.10.2.
 - **Teste automático.** `tests/tela-cheia-celular.js` ganhou duas medidas: o arraste do dedo na partida é cancelado e o toque numa tecla continua digitando. 10 de 10 passaram.
 - **Aparelho físico.** Pendente, no iPhone do usuário, pelo Brave. Registrado na Issue #7.
 
+### Pedido 29 · Fundo sem tranco ao trocar o idioma no celular
+
+**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#12](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/12).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no celular", e pedido no chat com "opção 1":
+
+> - [ ] Troca de tema e de idioma, sem travar o fundo animado. Em partes: ao trocar a língua, os símbolos estão mexendo um pouquinho depois da troca, daí eles voltam para o lugar certo.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Símbolos parados no lugar durante a troca de idioma | A fusão dos textos usava um recurso do navegador (View Transitions) que, durante a troca, desenha a página inteira numa cópia. No iPhone, essa cópia tem o tamanho da tela com as barras do navegador escondidas, e os símbolos do fundo, que se movem em relação à altura da tela, ficavam um pouco fora do lugar até a troca terminar. Em telas de toque, a troca agora só esmaece a área das telas e a barra do topo, sem a cópia da página, e o fundo nem participa. No computador, a fusão continua igual. | [Arte · Troca de idioma](arte/README.md#troca-de-idioma) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa provável.** Não dá para ver o tranco no ambiente de testes, que usa o Chromium. A causa foi deduzida pelo jeito como o iPhone desenha essa transição; a confirmação é no aparelho.
+- **Troca de tema.** O usuário não viu problema na troca de tema, que não usa esse recurso; ela não mudou.
+- **Teste automático.** Criado `tests/troca-de-idioma.js`.
+
+#### Verificação
+
+- **Teste automático.** `tests/troca-de-idioma.js`: 6 de 6 passaram (iPhone 13, iPhone SE e computador, nos dois temas). O fundo continua com os mesmos símbolos em movimento, e a fusão da página só é usada no computador.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo Brave. Registrado na Issue #7.
+
 ## Parte 3 · Antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -1447,5 +1474,6 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `game_versions/operacoes-pro.webmanifest`, `assets/pwa/` e `tests/` (criados no pedido 24)
 - `docs/distribuicao.md` (pedido 24)
 - `tests/sem-rolagem-computador.js` (criado no pedido 27)
+- `tests/troca-de-idioma.js` (criado no pedido 29)
 
 [Voltar ao mapa dos módulos](../README.md)
