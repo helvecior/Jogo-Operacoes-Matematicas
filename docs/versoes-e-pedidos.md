@@ -33,6 +33,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 19 | [Revisão das regras de trabalho](#pedido-19--revisão-das-regras-de-trabalho) | — |
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
+| 22 | [Apagar a versão de iPhone](#pedido-22--apagar-a-versão-de-iphone) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1149,6 +1150,30 @@ A publicação de um segundo arquivo no artifact ficou anotada no [CLAUDE.md](..
 - **Imagens.** As três opções foram geradas com 1200 × 630 px e conferidas a olho: textos em português, sem sobreposição nem cortes. A opção A tem 305 KB, abaixo do limite de 1 MB.
 - **Publicação.** O artifact passou a ter dois arquivos, `index.html` e `miniatura.png`. A linha da miniatura está nos primeiros 8 KB do jogo.
 - **Pendente.** Conferir a prévia num aplicativo de conversa de verdade. Alguns aplicativos guardam a prévia antiga de um link por um tempo.
+
+### Pedido 22 · Apagar a versão de iPhone
+
+**Versão do jogo:** não mudou (só arrumação de arquivos).
+
+> dentro de game versions, tem o arquivos iphone version, que não faz sentido existir pois já temos uma versão que serve para todas as plataformas.
+
+Interpretação: o arquivo é `game_versions/iphonepromptversion.htm`. Antes de apagar, o Claude abriu o arquivo: ele não é o jogo, e sim uma página do ChatGPT salva pelo navegador, só com a moldura do site ("Início", "Explorar", "Carregando perfil") e sem a conversa nem o código. A versão do jogo feita para o iPhone continua no histórico e virou o `Codigo-do-jogo.html` (veja a [linha do tempo do protótipo](#linha-do-tempo-do-protótipo)).
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Apagar a versão de iPhone | `game_versions/iphonepromptversion.htm` foi apagado. A pasta `game_versions/` ficou com o jogo (`Operacoes-Pro.html`), a miniatura e o protótipo para consulta (`Codigo-do-jogo.html`). O arquivo apagado continua no histórico do Git, no commit [`d83bc33`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/d83bc33), que o criou. | Este registro |
+| Links para o arquivo | Nenhum link apontava para ele. O nome só aparece numa citação antiga, na [Parte 3](#animação-de-abertura-e-transição-dos-menus), que fica como está porque é o pedido copiado palavra por palavra. | — |
+
+#### O que não pertence a nenhum módulo
+
+Os módulos descrevem o jogo e não citavam o arquivo. A regra de manter uma versão única para todos os aparelhos já está no [CLAUDE.md](../CLAUDE.md), seção 6.
+
+#### Verificação
+
+- **Busca.** Nenhum arquivo do repositório tem link para `iphonepromptversion`.
+- **Conteúdo.** O texto da página apagada foi extraído antes: só tinha os botões do site do ChatGPT.
 
 ## Parte 3 · Antes da edição Pro
 
