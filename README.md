@@ -40,6 +40,7 @@ flowchart TD
 
 - **Jogar.** Abra [`game_versions/Operacoes-Pro.html`](game_versions/Operacoes-Pro.html) num navegador. É a edição Pro, a versão atual do jogo, num único arquivo que funciona sem internet, no computador e no celular. A versão aparece no rodapé.
 - **Ver o que mudou em cada versão.** O resumo das novidades de cada versão e todos os pedidos feitos às IAs, palavra por palavra, com o que foi feito em cada um, ficam num só documento. [Versões e pedidos](docs/versoes-e-pedidos.md)
+- **Ver as regras de trabalho.** Como pedir, documentar, versionar, testar e entregar cada mudança, e a lista conferida no fim de cada entrega. [Regras do projeto](CLAUDE.md)
 - **Ver o protótipo.** A última versão feita antes da edição Pro continua em [`game_versions/Codigo-do-jogo.html`](game_versions/Codigo-do-jogo.html), só para consulta.
 - **Mexer na animação de transição.** Um passo a passo mostra como testar a explosão de pontos, adicionar símbolos ao confete e mudar os componentes e o movimento. [Tutorial da animação de transição](docs/tutorial-animacao-transicao.md)
 - **Comparar as transições do fim da partida.** As quatro alternativas que concorreram para o fim da partida, de 1 s cada, para ver nos dois temas e em câmera lenta. A explosão de pontos foi a escolhida. [Prévia das transições do fim da partida](assets/Previa-transicoes-fim-de-partida.html)

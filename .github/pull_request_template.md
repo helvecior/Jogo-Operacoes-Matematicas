@@ -1,0 +1,24 @@
+## O que este pull request leva ao `main`
+
+Versão: <!-- exemplo: 3.9.1 -->
+Pedidos: <!-- exemplo: Pedidos 17 e 18, em docs/versoes-e-pedidos.md -->
+Issues resolvidas: <!-- exemplo: Closes #7 -->
+
+## Checklist de pronto
+
+Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da seção 8 do [CLAUDE.md](../CLAUDE.md).
+
+- [ ] Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Resultado:
+- [ ] Versão aumentada na constante `VERSION`, que aparece no rodapé.
+- [ ] Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
+- [ ] `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
+- [ ] Links e âncoras dos documentos alterados conferidos.
+- [ ] Commit enviado ao branch de trabalho.
+- [ ] Jogo republicado no mesmo artifact.
+- [ ] Capturas do computador e do celular, nos dois temas.
+- [ ] Teste em celular de verdade: Issue com o rótulo `device-test` aberta ou resolvida. Número:
+
+## Aprovação e release
+
+- [ ] O usuário aprovou esta versão.
+- [ ] Depois do merge: release criada pelo usuário no site, com a tag da versão.
