@@ -33,7 +33,7 @@ Decisão em aberto
 > Com 3 − 8 na tela, tocar em `−` mantém a questão em edição e o contador de erros em zero. Completar `−5` registra um único acerto e avança. Com 8 − 3 na tela, digitar `5` continua funcionando.
 >
 > **Entrega e verificação**  
-> Atualize o protótipo HTML. Confira os dois exemplos com o teclado físico e com os controles por toque. Informe os casos verificados e o resultado observado.
+> Atualize o jogo (`game_versions/Operacoes-Pro.html`). Confira os dois exemplos com o teclado físico e com os controles por toque. Informe os casos verificados e o resultado observado.
 
 Ao revisar uma regra, atualize o exemplo e o critério de aceitação no módulo responsável. Uma decisão em aberto pode ser citada com um link para esse módulo até que o projeto escolha a redação definitiva.
 

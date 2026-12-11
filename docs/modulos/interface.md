@@ -1,122 +1,123 @@
 # Interface e navegação
 
-O menu prepara a partida, a tela de jogo recebe as respostas e o resumo permite repetir ou reconfigurar o treino. Os mesmos percursos devem funcionar por toque em telas pequenas.
+O menu prepara a partida, a tela de jogo recebe as respostas e o resumo permite repetir ou reconfigurar o treino. Os mesmos percursos funcionam com mouse e teclado no computador e por toque no celular, numa única versão que se adapta ao tamanho da tela.
+
+O jogo é um único arquivo HTML, `game_versions/Operacoes-Pro.html`, que funciona sem internet no navegador do computador e do celular. Não há versões separadas por aparelho. O código é próprio, escrito do zero a partir destes módulos, e não reaproveita o código do protótipo feito com o ChatGPT (`game_versions/Codigo-do-jogo.html`), que fica só para consulta.
 
 ## Primeiro acesso e ajuda
 
-Na versão de desenvolvedor para todos os aparelhos, o primeiro acesso apresenta a explicação antes do menu. A caixa ocupa aproximadamente 80% da tela e descreve categorias e modos. O botão de fechar, **Entendi**, o toque fora da caixa ou a tecla **Escape** encerram a apresentação. O jogo registra a leitura ao fechar e só então anima a entrada no menu principal. Se a pessoa sair antes de fechar, a apresentação continua pendente.
+No primeiro acesso, a ajuda **Como funciona o jogo?** aparece antes do menu. A caixa ocupa cerca de 80% da tela no computador e quase a tela inteira no celular. Ela explica como jogar, os modos, as dificuldades, a pontuação, o fantasma e os atalhos. O botão **Entendi**, o **×** do canto, o toque fora da caixa ou a tecla **Escape** fecham a ajuda. O jogo registra a leitura ao fechar e só então leva ao menu principal com um esmaecer. Se a pessoa sair antes de fechar, a ajuda aparece de novo no próximo acesso.
 
-Nas aberturas seguintes, a transição conduz diretamente ao menu principal. **Como funciona o jogo?** reabre a ajuda sob demanda. Fechar essa ajuda retorna à tela em uso.
+Nas aberturas seguintes, o jogo vai direto ao menu principal. O atalho **Como funciona o jogo?** e **Configurações → Rever a apresentação** reabrem a ajuda a qualquer momento. Fechar essa ajuda volta à tela em uso. Enquanto a ajuda está aberta durante uma partida, os relógios ficam parados.
 
-**Na edição Pro.**
-- **Abertura animada.** A caixa de ajuda começa com a ilustração de [abertura](../arte/README.md#abertura) animada: as quatro teclas caem no lugar e são pressionadas em sequência. A malha e a elipse tracejada se movem devagar ao fundo. A mesma ilustração aparece quando a ajuda é reaberta pelo atalho.
-- **Ordem.** Ao fechar a ajuda, um esmaecer leva ao menu principal.
-- **Cantos e rolagem.** Os quatro cantos da caixa são arredondados. O conteúdo rola por dentro da caixa, de modo que a barra de rolagem não deixa nenhum canto reto. A caixa abre no topo, com o título visível.
+- **Abertura animada.** A caixa começa com a ilustração de [abertura](../arte/README.md#abertura) animada: as quatro teclas caem no lugar e são pressionadas em sequência. A malha e a elipse tracejada se movem devagar ao fundo. A mesma ilustração aparece quando a ajuda é reaberta.
+- **Cantos e rolagem.** Os quatro cantos da caixa são arredondados. O conteúdo rola por dentro da caixa, de modo que a barra de rolagem não deixa nenhum canto reto. A caixa sempre abre no topo, com o título visível.
 - **Fórmula.** A fórmula do bônus aparece em forma de fração, com o divisor abaixo do traço. [Pontuação](pontuacao.md#onde-os-pontos-aparecem)
 
 ### Percursos com animação
 
 | Origem e ação | Destino | Comportamento |
 | --- | --- | --- |
-| Abrir o jogo após a apresentação inicial | Menu principal | Entrada com a camada de símbolos. |
-| Iniciar ou continuar pelo menu principal | Partida | Saída do menu. O cronômetro começa quando a questão fica disponível para responder. |
-| Sair da partida pelo atalho Início | Menu principal | O cronômetro pausa antes da saída. A partida continua disponível para retomada. |
-| Confirmar o último acerto | Menu de fim da partida | O jogo salva o resultado e mostra o feedback do acerto antes da entrada no resumo. |
-| Repetir pelo menu de fim da partida | Nova partida | Saída do resumo antes da primeira questão. |
-| Escolher outra partida ou voltar ao menu a partir do resumo | Menu principal | Uma passagem cobre os dois menus. |
-| Navegar entre um desses menus e Configurações ou Estatísticas | Tela escolhida | Uma passagem ao sair do menu ou voltar a ele. |
-| Responder e avançar para outra questão, mudar uma escolha no mesmo menu ou fechar a ajuda manual | Mesma tela | Segue o fluxo habitual, sem a camada de navegação. |
+| Abrir o jogo, ou fechar a ajuda do primeiro acesso | Menu principal | Esmaecer. |
+| Iniciar ou continuar pelo menu principal | Partida | Esmaecer. O cronômetro começa quando a questão fica disponível para responder. |
+| Sair da partida pelo atalho **Início**, pela casinha ou por outra seção | Tela escolhida | O cronômetro pausa antes da saída. A partida continua disponível para retomada. |
+| Confirmar o último acerto | Resumo da partida | O jogo salva o resultado e mostra o sinal do acerto. Depois, a explosão de pontos leva ao resumo. |
+| Repetir pelo resumo | Nova partida | Esmaecer antes da primeira questão. |
+| Escolher outra partida ou voltar ao menu a partir do resumo | Menu principal | Esmaecer. |
+| Navegar entre o menu, as Estatísticas e as Configurações | Tela escolhida | Esmaecer. |
+| Responder e avançar para outra questão, mudar uma escolha na mesma tela ou abrir e fechar uma janela | Mesma tela | Sem transição de tela; só o sinal da resposta ou a abertura da janela. |
 
-A tela de destino entra quando a camada está opaca. Durante a passagem, os controles aguardam a revelação para aceitar outro comando. A preferência de movimento reduzido do sistema torna a navegação imediata. Os temas, as séries de ilustrações e a sequência visual estão em [Arte gráfica](../arte/README.md#ilustrações-dos-menus).
+No esmaecer, a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda metade. Durante a passagem, os controles esperam a nova tela aparecer para aceitar outro comando. Só a área das telas muda de opacidade; o fundo animado continua se movendo.
 
-**Na edição Pro.** O movimento reduzido do sistema só vale quando o jogador escolhe **Animações → Seguir o sistema** em [Configurações](configuracoes.md). No padrão, as animações aparecem também em computadores com os efeitos de animação do Windows ou do macOS desligados. Todos os percursos da tabela usam um esmaecer: a tela atual some na primeira metade do tempo e a nova aparece na segunda. A única exceção é **Confirmar o último acerto**: a passagem do jogo para o resumo usa a explosão de pontos, com a pontuação da partida no centro e confete nas cores das operações. O esmaecer dura 1 s por padrão, ajustável em [Configurações](configuracoes.md), e a explosão dura 40% a mais. Só a área das telas muda de opacidade; o fundo animado continua se movendo durante as transições. [Arte](../arte/README.md#movimento-de-entrada-e-saída)
+O esmaecer dura 1 s por padrão, ajustável em [Configurações](configuracoes.md), e a explosão de pontos dura 40% a mais. Com as animações desligadas em **Configurações → Animações**, ou com **Seguir o sistema** num aparelho com movimento reduzido, a troca de tela é imediata. A aparência das duas transições está em [Arte](../arte/README.md#movimento-entre-as-telas).
 
 ## Menu principal
 
 | Área | Conteúdo e ação |
 | --- | --- |
-| Canto superior esquerdo | **Início**, com os símbolos das quatro operações e a palavra estilizada com símbolos matemáticos. Retorna ao menu a partir das demais seções. |
-| Canto superior direito | Atalhos **Início** (ícone de casinha, à esquerda do atalho de tema), tema, estatísticas, configurações, idioma e **Como funciona o jogo?** |
-| Centro | Operação, dificuldade e eventual variação, pré-visualização, quantidade de questões e botão **Iniciar jogo**. |
-| Canto inferior direito | Marca d’água com **Helvecio Resende Chaves** a versão do programa. |
+| Canto superior esquerdo | Marca do jogo, com os símbolos das quatro operações e o nome. Leva ao menu principal a partir das demais seções. |
+| Canto superior direito | Atalhos **Início** (ícone de casinha, à esquerda do atalho de tema), tema, estatísticas, configurações, idioma (**PT** ou **EN**) e **Como funciona o jogo?** |
+| Coluna da esquerda | Título **Cálculo mental em ritmo de jogo.**, cartão **Partida em andamento** (quando houver), os três modos de jogo e três indicadores rápidos: dias seguidos, pontos no total e domínio da tabuada ×. |
+| Coluna da direita | Operação, dificuldade e eventual variação (ou o ritmo, no Corrente), quantidade de questões, pré-visualização, linha do fantasma e botão **Iniciar jogo**. |
+| Canto inferior direito | Marca d’água com **Helvecio Resende Chaves** e a versão do programa. |
 
-**Na edição Pro.**
-- **Duas colunas.** À esquerda ficam o título **Cálculo mental em ritmo de jogo.**, os três modos de jogo (Clássico, Corrente e Foco) e três indicadores rápidos: dias seguidos, pontos no total e domínio da tabuada ×. À direita ficam a operação, a dificuldade, a quantidade, a pré-visualização, a linha do fantasma e o botão **Iniciar jogo**. No celular, as colunas se empilham e só o modo selecionado mostra sua descrição.
+- **Celular.** As duas colunas se empilham e só o modo selecionado mostra sua descrição.
 - **Ícones dos modos.** Cada ícone tem um movimento curto, repetido a cada 2,6 s: o raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Arte](../arte/README.md#ícones-dos-modos)
 - **Título.** A segunda linha do título usa um degradê com as cores das operações. Ela deve aparecer inteira, sem cortar a última letra nem o ponto final, em qualquer fonte e largura.
-- **Botão Iniciar jogo.** No fundo do botão, símbolos matemáticos sobem devagar, em um tom mais escuro que o do próprio botão. O texto **Iniciar jogo** tem um fundo da mesma cor do botão, com borda suave, que encobre os símbolos quando eles passam atrás dele. Assim, os símbolos nunca se misturam com o texto. [Arte](../arte/README.md#botão-iniciar-jogo)
-- **Atalho Início.** A casinha do topo leva ao menu principal a partir de qualquer tela e fica marcada quando o menu está aberto. Durante uma partida, ela pausa o relógio como o atalho **Início**.
+- **Botão Iniciar jogo.** No fundo do botão, símbolos matemáticos sobem devagar, num tom mais escuro que o do próprio botão. O texto **Iniciar jogo** tem um fundo da mesma cor do botão, com borda suave, que encobre os símbolos quando eles passam atrás dele. Assim, os símbolos nunca se misturam com o texto. [Arte](../arte/README.md#botão-iniciar-jogo)
+- **Atalho Início.** A casinha do topo leva ao menu principal a partir de qualquer tela e fica marcada quando o menu está aberto. Durante uma partida, ela pausa o relógio antes de sair.
 
 ### Dificuldades e variações
 
-O seletor principal oferece **Iniciante, Intermediário, Avançado, Especialista, Master e Especial**. Na divisão, o jogador encontra as duas variações adicionais dentro de seus modos principais.
+No modo Clássico, as dificuldades **Iniciante, Intermediário, Avançado, Especialista, Master e Especial** são botões lado a lado, sem lista suspensa. Na divisão, Intermediário e Especialista têm uma variação: o botão selecionado ganha, dentro dele, as opções **1** e **2**.
 
-| Escolha principal na divisão | Opções dentro do modo | Exemplo da mudança |
+| Escolha principal na divisão | Opções dentro do botão | Exemplo da mudança |
 | --- | --- | --- |
-| Intermediário | Intermediário · Intermediário 2 | 24 ÷ 6 → 144 ÷ 8 |
-| Especialista | Especialista · Especialista 2 | 144 ÷ 12 → 1 248 ÷ 24 |
-| Iniciante, Avançado, Master e Especial | A escolha principal já determina as regras | A pré-visualização acompanha o modo selecionado |
+| Intermediário | 1 · 2 (Intermediário 2) | 24 ÷ 6 → 144 ÷ 8 |
+| Especialista | 1 · 2 (Especialista 2) | 144 ÷ 12 → 1 248 ÷ 24 |
+| Iniciante, Avançado, Master e Especial | A escolha principal já determina as regras | A pré-visualização acompanha a dificuldade selecionada |
 
-Ao tocar em uma opção, a lista correspondente fecha imediatamente e a escolha fica visível. Para os dois modos com variação, apresente o controle de variação dentro do modo selecionado. A lista principal continua fechada. Se o jogador mudar para uma operação ou um modo que não admite aquela variação, a pré-visualização e o início da partida passam a usar a escolha válida. [Tabelas de geração](geracao-de-operacoes.md)
-
-**Na edição Pro.** As dificuldades são botões lado a lado, sem lista suspensa. Na divisão, o botão de Intermediário ou Especialista selecionado ganha, dentro dele, as opções **1** e **2** da variação.
-
-**No protótipo.** As oito opções de divisão aparecem no mesmo seletor. A organização acima descreve a mudança para seis modos principais com variações internas.
+A variação só vale na divisão. Se o jogador mudar para outra operação, a pré-visualização e a partida usam a dificuldade principal, e a variação escolhida volta a valer quando ele retornar à divisão. No Corrente, os mesmos botões escolhem o ritmo, de Iniciante a Master. O Foco não tem dificuldade. [Tabelas de geração](geracao-de-operacoes.md)
 
 ### Pré-visualização
 
-Mostre a operação com incógnitas sobre um fundo contrastante com o tema. Cada grupo de incógnitas representa os algarismos de um operando. Destaque visualmente, pelo tamanho, a diferença entre os grupos. Ao mudar uma opção, a amostra se atualiza antes do início do jogo. Por exemplo, em divisão, a passagem de Intermediário para Intermediário 2 troca `?? ÷ ?` por `??? ÷ ?`.
+A pré-visualização mostra a operação com incógnitas antes do início do jogo e se atualiza a cada mudança de escolha. Embaixo, ela mostra a base de pontos por acerto e a quantidade de questões.
 
-**Na edição Pro.**
-- **Clássico.** Cada `?` é uma peça. As peças obrigatórias são cheias e as opcionais ficam tracejadas e mais claras. No Especial de adição, subtração e multiplicação, a amostra percorre os cinco níveis a cada 1,5 s.
+- **Clássico.** Cada `?` é uma peça e cada grupo de peças representa os algarismos de um operando. As peças obrigatórias são cheias e as opcionais ficam tracejadas e mais claras. O grupo com menos algarismos fica menor, para destacar a diferença entre os operandos. Na divisão, a passagem de Intermediário para Intermediário 2 troca `?? ÷ ?` por `??? ÷ ?`. No Especial de adição, subtração e multiplicação, a amostra percorre os cinco níveis a cada 1,5 s. Na divisão Especial, o resultado mostra a vírgula e as casas decimais possíveis.
 - **Corrente.** A amostra mostra uma corrente de exemplo do ritmo escolhido, como `24 × 3 → 72 ÷ 8 → 9 + 27 → 36`.
 - **Foco.** A amostra lista as próximas contas e quantos fatos estão para revisar, não estudados e dominados.
-- **Fantasma.** Abaixo da amostra fica a linha do fantasma, com um interruptor à direita que liga e desliga o fantasma. Ele vem desligado: a linha avisa que o fantasma está desligado e que os melhores tempos continuam guardados, e o ícone fica parado e esmaecido. Ligado, a linha mostra o fantasma da configuração, com tempo, pontos e data, ou avisa que o primeiro tempo vai criá-lo, e o ícone fica levitando devagar, em repouso. O interruptor é o mesmo de **Configurações → Fantasma**. [Partida](partida.md#fantasma-do-recorde) e [Arte](../arte/README.md#interruptor-do-fantasma)
+- **Fantasma.** Abaixo da amostra fica a linha do fantasma, com um interruptor à direita que liga e desliga o fantasma. Ele vem desligado: a linha avisa que o fantasma está desligado e que os melhores tempos continuam guardados, e o ícone fica parado e esmaecido. Ligado, a linha mostra o fantasma da configuração, com tempo, pontos e data, ou avisa que o primeiro tempo vai criá-lo, e o ícone fica levitando devagar. O interruptor é o mesmo de **Configurações → Fantasma**. [Partida](partida.md#fantasma-do-recorde) e [Arte](../arte/README.md#interruptor-do-fantasma)
 
 ## Durante a partida
 
-Posicione os contadores de operações e acertos no topo à esquerda. O campo de resposta precisa permitir algarismos, sinal de menos e entrada decimal no dispositivo utilizado. Após um acerto, a transição para a próxima operação é rápida.
-
-**Na edição Pro.**
-- **Topo.** O topo mostra questão, acertos, tempo da questão, pontos e o botão de pausa (⏸, que vira ▶ durante a pausa). Abaixo dele, a barra de progresso traz o marcador do jogador. Com o [fantasma](partida.md#fantasma-do-recorde) ligado, ela traz também o marcador do fantasma e, à direita, a vantagem ou o atraso; desligado, a barra ocupa a largura toda.
-- **Largura.** A tela da partida nunca fica mais larga que a do aparelho, em qualquer uma das quatro fontes. As teclas do teclado na tela dividem a largura por igual e o texto **Conferir resposta** quebra em duas linhas se não couber. A conta diminui até caber inteira, sem cortar algarismos.
-- **Celular.** Em telas de toque, o teclado numérico do jogo fica abaixo da conta. O contador de acertos e o selo da configuração saem para que a partida inteira caiba na tela, até em um aparelho de 320 × 568.
-- **Conferir resposta.** O botão de conferir usa o estilo da versão anterior: verde-menta, com uma borda inferior em relevo que afunda ao toque. No computador, fica ao lado do campo de resposta; no celular, ocupa duas colunas do teclado na tela. [Arte](../arte/README.md#botão-conferir-resposta)
-- **Campo de resposta.** No computador, o campo fica ao lado do botão **Conferir resposta**, e os dois juntos ficam centralizados no painel. Vazio, o campo usa o mesmo tamanho de letra do texto **digite aqui**, que assim fica no centro exato da caixa, na horizontal e na vertical. O cursor só aparece quando o jogador começa a digitar, para não cortar o texto ao meio.
+- **Topo.** O topo mostra a questão atual, os acertos, o tempo da questão, os pontos e o botão de pausa (⏸, que vira ▶ durante a pausa), com o selo da configuração no meio. Abaixo dele, a barra de progresso traz o marcador do jogador. Com o [fantasma](partida.md#fantasma-do-recorde) ligado, ela traz também o marcador do fantasma e, à direita, a vantagem ou o atraso; desligado, a barra ocupa a largura toda. No Corrente, uma fita acima da conta mostra os resultados já encadeados.
+- **Campo de resposta.** O campo aceita algarismos, sinal de menos e vírgula decimal. No computador, ele fica ao lado do botão **Conferir resposta**, e os dois juntos ficam centralizados no painel. Vazio, o campo usa o mesmo tamanho de letra do texto **digite aqui**, que assim fica no centro exato da caixa, na horizontal e na vertical. O cursor só aparece quando o jogador começa a digitar, para não cortar o texto ao meio.
+- **Celular.** Em telas de toque, o teclado numérico do jogo fica abaixo da conta, e o botão **Conferir resposta** ocupa duas colunas dele. O contador de acertos e o selo da configuração saem do topo para que a partida inteira caiba na tela, até num aparelho de 320 × 568.
+- **Altura toda no celular.** Em telas de até 640 px de largura, a partida ocupa a altura visível inteira, do topo até a borda de baixo, sem rolar e sem sobrar espaço vazio. Arrastar o dedo não move a tela, nem no efeito de "puxar" do Safari e do Brave do iPhone; os toques nas teclas continuam normais. Só a fita do Corrente e as janelas abertas rolam, e, se a partida não couber na janela (celular deitado), a rolagem volta a funcionar. O painel da conta cresce para preencher o meio, o teclado fica colado embaixo (acima da barra de gestos do iPhone) e as teclas, o campo e a conta crescem com a altura do aparelho: as teclas vão de 46 a 76 px, ou de 40 a 60 px em telas baixas como a do iPhone SE. Para esconder também as barras do navegador, o jogo pode ser adicionado à Tela de Início. [Distribuição](../distribuicao.md#tela-cheia-no-celular)
+- **Sem rolar no computador.** A partida nunca rola, nem com a rodinha do mouse. Em janelas baixas (até 700 px de altura, e mais ainda até 560 px), o topo, a barra de progresso, a conta, o campo e o botão ficam mais compactos para caber. O rodapé com o nome do autor não aparece durante a partida, no computador e no celular.
+- **Conferir resposta.** Verde-menta, com uma borda inferior em relevo que afunda ao toque. [Arte](../arte/README.md#botão-conferir-resposta)
 - **Pausa.** O botão de pausa e, no computador, a barra de **Espaço** congelam o tempo sem sair da partida. A área da conta fica transparente e um aviso escuro acima dela indica a pausa. [Partida](partida.md#pausa-e-retomada)
-- **Acerto.** Os pontos ganhos e o tempo da resposta, como `+18,6  0,8 s`, sobem logo acima do contador **Pontos**, longe da conta, para não cobrir a questão seguinte. No celular, onde o topo é estreito, aparecem só os pontos, dentro do contador, ao lado do total. O comportamento de digitação e tentativas está em [Partida](partida.md). A cor, o som e a duração do sinal de erro estão em [Arte gráfica](../arte/README.md#sinais-durante-a-partida).
+- **Acerto.** A transição para a próxima questão é rápida, cerca de 0,6 s. Os pontos ganhos e o tempo da resposta, como `+18,6  0,8 s`, sobem logo acima do contador **Pontos**, longe da conta, para não cobrir a questão seguinte. No celular, onde o topo é estreito, aparecem só os pontos, dentro do contador. O comportamento de digitação e tentativas está em [Partida](partida.md). A cor, o som e a duração dos sinais estão em [Arte gráfica](../arte/README.md#sinais-durante-a-partida).
 
 ## Tela de resultados
 
-Apresente o valor dos pontos abaixo do texto **Pontuação total:**. O quadro de resultados exibe o tempo individual de cada questão e a quantidade de erros. Na disposição em duas colunas, **Repetir partida** fica à esquerda, **Escolher outra partida** abaixo da repetição e **Voltar ao menu** abaixo do quadro de resultados, à direita. Em telas estreitas, distribua os controles verticalmente para que todos possam ser lidos e tocados.
+O valor dos pontos aparece abaixo do texto **Pontuação total:**. Na disposição em duas colunas, a coluna da esquerda tem a caixa de pontuação e, abaixo dela, **Repetir partida**, **Escolher outra partida** e **Compartilhar resultado**. A coluna da direita tem o quadro das questões e, abaixo dele, **Voltar ao menu**. Em telas estreitas, os controles ficam um embaixo do outro, para que todos possam ser lidos e tocados.
 
-**Na edição Pro.**
+- **Caixa de pontuação.** Mostra a configuração, o total, as parcelas **Base** e **Velocidade**, o aviso de novo recorde de pontos (quando houver), o tempo total, a precisão e a média por questão.
 - **Símbolo sorteado.** No canto superior direito da caixa de pontuação aparece um símbolo matemático grande, sorteado a cada resumo entre `+ − × ÷ = √ π Σ ∞ % ∫ Δ ≠ ± θ`. Ele fica levemente desfocado e inclinado, na cor da operação, e se mistura ao fundo da caixa sem atrapalhar a leitura. A tonalidade muda com o tema. [Arte](../arte/README.md#símbolo-do-resultado)
-- **Conteúdo do quadro.** A caixa mostra a base, o bônus de velocidade, o tempo total, a precisão e a média por questão. Abaixo dela fica **Compartilhar resultado**.
-- **Comparação com o fantasma.** Na caixa de pontuação, um botão com o desenho do fantasma, **Comparar com o fantasma**, mostra e esconde a comparação da partida atual com a melhor da configuração: a vitória e por quanto, o atraso ou o nascimento do fantasma. Com o fantasma desligado, o resumo abre com a comparação escondida; ligado, abre com ela à vista. A seta do botão gira quando a comparação está aberta. No Foco, que não tem fantasma, o botão não aparece. [Partida](partida.md#fantasma-do-recorde)
-- **Tabela ou Velocidade.** Acima do quadro das questões, um seletor oferece **Tabela** e **Velocidade**. A tabela mostra, por questão, a conta, o tempo, os erros, o bônus e os pontos. A base de cada questão saiu da tabela, porque não ajuda o jogador e alargava a tabela a ponto de a tela poder ser arrastada para os lados no celular; o total da base continua na caixa de pontuação. **Velocidade** mostra um gráfico de barras: uma barra por questão, na cor da operação, com a altura igual ao bônus de velocidade, de 0 a 10. Quanto mais alta a barra, mais rápida a resposta. Tocar numa barra mostra os dados dela abaixo do gráfico. No computador, a barra sob o cursor do mouse ganha a mesma borda escura da barra selecionada no toque. A escolha fica guardada para os próximos resumos. [Arte](../arte/README.md#gráfico-de-velocidade)
+- **Comparação com o fantasma.** Na caixa de pontuação, um botão com o desenho do fantasma, **Comparar com o fantasma**, mostra e esconde a comparação da partida atual com a melhor da configuração: a vitória e por quanto, o atraso ou o nascimento do fantasma. Com o fantasma desligado, o resumo abre com a comparação escondida; ligado, abre com ela à vista. A seta do botão gira quando a comparação está aberta. No Foco, que não tem fantasma, o botão não aparece e o resumo avisa que as contas atualizaram o mapa da tabuada. [Partida](partida.md#fantasma-do-recorde)
 - **Nascimento do fantasma.** Na primeira partida de uma configuração, a comparação traz o aviso **o fantasma nasceu**, com um fantasma desenhado como o ícone de contorno do menu, que sai do chão, dá uma volta no ar, pousa e fica levitando. O texto do aviso ondula devagar, sem comprometer a leitura. A cena começa quando a comparação fica à vista: ao abrir o resumo, se o fantasma estiver ligado, ou ao tocar no botão de comparação. Ela nunca acontece por baixo da transição. [Arte](../arte/README.md#nascimento-do-fantasma)
+- **Tabela ou Velocidade.** Acima do quadro das questões, um seletor oferece **Tabela** e **Velocidade**. A escolha fica guardada para os próximos resumos.
+  - **Tabela.** Mostra, por questão, a conta, o tempo, os erros, o bônus e os pontos. A base de cada questão não entra na tabela, porque não ajuda o jogador e alargava a tabela a ponto de a tela poder ser arrastada para os lados no celular; o total da base fica na caixa de pontuação. O número de cada questão aparece num selo da cor da operação, o sinal da conta é colorido, há um medidor ao lado do bônus, os erros ficam num selo vermelho e a linha da resposta mais rápida fica dourada. [Arte](../arte/README.md#tabela-do-resumo)
+  - **Velocidade.** Um gráfico de barras: uma barra por questão, na cor da operação, com a altura igual ao bônus de velocidade, de 0 a 10. Quanto mais alta a barra, mais rápida a resposta. Tocar numa barra mostra os dados dela abaixo do gráfico; tocar de novo na mesma barra, ou fora da parte colorida das barras, desfaz a seleção e volta ao texto que explica o gráfico. Só a parte colorida da barra é clicável. No computador, a barra sob o cursor do mouse ganha a mesma borda escura da barra selecionada. Os tempos ficam centralizados sobre as barras, inclusive nas pontas, com fundo próprio para não embolar com a linha da média, e o da resposta mais rápida fica em ouro, com ★ e um brilho leve. [Arte](../arte/README.md#gráfico-de-velocidade)
+
+## Rodapé e rolagem
+
+O rodapé com o nome do autor fica logo abaixo do conteúdo de cada tela, sem espaço reservado embaixo. Assim, uma tela só rola quando o conteúdo dela não cabe na janela: o menu e o resumo rolam numa janela baixa, mas não numa janela em que tudo cabe. A partida não rola em nenhuma janela.
+
+## Largura das telas
+
+Nenhuma tela pode ser arrastada para os lados no celular, em nenhuma das quatro fontes e em nenhum dos dois idiomas. A página fica travada na largura do aparelho, e as colunas das grades não crescem além dela. Os títulos, os números grandes, a conta da partida, os botões de escolha e a tabela do resumo diminuem a letra quando não cabem, sem cortar algarismos. As teclas do teclado na tela dividem a largura por igual e o texto **Conferir resposta** quebra em duas linhas se não couber. No celular, a tabela do resumo usa espaçamentos menores, e a coluna **#** some em telas de até 380 px. A única exceção é o calendário das estatísticas, que rola dentro da própria caixa, sem mover a página.
 
 ## Como verificar
 
-- [ ] Na primeira abertura, fechar a introdução pelo botão. Reabri-la pelo atalho, tocar fora e verificar o fechamento. Reiniciar e confirmar que a apresentação automática já foi concluída.
-- [ ] Comparar a primeira abertura com uma reabertura. A ajuda inicial deve preceder a animação e a ajuda manual deve retornar ao ponto de origem.
-- [ ] Concluir uma partida, repetir e retornar ao início. Verificar uma passagem em cada troca de menu e nenhuma passagem entre as questões. Repetir o percurso com movimento reduzido.
-- [ ] Na divisão, contar seis modos principais. Abrir Intermediário, escolher Intermediário 2 e observar a prévia de três algarismos no dividendo e um no divisor. Em Especialista 2, observar quatro e dois.
-- [ ] No celular, tocar uma vez em cada escolha. A lista fecha e permanece fechada ao retirar o dedo. Testar também as demais listas de opções do jogo.
-- [ ] Alternar de Especialista 2 da divisão para multiplicação e iniciar. Conferir que a operação, a amostra e as regras correspondem à nova configuração.
+- [ ] Na primeira abertura, fechar a ajuda pelo botão **Entendi**. Reabri-la pelo atalho, tocar fora e verificar o fechamento. Recarregar e confirmar que a ajuda não aparece sozinha de novo.
 - [ ] Na primeira abertura, observar as teclas da abertura caindo e sendo pressionadas antes de fechar a ajuda. Com uma janela baixa, rolar a ajuda até o fim e conferir os quatro cantos arredondados.
+- [ ] No computador, com a janela grande e depois com a janela baixa, iniciar uma partida e girar a rodinha do mouse: a tela não deve se mexer. Terminar a partida e girar a rodinha no resumo: com tudo cabendo na janela, a tela não deve descer. O teste automático `tests/sem-rolagem-computador.js` faz essa medida em cinco tamanhos de janela.
+- [ ] Num celular, iniciar uma partida e conferir que ela ocupa a altura toda da tela, com o teclado embaixo, sem rolar e sem espaço vazio. Arrastar o dedo para cima e para baixo sobre a conta e o teclado: a tela deve ficar parada. Repetir num aparelho baixo (iPhone SE) e num alto (iPhone Pro Max ou Pixel). O teste automático `tests/tela-cheia-celular.js` faz essa medida em cinco aparelhos.
+- [ ] Percorrer menu, partida, estatísticas e configurações e conferir o esmaecer em cada troca, com o fundo se movendo. Concluir uma partida e conferir a explosão de pontos. Verificar que não há transição de tela entre as questões. Repetir o percurso com **Animações → Desligado** e conferir as trocas imediatas.
+- [ ] Na divisão, contar seis dificuldades principais. Escolher Intermediário, tocar em **2** e observar a prévia de três algarismos no dividendo e um no divisor. Em Especialista 2, observar quatro e dois.
+- [ ] Passar de Especialista 2 da divisão para multiplicação e iniciar. Conferir que a operação, a amostra e as regras correspondem à nova configuração.
 - [ ] No menu, conferir a casinha à esquerda do atalho de tema e a segunda linha do título inteira, em português e inglês, nas quatro fontes.
-- [ ] Na edição Pro, concluir uma partida e alternar entre **Tabela** e **Velocidade** no resumo. No gráfico, tocar em barras e conferir o detalhe. Recarregar a página, concluir outra partida e conferir que o resumo abre na última escolha.
 - [ ] Observar os símbolos no fundo de **Iniciar jogo** nos dois temas. Eles devem ser mais escuros que o botão e nunca passar sobre o texto.
+- [ ] Observar os ícones dos modos Clássico, Corrente e Foco no menu principal. Conferir o fantasma levitando na linha acima de **Iniciar jogo** quando ligado.
+- [ ] No computador, conferir o texto **digite aqui** no centro da caixa de resposta. Acertar uma questão e conferir os pontos e o tempo subindo acima do contador **Pontos**, sem cobrir a conta.
+- [ ] Concluir uma partida e alternar entre **Tabela** e **Velocidade** no resumo. No gráfico, tocar em barras e conferir o detalhe. Recarregar a página, concluir outra partida e conferir que o resumo abre na última escolha.
+- [ ] No computador, passar o mouse sobre as barras do gráfico de velocidade e conferir a borda escura na barra sob o cursor, também nas barras com erro.
 - [ ] Concluir três partidas e conferir que o símbolo da caixa de pontuação muda. Conferir que ele fica visível, mas discreto, no tema claro e no escuro.
+- [ ] Concluir a primeira partida de uma configuração nova e conferir o nascimento do fantasma e a onda do aviso, nos dois temas. Com o fantasma desligado, a cena aparece ao tocar em **Comparar com o fantasma**.
+- [ ] Com o fantasma desligado, jogar uma partida e conferir que a barra de progresso não tem marcador do fantasma nem o texto de vantagem. No resumo, conferir o botão **Comparar com o fantasma** fechado; tocar para ver a comparação e tocar de novo para escondê-la. Ligar o fantasma no menu, jogar de novo e conferir o marcador na barra e a comparação já aberta no resumo. No modo Foco, conferir que o botão não aparece e que o aviso do mapa da tabuada continua no resumo.
+- [ ] Num celular de 320 px de largura e num iPhone, com cada uma das quatro fontes, tentar arrastar para os lados o menu, a partida, o resumo com a tabela, as estatísticas e as configurações. Nenhuma tela deve se mover. Conferir que nenhum número fica cortado.
 - [ ] Conferir a posição dos controles em tela ampla. Em largura de iPhone, percorrer menu, partida, resultados, configurações, estatísticas e ajuda sem cortes ou perda de controles.
-- [ ] Concluir a primeira partida de uma configuração nova e conferir o nascimento do fantasma e a onda do aviso, nos dois temas. Na edição Pro, com o fantasma desligado, a cena aparece ao tocar em **Comparar com o fantasma**.
-- [ ] Na edição Pro, com o fantasma desligado, jogar uma partida e conferir que a barra de progresso não tem marcador do fantasma nem o texto de vantagem. No resumo, conferir o botão **Comparar com o fantasma** fechado; tocar para ver a comparação e tocar de novo para escondê-la. Ligar o fantasma no menu, jogar de novo e conferir o marcador na barra e a comparação já aberta no resumo. No modo Foco, conferir que o botão não aparece e que o aviso do mapa da tabuada continua no resumo.
-- [ ] Na edição Pro, num celular de 320 px de largura e num iPhone, com cada uma das quatro fontes, tentar arrastar para os lados o menu, a partida, o resumo com a tabela, as estatísticas e as configurações. Nenhuma tela deve se mover. Conferir que a tabela do resumo não tem a coluna da base e que nenhum número fica cortado.
-- [ ] Observar os ícones dos modos Clássico, Corrente e Foco no menu principal.
-- [ ] Na edição Pro, no computador, passar o mouse sobre as barras do gráfico de velocidade e conferir a borda escura na barra sob o cursor, também nas barras com erro.
-- [ ] Na edição Pro, no computador, conferir o texto **digite aqui** no centro da caixa de resposta. Acertar uma questão e conferir os pontos e o tempo subindo acima do contador **Pontos**, sem cobrir a conta.
-- [ ] Na edição Pro, percorrer menu, partida, estatísticas e configurações e conferir o esmaecer em cada troca, com o fundo se movendo. Concluir uma partida e conferir a explosão de pontos. Conferir o fantasma levitando na linha acima de **Iniciar jogo**.
 
 [Voltar ao mapa dos módulos](../../README.md)

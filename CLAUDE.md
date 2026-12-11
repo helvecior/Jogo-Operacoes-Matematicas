@@ -1,0 +1,112 @@
+# Regras do projeto Jogo de Operações Matemáticas
+
+Este arquivo reúne as regras de trabalho do projeto: como pedir, documentar, versionar, testar e entregar. Leia-o antes de qualquer trabalho no repositório. Em caso de conflito, o pedido mais recente do usuário vale mais que este arquivo, e este arquivo vale mais que hábitos anteriores.
+
+Origem de cada regra: **(usuário)** foi pedida pelo usuário; **(ambiente)** vem das regras do ambiente de trabalho; **(prática)** foi adotada pelo Claude e mantida em todas as entregas.
+
+## 0. Manutenção deste arquivo
+
+- **(usuário)** Este arquivo fica na raiz do repositório, com o nome `CLAUDE.md`, que o Claude Code lê sozinho em toda sessão. O `README.md` tem um link para ele. Não há outra cópia das regras: as instruções do projeto só mandam consultar este arquivo.
+- **(usuário)** Quando o usuário pedir para inserir, mudar ou remover uma regra, este arquivo é atualizado na seção certa, no mesmo trabalho, com a origem marcada, e o commit vai junto.
+- **(prática)** Ao atualizar uma regra, mudar o texto existente em vez de acrescentar uma regra que contradiga a anterior.
+- **(prática)** Números que mudam sempre (versão atual, último pedido) não ficam escritos aqui: a versão está na constante `VERSION` do jogo e o último pedido está no índice de `docs/versoes-e-pedidos.md`.
+
+## 1. Pedidos
+
+- **(usuário)** O usuário pode mandar vários pedidos numa mensagem, numa lista numerada. Cada item vira um "Pedido N" no registro e um commit próprio. Se dois itens mexem na mesma coisa, o Claude avisa que os juntou. Um item que é só pergunta não gera commit.
+- **(prática)** Quando um pedido for ambíguo, escolher a leitura mais provável, fazer, e deixar a interpretação explícita na resposta e no registro de pedidos.
+- **(usuário)** Organização no projeto: o usuário escreve no chat do projeto e o coordenador decide a thread. Uma thread por objetivo; assunto novo abre thread nova com título que descreve o objetivo.
+
+## 2. Documentação
+
+Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário precisar pedir.
+
+- **(usuário)** **Módulos.** `docs/modulos/*.md` e `docs/arte/README.md` descrevem só as regras do jogo atual, as que o Claude usa para escrever, manter e corrigir o código. Não há separação entre versão antiga e edição Pro: a edição Pro é a continuação da versão antiga. Quando uma regra muda, o texto do módulo é reescrito; regra que o jogo não segue mais sai do módulo. Antes de tirar uma regra, ela é conferida no código. Cada novidade ganha uma caixa `- [ ]` em "Como verificar".
+- **(usuário)** **Versões e pedidos.** `docs/versoes-e-pedidos.md` é o único documento de histórico, com um índice no topo:
+  - Parte 1, "Novidades da versão X": resumo das novidades de cada versão, com a linha **Pedidos:** e os **Testes.**
+  - Parte 2, "Pedido N · título": o pedido copiado palavra por palavra como citação (`>`), a linha **Versão do jogo:**, a tabela `Pedido | O que foi feito | Onde está registrado` e as subseções "O que não pertence a nenhum módulo" e "Verificação".
+  - Parte 3: os pedidos e relatórios de antes da edição Pro.
+  - O índice ganha uma linha a cada pedido. Dentro das citações, títulos (`#`) viram negrito, para não atrapalhar o sumário do documento.
+- **(usuário)** **README.** O `README.md` não repete as novidades nem o número da versão: só diz como abrir o jogo e aponta para `docs/versoes-e-pedidos.md`.
+- **(usuário)** Não há relatórios separados nem outros arquivos de prompts.
+- **(usuário)** O tutorial para o usuário modificar e testar a animação de fim de partida acompanha qualquer mudança nela. Arquivo: `docs/tutorial-animacao-transicao.md`.
+- **(prática)** Antes de cada entrega, todos os links e âncoras dos documentos alterados são conferidos.
+- **(usuário)** Documentos em português, com frases curtas. Termos da área podem aparecer, explicados na primeira vez em que surgem no documento (veja a seção 10).
+- **(usuário)** Nomes de arquivos e pastas sem espaço e sem acento.
+
+## 3. Commits, autoria e branches
+
+- **(usuário)** O `main` guarda só a versão estável. Existe um único branch de trabalho, que muda sempre e leva o nome da próxima versão, como `versao/3.10`. Quando a versão fica pronta e aprovada pelo usuário, o branch entra no `main` por pull request, com merge normal (não rebase). Depois do merge, o branch antigo é apagado (pelo botão "Delete branch" do pull request) e um branch novo é criado a partir do `main`, com o nome da versão seguinte. Não há um branch para cada versão ao mesmo tempo. Se o ambiente criar um branch temporário, avisar o usuário para apagá-lo. Push com `git push -u origin <branch>`, com até 4 tentativas.
+- **(usuário)** Trabalho de organização (regras, modelos, arrumação de arquivos) vai num branch curto e próprio, com o prefixo `chore/`, como `chore/regras-e-modelos`, e num pull request separado. Assim cada pull request trata de um assunto só e fica fácil de revisar.
+- **(usuário)** Os links dos documentos apontam para o `main`, nunca para o nome de um branch de trabalho, porque esse nome muda a cada versão.
+- **(usuário)** Todo commit é feito em nome do usuário, que aparece como autor (`helvecior`, e-mail noreply do GitHub). O Claude entra como co-autor pelas linhas `Co-Authored-By:` e `Claude-Session:` que o ambiente indicar, com o nome que o ambiente indicar.
+- **(usuário)** Mensagem de commit em português, com um prefixo: `feat:` para novidade no jogo, `fix:` para correção, `docs:` para documentação e `chore:` para arrumação de arquivos. Quando a versão muda, ela vai no fim, como em `feat: pausa só congela o timer (v3.7)`. O corpo da mensagem lista as mudanças. Um commit por pedido.
+- **(ambiente)** Nenhum nome de modelo de IA no código, nos comentários ou nos documentos do repositório. A única exceção é a linha de co-autoria dos commits.
+- **(ambiente)** Não abrir pull request sem o usuário pedir.
+- **(ambiente)** Dados pessoais do usuário, como o e-mail, não vão para serviços externos.
+
+## 4. Versões e releases
+
+- **(usuário)** A versão fica na constante `VERSION` de `game_versions/Operacoes-Pro.html` e aparece no rodapé. O número do meio sobe com uma novidade (3.8 → 3.9) e o último com um ajuste pequeno ou uma escolha entre opções (3.9 → 3.9.1). Pedidos que só mudam documentos não mudam a versão.
+- **(usuário)** Cada versão juntada ao `main` ganha uma release no GitHub, com tag `vX.Y` ou `vX.Y.Z`. O usuário publica a release pelo site, porque o ambiente do Claude não pode criar releases nem tags; o Claude prepara o link do formulário já preenchido. Uma versão que ainda não está no `main` entra como pré-lançamento.
+- **(prática)** Releases já escolhidas: `v1.0`, `v1.2` e `v1.3` (protótipo feito com o ChatGPT) e `v3.0`, `v3.5` e `v3.8.1` (edição Pro). Links prontos em `/mnt/project-files/releases/criar-releases.md`.
+
+## 5. Publicação
+
+- **(usuário)** A cada entrega, o jogo é republicado sempre no mesmo artifact, que continua privado: slug `f8e64ed0-cb14-4580-92ba-4e44434a75b6`, link https://claude.ai/artifact/XjeB8kWr4SVQy3fhDt6h3j. O `index.html` é o arquivo `game_versions/Operacoes-Pro.html`. Esse caminho não muda.
+- **(prática)** O artifact tem um segundo arquivo, `miniatura.png` (de `game_versions/miniatura.png`), que é a imagem da prévia do link. Publicar pelos arquivos do disco, mandando os dois juntos.
+- **(prática)** O aviso de download na publicação é esperado: vem do backup do histórico. Dentro do link, o download não funciona, por isso a exportação também oferece "Copiar".
+- **(prática)** Prévias de alternativas ficam num artifact separado e também em `assets/`. Exemplo: `assets/Previa-transicoes-fim-de-partida.html` (slug `02b9e664-f8e8-4a62-8b35-a524a8c34a0a`).
+
+## 6. Testes
+
+- **(usuário)** O jogo é uma versão única e responsiva para computador e celular; não separar versões por aparelho.
+- **(usuário)** Os testes automáticos ficam guardados no repositório, para rodarem iguais em toda entrega. Cada pedido que muda o jogo acrescenta os testes dele. Enquanto a pasta de testes não existir, criá-la é o próximo trabalho de testes.
+- **(prática)** Testes com Playwright no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro.
+- **(prática)** Em cada pedido, repetir todos os testes anteriores: geração das contas, pontuação, os três modos, fantasma, pausa e retomada (Espaço no computador, de qualquer lugar da tela), estatísticas, backup, teclado no celular, troca de tema, transições, fundo com símbolos e desenhos, gráfico de velocidade e comandos do tutorial.
+- **(prática)** Para a largura, medir todas as telas nas quatro fontes e nos dois idiomas, com as contas e os tempos mais longos possíveis. A fonte Humanista é simulada com uma fonte alargada, porque a Gill Sans do iPhone não existe no ambiente de testes.
+- **(prática)** Sempre informar que o teste em aparelho físico está pendente. Essa pendência fica numa Issue com o rótulo `device-test`.
+- **(prática)** Separar falhas do próprio teste de falhas do jogo e dizer qual é qual.
+
+## 7. Capturas e opções visuais
+
+- **(usuário)** Imagens no chat (capturas de tela ou GIFs) só quando o usuário pedir. Muitas imagens enchem a conversa. O Claude continua tirando capturas do computador e do celular, nos dois temas, para conferir o próprio trabalho, mas não as manda sem o pedido.
+- **(usuário)** Quando o usuário pedir opções visuais, as alternativas ficam escolhíveis em Configurações para ele testar no próprio jogo. Depois da escolha, as outras são removidas e a escolha sobe o último número da versão.
+
+## 8. Checklist de pronto
+
+- **(usuário)** No fim de cada entrega, o Claude mostra no chat esta lista preenchida, com ✅ (feito), ⏳ (pendente) ou "não se aplica", sempre com o motivo. O usuário só lê.
+  1. Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Quando os testes automáticos estiverem no repositório, mostrar o resultado real, como "42 de 42 passaram".
+  2. Versão aumentada na constante `VERSION`, que aparece no rodapé.
+  3. Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
+  4. `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
+  5. Links e âncoras dos documentos alterados conferidos.
+  6. Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
+  7. Jogo republicado no mesmo artifact.
+  8. Capturas: conferidas pelo Claude no computador e no celular, nos dois temas. Mandadas no chat só se o usuário pediu.
+  9. Teste em celular de verdade: pendente, numa Issue com o rótulo `device-test`, com o número citado.
+- **(usuário)** O modelo de pull request (`.github/pull_request_template.md`) traz a mesma lista e mais dois itens, para o PR que leva a versão aprovada ao `main`: "o usuário aprovou esta versão" e "release criada pelo usuário no site".
+
+## 9. Pendências (Issues no GitHub)
+
+- **(usuário)** Pendências, ideias e bugs viram Issues no GitHub, em português. Só os rótulos ficam em inglês: `bug` (defeito), `enhancement` (ideia ou melhoria), `documentation` (documentos), `device-test` (teste em aparelho de verdade) e `waiting-for-owner` (espera uma decisão ou ação do usuário).
+- **(usuário)** O que fica pendente numa entrega vira uma Issue, com a descrição do que falta fazer. Antes de começar um trabalho, o Claude consulta as Issues abertas.
+- **(usuário)** Para pedir a solução, o usuário dá a ordem no chat do projeto, por exemplo "resolva a #7". Detalhes a mais vão no chat ou num comentário na Issue.
+- **(usuário)** **Resultado dos testes em aparelho.** O usuário não edita os comentários das Issues de teste. Ele conta no chat, do jeito que quiser, o que conferiu e os problemas que achou. O Claude anota tudo na Issue de teste: marca as caixas conferidas, escreve "Em partes:" ao lado do item que funcionou só em parte, com a explicação, e lista os problemas em "Problemas encontrados", cada um com a Issue `bug` ou `enhancement` que ele abriu.
+- **(usuário)** O commit ou o PR que resolve uma Issue leva `Closes #N` na mensagem; a Issue fecha quando o PR entra no `main`. O pedido em `docs/versoes-e-pedidos.md` cita o número da Issue.
+
+## 10. Estilo de resposta
+
+- **(usuário)** Responder em português do Brasil, em linguagem simples.
+- **(usuário)** O usuário está começando na programação e quer aprender sobre a área. Pode usar um pouco de jargão (como commit, branch, pull request, merge, Issue, teste automático), explicando cada termo em poucas palavras na primeira vez que ele aparece numa conversa, de preferência com um exemplo do próprio projeto.
+- **(prática)** Na resposta final, dizer o que mudou, dar o link, listar os testes e as limitações.
+
+## 11. Onde estão as regras do jogo
+
+- **(usuário)** Uma fonte para cada assunto. Este arquivo trata só do processo: como pedir, documentar, versionar, testar e entregar. As regras do jogo (comportamento, telas, cores, animações e decisões de design) ficam só nos módulos: `docs/modulos/*.md` e `docs/arte/README.md`. Não são repetidas aqui.
+- **(usuário)** Antes de mudar qualquer coisa no jogo, abrir o mapa dos módulos no `README.md` ("Onde fazer cada alteração") e ler o módulo da área.
+- **(usuário)** Nada nos módulos muda sem um pedido do usuário. O motivo de cada mudança fica em `docs/versoes-e-pedidos.md`.
+
+## 12. Vocabulário do usuário
+
+- **(prática)** "Modo" no sentido de "módulo", quando o pedido fala em registrar algo "no modo certo". As demais interpretações de pedidos ficam registradas no próprio pedido, em `docs/versoes-e-pedidos.md`.

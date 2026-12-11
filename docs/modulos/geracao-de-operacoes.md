@@ -54,7 +54,9 @@ Gere uma divisão com divisor diferente de zero, quociente inteiro e resto zero.
 
 ## Divisão Especial
 
-A diferença entre as quantidades de algarismos do dividendo e do divisor deve ser de um ou dois. A divisão pode ter resto na divisão inteira. Seu quociente deve admitir representação decimal exata com zero, uma, duas ou três casas. Descarte qualquer resultado que precise de arredondamento para caber nesse limite.
+A diferença entre as quantidades de algarismos do dividendo e do divisor deve ser de um ou dois. O divisor tem um ou dois algarismos. A divisão pode ter resto na divisão inteira. Seu quociente deve admitir representação decimal exata com zero, uma, duas ou três casas. Descarte qualquer resultado que precise de arredondamento para caber nesse limite. Para cada questão, o jogo sorteia primeiro quantas casas o quociente terá, de 0 a 3, com chances iguais, e depois procura uma divisão que dê esse número de casas.
+
+A resposta é conferida em milésimos, com números inteiros, para não haver erro de arredondamento do computador. Zeros extras digitados no fim, como `7,50`, são aceitos.
 
 | Divisão | Resultado | Decisão |
 | --- | --- | --- |
@@ -108,10 +110,5 @@ A partida usa os primeiros fatos da lista, na quantidade escolhida (10, 20 ou 30
 - [ ] Em cada dificuldade regular de divisão, conferir o resto zero e a posição do dividendo. No Especial, exercitar diferenças de um e dois algarismos, as quatro precisões permitidas e os descartes da tabela.
 - [ ] No Corrente, percorrer 30 questões em cada ritmo. O primeiro operando de cada questão deve ser o resultado anterior. Os resultados devem ficar inteiros, entre 2 e o teto, sem negativos.
 - [ ] No Foco, com dois fatos em Revisar (60% e 75%) e o restante sem histórico, os dois aparecem na partida de 10 questões, seguidos de fatos não estudados. Nenhuma questão divide por 1.
-
-## Em aberto
-
-- **Valores dos operandos.** Definir em quais operações o zero pode ser sorteado e se haverá operandos negativos. O divisor é sempre diferente de zero.
-- **Precisão da divisão Especial.** Escolher o método de verificação numérica que garanta exatidão em cada plataforma. Os exemplos da tabela fixam o comportamento esperado.
 
 [Voltar ao mapa dos módulos](../../README.md)

@@ -4,23 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
+<!-- tela cheia: adicionado à Tela de Início (iPhone/iPad ou Android), o jogo abre sem as barras do navegador -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Operações">
+<link rel="apple-touch-icon" href="../assets/pwa/icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/pwa/icone-192.png">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Treino de cálculo mental com as quatro operações, modos Clássico, Corrente e Foco, fantasma de recorde e estatísticas offline.">
 <title>Operações · Treino matemático</title>
+<link rel="artifact-thumbnail" href="miniatura.png">
+<!-- prévia do link fora do Claude (GitHub Pages): WhatsApp, Telegram e redes sociais só aceitam o endereço completo da imagem -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Operações · Treino matemático">
+<meta property="og:description" content="Treino de cálculo mental com as quatro operações, fantasma de recorde e estatísticas.">
+<meta property="og:url" content="https://helvecior.github.io/Jogo-Operacoes-Matematicas/game_versions/Operacoes-Pro.html">
+<meta property="og:image" content="https://helvecior.github.io/Jogo-Operacoes-Matematicas/game_versions/miniatura.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Jogo de treino de cálculo mental com adição, subtração, multiplicação e divisão em seis níveis. O jogador digita respostas, corre contra um fantasma do próprio recorde e joga os modos Corrente e Foco. Visual escuro ou claro, com teclado numérico na tela e estatísticas com mapa de calor da tabuada.">
 <style>
 /* Cores do tema registradas como propriedades animáveis. Na troca de tema, só a raiz anima essas variáveis
    e todos os elementos (inclusive os recém-desenhados, os degradês e os ícones) mudam no mesmo ritmo. */
 @property --bg{syntax:'<color>';inherits:true;initial-value:#0b0d12}
 @property --dot{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.04)}
-@property --surface{syntax:'<color>';inherits:true;initial-value:#131821}
-@property --surface-2{syntax:'<color>';inherits:true;initial-value:#192029}
-@property --surface-3{syntax:'<color>';inherits:true;initial-value:#212a36}
-@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.075)}
-@property --line-2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.14)}
+@property --surface{syntax:'<color>';inherits:true;initial-value:#1a212c}
+@property --surface-2{syntax:'<color>';inherits:true;initial-value:#222a37}
+@property --surface-3{syntax:'<color>';inherits:true;initial-value:#2c3646}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.11)}
+@property --line-2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.2)}
 @property --text{syntax:'<color>';inherits:true;initial-value:#eef1f6}
 @property --muted{syntax:'<color>';inherits:true;initial-value:#9aa3b2}
-@property --faint{syntax:'<color>';inherits:true;initial-value:#5f6878}
+@property --faint{syntax:'<color>';inherits:true;initial-value:#6f7889}
+@property --gold{syntax:'<color>';inherits:true;initial-value:#ffcf4d}
 @property --primary{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
 @property --on-primary{syntax:'<color>';inherits:true;initial-value:#0b0d12}
 @property --ok{syntax:'<color>';inherits:true;initial-value:#3ddc97}
@@ -44,15 +62,16 @@
 @property --glow-2p{syntax:'<percentage>';inherits:true;initial-value:8%}
 @property --focus{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
 :root{
-  --bg:#0b0d12;--dot:rgba(255,255,255,.04);--surface:#131821;--surface-2:#192029;--surface-3:#212a36;
-  --line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.14);
-  --text:#eef1f6;--muted:#9aa3b2;--faint:#5f6878;
+  /* tema escuro: os painéis ficam bem mais claros que o fundo, com contorno visível, para as caixas se destacarem */
+  --bg:#0b0d12;--dot:rgba(255,255,255,.045);--surface:#1a212c;--surface-2:#222a37;--surface-3:#2c3646;
+  --line:rgba(255,255,255,.11);--line-2:rgba(255,255,255,.2);
+  --text:#eef1f6;--muted:#a3acbb;--faint:#6f7889;--gold:#ffcf4d;
   --primary:#d7ff4a;--on-primary:#0b0d12;--ok:#3ddc97;--bad:#ff5a5f;--warn:#ffb547;
   --c-add:#ffb547;--c-sub:#5cc8ff;--c-mul:#ff6fa8;--c-div:#a98bff;--c-mix:#d7ff4a;
   --start-bg:#d7ff4a;--start-sym:rgba(0,0,0,.2);--bg-ink:#d7ff4a;--chalk-o:1.6;
   --check-bg:#c2e7da;--check-fg:#17382e;--check-edge:#719d89;
   --glow-1:#d7ff4a;--glow-2:#5cc8ff;--glow-1p:13%;--glow-2p:8%;--focus:#d7ff4a;
-  --shadow:0 24px 60px -28px rgba(0,0,0,.75);--r:20px;--r-s:12px;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -28px rgba(0,0,0,.85);--r:20px;--r-s:12px;
   --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
@@ -60,7 +79,7 @@
 [data-theme=light]{
   --bg:#f3f1ea;--dot:rgba(20,22,27,.07);--surface:#fffefb;--surface-2:#f7f5ef;--surface-3:#ebe8df;
   --line:rgba(20,22,27,.085);--line-2:rgba(20,22,27,.17);
-  --text:#14161b;--muted:#565d69;--faint:#8b919b;
+  --text:#14161b;--muted:#565d69;--faint:#8b919b;--gold:#a26c00;
   --primary:#14161b;--on-primary:#d7ff4a;--ok:#0d9a5f;--bad:#d42f35;--warn:#b86a00;
   --c-add:#b86a00;--c-sub:#0072b0;--c-mul:#cc2c68;--c-div:#6643dc;--c-mix:#4f6a00;
   --start-bg:#2a3039;--start-sym:rgba(0,0,0,.55);--bg-ink:#5f9bd6;--chalk-o:3;
@@ -112,6 +131,26 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* movimento: a classe .rm na raiz desliga as animações (escolha do jogador ou, em "Seguir o sistema", o pedido do Windows/macOS) */
 html:not(.rm) #bg i{top:0;animation:fall var(--period) linear var(--delay) infinite}
 @keyframes fall{from{transform:translate3d(-3vw,-30vh,0) rotate(var(--angle))}50%{transform:translate3d(2.5vw,40vh,0) rotate(calc(var(--angle) + 16deg))}to{transform:translate3d(-2vw,112vh,0) rotate(calc(var(--angle) + 38deg))}}
+/* desenhos do fundo (Arte → Desenhos no fundo): traço único na cor dos símbolos; caem misturados a eles */
+#bg .art{position:absolute;top:var(--y);left:var(--x);width:var(--size);color:var(--bg-ink);opacity:calc(var(--o) * var(--chalk-o));filter:blur(var(--blur));transform:rotate(var(--angle));will-change:transform;z-index:1}
+#bg .art svg{display:block;width:100%;height:auto;overflow:visible}
+html:not(.rm) #bg .art.drop{top:0;animation:fallart var(--period) linear var(--delay) infinite}
+@keyframes fallart{from{transform:translate3d(-2vw,-45vh,0) rotate(var(--angle))}50%{transform:translate3d(2vw,35vh,0) rotate(calc(var(--angle) + 4deg))}to{transform:translate3d(-1vw,115vh,0) rotate(calc(var(--angle) + 9deg))}}
+.ba-spin{transform-origin:122px 78px}.ba-r1,.ba-r2,.ba-r3{transform-origin:141px 74px}.ba-rock{transform-origin:140px 75px}
+html:not(.rm) #bg .ba-spin{animation:baspin 26s linear infinite}
+html:not(.rm) #bg .ba-wave{animation:bawave 10s linear infinite}
+html:not(.rm) #bg .ba-r1{animation:baspin 90s linear infinite reverse}
+html:not(.rm) #bg .ba-r2{animation:baspin 120s linear infinite}
+html:not(.rm) #bg .ba-r3{animation:baspin 16s linear infinite reverse}
+html:not(.rm) #bg .ba-para{animation:bapara 8s linear infinite alternate}
+html:not(.rm) #bg .ba-rock{animation:barock 7s ease-in-out infinite alternate}
+html:not(.rm) #bg .ba-sq{animation:bapulse 4.5s ease-in-out infinite}
+html:not(.rm) #bg .ba-sq2{animation-delay:1.5s}html:not(.rm) #bg .ba-sq3{animation-delay:3s}
+@keyframes baspin{to{transform:rotate(-360deg)}}
+@keyframes bawave{to{transform:translateX(-120px)}}
+@keyframes barock{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bapulse{0%,55%,100%{fill-opacity:.1}22%{fill-opacity:.42}}
+@keyframes bapara{0%{transform:translate(61px,56.9px)}12.5%{transform:translate(79px,82.6px)}25%{transform:translate(97px,100.9px)}37.5%{transform:translate(115px,111.8px)}50%{transform:translate(133px,115.5px)}62.5%{transform:translate(151px,111.8px)}75%{transform:translate(169px,100.9px)}87.5%{transform:translate(187px,82.6px)}100%{transform:translate(205px,56.9px)}}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
@@ -129,7 +168,7 @@ html:not(.rm) #bg i{top:0;animation:fall var(--period) linear var(--delay) infin
 .ib[aria-current=page]{color:var(--text);background:var(--surface-2)}
 
 /* layout */
-main{position:relative;z-index:1;max-width:1180px;margin:auto;padding:22px max(14px,env(safe-area-inset-right)) 90px max(14px,env(safe-area-inset-left))}
+main{position:relative;z-index:1;max-width:1180px;margin:auto;padding:22px max(14px,env(safe-area-inset-right)) 18px max(14px,env(safe-area-inset-left))}
 main[inert]{pointer-events:none}
 /* durante uma transição, a área das telas ganha camada própria: só a opacidade muda, sem redesenhar o fundo */
 #app.fading{will-change:opacity}
@@ -405,6 +444,26 @@ tbody tr:hover{background:var(--surface-2)}
 td.e1{color:var(--bad);font-weight:750}
 td.pt{font-weight:700}
 tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
+/* tabela do resumo: número da questão num selo da cor da operação, conta com o sinal colorido, medidor de velocidade
+   ao lado do bônus, erros em selo vermelho e a resposta mais rápida destacada em ouro */
+.qtab thead th{background:var(--surface-2);border-bottom:1px solid var(--line-2);padding-top:13px;padding-bottom:13px}
+.qtab tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+.qtab tbody tr:hover{background:var(--surface-3)}
+.qtab td{padding-top:10px;padding-bottom:10px}
+.qtab .qn{display:inline-grid;place-items:center;line-height:1;min-width:26px;height:26px;padding:0 6px;border-radius:9px;font-size:.78rem;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.qtab .qx{font-weight:600}.qtab .qx .o{color:var(--c);font-weight:800}.qtab .qx b{font-weight:800}
+.qtab .z{color:var(--faint)}
+.qtab .ep{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad);font-weight:800;font-size:.8rem}
+.qtab .bo{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.qtab .mt{width:42px;height:6px;border-radius:9px;background:var(--surface-3);overflow:hidden}
+.qtab .mt i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--c)}
+.qtab td.pt{font-size:.98rem}
+.qtab tr.best td{background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.qtab tr.best .qn{color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--gold) 40%,transparent)}
+.qtab tr.best .tm{color:var(--gold);font-weight:800}
+.qtab tfoot td{border-top:2px solid var(--line-2);padding-top:13px;padding-bottom:13px;font-size:.95rem}
+@media (max-width:480px){.qtab .mt{display:none}.qtab td.pt,.qtab tfoot td{font-size:.9rem}.qtab .qn{min-width:22px;height:22px;padding:0 4px;font-size:.72rem;border-radius:7px}}
+@media (min-width:381px) and (max-width:480px){.qtab th,.qtab td{padding-left:.45em;padding-right:.45em}}
 .res-right{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .resview{justify-self:start}
 .resview button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
@@ -418,7 +477,9 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sgl.base{border-top:1px solid var(--line-2)}
 .sgl b{position:absolute;left:-24px;top:-.5em;width:18px;text-align:right;font-size:.66rem;font-weight:700;color:var(--faint);line-height:1}
 .sbars{position:absolute;inset:0;touch-action:pan-y;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,1.4%,10px);align-items:stretch}
-.sbar{position:relative;height:100%;display:flex;align-items:flex-end;border-radius:8px 8px 0 0;min-width:0}
+.sbar{position:relative;height:100%;display:flex;align-items:flex-end;border-radius:8px 8px 0 0;min-width:0;pointer-events:none}
+/* a área clicável é só a parte colorida da barra; o vão acima dela é do gráfico */
+.sbar .sf{pointer-events:auto;cursor:pointer}
 .sbar .sf{display:block;width:100%;height:var(--h);border-radius:inherit;background:var(--c);opacity:.88;transform-origin:50% 100%;animation:sgrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * var(--st));transition:opacity .15s}
 .sbar:hover .sf,.sbar.sel .sf{opacity:1}
 .sbar.sel .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
@@ -426,9 +487,11 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sbar.err.sel .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}
 /* com mouse: a coluna sob o cursor ganha a mesma borda da coluna selecionada no toque */
 @media (hover:hover) and (pointer:fine){.sbar:hover .sf{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}.sbar.err:hover .sf{box-shadow:inset 0 4px 0 var(--bad),0 0 0 2px var(--surface),0 0 0 4px var(--text)}}
-.sbar .sv{position:absolute;left:50%;bottom:calc(var(--h) + 5px);translate:-50% 0;font-size:.7rem;font-weight:750;white-space:nowrap;color:var(--text);animation:svin .35s ease-out both;animation-delay:calc(var(--i) * var(--st) + .45s);pointer-events:none}
-.sbar.best .sv{color:var(--c)}
-.sbar:first-child .sv{left:0;translate:0 0}.sbar:last-child .sv{left:auto;right:0;translate:0 0}
+.sbar .sv{position:absolute;left:50%;bottom:calc(var(--h) + 5px);translate:-50% 0;font-size:.7rem;font-weight:750;white-space:nowrap;color:var(--text);z-index:1;padding:1px 5px;border-radius:7px;background:var(--surface);line-height:1.35;animation:svin .35s ease-out both;animation-delay:calc(var(--i) * var(--st) + .45s);pointer-events:none}
+/* o rótulo tem fundo da cor do painel: a linha da média passa por trás dele sem embolar o número */
+/* a resposta mais rápida: estrela e tempo em ouro, num selo que brilha de leve */
+.sbar.best .sv{color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 0 12px color-mix(in srgb,var(--gold) 45%,transparent);animation:svin .35s ease-out both,goldglow 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * var(--st) + .45s),calc(var(--i) * var(--st) + .8s)}
+@keyframes goldglow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 0 18px color-mix(in srgb,var(--gold) 65%,transparent)}}
 .sbars.dense .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}
 .sbars.dense .sbar .sf{border-radius:4px 4px 0 0}
 .savg{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed color-mix(in srgb,var(--text) 55%,transparent);pointer-events:none;transform-origin:0 50%;animation:avgin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * var(--st) + .2s)}
@@ -596,7 +659,8 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 #boom .p.fita{width:8px;height:12px;border-radius:2px;background:var(--c)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:70;padding:12px 18px;border-radius:14px;background:var(--text);color:var(--bg);font-weight:700;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
-.wm{position:relative;max-width:1180px;margin:-70px auto 0;padding:0 max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom));z-index:2;font-size:.7rem;color:var(--faint);letter-spacing:.04em;pointer-events:none;text-align:right}
+/* rodapé logo abaixo do conteúdo, sem espaço sobrando: a página só rola quando o conteúdo não cabe na janela */
+.wm{position:relative;max-width:1180px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom));z-index:2;font-size:.7rem;color:var(--faint);letter-spacing:.04em;pointer-events:none;text-align:right}
 .wm b{font-weight:700}
 
 @media (max-width:980px){
@@ -635,7 +699,6 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
   .mscroll{padding:22px 18px}.intro-art{margin:-22px -18px 18px}
   .mbox.help{width:100%;height:auto;max-height:86vh}
   .fonts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .wm{margin-top:-60px}
   .kpis3{grid-template-columns:1fr 1fr 1fr}
   .scorecard{padding:22px}
   th,td{padding:9px 8px}
@@ -654,7 +717,35 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
   .hint{margin-top:6px;min-height:20px;font-size:.8rem}
   .kp{gap:7px}.kp button{height:52px}
 }
-@media (max-width:640px) and (max-height:640px){main{padding-top:8px}.kp button{height:44px;border-radius:12px}.ans{height:48px}.stage{padding-top:12px}.ansrow{margin-top:10px}.track{height:32px}}
+/* celular: a partida ocupa a altura toda da tela, do topo até a borda de baixo (acima da barra de gestos do iPhone).
+   O painel da conta cresce para preencher o espaço e o teclado fica embaixo, com teclas que acompanham a altura. */
+/* na partida o rodapé some em qualquer tela; no computador, a partida se ajusta à altura da janela para não rolar */
+[data-screen=game] .wm{display:none}
+@media (min-width:641px){
+  [data-screen=game] main{padding-bottom:22px}
+}
+@media (min-width:641px) and (max-height:700px){
+  [data-screen=game] main{padding-top:12px;padding-bottom:12px}
+  .game{gap:10px}.track{height:38px}
+  .stage{padding:18px 18px 10px}
+  .expr{font-size:min(clamp(2.4rem,11dvh,4.6rem),calc(94cqi / (var(--len,8) * .6)))}
+  .ansrow{margin-top:12px}.ans,.btn.checkbtn.big{height:58px;min-height:58px}
+  .hint{margin-top:6px;min-height:18px}
+}
+@media (min-width:641px) and (max-height:560px){
+  .stage{padding:10px 18px 6px}.ans,.btn.checkbtn.big{height:50px;min-height:50px}.track{height:32px}.ctr{padding:5px 11px}
+}
+/* na partida, a página não "puxa" nem quica ao arrastar o dedo (o resto do bloqueio está no toque, no script) */
+html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
+@media (max-width:640px){
+  [data-screen=game] main{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .game.haskp{display:flex;flex-direction:column;min-height:calc(100vh - 59px - 26px);min-height:calc(100dvh - 61px - env(safe-area-inset-top) - 14px - max(12px,env(safe-area-inset-bottom)))}
+  .game.haskp .stage{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+  .game.haskp .kp button{height:clamp(46px,8.2dvh,76px)}
+  .game.haskp .expr{font-size:min(clamp(2.1rem,min(15vw,7.5dvh),4.8rem),calc(94cqi / (var(--len,8) * .6)))}
+  .game.haskp .ans{height:clamp(50px,7.4dvh,66px)}
+}
+@media (max-width:640px) and (max-height:640px){.game.haskp{min-height:calc(100dvh - 61px - env(safe-area-inset-top) - 8px - max(12px,env(safe-area-inset-bottom)))}.game.haskp .kp button{height:clamp(40px,7dvh,60px)}.game.haskp .ans{height:48px}main{padding-top:8px}.kp button{height:44px;border-radius:12px}.ans{height:48px}.stage{padding-top:12px}.ansrow{margin-top:10px}.track{height:32px}}
 @media (max-width:430px){.brand-t{display:none}.tools{gap:0}}
 @media (max-width:380px){td:first-child,th:first-child{display:none}th,td{padding-left:.3em;padding-right:.3em}td:nth-child(2),th:nth-child(2){padding-left:.6em}td:last-child,th:last-child{padding-right:.6em}td:nth-child(2){min-width:4.6em}.quick{grid-template-columns:1fr 1fr}.quick .qk:last-child{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
 .rm,.rm *,.rm *::before,.rm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -677,7 +768,9 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    Arquitetura: Store · I18n · Geração · Pontuação · Partida · Estatísticas
    · Transição · Interface. Tudo offline, em um único arquivo.
    ========================================================================= */
-const VERSION = '3.7.1';
+/* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
+if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
+const VERSION = '3.10.2';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -716,6 +809,7 @@ function loadState() {
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
   delete s.prefs.resumeFx; delete s.prefs.bonusPos; // opções de teste da 3.7, já decididas
   if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
+  delete s.prefs.bgArt; // opção de teste da 3.9 (desenhos misturados, um por tela ou desligados), já decidida: misturados
   s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
@@ -747,7 +841,7 @@ pt: {
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
   rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
   sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
-  sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
+  sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão e de novo para voltar. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
   sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'sem erros', sp_e1:'1 erro', sp_eN:'{n} erros',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
   needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
@@ -784,7 +878,7 @@ pt: {
   h_levels:'Níveis', h_l1:'Iniciante a Master aumentam a quantidade de algarismos.', h_l2:'<b>Especial</b> alterna os cinco níveis; na divisão, traz quocientes com até 3 casas decimais.', h_l3:'Na divisão, Intermediário e Especialista têm uma variação <b>2</b> com um algarismo a mais no dividendo.',
   h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr. No resumo, escolha <b>Velocidade</b> para ver o bônus de cada resposta num gráfico de barras.',
   h_ghost:'O fantasma', h_g1:'Seu melhor tempo em cada configuração vira um fantasma. Ele começa desligado: ligue-o no menu, acima de <b>Iniciar jogo</b>, ou em Configurações, e ele corre ao seu lado na barra de progresso. Desligado, o jogo continua guardando os recordes, e o botão com o fantasminha no resumo mostra a comparação quando você quiser.',
-  h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Espaço</code> pausa e retoma · <code>Esc</code> fecha janelas · o tempo pausa se você sair da aba.',
+  h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Espaço</code> pausa e retoma · <code>Esc</code> fecha janelas ou volta ao menu inicial · o tempo pausa se você sair da aba.',
   imp_confirm:'Substituir o histórico atual pelo backup?', ok:'OK',
   exp_d:'Copie o texto abaixo e guarde-o, ou baixe o arquivo. Para restaurar, use Importar backup em outro aparelho.', exp_file:'Baixar arquivo', exp_copy:'Copiar', exp_copied:'Backup copiado.', exp_manual:'Selecione o texto e copie manualmente.',
   imp_d:'Cole o texto de um backup ou escolha um arquivo .json.', imp_file:'Escolher arquivo', imp_apply:'Importar texto'
@@ -810,7 +904,7 @@ en: {
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
   rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
   sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
-  sp_avg:'average {v}', sp_tap:'Tap a bar to see the question. ★ marks the fastest; a red top means a wrong attempt.',
+  sp_avg:'average {v}', sp_tap:'Tap a bar to see the question, and again to go back. ★ marks the fastest; a red top means a wrong attempt.',
   sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'no mistakes', sp_e1:'1 mistake', sp_eN:'{n} mistakes',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
   needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
@@ -847,7 +941,7 @@ en: {
   h_levels:'Levels', h_l1:'Beginner to Master add more digits.', h_l2:'<b>Special</b> cycles the five levels; in division it brings quotients with up to 3 decimal places.', h_l3:'In division, Intermediate and Expert have a <b>2</b> variation with one extra digit in the dividend.',
   h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run. In the summary, choose <b>Speed</b> to see each answer\'s bonus as a bar chart.',
   h_ghost:'The ghost', h_g1:'Your best time in each setup becomes a ghost. It starts switched off: turn it on in the menu, above <b>Start game</b>, or in Settings, and it races beside you on the progress bar. While it is off, the game still saves your records, and the little ghost button in the summary shows the comparison whenever you want.',
-  h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Space</code> pauses and resumes · <code>Esc</code> closes dialogs · time pauses when you leave the tab.',
+  h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Space</code> pauses and resumes · <code>Esc</code> closes dialogs or goes back to the main menu · time pauses when you leave the tab.',
   imp_confirm:'Replace the current history with the backup?', ok:'OK',
   exp_d:'Copy the text below and keep it, or download the file. To restore, use Import backup on another device.', exp_file:'Download file', exp_copy:'Copy', exp_copied:'Backup copied.', exp_manual:'Select the text and copy it manually.',
   imp_d:'Paste a backup text or choose a .json file.', imp_file:'Choose file', imp_apply:'Import text'
@@ -1168,7 +1262,9 @@ function setTheme(v, from) {
 }
 /** Troca o idioma com os textos se fundindo: o texto antigo esmaece enquanto o novo aparece no mesmo lugar.
  *  Só a área das telas e a barra do topo participam (View Transitions); o resto da página, com o fundo animado,
- *  continua ao vivo. Sem suporte do navegador, as duas áreas esmaecem e voltam rapidamente. */
+ *  continua ao vivo. Em telas de toque e em navegadores sem suporte, as duas áreas esmaecem e voltam rapidamente:
+ *  no celular, a fusão desenhava a página inteira numa cópia do tamanho da tela com as barras escondidas,
+ *  e os símbolos do fundo davam um tranco até a troca terminar. */
 function setLang(v, from) {
   if (S.prefs.lang === v) return;
   const sel = from && from.dataset.act ? `[data-act="${from.dataset.act}"]` + (from.dataset.v ? `[data-v="${from.dataset.v}"]` : '') : null;
@@ -1179,7 +1275,7 @@ function setLang(v, from) {
   if (reducedMotion() || UI.busy || UI.langBusy) { go(); return; }
   const root = document.documentElement; UI.langBusy = true;
   const done = () => { root.classList.remove('langfx'); UI.langBusy = false; };
-  if (document.startViewTransition) {
+  if (document.startViewTransition && !matchMedia('(pointer: coarse)').matches) {
     root.classList.add('langfx');
     document.startViewTransition(go).finished.then(done, done);
     return;
@@ -1388,7 +1484,7 @@ if (document.fonts) document.fonts.addEventListener('loadingdone', () => fitText
 const RENDER = { home: renderHome, game: renderGame, result: renderResult, stats: renderStats, settings: renderSettings };
 function show(name) {
   stopPreviewCycle();
-  UI.screen = name;
+  UI.screen = name; document.documentElement.dataset.screen = name;
   app.innerHTML = '';
   RENDER[name]();
   renderTop(); fitText();
@@ -1590,7 +1686,7 @@ function exprLen(q) { return (fmtOperand(q.a) + fmtOperand(q.b)).length + 4 + (q
 function renderGame() {
   if (!G) { show('home'); return; }
   const m = G.m, kp = useKeypad(); setBgHue(m.op);
-  app.innerHTML = `<div class="screen game op-${m.op}">
+  app.innerHTML = `<div class="screen game op-${m.op}${kp ? ' haskp' : ''}">
     <div class="hud">
       <div class="counters">
         <div class="ctr"><span>${t('q_n')}</span><b class="tnum" id="gq"></b></div>
@@ -1872,9 +1968,15 @@ function qText(q, html = true) {
 function resPanel(r) { return S.prefs.resView === 'speed' ? speedChart(r) : resTable(r); }
 function resTable(r) {
   const err = r.qs.reduce((s, q) => s + q.e, 0);
-  const rows = r.qs.map((q, i) => `<tr><td>${i + 1}</td><td class="tnum">${qText(q)}</td>
-    <td class="tnum">${fmtSec(q.t)}</td><td class="tnum${q.e ? ' e1' : ''}">${q.e}</td><td class="tnum">${fmtPts(q.bT)}</td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`).join('');
-  return `<section class="panel tablewrap"><table>
+  const best = r.qs.reduce((b, q, i) => q.bT > r.qs[b].bT ? i : b, 0);
+  const rows = r.qs.map((q, i) => {
+    const b = q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b);
+    return `<tr${i === best ? ' class="best"' : ''} style="--c:var(--c-${q.op})"><td><span class="qn tnum">${i === best ? '★ ' : ''}${i + 1}</span></td>
+    <td class="tnum qx">${fmtOperand(q.a)} <span class="o">${SYM[q.op]}</span> ${b} = <b>${fmtMilli(q.ansM, q.dec)}</b></td>
+    <td class="tnum tm">${fmtSec(q.t)}</td><td class="tnum">${q.e ? `<span class="ep">${q.e}</span>` : '<span class="z">—</span>'}</td>
+    <td class="tnum"><span class="bo"><span class="mt" aria-hidden="true"><i style="--w:${q.bT}%"></i></span>${fmtPts(q.bT)}</span></td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`;
+  }).join('');
+  return `<section class="panel tablewrap"><table class="qtab">
         <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
@@ -1911,16 +2013,33 @@ function selectBar(el) {
   el.parentNode.querySelectorAll('.sbar.sel').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel'); $('#spi').innerHTML = speedInfo(q, i).replace(/^([^:]+):/, '<b>$1:</b>');
 }
-/* Com 20 ou 30 questões as barras ficam finas: tocar e arrastar sobre o gráfico seleciona a barra mais próxima. */
-function scrubBars(e) {
-  const box = e.target.closest && e.target.closest('.sbars'); if (!box) return;
-  if (e.type === 'pointermove' && !(e.buttons & 1) && e.pointerType !== 'mouse') return;
+/** Desfaz a seleção e volta ao texto que explica o gráfico. */
+function clearBars() {
+  document.querySelectorAll('.sbar.sel').forEach(b => b.classList.remove('sel'));
+  const pi = $('#spi'); if (pi) pi.textContent = t('sp_tap');
+}
+/** Clique (ou Enter) numa barra: mostra a questão dela; clicar de novo na mesma barra volta ao texto padrão. */
+function toggleBar(el) {
+  if (UI.barDrag) { UI.barDrag = false; return; } // o clique que encerra um arrasto não desfaz a seleção feita arrastando
+  if (el.classList.contains('sel')) clearBars(); else selectBar(el);
+}
+/* Só a parte colorida da barra é clicável (Arte → Gráfico de velocidade). Com 20 ou 30 questões as barras ficam
+   finas: depois de tocar numa barra, arrastar o dedo para os lados seleciona a barra mais próxima. */
+document.addEventListener('pointerdown', e => {
+  UI.barDrag = false;
+  const onBar = e.target.closest && e.target.closest('.sbar .sf');
+  UI.barDown = onBar ? e.clientX : null;
+  // clicar ou tocar fora da parte colorida das barras desfaz a seleção
+  if (!onBar && UI.screen === 'result' && document.querySelector('.sbar.sel')) clearBars();
+});
+document.addEventListener('pointermove', e => {
+  if (UI.barDown == null || !(e.buttons & 1) || Math.abs(e.clientX - UI.barDown) < 6) return;
+  const box = $('.sbars'); if (!box) return;
   const bars = box.children, r = box.getBoundingClientRect();
   const i = Math.max(0, Math.min(bars.length - 1, Math.floor((e.clientX - r.left) / r.width * bars.length)));
-  if (e.type === 'pointerdown' || e.buttons & 1) selectBar(bars[i]);
-}
-document.addEventListener('pointerdown', scrubBars);
-document.addEventListener('pointermove', scrubBars);
+  UI.barDrag = true; selectBar(bars[i]);
+});
+document.addEventListener('pointerup', () => { UI.barDown = null; setTimeout(() => { UI.barDrag = false; }); }); // o clique do fim do arrasto vem antes
 async function shareResult() {
   const r = UI.last && UI.last.rec; if (!r) return;
   const text = t('share_txt', { cfg: cfgLabel(r.mode, r.op, r.eff), n: r.count, p: fmtPts(r.pts), t: fmtClockTenth(r.dur) });
@@ -2300,7 +2419,7 @@ document.addEventListener('click', e => {
       const box = $('#rv'); if (box) { box.innerHTML = resPanel(UI.last.rec); fitText(); }
       break;
     }
-    case 'sbar': selectBar(el); break;
+    case 'sbar': toggleBar(el); break;
     case 'testfade': testFade(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;
@@ -2326,9 +2445,21 @@ function keypad(k) {
   if (navigator.vibrate) navigator.vibrate(6);
   onType();
 }
+/* celular: na partida a tela fica parada. Arrastar o dedo não rola nem "puxa" a página, inclusive no Safari e no Brave do iPhone.
+   Só rolam a fita do Corrente e as janelas abertas; se a partida não couber na janela (celular deitado), a rolagem fica liberada. */
+document.addEventListener('touchmove', e => {
+  if (UI.screen !== 'game' || e.touches.length > 1 || !e.cancelable) return;
+  if (e.target.closest && e.target.closest('.ribbon, #modals')) return;
+  if (document.documentElement.scrollHeight > innerHeight + 1) return;
+  e.preventDefault();
+}, { passive: false });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if ($('#modals').children.length) { e.preventDefault(); closeModal(); return; }
+    // sem janela aberta, Esc volta ao menu inicial; da partida, sai pausando o tempo (a partida fica para Continuar)
+    if (UI.busy || UI.screen === 'home' || !UI.screen) return;
+    e.preventDefault();
+    if (UI.screen === 'game') { if (G && !G.done) leaveGame('home'); } else navigate('home');
     return;
   }
   // espaço pausa e retoma no computador (no celular, o botão de pausa no topo)
@@ -2367,8 +2498,43 @@ function buildBackground() {
       h += `<i class="${k % 4 === 0 ? 'it' : ''}" style="--x:${((k * 61) % 100) - 3}%;--y:${(k * 37) % 92}%;--size:${rnd(L.size[0], L.size[1])}vmin;--angle:${rnd(-24, 18)}deg;--period:${period}s;--delay:-${rnd(0, period)}s;--o:${L.o};--blur:${L.blur}px">${ch}</i>`;
     }
   });
+  // desenhos: dois em cada profundidade, espalhados na largura e no tempo, para nunca chegarem juntos
+  {
+    const arts = [['circulo', 0], ['senoide', 0], ['orbitas', 1], ['parabola', 1], ['pitagoras', 2], ['transferidor', 2]];
+    const AL = [{ size: [20, 24], o: .1, blur: .8, period: [170, 200] }, { size: [27, 31], o: .12, blur: .3, period: [135, 155] }, { size: [34, 38], o: .1, blur: 0, period: [110, 125] }];
+    const xs = [-4, 58, 14, 66, 2, 50], ys = [6, 64, 34, 80, 52, 18];
+    arts.forEach(([name, d], i) => {
+      const L = AL[d], period = rnd(L.period[0], L.period[1]);
+      h += `<span class="art drop" style="--x:${xs[i]}%;--y:${ys[i]}%;--size:${rnd(L.size[0], L.size[1])}vmin;--angle:${rnd(-8, 8)}deg;--period:${period}s;--delay:-${Math.round(period * ((i * 0.37 + Math.random() * 0.12) % 1))}s;--o:${L.o};--blur:${L.blur}px">${BG_ART[name]}</span>`;
+    });
+  }
   bg.innerHTML = h;
 }
+/* ========================= Desenhos do fundo ============================ */
+/** Desenhos do protótipo (assets/arte/desenhos/), redesenhados com um traço só, na cor dos símbolos (currentColor).
+ *  Cada um tem um movimento próprio e lento; com as animações desligadas, ficam parados. */
+const BG_ART = (() => {
+  const serif = 'font-family="Georgia,serif" font-style="italic"';
+  // onda: dois períodos a mais de cada lado, para deslizar 120 (um período) sem mostrar a ponta
+  let wave = '';
+  for (let x = -100; x <= 380; x += 4) wave += (x === -100 ? 'M' : 'L') + x + ' ' + (77 - 38 * Math.sin((x - 20) * Math.PI / 60)).toFixed(2);
+  const peaks = [-70, -10, 50, 110, 170, 230, 290, 350].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 115 : 39}" r="4.5"/>`).join('');
+  // marcas do transferidor, de 5 em 5 graus; as de 30 em 30 são mais longas
+  let ticks = '';
+  for (let a = 5; a < 180; a += 5) {
+    const r = a * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), inner = a % 30 ? 46 : 39;
+    ticks += `M${(102 - 51 * c).toFixed(2)} ${(85 - 51 * sn).toFixed(2)}L${(102 - inner * c).toFixed(2)} ${(85 - inner * sn).toFixed(2)}`;
+  }
+  const svg = (body) => `<svg viewBox="0 0 280 150" aria-hidden="true">${body}</svg>`;
+  return {
+    circulo: svg(`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M40 78H206M122 14v128" opacity=".55" stroke-width="1.5"/><circle cx="122" cy="78" r="53" stroke-width="2.6"/><path d="M142 78a20 20 0 0 0-5.86-14.14"/><g class="ba-spin"><path d="M122 78L159.48 40.52" stroke-width="2.2"/><circle cx="159.48" cy="40.52" r="5.5" fill="currentColor" stroke="none"/></g></g><g fill="currentColor" ${serif}><text x="184" y="40" font-size="20">π/4</text><text x="146" y="72" font-size="15">θ</text></g>`),
+    senoide: svg(`<defs><clipPath id="ba-clip-s"><rect x="18" y="0" width="244" height="150"/></clipPath></defs><path d="M14 77H262M20 136V16" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/><g clip-path="url(#ba-clip-s)"><g class="ba-wave"><path d="${wave}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><g fill="currentColor">${peaks}</g></g></g><path d="M50 30v-7h120v7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="110" y="17" text-anchor="middle" font-size="15" fill="currentColor" ${serif}>2π</text>`),
+    orbitas: svg(`<g fill="none" stroke="currentColor" stroke-width="1.8"><g class="ba-r1"><ellipse cx="141" cy="74" rx="112" ry="29" transform="rotate(-14 141 74)"/></g><g class="ba-r2" opacity=".7"><ellipse cx="141" cy="74" rx="78" ry="49" transform="rotate(29 141 74)"/></g><circle cx="141" cy="74" r="55" opacity=".6" stroke-dasharray="2 5"/><circle cx="141" cy="74" r="31" fill="currentColor" fill-opacity=".12" stroke-width="2.2"/><ellipse cx="141" cy="74" rx="13" ry="31" opacity=".55"/><path d="M37 101Q111 135 241 64" stroke-width="2"/></g><g fill="currentColor"><circle cx="49" cy="81" r="5.5"/><g class="ba-r3"><circle cx="196" cy="74" r="4"/></g><text x="141" y="87" text-anchor="middle" font-size="39" ${serif}>Σ</text></g>`),
+    parabola: svg(`<g fill="none" stroke="currentColor"><path d="M25 115H251m-7-4 7 4-7 4M133 135V12m-4 7 4-7 4 7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 24Q133 207 223 24" stroke-width="3.2"/></g><g fill="currentColor"><circle cx="133" cy="115" r="3.5"/><g class="ba-para" transform="translate(169 100.9)"><circle r="6"/></g><text x="173" y="32" font-size="18" ${serif}>y = x²</text></g>`),
+    pitagoras: svg(`<g transform="translate(86 73) scale(.85)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="currentColor"><path class="ba-sq ba-sq1" d="M0 0v36h-36V0Z" fill-opacity=".1"/><path class="ba-sq ba-sq2" d="M0 0h48v-48H0Z" fill-opacity=".1"/><path class="ba-sq ba-sq3" d="M48 0 84 48 36 84 0 36Z" fill-opacity=".1"/><path d="M0 0h48L0 36Z" fill="none" stroke-width="3.2"/><path d="M0 8h8V0" fill="none" stroke-width="1.5"/><g stroke="none" font-size="18" text-anchor="middle" ${serif}><text x="24" y="-18">b²</text><text x="-18" y="24">a²</text><text x="42" y="48">c²</text></g></g><g fill="currentColor" ${serif}><text x="174" y="68" font-size="20">a² + b²</text><text x="186" y="93" font-size="19">= c²</text></g>`),
+    transferidor: svg(`<g class="ba-rock"><g transform="rotate(-12 140 75)" stroke="currentColor" fill="currentColor"><path d="M45 85a57 57 0 0 1 114 0h-25a32 32 0 0 0-64 0Z" fill-opacity=".14" stroke-width="2.2" stroke-linejoin="round"/><path d="${ticks}" fill="none" stroke-width="1.6"/><path d="M99 90h127L99 139Zm14 9v23l61-23Z" fill-rule="evenodd" fill-opacity=".14" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 75a69 69 0 0 1 106-49" fill="none" stroke-width="1.6"/><circle cx="201" cy="69" r="9" fill-opacity=".3" stroke-width="2"/><text x="94" y="79" font-size="22" stroke="none" ${serif}>θ</text></g></g>`)
+  };
+})();
 function setBgHue(op) { $('#bg').className = op ? 'op-' + op : ''; }
 
 /* ============================== Inicialização =========================== */
