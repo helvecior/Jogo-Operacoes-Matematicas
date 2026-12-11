@@ -36,6 +36,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 22 | [Apagar a versão de iPhone](#pedido-22--apagar-a-versão-de-iphone) | — |
 | 23 | [Onde estão as primeiras versões](#pedido-23--onde-estão-as-primeiras-versões) | — |
 | 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
+| 25 | [Comentários prontos nas Issues de teste](#pedido-25--comentários-prontos-nas-issues-de-teste) | — |
 | 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
 | 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](#novidades-da-versão-310) |
 | 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](#novidades-da-versão-310) |
@@ -1258,6 +1259,34 @@ O jogo passou para a versão 3.10.
 - **Regressão.** Pausa e retomada, bônus, cliques no gráfico, largura da tabela e a partida no computador continuam como antes.
 - **Aparelho físico.** Pendente: a tela cheia pela Tela de Início só pode ser conferida num iPhone e num Android de verdade, com o jogo num endereço próprio. Registrado na Issue #7.
 
+### Pedido 25 · Comentários prontos nas Issues de teste
+
+**Versão do jogo:** não mudou (só documentos e modelos do GitHub).
+
+> As issues de testes poderiam vir com comentários pré feitos para comentarios do teste do computador e do celular, com testes para o navegador brave (que eu uso).
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Comentários prontos do computador e do celular | As duas listas ficam num documento só. O Claude as copia como comentários logo depois de abrir cada Issue de teste e preenche "Novidades desta versão". O usuário marca as caixas e escreve os problemas no próprio comentário. | [Testes em aparelho de verdade](testes-em-aparelho.md) e [CLAUDE.md](../CLAUDE.md), seção 9 |
+| Testes para o Brave | Cada lista começa pelo Brave: jogo abrindo com o Brave Shields ligado, dados guardados depois de fechar o navegador, backup no computador e barra de endereço que aparece e some no celular. O documento explica que o Brave do iPhone usa o motor do Safari. | [Testes em aparelho de verdade](testes-em-aparelho.md) |
+| Modelo de Issue | Modelo **Teste em aparelho de verdade**, com os rótulos `device-test` e `waiting-for-owner`, a versão, o link do jogo e como usar os comentários. | `.github/ISSUE_TEMPLATE/teste-em-aparelho.md` |
+| Issue #7 | A Issue passou a cobrir as versões 3.9.1 e 3.10.0, que vão juntas no pull request #8, e ganhou os dois comentários prontos. | [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7) |
+| Lista de entrega | O item do teste em aparelho e o modelo de pull request citam os dois comentários. | [CLAUDE.md](../CLAUDE.md), seção 8, e `.github/pull_request_template.md` |
+
+Trabalho feito no branch `chore/issues-de-teste`, com pull request separado, como manda a regra de organização do pedido 20.
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de teste. As regras do jogo que cada item confere continuam nos módulos.
+
+#### Verificação
+
+- **Modelo.** O GitHub mostra **Teste em aparelho de verdade** ao criar uma Issue nova.
+- **Issue #7.** Os comentários **Teste no computador** e **Teste no celular** estão logo abaixo dos comentários anteriores, com as caixas desmarcadas.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
 ### Pedido 26 · Esc volta ao menu inicial
 
 **Versão do jogo:** [3.10.1](#novidades-da-versão-310).
@@ -1427,7 +1456,7 @@ O coordenador perguntou se o usuário preferia continuar anotando o teste no com
 #### O que não pertence a nenhum módulo
 
 - **Por que manter a Issue.** O comentário na Issue continua sendo o registro permanente do teste, ligado à versão e ao pull request. Só muda quem escreve.
-- **Pull request #10.** A página `docs/testes-em-aparelho.md` e o modelo de Issue de teste, que estão no pull request #10, foram ajustados para dizer o mesmo.
+- **Pull request #10.** A página `docs/testes-em-aparelho.md` e o modelo de Issue de teste, que estão no pull request #10, foram ajustados para dizer o mesmo. As listas ganharam também o Esc que volta ao menu (pedido 26) e a partida parada ao arrastar o dedo (pedido 28).
 
 #### Verificação
 
@@ -1634,6 +1663,7 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
 - `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
 - `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
+- `docs/testes-em-aparelho.md` e `.github/ISSUE_TEMPLATE/teste-em-aparelho.md` (criados no pedido 25)
 - `game_versions/operacoes-pro.webmanifest`, `assets/pwa/` e `tests/` (criados no pedido 24)
 - `docs/distribuicao.md` (pedido 24)
 - `tests/sem-rolagem-computador.js` (criado no pedido 27)
