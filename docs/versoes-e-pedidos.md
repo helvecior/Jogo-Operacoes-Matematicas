@@ -1535,7 +1535,7 @@ O jogo passou para a versão 3.11.
 #### Verificação
 
 - **Teste automático.** `tests/tela-cheia-celular.js` ganhou três medidas: o iPhone 13 e o iPhone 15 Pro Max como app, com a faixa da hora e a barra de gestos simuladas, e uma sobra de 10 px em que a tela precisa continuar parada. 13 de 13 passaram.
-- **Aparelho físico.** Pendente, no iPhone do usuário, pelo ícone da Tela de Início (Safari). Registrado na Issue de teste da versão 3.11.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo ícone da Tela de Início (Safari). Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
 ### Pedido 37 · Bônus do acerto sem corte no computador
 
@@ -1558,7 +1558,7 @@ Enviado pelo usuário no chat do projeto, com uma captura de tela, como primeiro
 #### Verificação
 
 - **Teste automático.** Novo `tests/partida-no-computador.js`: em seis janelas, nos dois temas, o bônus fica inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação. 12 de 12 passaram. Antes da correção, os 12 falhavam.
-- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na Issue de teste da versão 3.11.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
 ### Pedido 38 · Partida no centro e maior no computador
 
@@ -1584,7 +1584,7 @@ Enviado pelo usuário no chat do projeto, com uma captura de tela, como segundo 
 #### Verificação
 
 - **Teste automático.** `tests/partida-no-computador.js` passou a conferir, em seis janelas e nos dois temas, que o espaço acima e abaixo da partida é parecido, que a página não rola, que o painel ocupa pelo menos 40% da altura e que a conta fica no meio do painel. 24 de 24 passaram. Também conferidos, sem guardar no repositório: as contas mais longas (divisão Especialista 2, Corrente Master e Foco) e a fonte Monoespaçada cabem sem cortes e sem rolar.
-- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na Issue de teste da versão 3.11.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
 ### Pedido 39 · Fantasma do resumo em movimento e mais natural
 
@@ -1617,7 +1617,7 @@ E a ideia do fim da mensagem:
 #### Verificação
 
 - **Teste automático.** Novo `tests/fantasma-do-resumo.js`: no computador e no iPhone 13, nos dois temas, nos três resultados, o fantasma muda de lugar, a barra e o texto ondulam e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. 24 de 24 passaram.
-- **Aparelho físico.** Pendente, no computador e no celular do usuário. Registrado na Issue de teste da versão 3.11.
+- **Aparelho físico.** Pendente, no computador e no celular do usuário. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
 ### Pedido 40 · Nomes das operações dentro dos botões no celular
 
@@ -1645,7 +1645,7 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 #### Verificação
 
 - **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
-- **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na Issue de teste da versão 3.11.
+- **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro
 
