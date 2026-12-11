@@ -1,4 +1,5 @@
-// Teste: no celular, a partida ocupa a altura toda da tela, sem sobrar espaço embaixo e sem rolar.
+// Teste: no celular, a partida ocupa a altura toda da tela, sem sobrar espaço embaixo e sem rolar,
+// e fica parada ao arrastar o dedo, sem deixar de aceitar os toques no teclado.
 // Como rodar (na pasta do repositório):  node tests/tela-cheia-celular.js
 // Precisa do Playwright com o Chromium instalado.
 const { chromium, devices } = require('playwright');
@@ -24,9 +25,18 @@ const APARELHOS = ['iPhone 13', 'iPhone SE', 'iPhone 15 Pro Max', 'Pixel 7', 'Ga
         telaLargura: innerWidth, fimTeclado: Math.round(kp.bottom) };
     });
     const sobra = m.altura - m.fimTeclado;
-    const ok = m.pagina <= m.altura && m.largura <= m.telaLargura && sobra >= 0 && sobra <= 30 && !erros.length;
+    // arrastar o dedo na partida não move a página (o jogo cancela o arraste) e o toque numa tecla continua funcionando
+    const parada = await page.evaluate(() => {
+      const el = document.querySelector('.stage');
+      const t = new Touch({ identifier: 1, target: el, clientX: 100, clientY: 300 });
+      const ev = new TouchEvent('touchmove', { touches: [t], targetTouches: [t], changedTouches: [t], bubbles: true, cancelable: true });
+      el.dispatchEvent(ev); return ev.defaultPrevented;
+    });
+    const tecla = await page.$('.kp button'); const digito = await tecla.textContent(); await tecla.tap();
+    const toque = (await page.evaluate(() => document.querySelector('#ans').value)) === digito.trim();
+    const ok = m.pagina <= m.altura && m.largura <= m.telaLargura && sobra >= 0 && sobra <= 30 && parada && toque && !erros.length;
     if (!ok) falhas++;
-    console.log(`${ok ? 'ok   ' : 'FALHA'} ${nome} (${tema}): tela ${m.altura}px, página ${m.pagina}px, sobra embaixo do teclado ${sobra}px${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
+    console.log(`${ok ? 'ok   ' : 'FALHA'} ${nome} (${tema}): tela ${m.altura}px, página ${m.pagina}px, sobra embaixo do teclado ${sobra}px, arraste parado ${parada ? 'sim' : 'não'}, toque na tecla ${toque ? 'sim' : 'não'}${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
     await ctx.close();
   }
   await browser.close();

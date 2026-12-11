@@ -15,7 +15,7 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 - [ ] Links e âncoras dos documentos alterados conferidos.
 - [ ] Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
 - [ ] Jogo republicado no mesmo artifact.
-- [ ] Capturas do computador e do celular, nos dois temas.
+- [ ] Capturas conferidas no computador e no celular, nos dois temas (mandadas no chat só se o usuário pediu).
 - [ ] Teste em aparelho de verdade: Issue com o rótulo `device-test`, com os comentários do computador e do celular. Número:
 
 ## Aprovação e release
