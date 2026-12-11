@@ -35,6 +35,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
 | 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
+| 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](#novidades-da-versão-310) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -47,7 +48,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.10
 
-**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10) e [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) (versão 3.10.1).
+**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -55,8 +56,9 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
 | Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
 | Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
+| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#rodapé-e-rolagem) |
 
-**Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console.
+**Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console. Na 3.10.1, `tests/sem-rolagem-computador.js`: 40 de 40 passaram (cinco janelas, nos dois temas), e `tests/tela-cheia-celular.js` continuou com 10 de 10.
 
 ### Novidades da versão 3.9
 
@@ -1222,6 +1224,35 @@ O jogo passou para a versão 3.10.1.
 - **Teste automático.** `tests/sem-rolagem-computador.js` confere o Esc na partida, no resumo e nas estatísticas em cinco tamanhos de janela, nos dois temas (veja o [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa)).
 - **Aparelho físico.** Pendente, no computador do usuário, pelo Brave. Registrado na Issue #7.
 
+### Pedido 27 · Telas do computador sem rolar à toa
+
+**Versão do jogo:** [3.10.1](#novidades-da-versão-310).
+
+Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no computador (usando o github pages) (v.3.10.0)":
+
+> - a tela de conclusão da partida está com possibilidade de descer a tela sem precisar.
+> - a tela de partida também pode rolar o mouse, não quero possa ser rolado o mouse e descer a tela
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Resumo sem descer a tela sem precisar | A página reservava 90 px vazios embaixo de toda tela para o rodapé, que era puxado para cima por cima do conteúdo. No resumo, isso fazia a tela descer cerca de 20 px mesmo com tudo cabendo na janela. Agora o rodapé fica logo abaixo do conteúdo, sem espaço reservado, e a tela só rola quando o conteúdo é maior que a janela. | [Interface · Rodapé e rolagem](modulos/interface.md#rodapé-e-rolagem) |
+| Partida sem rolar com o mouse | O rodapé não aparece mais na partida, também no computador. Em janelas baixas, como o Brave com a barra de favoritos num notebook, a partida fica mais compacta (topo, barra de progresso, conta, campo e botão) e cabe inteira na janela, até 1280 × 560. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Juntados.** Os dois itens viraram um pedido só, porque tinham a mesma causa: o espaço vazio reservado embaixo das telas para o rodapé.
+- **Interpretação.** "Descer a tela sem precisar" foi lido como a tela rolar sem haver conteúdo escondido. Numa janela baixa, o resumo ainda rola, porque o gráfico e a caixa de pontuação não cabem inteiros; aí a rolagem é necessária para ver tudo.
+- **Teste automático.** Criado `tests/sem-rolagem-computador.js`, que confere este pedido e o [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial).
+
+#### Verificação
+
+- **Rolagem.** `tests/sem-rolagem-computador.js`: 40 de 40 passaram, em 1366 × 860, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas. Antes, em 1366 × 860, o resumo descia 20 px sem nada embaixo.
+- **Celular.** `tests/tela-cheia-celular.js`: 10 de 10 passaram; a partida no celular não mudou.
+- **Regressão.** Pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico e largura da tabela em 320, 375 e 390 px continuam como antes.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo Brave. Registrado na Issue #7.
+
 ## Parte 3 · Antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -1387,5 +1418,6 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
 - `game_versions/operacoes-pro.webmanifest`, `assets/pwa/` e `tests/` (criados no pedido 24)
 - `docs/distribuicao.md` (pedido 24)
+- `tests/sem-rolagem-computador.js` (criado no pedido 27)
 
 [Voltar ao mapa dos módulos](../README.md)
