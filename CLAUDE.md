@@ -50,6 +50,8 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 
 - **(usuário)** A versão fica na constante `VERSION` de `game_versions/Operacoes-Pro.html` e aparece no rodapé. O número do meio sobe com uma novidade (3.8 → 3.9) e o último com um ajuste pequeno ou uma escolha entre opções (3.9 → 3.9.1). Pedidos que só mudam documentos não mudam a versão.
 - **(usuário)** Cada versão juntada ao `main` ganha uma release no GitHub, com tag `vX.Y` ou `vX.Y.Z`. O usuário publica a release pelo site, porque o ambiente do Claude não pode criar releases nem tags; o Claude prepara o link do formulário já preenchido. Uma versão que ainda não está no `main` entra como pré-lançamento.
+- **(usuário)** As notas de cada release trazem o link do site (https://helvecior.github.io/Jogo-Operacoes-Matematicas/), que mostra sempre a versão mais atual, e o arquivo do jogo daquela versão anexado, com o nome `Operacoes-Pro-vX.Y.Z.html`, para jogar essa versão no navegador, mesmo sem internet. O site publica uma versão só, por isso não há um link do site para cada versão. O Claude prepara o arquivo em `/mnt/project-files/releases/` e o usuário o arrasta para a release.
+- **(prática)** Depois que o usuário publica uma release, o Claude confere se a tag aponta para um commit em que a constante `VERSION` é a da release.
 - **(prática)** Releases já escolhidas: `v1.0`, `v1.2` e `v1.3` (protótipo feito com o ChatGPT) e `v3.0`, `v3.5` e `v3.8.1` (edição Pro). Links prontos em `/mnt/project-files/releases/criar-releases.md`.
 
 ## 5. Publicação
