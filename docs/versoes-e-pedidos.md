@@ -34,6 +34,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
+| 25 | [Comentários prontos nas Issues de teste](#pedido-25--comentários-prontos-nas-issues-de-teste) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1193,6 +1194,34 @@ O jogo passou para a versão 3.10.
 - **Regressão.** Pausa e retomada, bônus, cliques no gráfico, largura da tabela e a partida no computador continuam como antes.
 - **Aparelho físico.** Pendente: a tela cheia pela Tela de Início só pode ser conferida num iPhone e num Android de verdade, com o jogo num endereço próprio. Registrado na Issue #7.
 
+### Pedido 25 · Comentários prontos nas Issues de teste
+
+**Versão do jogo:** não mudou (só documentos e modelos do GitHub).
+
+> As issues de testes poderiam vir com comentários pré feitos para comentarios do teste do computador e do celular, com testes para o navegador brave (que eu uso).
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Comentários prontos do computador e do celular | As duas listas ficam num documento só. O Claude as copia como comentários logo depois de abrir cada Issue de teste e preenche "Novidades desta versão". O usuário marca as caixas e escreve os problemas no próprio comentário. | [Testes em aparelho de verdade](testes-em-aparelho.md) e [CLAUDE.md](../CLAUDE.md), seção 9 |
+| Testes para o Brave | Cada lista começa pelo Brave: jogo abrindo com o Brave Shields ligado, dados guardados depois de fechar o navegador, backup no computador e barra de endereço que aparece e some no celular. O documento explica que o Brave do iPhone usa o motor do Safari. | [Testes em aparelho de verdade](testes-em-aparelho.md) |
+| Modelo de Issue | Modelo **Teste em aparelho de verdade**, com os rótulos `device-test` e `waiting-for-owner`, a versão, o link do jogo e como usar os comentários. | `.github/ISSUE_TEMPLATE/teste-em-aparelho.md` |
+| Issue #7 | A Issue passou a cobrir as versões 3.9.1 e 3.10.0, que vão juntas no pull request #8, e ganhou os dois comentários prontos. | [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7) |
+| Lista de entrega | O item do teste em aparelho e o modelo de pull request citam os dois comentários. | [CLAUDE.md](../CLAUDE.md), seção 8, e `.github/pull_request_template.md` |
+
+Trabalho feito no branch `chore/issues-de-teste`, com pull request separado, como manda a regra de organização do pedido 20.
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de teste. As regras do jogo que cada item confere continuam nos módulos.
+
+#### Verificação
+
+- **Modelo.** O GitHub mostra **Teste em aparelho de verdade** ao criar uma Issue nova.
+- **Issue #7.** Os comentários **Teste no computador** e **Teste no celular** estão logo abaixo dos comentários anteriores, com as caixas desmarcadas.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
 ## Parte 3 · Antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -1355,6 +1384,7 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (no pedido 16, juntado a este documento; no pedido 13, recebeu o histórico e os outros arquivos de `arquivos-ia/prompts/` e `arquivos-ia/relatorios/` foram apagados)
 - `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
 - `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
+- `docs/testes-em-aparelho.md` e `.github/ISSUE_TEMPLATE/teste-em-aparelho.md` (criados no pedido 25)
 - `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
 - `game_versions/operacoes-pro.webmanifest`, `assets/pwa/` e `tests/` (criados no pedido 24)
 - `docs/distribuicao.md` (pedido 24)

@@ -65,7 +65,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 - **(prática)** Testes com Playwright no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro.
 - **(prática)** Em cada pedido, repetir todos os testes anteriores: geração das contas, pontuação, os três modos, fantasma, pausa e retomada (Espaço no computador, de qualquer lugar da tela), estatísticas, backup, teclado no celular, troca de tema, transições, fundo com símbolos e desenhos, gráfico de velocidade e comandos do tutorial.
 - **(prática)** Para a largura, medir todas as telas nas quatro fontes e nos dois idiomas, com as contas e os tempos mais longos possíveis. A fonte Humanista é simulada com uma fonte alargada, porque a Gill Sans do iPhone não existe no ambiente de testes.
-- **(prática)** Sempre informar que o teste em aparelho físico está pendente. Essa pendência fica numa Issue com o rótulo `device-test`.
+- **(prática)** Sempre informar que o teste em aparelho físico está pendente. Essa pendência fica numa Issue com o rótulo `device-test` (veja a seção 9).
 - **(prática)** Separar falhas do próprio teste de falhas do jogo e dizer qual é qual.
 
 ## 7. Capturas e opções visuais
@@ -85,13 +85,14 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
   6. Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
   7. Jogo republicado no mesmo artifact.
   8. Capturas do computador e do celular, nos dois temas.
-  9. Teste em celular de verdade: pendente, numa Issue com o rótulo `device-test`, com o número citado.
+  9. Teste em aparelho de verdade: pendente, numa Issue com o rótulo `device-test` e os dois comentários prontos (computador e celular), com o número citado.
 - **(usuário)** O modelo de pull request (`.github/pull_request_template.md`) traz a mesma lista e mais dois itens, para o PR que leva a versão aprovada ao `main`: "o usuário aprovou esta versão" e "release criada pelo usuário no site".
 
 ## 9. Pendências (Issues no GitHub)
 
 - **(usuário)** Pendências, ideias e bugs viram Issues no GitHub, em português. Só os rótulos ficam em inglês: `bug` (defeito), `enhancement` (ideia ou melhoria), `documentation` (documentos), `device-test` (teste em aparelho de verdade) e `waiting-for-owner` (espera uma decisão ou ação do usuário).
 - **(usuário)** O que fica pendente numa entrega vira uma Issue, com a descrição do que falta fazer. Antes de começar um trabalho, o Claude consulta as Issues abertas.
+- **(usuário)** **Issues de teste.** Cada versão ganha uma Issue de teste em aparelho de verdade, aberta pelo modelo `.github/ISSUE_TEMPLATE/teste-em-aparelho.md`. Logo depois de abrir, o Claude posta dois comentários prontos, copiados de `docs/testes-em-aparelho.md`: **Teste no computador** e **Teste no celular**, com os itens do navegador Brave, que o usuário usa. Em cada comentário, o Claude preenche "Novidades desta versão" com o que a versão mudou. Se uma Issue de teste cobrir mais de uma versão, os comentários dizem quais. Quando uma regra do jogo muda, as listas de `docs/testes-em-aparelho.md` mudam junto.
 - **(usuário)** Para pedir a solução, o usuário dá a ordem no chat do projeto, por exemplo "resolva a #7". Detalhes a mais vão no chat ou num comentário na Issue.
 - **(usuário)** O commit ou o PR que resolve uma Issue leva `Closes #N` na mensagem; a Issue fecha quando o PR entra no `main`. O pedido em `docs/versoes-e-pedidos.md` cita o número da Issue.
 

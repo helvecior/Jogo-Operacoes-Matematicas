@@ -1,0 +1,75 @@
+# Testes em aparelho de verdade
+
+Os testes automáticos simulam o computador e o celular, mas não substituem um aparelho de verdade. Cada versão ganha uma Issue de teste no GitHub, com o rótulo `device-test`. Uma Issue é uma página de pendência no GitHub, com comentários e caixas de marcar.
+
+O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSUE_TEMPLATE/teste-em-aparelho.md) e, logo depois, posta os dois comentários abaixo: um para o computador e outro para o celular. Ao postar, ele acrescenta em cada comentário as novidades da versão que precisam de conferência. O usuário marca as caixas no próprio comentário (pelo **⋯ → Edit**) e escreve os problemas no fim dele.
+
+**Navegador.** O usuário joga no Brave. No computador e no Android, o Brave usa o mesmo motor do Chrome (Chromium). No iPhone, todo navegador usa o motor do Safari (WebKit), então o Brave do iPhone se comporta como o Safari. O **Brave Shields** (o leão na barra de endereço) bloqueia anúncios e rastreadores e pode impedir que uma página guarde dados. Por isso os testes começam com o Shields ligado, que é o padrão.
+
+**Problemas encontrados.** Cada problema vira uma Issue `bug` separada, com o número citado no comentário. Quando as duas listas estiverem conferidas e os problemas tiverem Issue própria, a Issue de teste pode ser fechada.
+
+## Comentário do computador
+
+```markdown
+### Teste no computador
+
+**Computador e sistema:** <!-- ex.: notebook Dell, Windows 11 -->
+**Navegador:** Brave, versão <!-- Menu ≡ → Sobre o Brave -->
+**Endereço usado:** <!-- link do artifact ou GitHub Pages -->
+
+**Brave**
+- [ ] O jogo abre sem erro com o Brave Shields ligado (o leão na barra de endereço)
+- [ ] Ao fechar e abrir o Brave, as estatísticas, os recordes e as configurações continuam lá
+- [ ] Backup: exportar e importar funcionam (ou o botão "Copiar", quando o download não funcionar)
+
+**Jogo**
+- [ ] Animações aparecem (Configurações → Animações → Ligado)
+- [ ] Fundo animado com os desenhos misturados aos símbolos
+- [ ] Troca de tema e de idioma, sem travar o fundo
+- [ ] Espaço pausa e retoma de qualquer lugar da tela
+- [ ] Esc fecha as janelas abertas (ajuda, confirmações)
+- [ ] Nenhuma tela rola com a roda do mouse quando tudo cabe na janela
+- [ ] Explosão de pontos no fim da partida
+- [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
+- [ ] Janela pela metade da tela: nada arrasta para os lados
+
+**Novidades desta versão**
+<!-- o Claude preenche ao postar -->
+
+**Problemas encontrados** (um por linha; cada um vira uma Issue `bug`)
+- 
+```
+
+## Comentário do celular
+
+```markdown
+### Teste no celular
+
+**Celular e sistema:** <!-- ex.: iPhone 13, iOS 18 -->
+**Navegador:** Brave, versão <!-- Configurações → Sobre o Brave -->
+**Endereço usado:** <!-- link do artifact ou GitHub Pages -->
+
+**Brave**
+- [ ] O jogo abre sem erro com o Brave Shields ligado (o leão na barra de endereço)
+- [ ] Ao fechar o Brave (tirar da lista de apps abertos) e abrir de novo, as estatísticas e as configurações continuam lá
+- [ ] A barra de endereço do Brave, ao aparecer e sumir, não corta a partida nem o teclado do jogo
+
+**Jogo**
+- [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio
+- [ ] O teclado numérico do jogo funciona e não cobre a conta
+- [ ] Nenhuma tela arrasta para os lados, nas quatro fontes
+- [ ] Pausa e retomada (tocar no campo ou em ▶)
+- [ ] Troca de tema e de idioma, sem travar o fundo animado
+- [ ] Fundo animado com os desenhos misturados aos símbolos
+- [ ] Explosão de pontos no fim da partida
+- [ ] Gráfico Velocidade no resumo (tocar na barra)
+- [ ] Fonte Humanista (Gill Sans, só existe no iPhone)
+
+**Novidades desta versão**
+<!-- o Claude preenche ao postar -->
+
+**Problemas encontrados** (um por linha; cada um vira uma Issue `bug`)
+- 
+```
+
+Quando uma regra do jogo muda, a lista muda junto, no mesmo trabalho. As regras de cada item estão nos [módulos](../README.md#onde-fazer-cada-alteração).
