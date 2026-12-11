@@ -18,6 +18,10 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 - [ ] Capturas conferidas no computador e no celular, nos dois temas (mandadas no chat só se o usuário pediu).
 - [ ] Teste em aparelho de verdade: Issue com o rótulo `device-test`, com os comentários do computador e do celular. Número:
 
+## Congelado para teste
+
+- [ ] Desde o início do teste, só entraram neste pull request correções do que o teste encontrou. Pedidos novos viraram Issues para o próximo ciclo: <!-- números das Issues, ou "nenhum" -->
+
 ## Aprovação e release
 
 - [ ] O usuário aprovou esta versão.
