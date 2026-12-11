@@ -47,6 +47,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
 | 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
 | 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
+| 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -60,14 +61,15 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.11
 
-**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador).
+**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Partida parada no modo de app | Com o jogo aberto pelo ícone da Tela de Início do iPhone, a partida não rola mais um pouquinho ao arrastar o dedo. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Bônus do acerto inteiro | No computador, os pontos e o tempo de cada acerto aparecem inteiros acima do contador **Pontos**, sem serem cortados pela barra do topo. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Partida no centro e maior | No computador, a partida ocupa a altura da janela: o painel da conta cresce, a conta, o campo e o botão ficam maiores e no meio dele, e não sobra faixa vazia embaixo. [Detalhes](modulos/interface.md#durante-a-partida) |
 
-**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo em seis janelas, 12 de 12. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
+**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
 
@@ -1552,6 +1554,32 @@ Enviado pelo usuário no chat do projeto, com uma captura de tela, como primeiro
 #### Verificação
 
 - **Teste automático.** Novo `tests/partida-no-computador.js`: em seis janelas, nos dois temas, o bônus fica inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação. 12 de 12 passaram. Antes da correção, os 12 falhavam.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na Issue de teste da versão 3.11.
+
+### Pedido 38 · Partida no centro e maior no computador
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#19](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/19).
+
+Enviado pelo usuário no chat do projeto, com uma captura de tela, como segundo item de "Problemas encontrados versão PC":
+
+> a caixa de operação não está centralizado na tela do computador (imagem 2), seria melhor se ocupasse mais espaço na tela também
+
+**Interpretação.** "Caixa de operação" é o painel da partida com a conta, o campo e o botão **Conferir resposta**. Na captura, ele estava centralizado na largura, mas encostado no alto, com uma faixa vazia grande embaixo. A correção põe a partida no centro da altura e faz o painel crescer até ocupar o espaço livre.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Partida no centro da altura | No computador, a área das telas passa a ter a altura da janela abaixo da barra do topo, e a partida se estica para ocupá-la. Numa janela muito alta, a partida para em 780 px de altura e fica no meio. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+| Painel e conta maiores | O painel da conta cresce para preencher o espaço, e a conta, o campo e o botão ficam no meio dele. A largura máxima da partida passou de 860 para 1 040 px. A conta, o campo e o botão crescem com a altura da janela. Numa janela de 1536 × 684 px, como a do usuário, a conta passou de cerca de 74 px para 103 px de altura de letra. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Teclado na tela no computador.** Com **Configurações → Teclado na tela → Ligado** num computador com a janela baixa, a partida já rolava antes desta versão, porque o teclado não cabe. Para não piorar esse caso, o painel não cresce quando o teclado na tela está ligado. O problema antigo ficou registrado na [Issue #23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23), para um próximo ciclo.
+
+#### Verificação
+
+- **Teste automático.** `tests/partida-no-computador.js` passou a conferir, em seis janelas e nos dois temas, que o espaço acima e abaixo da partida é parecido, que a página não rola, que o painel ocupa pelo menos 40% da altura e que a conta fica no meio do painel. 24 de 24 passaram. Também conferidos, sem guardar no repositório: as contas mais longas (divisão Especialista 2, Corrente Master e Foco) e a fonte Monoespaçada cabem sem cortes e sem rolar.
 - **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro

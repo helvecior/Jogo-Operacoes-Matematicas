@@ -724,17 +724,28 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 /* acima dos contadores fica sempre espaço livre para o bônus do acerto (+pontos e tempo), que não pode passar por baixo da barra do topo */
 @media (min-width:641px){
   [data-screen=game] main{padding-top:30px;padding-bottom:22px}
+  /* computador: a partida fica no centro da altura da janela e o painel da conta cresce para ocupar o espaço livre
+     (com o teclado na tela ligado no computador, o painel não cresce, para o teclado caber) */
+  [data-screen=game] main{display:flex;flex-direction:column;min-height:calc(100vh - 66px);min-height:calc(100dvh - var(--toph,66px))}
+  [data-screen=game] .game{width:100%;flex:0 0 auto;margin:auto}
+  [data-screen=game] .game:not(.haskp){max-width:1040px;flex:1 0 auto;max-height:780px;display:flex;flex-direction:column}
+  .game:not(.haskp)>.stage{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(28px,5dvh,56px);padding-bottom:clamp(22px,4dvh,40px)}
+  .game:not(.haskp)>.stage .carry{align-self:center}
+  .game:not(.haskp) .expr{font-size:min(clamp(2.6rem,15dvh,7.5rem),calc(94cqi / (var(--len,8) * .6)))}
+  .game:not(.haskp) .ans{width:min(100%,clamp(340px,52dvh,480px));height:clamp(60px,10.5dvh,92px);font-size:clamp(2.1rem,5dvh,2.7rem)}
+  .game:not(.haskp) .ans:placeholder-shown,.game:not(.haskp) .ans::placeholder{font-size:clamp(1.1rem,2.4dvh,1.35rem)}
+  .game:not(.haskp) .btn.checkbtn.big{height:clamp(60px,10.5dvh,92px);font-size:clamp(1.08rem,2.4dvh,1.3rem);padding:0 clamp(20px,3dvh,30px)}
 }
 @media (min-width:641px) and (max-height:700px){
   [data-screen=game] main{padding-top:28px;padding-bottom:12px}
   .game{gap:10px}.track{height:38px}
-  .stage{padding:18px 18px 10px}
-  .expr{font-size:min(clamp(2.4rem,11dvh,4.6rem),calc(94cqi / (var(--len,8) * .6)))}
-  .ansrow{margin-top:12px}.ans,.btn.checkbtn.big{height:58px;min-height:58px}
+  .ansrow{margin-top:12px}
   .hint{margin-top:6px;min-height:18px}
+  .game.haskp>.stage{padding:18px 18px 10px}.game.haskp .ans{height:58px}
+  .game.haskp .expr{font-size:min(clamp(2.4rem,11dvh,4.6rem),calc(94cqi / (var(--len,8) * .6)))}
 }
 @media (min-width:641px) and (max-height:560px){
-  .stage{padding:10px 18px 6px}.ans,.btn.checkbtn.big{height:50px;min-height:50px}.track{height:32px}.ctr{padding:5px 11px}
+  .stage,.game:not(.haskp)>.stage{padding:10px 18px 6px}.ans,.btn.checkbtn.big,.game:not(.haskp) .ans,.game:not(.haskp) .btn.checkbtn.big{height:54px;min-height:54px}.track{height:32px}.ctr{padding:5px 11px}
 }
 /* na partida, a página não "puxa" nem quica ao arrastar o dedo (o resto do bloqueio está no toque, no script) */
 html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
