@@ -33,6 +33,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 19 | [Revisão das regras de trabalho](#pedido-19--revisão-das-regras-de-trabalho) | — |
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
+| 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -42,6 +43,18 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.10
+
+**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10).
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Partida ocupando a tela toda do celular | A partida ocupa a altura visível inteira do celular, sem rolar e sem espaço vazio embaixo; a conta, o campo e o teclado crescem com a altura do aparelho. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
+| Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
+
+**Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console.
 
 ### Novidades da versão 3.9
 
@@ -1150,6 +1163,36 @@ A publicação de um segundo arquivo no artifact ficou anotada no [CLAUDE.md](..
 - **Publicação.** O artifact passou a ter dois arquivos, `index.html` e `miniatura.png`. A linha da miniatura está nos primeiros 8 KB do jogo.
 - **Pendente.** Conferir a prévia num aplicativo de conversa de verdade. Alguns aplicativos guardam a prévia antiga de um link por um tempo.
 
+### Pedido 24 · Jogo ocupando a tela inteira do celular
+
+**Versão do jogo:** [3.10](#novidades-da-versão-310).
+
+> Eu tenho um pedido a fazer, eu gostaria que o jogo no site ocupasse toda a tela do iphone (toda a tela de todo celular que puder) para ficar bonito.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.10.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Ocupar a tela do iPhone e dos outros celulares | Antes, a partida no celular terminava no meio da tela nos aparelhos altos (no Pixel 7 sobravam cerca de 200 px vazios embaixo) e passava um pouco da tela nos baixos, obrigando a rolar (no iPhone 13, 55 px a mais, por causa do espaço reservado embaixo para o rodapé). Agora a partida ocupa exatamente a altura visível: o painel da conta cresce, o teclado fica embaixo, acima da barra de gestos, e as teclas, o campo e a conta crescem com a altura. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+| Esconder as barras do navegador | Uma página aberta no navegador não pode esconder as barras dele. O jogo agora traz o necessário para abrir em tela cheia quando adicionado à Tela de Início: marcações do iPhone com a barra de status transparente, o manifesto do Android em `game_versions/operacoes-pro.webmanifest` e ícones em `assets/pwa/`. | [Distribuição · Tela cheia no celular](distribuicao.md#tela-cheia-no-celular) |
+
+#### O que não pertence a nenhum módulo
+
+- **Interpretação.** "Toda a tela" foi lido como duas coisas: a partida preencher a altura da tela, sem sobra nem rolagem, e o jogo poder abrir sem as barras do navegador. A segunda depende de onde o jogo está publicado.
+- **Link do Claude.** O jogo publicado no Claude abre dentro de uma página do Claude, que tem o próprio topo e não permite tela cheia. Para a tela cheia, o jogo precisa ser servido direto, por exemplo pelo GitHub Pages do repositório, que só o usuário pode ligar, em **Settings → Pages**.
+- **Testes automáticos.** Criada a pasta `tests/`, pedida nas regras de trabalho, com o teste deste pedido e um `README.md` que explica como rodar.
+- **Branch.** Trabalho feito no branch `versao/3.10`, a partir do branch da 3.9.1, porque o pull request da 3.9.1 ainda não entrou no `main`.
+- **Número do pedido.** Os pedidos 22 e 23 estão no branch `chore/versoes-antigas`, ainda não juntado; por isso este é o 24.
+
+#### Verificação
+
+- **Altura.** `tests/tela-cheia-celular.js`, na divisão Master: 10 de 10 passaram. Em todos, a página tem a altura da tela e o teclado termina 14 px acima da borda de baixo.
+- **Largura.** A conta mais longa (`685 ÷ 137`) coube em 320 × 568 sem alargar a tela.
+- **Regressão.** Pausa e retomada, bônus, cliques no gráfico, largura da tabela e a partida no computador continuam como antes.
+- **Aparelho físico.** Pendente: a tela cheia pela Tela de Início só pode ser conferida num iPhone e num Android de verdade, com o jogo num endereço próprio. Registrado na Issue #7.
+
 ## Parte 3 · Antes da edição Pro
 
 Estes pedidos foram feitos antes da edição Pro e geraram o protótipo `game_versions/Codigo-do-jogo.html` e os módulos. Até o pedido 13, cada um ficava num arquivo próprio em `arquivos-ia/prompts/`, e dois deles tinham um relatório em `arquivos-ia/relatorios/`. Os pedidos estão copiados palavra por palavra. Dos relatórios, ficou aqui o que não está em nenhum módulo.
@@ -1313,5 +1356,7 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
 - `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
 - `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
+- `game_versions/operacoes-pro.webmanifest`, `assets/pwa/` e `tests/` (criados no pedido 24)
+- `docs/distribuicao.md` (pedido 24)
 
 [Voltar ao mapa dos módulos](../README.md)
