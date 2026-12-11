@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -45,6 +45,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
 | 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
+| 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -55,6 +56,16 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.11
+
+**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone).
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Partida parada no modo de app | Com o jogo aberto pelo ícone da Tela de Início do iPhone, a partida não rola mais um pouquinho ao arrastar o dedo. [Detalhes](modulos/interface.md#durante-a-partida) |
+
+**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
 
@@ -1489,6 +1500,34 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 - **Regra.** A seção 3 do `CLAUDE.md` tem a regra do pull request congelado, sem contradizer as regras de branch.
 - **Modelo.** O modelo de pull request mostra a parte **Congelado para teste**.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
+### Pedido 36 · Partida parada no modo de app do iPhone
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#14](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/14).
+
+Anotado pelo usuário no teste da versão 3.10.2 no iPhone ([Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7)) e guardado na Issue #14 para a versão seguinte:
+
+> Fazendo o teste disso, tiver que fazer isso pelo safari, a opção não apareceu pelo brave.
+>
+> Abri o ícone e ao jogar a partida, tinha como descer e subir, apenas um pouquinho.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.11.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tela parada no modo de app | O jogo passou a medir a altura real da barra do topo, que no modo de app inclui a faixa da hora e da bateria, em vez de usar um número fixo. Assim a partida cabe certinho na tela. Além disso, uma sobra de poucos pixels não solta mais a tela: a rolagem só volta quando a partida passa mais de 48 px da janela, como no celular deitado. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa provável.** No modo de app, a faixa da hora e a barra de gestos mudam a altura disponível. A partida passava alguns pixels da tela, e o jogo entendia que ela não cabia e liberava a rolagem.
+- **Rascunho.** A correção foi esboçada no fim da versão 3.10.2 e aplicada agora, no ciclo da 3.11, como combinado na Issue. `Closes #14` vai no commit.
+
+#### Verificação
+
+- **Teste automático.** `tests/tela-cheia-celular.js` ganhou três medidas: o iPhone 13 e o iPhone 15 Pro Max como app, com a faixa da hora e a barra de gestos simuladas, e uma sobra de 10 px em que a tela precisa continuar parada. 13 de 13 passaram.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo ícone da Tela de Início (Safari). Registrado na Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro
 
