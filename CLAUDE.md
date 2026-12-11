@@ -70,8 +70,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 
 ## 7. Capturas e opções visuais
 
-- **(usuário)** Resultados visuais são mostrados no chat, com capturas de tela ou GIFs, para o usuário ver e pedir mudanças antes de aprovar.
-- **(usuário)** Cada entrega traz capturas do computador e do celular, nos temas claro e escuro.
+- **(usuário)** Imagens no chat (capturas de tela ou GIFs) só quando o usuário pedir. Muitas imagens enchem a conversa. O Claude continua tirando capturas do computador e do celular, nos dois temas, para conferir o próprio trabalho, mas não as manda sem o pedido.
 - **(usuário)** Quando o usuário pedir opções visuais, as alternativas ficam escolhíveis em Configurações para ele testar no próprio jogo. Depois da escolha, as outras são removidas e a escolha sobe o último número da versão.
 
 ## 8. Checklist de pronto
@@ -84,7 +83,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
   5. Links e âncoras dos documentos alterados conferidos.
   6. Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
   7. Jogo republicado no mesmo artifact.
-  8. Capturas do computador e do celular, nos dois temas.
+  8. Capturas: conferidas pelo Claude no computador e no celular, nos dois temas. Mandadas no chat só se o usuário pediu.
   9. Teste em celular de verdade: pendente, numa Issue com o rótulo `device-test`, com o número citado.
 - **(usuário)** O modelo de pull request (`.github/pull_request_template.md`) traz a mesma lista e mais dois itens, para o PR que leva a versão aprovada ao `main`: "o usuário aprovou esta versão" e "release criada pelo usuário no site".
 

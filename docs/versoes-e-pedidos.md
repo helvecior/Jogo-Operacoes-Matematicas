@@ -39,6 +39,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](#novidades-da-versão-310) |
 | 29 | [Fundo sem tranco ao trocar o idioma no celular](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) | [3.10.2](#novidades-da-versão-310) |
 | 30 | [Miniatura do link também no GitHub Pages](#pedido-30--miniatura-do-link-também-no-github-pages) | [3.10.2](#novidades-da-versão-310) |
+| 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
@@ -1334,6 +1335,26 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 
 - **Teste automático.** `tests/miniatura-do-link.js`: 4 de 4 passaram.
 - **Aparelho físico.** Pendente: mandar o link do GitHub Pages no WhatsApp e conferir a miniatura escura. Registrado na Issue #7.
+
+### Pedido 31 · Imagens no chat só quando pedidas
+
+**Versão do jogo:** não mudou (só regras).
+
+> não é necessário me mandar imagem sempre, só quando eu pedir, estão fucando muitas imagens
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Imagens só quando o usuário pedir | A regra "cada entrega traz capturas" saiu. O Claude continua tirando capturas do computador e do celular, nos dois temas, para conferir o trabalho, mas só as manda no chat quando o usuário pede. O item 8 do checklist de pronto e o modelo de pull request mudaram junto. | [CLAUDE.md](../CLAUDE.md), seções 7 e 8, e o [modelo de pull request](../.github/pull_request_template.md) |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`. A mudança foi junto no pull request #8, que já leva as regras de trabalho, em vez de um branch `chore/` próprio, para não abrir outro pull request só com três linhas.
+
+#### Verificação
+
+- **Regras.** O `CLAUDE.md` não pede mais capturas em toda entrega; o item 8 do checklist e o modelo de pull request dizem o mesmo.
 
 ## Parte 3 · Antes da edição Pro
 
