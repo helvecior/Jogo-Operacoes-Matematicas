@@ -45,6 +45,8 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
 | 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
+| 34 | [Link do jogo na página do repositório](#pedido-34--link-do-jogo-na-página-do-repositório) | — |
+| 35 | [Link do site e jogo anexado nas releases](#pedido-35--link-do-site-e-jogo-anexado-nas-releases) | — |
 | 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
 | 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
@@ -1507,6 +1509,61 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 
 - **Regra.** A seção 3 do `CLAUDE.md` tem a regra do pull request congelado, sem contradizer as regras de branch.
 - **Modelo.** O modelo de pull request mostra a parte **Congelado para teste**.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
+### Pedido 34 · Link do jogo na página do repositório
+
+> Gostaria de pedir uma feat nova: um link para o site na versão mais atual que ficasse disponível na página inicial.
+>
+> Na seção de releases não faria sentido ter apenas o link do site ? (cada versão do site)
+
+**Versão do jogo:** não mudou (o arquivo do jogo não foi alterado). Issue #16.
+
+Interpretação: "página inicial" é a página do repositório no GitHub, que mostra o `README.md`. "O site" é o GitHub Pages do repositório. A pergunta sobre as releases virou o [pedido 35](#pedido-35--link-do-site-e-jogo-anexado-nas-releases).
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Link para jogar a versão atual na página inicial | **▶ Jogar a versão mais atual** no topo do `README.md`, logo abaixo do título, apontando para o site. O item **Jogar** de "Trabalhar no projeto" também cita o site. | `README.md` e [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+| Link curto | Nova página `index.html` na raiz do repositório, que leva direto ao jogo. O link do site fica https://helvecior.github.io/Jogo-Operacoes-Matematicas/. A página repete a prévia do link (miniatura escura), porque o WhatsApp e o Telegram não seguem o redirecionamento. | [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+| Link na caixa About | O ambiente do Claude não pode mudar as configurações do repositório. O passo a passo foi passado ao usuário no chat. | [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+| Site sempre na versão estável | O GitHub Pages publicava o branch `versao/3.10`, já apagado. O usuário troca para o `main` em **Settings → Pages**. | [Distribuição · Site do jogo](distribuicao.md#site-do-jogo) |
+
+#### O que não pertence a nenhum módulo
+
+A página `index.html` e o link no `README.md` tratam de onde o jogo é publicado, não de uma regra do jogo. Ficam no documento de [distribuição](distribuicao.md#site-do-jogo).
+
+#### Verificação
+
+- **Teste automático.** `tests/link-do-site.js`: a raiz do site abre o jogo no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas, e o primeiro link do `README.md` é o do site. Os testes anteriores foram repetidos e passaram.
+- **Aparelho físico.** Pendente: depois do merge e da troca do Pages para o `main`, abrir o link curto no computador e no celular e mandá-lo numa conversa para ver a miniatura.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
+### Pedido 35 · Link do site e jogo anexado nas releases
+
+> Na seção de releases não faria sentido ter apenas o link do site ? (cada versão do site)
+
+**Versão do jogo:** não mudou (só regras). Issue #16.
+
+O Claude explicou que o GitHub Pages publica uma versão só, a do `main`. Um link do site para cada versão exigiria guardar uma cópia inteira do jogo por versão. Ele ofereceu três opções: o link do site com o arquivo da versão anexado (a recomendada), uma cópia por versão no site, ou só o link do site atual. Escolha do usuário:
+
+> Link do site + HTML anexado
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Link do site em cada release | Regra nova: as notas de cada release trazem o link do site, que mostra sempre a versão mais atual, e o arquivo do jogo daquela versão anexado (`Operacoes-Pro-vX.Y.Z.html`). O Claude prepara o arquivo; o usuário o arrasta para a release. | [CLAUDE.md](../CLAUDE.md), seção 4 |
+| Conferência da tag | Regra nova: depois de publicada a release, o Claude confere se a tag aponta para um commit com a mesma `VERSION`. Ao conferir, a tag `v3.10.2` apontava para o commit `4267b4c`, que tem o jogo 3.7.1. O passo a passo para refazer a release foi passado ao usuário no chat. | [CLAUDE.md](../CLAUDE.md), seção 4 |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de entrega e está no `CLAUDE.md`.
+
+#### Verificação
+
+- **Arquivo da v3.10.2.** Tirado do `main` (`2d4cc4f`), com `VERSION = '3.10.2'`, em `/mnt/project-files/releases/v3.10.2/`.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
 ### Pedido 36 · Partida parada no modo de app do iPhone
