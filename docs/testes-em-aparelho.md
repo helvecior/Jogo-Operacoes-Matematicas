@@ -78,12 +78,13 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 
 ## Modelo de resposta
 
-O modelo é o mesmo em toda versão. O usuário escreve só o que deu errado ou deve ficar diferente. **Tudo o que não estiver escrito conta como testado e correto.** Por isso, o que ele não testou entra em "Não testei", para não ser marcado como certo.
+O modelo é o mesmo em toda versão. O usuário escreve só o que deu errado ou deve ficar diferente. **Tudo o que não estiver escrito conta como testado e correto.** Por isso, o que ele não testou entra em "Não testei", para não ser marcado como certo. Ele também escreve à mão a versão e o número da Issue de teste, porque o modelo não sabe de qual teste se trata.
 
 O modelo também fica numa página com botão **Copiar**: [Modelo de resposta do teste](https://claude.ai/artifact/At4K3L1Pf42Hg3BzNWXpkt).
 
 ```
 TESTE DA VERSÃO:
+Issue de teste: #__
 Tudo o que não está escrito abaixo foi testado e funcionou.
 
 ━━ COMPUTADOR ━━
