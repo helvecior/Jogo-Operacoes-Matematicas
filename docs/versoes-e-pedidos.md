@@ -1747,7 +1747,7 @@ Enviado pelo usuário no chat do projeto, em 12/12/2026, com o PR #25 (versão 3
 #### Verificação
 
 - **Teste automático.** Novo `tests/fontes-dislexia.js`, 80 de 80. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Antes das correções, 8 casos do primeiro e 6 do segundo falhavam.
-- **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na Issue de teste da versão 3.12.
+- **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30), a Issue de teste da versão 3.12.
 
 ### Pedido 42 · Modo de alto contraste
 
@@ -1774,7 +1774,7 @@ Segundo item da mesma mensagem do [Pedido 41](#pedido-41--fonte-para-dislexia-na
 #### Verificação
 
 - **Teste automático.** Novo `tests/alto-contraste.js`, 34 de 34. Ele usa um servidor local porque, aberto como arquivo, o navegador de testes às vezes perdia a escolha guardada ao reabrir o jogo; isso era falha do teste, não do jogo.
-- **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na Issue de teste da versão 3.12.
+- **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30), a Issue de teste da versão 3.12.
 
 ## Parte 3 · Antes da edição Pro
 
