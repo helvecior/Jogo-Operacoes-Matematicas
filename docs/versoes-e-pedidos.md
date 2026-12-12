@@ -54,6 +54,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
 | 41 | [Painel de pendências](#pedido-41--painel-de-pendências) | — |
 | 42 | [Modelo de resposta para os testes em aparelho](#pedido-42--modelo-de-resposta-para-os-testes-em-aparelho) | — |
+| 45 | [Texto principal das Issues de teste e tutorial de testes](#pedido-45--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1772,6 +1773,45 @@ Todo o pedido trata do processo de teste e está em `docs/testes-em-aparelho.md`
 - **Página.** A página do modelo foi conferida no celular (390 px), com o texto carregado e o botão Copiar.
 - **Regra.** A seção 9 do `CLAUDE.md` e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o que não for citado.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
+### Pedido 45 · Texto principal das Issues de teste e tutorial de testes
+
+**Versão do jogo:** não muda (só documentos e modelos).
+
+Enviado pelo usuário no chat do projeto:
+
+> Dúvida: Por que a thread do fonte de dilexia está gastando tantos tokens ?
+>
+> Vamos melhorar o primeiro comentário de cada issue de teste.
+>
+> Os texto estão ficando muito repetitivos. Se for para ensinar sempre como testar e falar as mesmas coisas é mais fácil colocar um tutorial para testes.
+>
+> Coisas que quero na mensagem principal do teste:
+>
+> A versão.
+> O link da versão a ser testada
+> As issues sendo resolvidas no teste da PR
+> As PR's envolvidas com o teste
+> As novidades (brevemente) comentada na mensagem principal
+
+**Interpretação.** A primeira linha é uma pergunta, respondida no chat, e não gerou mudança. "Primeiro comentário" e "mensagem principal" são o texto principal da Issue de teste, o que vem do modelo. Os dois comentários com as listas (computador e celular) continuam, porque são as caixas que o Claude marca. O tutorial ficou num documento próprio, `docs/tutorial-de-testes.md`, e aponta para a página do modelo de resposta. Os itens do Brave e a explicação do motor do navegador saíram de `docs/testes-em-aparelho.md` e foram para o tutorial. As Issues de teste já abertas não mudaram, porque isso depende da resposta do usuário.
+
+#### Mudanças nos documentos
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Texto principal enxuto | O modelo da Issue de teste tem só: versão, link para testar, Issues resolvidas no teste, pull requests, novidades em uma linha cada e o link do tutorial. Saíram "Como testar", a frase sobre os testes simulados e o link para as listas. | [Modelo da Issue de teste](../.github/ISSUE_TEMPLATE/teste-em-aparelho.md) e [Testes em aparelho · Texto principal da Issue](testes-em-aparelho.md#texto-principal-da-issue) |
+| Tutorial de testes | Documento único, igual para toda versão: por que testar num aparelho, antes de começar (link, Brave e Shields), como testar pelas listas, como responder pelo modelo e o que acontece depois. | [Tutorial de testes](tutorial-de-testes.md) |
+| Regra | A regra das Issues de teste diz o que vai no texto principal e que como testar fica só no tutorial. O `README.md` aponta para o tutorial. | `CLAUDE.md`, seção 9, e `README.md` |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de teste e está em `docs/tutorial-de-testes.md`, `docs/testes-em-aparelho.md`, no modelo da Issue e no `CLAUDE.md`. Os números 43 e 44 ficaram para os pedidos da versão 3.12, registrados no branch `versao/3.12`. Este branch inclui os pedidos 41 (painel de pendências) e 42 (modelo de resposta), que ainda não estão no `main`, para os três não entrarem em conflito.
+
+#### Verificação
+
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos, inclusive os do tutorial para o modelo de resposta.
+- **Regra.** A seção 9 do `CLAUDE.md`, o modelo da Issue e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o texto principal.
 
 ## Parte 3 · Antes da edição Pro
 
