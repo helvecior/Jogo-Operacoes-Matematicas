@@ -44,13 +44,12 @@ Cada configuração tem um fantasma: o melhor tempo já registrado para aquele m
 
 Com o fantasma **ligado**:
 
-- Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo.
-- A cada acerto, o jogo informa a vantagem ou o atraso em relação ao fantasma naquela questão, como **1,4 s à frente**.
+- Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo. Ao lado da barra, o texto **Fantasma 3/10** diz o mesmo em números. O jogo não mostra quantos segundos o jogador está à frente ou atrás do fantasma.
 - Ao concluir, o resumo já abre com a comparação: diz se o fantasma foi superado e por quanto. O botão da comparação aparece pressionado e pode escondê-la.
 
 Com o fantasma **desligado**:
 
-- A barra de progresso mostra só o jogador, sem o marcador do fantasma e sem a vantagem ou o atraso.
+- A barra de progresso mostra só o jogador, sem o marcador do fantasma.
 - O resumo não mostra a comparação. No lugar, há um botão com o desenho do fantasma, **Comparar com o fantasma**. Tocar nele mostra a mesma mensagem da comparação da partida atual com a melhor; tocar de novo a esconde. [Interface](interface.md#tela-de-resultados)
 
 Nos dois casos:
@@ -88,7 +87,8 @@ O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade 
 - [ ] Informar duas respostas incorretas para uma questão e depois acertar. O resumo deve mostrar dois erros, um único acerto para a questão e o tempo desde sua primeira exibição.
 - [ ] Digitar a resposta certa com o teclado físico e com os controles por toque. A última tecla basta para avançar. Um toque adicional em conferir durante a transição conserva o total de um acerto.
 - [ ] Com o fantasma ligado, jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
-- [ ] Num aparelho novo, conferir que o fantasma começa desligado. Jogar duas vezes a mesma configuração: na partida não deve haver marcador do fantasma nem vantagem ou atraso, e o resumo deve abrir sem a comparação. Tocar em **Comparar com o fantasma** e conferir a mensagem; tocar de novo e conferir que ela some. Ligar o fantasma e conferir que o recorde das partidas jogadas com ele desligado aparece no menu.
+- [ ] Com o fantasma ligado, acertar algumas questões e conferir que, ao lado da barra de progresso, aparece só **Fantasma 3/10** (o progresso do fantasma), sem segundos à frente ou atrás.
+- [ ] Num aparelho novo, conferir que o fantasma começa desligado. Jogar duas vezes a mesma configuração: na partida não deve haver marcador do fantasma, e o resumo deve abrir sem a comparação. Tocar em **Comparar com o fantasma** e conferir a mensagem; tocar de novo e conferir que ela some. Ligar o fantasma e conferir que o recorde das partidas jogadas com ele desligado aparece no menu.
 - [ ] No computador, apertar **Escape** durante a partida. O jogo deve voltar ao menu inicial com o cartão **Partida em andamento**, e **Continuar** deve voltar à mesma questão, com o tempo parado durante a saída. Apertar **Escape** no resumo, nas estatísticas e nas configurações e conferir que todos voltam ao menu inicial. Com a ajuda aberta, o **Escape** só fecha a ajuda.
 - [ ] Sair de uma partida no meio, fechar e reabrir o jogo. **Continuar** deve voltar à mesma questão, com os erros e o tempo acumulados.
 - [ ] No celular, resolver `3 − 8` pelo teclado na tela, tocando `5` e depois `−`.
