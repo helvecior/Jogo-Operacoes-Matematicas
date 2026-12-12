@@ -1,5 +1,9 @@
 # Jogo Operações Matemáticas
 
+### [▶ Jogar a versão mais atual](https://helvecior.github.io/Jogo-Operacoes-Matematicas/)
+
+Abre direto no navegador, no computador e no celular. O link sempre mostra a última versão aprovada, que está no `main`.
+
 Jogo individual para praticar as quatro operações matemáticas. O jogador escolhe uma operação, uma dificuldade e uma partida de 10, 20 ou 30 questões. Pode tentar cada questão quantas vezes precisar, acompanhar os tempos e consultar seu desempenho em outras partidas.
 
 **Idealização e programação** · Helvecio Resende Chaves  
@@ -38,7 +42,7 @@ flowchart TD
 
 ## Trabalhar no projeto
 
-- **Jogar.** Abra [`game_versions/Operacoes-Pro.html`](game_versions/Operacoes-Pro.html) num navegador. É a edição Pro, a versão atual do jogo, num único arquivo que funciona sem internet, no computador e no celular. A versão aparece no rodapé.
+- **Jogar.** Pelo site, em [helvecior.github.io/Jogo-Operacoes-Matematicas](https://helvecior.github.io/Jogo-Operacoes-Matematicas/), ou abrindo [`game_versions/Operacoes-Pro.html`](game_versions/Operacoes-Pro.html) num navegador. É a edição Pro, a versão atual do jogo, num único arquivo que funciona sem internet, no computador e no celular. A versão aparece no rodapé.
 - **Ver o que mudou em cada versão.** O resumo das novidades de cada versão e todos os pedidos feitos às IAs, palavra por palavra, com o que foi feito em cada um, ficam num só documento. [Versões e pedidos](docs/versoes-e-pedidos.md)
 - **Ver as regras de trabalho.** Como pedir, documentar, versionar, testar e entregar cada mudança, e a lista conferida no fim de cada entrega. [Regras do projeto](CLAUDE.md)
 - **Testar num aparelho de verdade.** As listas do computador e do celular, no navegador Brave, que vão como comentários prontos em cada Issue de teste. [Testes em aparelho de verdade](docs/testes-em-aparelho.md)
