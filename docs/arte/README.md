@@ -38,6 +38,26 @@ O tema escuro usa fundo `#0B0D12`, painéis `#1A212C`, campos `#222A37` e `#2C36
 
 Acerto e erro usam `#3DDC97` e `#FF5A5F` no escuro, e `#0D9A5F` e `#D42F35` no claro. O ouro da resposta mais rápida é `#FFCF4D` no escuro e `#A26C00` no claro. O verde-menta do botão **Conferir resposta** está na seção dele.
 
+### Alto contraste
+
+O alto contraste é ligado em Configurações e vale junto com o tema. Toda cor de texto tem contraste de pelo menos 7 para 1 contra o fundo e os painéis. Contraste é a diferença de luz entre o texto e o que está atrás dele; 7 para 1 é o nível mais alto (AAA) das regras de acessibilidade WCAG.
+
+| Papel | Escuro com alto contraste | Claro com alto contraste |
+| --- | --- | --- |
+| Fundo e painéis | `#000000`, `#0F1115`, `#16191F` | `#FFFFFF`, `#FFFFFF`, `#F4F4F4` |
+| Texto, secundário e apagado | `#FFFFFF`, `#E2E5EA`, `#C3C8D0` | `#000000`, `#1D2026`, `#3A3F48` |
+| Adição, subtração, multiplicação, divisão | `#FFC266`, `#7DD6FF`, `#FF9CC4`, `#C7B5FF` | `#633A00`, `#004670`, `#8A1444`, `#45279F` |
+| Acerto, erro e ouro | `#4DEBA6`, `#FF9093`, `#FFD966` | `#00553A`, `#921318`, `#5E3F00` |
+| Destaque | lima `#E4FF70` com texto preto | preto com texto lima |
+
+- **Contornos.** Os contornos usam 62% e 92% do branco (escuro) ou do preto (claro), e os das caixas, botões e campos ficam com 2 px.
+- **Escolha marcada.** Nos seletores (como **Claro** e **Escuro**), a opção marcada fica com as cores invertidas, como os botões de dificuldade. A operação marcada no menu e nas estatísticas fica só com o contorno na cor dela, sem o fundo tingido.
+- **Selos e ícones coloridos.** Os números das questões na tabela do resumo e os ícones das operações nas estatísticas perdem o fundo tingido da mesma cor, que tirava contraste, e ganham um contorno fino. Na tabela, a questão mais rápida troca a faixa dourada por um traço dourado à esquerda; o ★ e o tempo em ouro continuam.
+- **Foco.** O contorno do foco do teclado fica com 3,5 px, branco no escuro e azul `#0040D0` no claro.
+- **Fundo.** O brilho colorido do fundo e os pontinhos da página somem. Os símbolos e os desenhos continuam caindo, mais apagados. Os quadriculados da prévia e da partida ficam mais leves que os contornos.
+- **Sombras.** As sombras das caixas saem, porque o contorno já separa as caixas do fundo.
+- **Erro sem depender da cor.** A tentativa errada continua mostrando a frase abaixo do campo, além do vermelho.
+
 ## Tipografia
 
 O jogo oferece seis famílias. Quatro já estão instaladas no sistema: **Sistema** (a fonte padrão do aparelho), **Humanista** (Gill Sans, Seravek ou Trebuchet MS), **Serifada** (Iowan Old Style, Palatino ou Georgia) e **Monoespaçada** (SF Mono, Cascadia Mono, Menlo ou Consolas). Duas vêm embutidas no arquivo do jogo, para funcionar sem internet: **OpenDyslexic**, feita para quem tem dislexia, com a parte de baixo das letras mais pesada, para elas não parecerem girar; e **Atkinson Hyperlegible**, feita para baixa visão, com letras parecidas bem diferentes entre si (`1`, `l` e `I`; `0` cortado e `O`). As duas têm a licença livre SIL Open Font License; os arquivos e as licenças ficam em `assets/fontes/`. A OpenDyslexic vai sem modificação, nos pesos normal e negrito, porque o nome dela é reservado e uma versão reduzida não poderia usá-lo. A Atkinson vai reduzida aos caracteres que o jogo usa. Os sinais que faltam nelas (como ★ e ⏸) vêm da fonte do sistema. Ao comparar as famílias, observe a distinção entre `1` e `7`, a vírgula decimal e o sinal de menos, inclusive numa conta longa. Os números usam algarismos de largura igual, para não pularem enquanto mudam.
@@ -255,6 +275,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, erros em vermelho e a linha dourada da mais rápida.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
+- [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado apagado, sem brilho colorido.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
 [Voltar ao mapa dos módulos](../../README.md)

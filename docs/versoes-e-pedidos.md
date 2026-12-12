@@ -53,6 +53,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
 | 41 | [Fonte para dislexia nas configurações](#pedido-41--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
+| 42 | [Modo de alto contraste](#pedido-42--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -66,13 +67,14 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 41](#pedido-41--fonte-para-dislexia-nas-configurações).
+**Pedidos:** [Pedido 41](#pedido-41--fonte-para-dislexia-nas-configurações) e [Pedido 42](#pedido-42--modo-de-alto-contraste).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Fontes para dislexia e baixa visão | Configurações → Fonte ganhou a **OpenDyslexic** e a **Atkinson Hyperlegible**, embutidas no arquivo do jogo para funcionar sem internet. As duas ficam para o usuário testar e escolher uma. Com a OpenDyslexic, que é bem larga, as estatísticas do celular se reorganizam para nenhuma palavra ser cortada. [Detalhes](arte/README.md#tipografia) |
+| Alto contraste | Novo ajuste **Alto contraste** em Configurações, separado do tema: vale no claro e no escuro, nos dois idiomas. Texto com contraste de pelo menos 7 para 1, contornos fortes e mais grossos, foco mais visível e fundo animado apagado. No primeiro acesso, segue o pedido de mais contraste do aparelho. [Detalhes](arte/README.md#alto-contraste) |
 
-**Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas 80 de 80. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 297 de 297.
+**Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
 
 ### Novidades da versão 3.11
 
@@ -1747,6 +1749,32 @@ Enviado pelo usuário no chat do projeto, em 12/12/2026, com o PR #25 (versão 3
 - **Teste automático.** Novo `tests/fontes-dislexia.js`, 80 de 80. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Antes das correções, 8 casos do primeiro e 6 do segundo falhavam.
 - **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na Issue de teste da versão 3.12.
 
+### Pedido 42 · Modo de alto contraste
+
+**Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#27](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/27).
+
+Segundo item da mesma mensagem do [Pedido 41](#pedido-41--fonte-para-dislexia-nas-configurações):
+
+> * alto contraste
+
+**Interpretação.** Um ajuste novo em Configurações, separado do tema, que funciona nos dois temas e nos dois idiomas, como combinado ao abrir a Issue. Assim existem quatro combinações: claro, escuro, claro com alto contraste e escuro com alto contraste.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Ajuste Alto contraste | Ligado ou desligado, logo abaixo de **Tema**. No primeiro acesso, segue o pedido de mais contraste do aparelho. A escolha fica guardada e vai no backup. Ligar e desligar usa a mesma passagem suave da troca de tema. | [Configurações](modulos/configuracoes.md) e [Armazenamento](modulos/armazenamento.md) |
+| Cores e contornos | Paleta própria para cada tema, com texto de pelo menos 7 para 1, contornos fortes de 2 px, opção marcada invertida nos seletores, selos e ícones coloridos só com contorno, foco de 3,5 px, sem sombras, sem brilho colorido no fundo e com os símbolos do fundo apagados. | [Arte · Alto contraste](arte/README.md#alto-contraste) |
+
+#### O que não pertence a nenhum módulo
+
+- **Acerto e erro sem depender só da cor.** A tentativa errada já mostrava a frase "Ainda não. Tente de novo", e o acerto troca de questão. Por isso não foi preciso acrescentar ícones.
+- **Contraste medido.** O menor contraste entre um texto visível e o fundo dele, em todas as telas testadas, ficou em 7,9 para 1 no claro e 8,7 para 1 no escuro. Na primeira medição, os números das questões na tabela do resumo, a linha da questão mais rápida e os ícones das operações ficavam entre 5,3 e 6,8 para 1, por causa do fundo tingido da mesma cor. Eles passaram a usar só um contorno, e as cores das operações no claro ficaram um pouco mais escuras.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/alto-contraste.js`, 34 de 34. Ele usa um servidor local porque, aberto como arquivo, o navegador de testes às vezes perdia a escolha guardada ao reabrir o jogo; isso era falha do teste, não do jogo.
+- **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na Issue de teste da versão 3.12.
 
 ## Parte 3 · Antes da edição Pro
 

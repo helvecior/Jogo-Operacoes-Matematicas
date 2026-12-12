@@ -5,6 +5,7 @@ O jogador personaliza o aspecto, o idioma, as animações, os sons e o teclado d
 | Preferência | Opções | Efeito ao escolher |
 | --- | --- | --- |
 | Tema | Claro e escuro. No primeiro acesso, segue o tema do sistema. | As cores passam suavemente de um tema para o outro, sem perder a leitura. [Arte](../arte/README.md#troca-de-tema) |
+| Alto contraste | Ligado ou desligado. No primeiro acesso, segue o pedido de mais contraste do aparelho; se o aparelho não pede, fica desligado. | Vale junto com o tema: claro com alto contraste e escuro com alto contraste. Texto, números e contornos ficam mais fortes, e o fundo animado fica mais apagado. As cores passam suavemente, como na troca de tema. [Arte](../arte/README.md#alto-contraste) |
 | Idioma | Português do Brasil (PT-BR) e inglês dos Estados Unidos (EN-US). No primeiro acesso, segue o idioma do navegador. | Os textos se fundem no novo idioma. A vírgula decimal vira ponto em inglês. [Arte](../arte/README.md#troca-de-idioma) |
 | Fonte | **Sistema** (padrão), **Humanista**, **Serifada**, **Monoespaçada**, **OpenDyslexic** e **Atkinson Hyperlegible** | A interface passa a usar a família escolhida. Cada opção mostra a amostra `1 7 −3,25 ÷ ×`, para comparar o 1 e o 7, a vírgula e o sinal de menos. As duas últimas facilitam a leitura para quem tem dislexia ou baixa visão. |
 | Transições | Duração de 0,5 a 5 s, em passos de 0,1 s. O padrão é 1 s. | Vale para o esmaecer entre as telas e para a explosão de pontos no fim da partida, que dura 40% a mais. Os botões **Testar esmaecer** e **Testar explosão** mostram as duas. [Interface](interface.md#percursos-com-animação) |
@@ -22,6 +23,8 @@ O jogador personaliza o aspecto, o idioma, as animações, os sons e o teclado d
 - **Fantasma.** Este ajuste e o interruptor da linha do fantasma, acima de **Iniciar jogo**, mudam o mesmo valor. [Partida](partida.md#fantasma-do-recorde)
 - **Visualização do resumo.** A escolha entre **Tabela** e **Velocidade** é feita no próprio resumo da partida, e não nesta tela. O jogo a guarda com as demais preferências e abre os próximos resumos do mesmo jeito. [Interface](interface.md#tela-de-resultados)
 
+- **Alto contraste.** É um ajuste separado do tema, para valer nos dois. O pedido de mais contraste do aparelho (no Windows, **Temas de contraste**; no iPhone, **Aumentar contraste**; no macOS, **Aumentar contraste**) só decide o primeiro acesso. Depois vale a escolha salva, mesmo que o aparelho mude.
+
 A posição dos atalhos está em [Interface e navegação](interface.md). As cores de cada tema estão em [Arte gráfica](../arte/README.md#paleta).
 
 ## Como verificar
@@ -29,6 +32,7 @@ A posição dos atalhos está em [Interface e navegação](interface.md). As cor
 - [ ] Alternar entre claro e escuro nos dois sentidos. Conferir a leitura da pré-visualização e dos controles durante e depois da troca.
 - [ ] Selecionar cada uma das seis fontes. Conferir algarismos, sinais matemáticos e textos acentuados. Num celular, conferir com cada fonte o menu, a partida, o resumo, as estatísticas e as configurações: nenhuma tela deve poder ser arrastada para os lados.
 - [ ] Escolher **OpenDyslexic** e depois **Atkinson Hyperlegible**, sem internet. As letras devem mudar na hora, e a escolha deve continuar ao reabrir o jogo. Na OpenDyslexic, conferir a parte de baixo das letras mais grossa; na Atkinson, o zero cortado e o `1` diferente do `l`. O teste automático `tests/fontes-dislexia.js` confere o carregamento e a largura das telas.
+- [ ] Ligar **Alto contraste** nos dois temas e conferir a passagem suave das cores. Desligar e conferir a volta às cores normais. Reabrir o jogo e conferir a escolha mantida. Num aparelho com **Aumentar contraste** ligado, abrir o jogo pela primeira vez (ou numa janela anônima) e conferir o modo já ligado. O teste automático `tests/alto-contraste.js` confere as cores e a escolha.
 - [ ] Ligar o fantasma nas configurações e conferir o interruptor ligado no menu. Desligar pelo interruptor do menu e conferir **Desligado** nas configurações.
 - [ ] Alternar entre os dois idiomas. Conferir o menu, a ajuda, a partida e o resultado, a fusão suave dos textos e o separador decimal.
 - [ ] Reabrir o jogo e conferir as preferências escolhidas, inclusive a duração das transições.

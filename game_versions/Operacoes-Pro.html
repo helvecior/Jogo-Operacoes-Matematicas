@@ -97,6 +97,42 @@
 [data-font=dyslexic] *{letter-spacing:0!important}
 /* no celular, os indicadores das estatísticas ficam numa coluna só, para as palavras longas dos rótulos caberem inteiras */
 @media (max-width:420px){[data-font=dyslexic] .kpis{grid-template-columns:minmax(0,1fr)}}
+/* alto contraste: vale junto com o tema (claro ou escuro). Texto e números com contraste de pelo menos 7 para 1 contra o
+   fundo e os painéis, contornos fortes e mais grossos, foco mais visível e o fundo animado bem mais apagado.
+   As cores ficam em propriedades registradas, por isso ligar e desligar usa a mesma passagem suave da troca de tema. */
+[data-contrast=high]{
+  --bg:#000;--dot:transparent;--surface:#0f1115;--surface-2:#16191f;--surface-3:#20242c;
+  --line:rgba(255,255,255,.62);--line-2:rgba(255,255,255,.92);
+  --text:#fff;--muted:#e2e5ea;--faint:#c3c8d0;--gold:#ffd966;
+  --primary:#e4ff70;--on-primary:#000;--ok:#4deba6;--bad:#ff9093;--warn:#ffc266;
+  --c-add:#ffc266;--c-sub:#7dd6ff;--c-mul:#ff9cc4;--c-div:#c7b5ff;--c-mix:#e4ff70;
+  --start-bg:#e4ff70;--start-sym:rgba(0,0,0,.14);--bg-ink:#e4ff70;--chalk-o:.45;
+  --check-bg:#d4f5e8;--check-fg:#000;--check-edge:#fff;
+  --glow-1p:0%;--glow-2p:0%;--focus:#fff;--shadow:none;
+}
+[data-theme=light][data-contrast=high]{
+  --bg:#fff;--dot:transparent;--surface:#fff;--surface-2:#f4f4f4;--surface-3:#e6e6e6;
+  --line:rgba(0,0,0,.62);--line-2:rgba(0,0,0,.92);
+  --text:#000;--muted:#1d2026;--faint:#3a3f48;--gold:#5e3f00;
+  --primary:#000;--on-primary:#e4ff70;--ok:#00553a;--bad:#921318;--warn:#633a00;
+  --c-add:#633a00;--c-sub:#004670;--c-mul:#8a1444;--c-div:#45279f;--c-mix:#384c00;
+  --start-bg:#000;--start-sym:rgba(255,255,255,.16);--bg-ink:#0050a0;--chalk-o:.6;
+  --check-bg:#000;--check-fg:#fff;--check-edge:#000;
+  --glow-1p:0%;--glow-2p:0%;--focus:#0040d0;--shadow:none;
+}
+[data-contrast=high] :focus-visible{outline-width:3.5px;outline-offset:3px}
+/* quadriculados da prévia e da partida mais leves que os contornos, para não disputarem com a conta */
+[data-contrast=high] .preview{background-image:linear-gradient(color-mix(in srgb,var(--line) 32%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 32%,transparent) 1px,transparent 1px)}
+[data-contrast=high] .stage::before{opacity:.32}
+/* opção escolhida nos seletores: cores invertidas, como nos botões de dificuldade, para não depender de um tom sutil */
+[data-contrast=high] .seg button[aria-pressed=true]{background:var(--text);color:var(--bg);box-shadow:none}
+/* selos e ícones coloridos: sem o fundo tingido da mesma cor, que tirava contraste do número ou do sinal; fica só o contorno */
+[data-contrast=high] :is(.qtab .qn,.qtab tr.best .qn,.ocard .h i){background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+[data-contrast=high] :is(.opt,.opsel button)[aria-pressed=true]{background:var(--surface-2)}
+/* a questão mais rápida da tabela: em vez da faixa dourada, um traço dourado à esquerda (o ★ e o tempo em ouro continuam) */
+[data-contrast=high] .qtab tr.best td{background:transparent}
+[data-contrast=high] .qtab tr.best td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+[data-contrast=high] :is(.panel,.mode,.opt,.chip,.seg,.preview,.pv-tag,.ctr,.track,.kp button,.kpi,.ocard,.dcard,.cov,.fonts button,.mbox,.hcard,.tabs,.opsel button,.tsel button,.ribbon span,.fc,.part,.verdict,.gsw,.gcmp,.qk,.kpis3 div,.st,.empty,.bk){border-width:2px}
 .op-add{--hue:var(--c-add)}.op-sub{--hue:var(--c-sub)}.op-mul{--hue:var(--c-mul)}.op-div{--hue:var(--c-div)}.op-mix{--hue:var(--c-mix)}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -840,7 +876,7 @@ const storage = {
 };
 /** Fontes de Configurações → Fonte, na ordem da tela. dyslexic = OpenDyslexic, atkinson = Atkinson Hyperlegible. */
 const FONTS = ['system', 'humanist', 'serif', 'mono', 'dyslexic', 'atkinson'];
-const DEFAULT_PREFS = { theme: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
+const DEFAULT_PREFS = { theme: null, contrast: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -871,6 +907,8 @@ function loadState() {
   delete s.prefs.bgArt; // opção de teste da 3.9 (desenhos misturados, um por tela ou desligados), já decidida: misturados
   s.prefs.ghost = s.prefs.ghost === true; // fantasma à vista na partida e no resumo: desligado até o jogador ligar
   if (!s.prefs.theme) s.prefs.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // alto contraste: no primeiro acesso segue o pedido do aparelho (prefers-contrast: more); depois vale a escolha salva
+  if (!['on', 'off'].includes(s.prefs.contrast)) s.prefs.contrast = matchMedia('(prefers-contrast: more)').matches ? 'on' : 'off';
   if (!FONTS.includes(s.prefs.font)) s.prefs.font = 'system';
   if (!s.prefs.lang) s.prefs.lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
   return s;
@@ -927,6 +965,7 @@ pt: {
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
   cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos. OpenDyslexic e Atkinson Hyperlegible facilitam a leitura para quem tem dislexia ou baixa visão.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada', font_dyslexic:'OpenDyslexic', font_atkinson:'Atkinson Hyperlegible',
+  cfg_contrast:'Alto contraste', cfg_contrastD:'Texto e contornos mais fortes, nos dois temas, e fundo animado mais apagado.',
   cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
@@ -990,6 +1029,7 @@ en: {
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
   cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign. OpenDyslexic and Atkinson Hyperlegible make reading easier for people with dyslexia or low vision.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace', font_dyslexic:'OpenDyslexic', font_atkinson:'Atkinson Hyperlegible',
+  cfg_contrast:'High contrast', cfg_contrastD:'Stronger text and outlines, in both themes, and a fainter animated background.',
   cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
@@ -1300,20 +1340,25 @@ function applyPrefs() {
   const root = document.documentElement;
   root.classList.toggle('rm', reducedMotion());
   root.dataset.theme = S.prefs.theme; root.dataset.font = S.prefs.font; root.lang = S.prefs.lang === 'pt' ? 'pt-BR' : 'en-US';
-  $('meta[name=theme-color]').content = S.prefs.theme === 'light' ? '#f3f1ea' : '#0b0d12';
+  const hc = S.prefs.contrast === 'on'; // alto contraste: vale junto com o tema
+  if (hc) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  $('meta[name=theme-color]').content = S.prefs.theme === 'light' ? (hc ? '#ffffff' : '#f3f1ea') : (hc ? '#000000' : '#0b0d12');
   document.title = t('appName') + ' · ' + t('appSub');
 }
 /** Troca o tema com uma passagem suave de cores. As cores do tema são propriedades registradas (@property) e só a
  *  raiz as anima: texto, fundo, bordas e ícones de todos os elementos mudam juntos, no mesmo ritmo, inclusive os que
  *  são redesenhados na troca. A curva acelera no meio, para que o instante em que texto e fundo têm tons próximos
  *  seja o mais curto possível. Com movimento reduzido, a troca é imediata. */
-function setTheme(v, from) {
-  if (S.prefs.theme === v) return;
+function setTheme(v, from) { setLook('theme', v, from); }
+/** Alto contraste ligado ou desligado ('on' ou 'off'), com a mesma passagem suave de cores da troca de tema. */
+function setContrast(v, from) { setLook('contrast', v, from); }
+function setLook(key, v, from) {
+  if (S.prefs[key] === v) return;
   // o botão tocado é redesenhado; o foco volta para o novo, para quem navega pelo teclado
   const sel = from && from.dataset.act ? `[data-act="${from.dataset.act}"]` + (from.dataset.v ? `[data-v="${from.dataset.v}"]` : '') : null;
   const root = document.documentElement, anim = !reducedMotion(), tok = UI.themeTok = (UI.themeTok || 0) + 1;
   if (anim) root.classList.add('theming');
-  S.prefs.theme = v; save(); applyPrefs(); renderTop(); if (UI.screen === 'settings') renderSettings();
+  S.prefs[key] = v; save(); applyPrefs(); renderTop(); if (UI.screen === 'settings') renderSettings();
   const nb = sel && document.querySelector(sel); if (nb) nb.focus({ preventScroll: true });
   if (!anim) return;
   // a classe sai quando as cores da raiz terminam de mudar (e só se não houve outra troca no meio)
@@ -2308,6 +2353,7 @@ function renderSettings() {
     <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2 class="fit">${t('cfg_title')}</h2></div></div>
     <div class="sgrid">
       <section class="panel sbox"><h3>${t('cfg_theme')}</h3><p class="d">${t('cfg_themeD')}</p>${seg('settheme', P.theme, [['light', t('theme_light')], ['dark', t('theme_dark')]])}</section>
+      <section class="panel sbox"><h3>${t('cfg_contrast')}</h3><p class="d">${t('cfg_contrastD')}</p>${seg('setcontrast', P.contrast, [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_lang')}</h3><p class="d">PT-BR · EN-US</p>${seg('setlang', P.lang, [['pt', 'Português (BR)'], ['en', 'English (US)']])}</section>
       <section class="panel sbox"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
         <div class="fonts">${FONTS.map(f => `<button data-act="setfont" data-v="${f}" aria-pressed="${P.font === f}" style="font-family:${fontStack(f)}"><b>1 7 −3${DSEP()}25 ÷ ×</b><small>${t('font_' + f)}</small></button>`).join('')}</div></section>
@@ -2466,6 +2512,7 @@ document.addEventListener('click', e => {
     case 'reset': resetFlow(1); break;
     case 'resetnext': if (+v < 3) resetFlow(+v + 1); else { S.matches = []; S.ghosts = {}; S.active = null; G = null; save(); closeModal(); toast(t('reset_done')); renderStats(); } break;
     case 'settheme': setTheme(v, el); break;
+    case 'setcontrast': setContrast(v, el); fitText(); break;
     case 'setlang': setLang(v, el); break;
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); fitText(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;

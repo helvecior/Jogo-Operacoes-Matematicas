@@ -16,6 +16,7 @@ node tests/fantasma-do-resumo.js
 node tests/nomes-das-operacoes.js
 node tests/link-do-site.js
 node tests/fontes-dislexia.js
+node tests/alto-contraste.js
 ```
 
 Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
@@ -33,3 +34,4 @@ Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FAL
 | `nomes-das-operacoes.js` | No iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas seis fontes (a Humanista simulada com uma fonte mais larga): o nome de cada operação fica inteiro dentro do botão, com letra de pelo menos 10 px. |
 | `link-do-site.js` | Com um servidor local que imita o GitHub Pages, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: o endereço da raiz do site abre o jogo, guardando o que vem depois do `?` e do `#`, no menu inicial e com a versão no rodapé. Sem navegador, confere a prévia do link curto (`og:image`) e que o primeiro link do `README.md` é o do site. |
 | `fontes-dislexia.js` | Sem internet, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: Configurações mostra as seis fontes; a OpenDyslexic e a Atkinson Hyperlegible carregam de verdade (nos pesos normal e negrito), mudam a largura do texto e ficam guardadas; e, com cada uma, nos dois idiomas e com o alto contraste ligado e desligado, nenhuma tela fica mais larga que o aparelho (menu, configurações, partida com a divisão Master, resumo e estatísticas) e a conta cabe no painel. |
+| `alto-contraste.js` | Com um servidor local, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: as cores do alto contraste (texto, cores das operações, acerto, erro e ouro) têm contraste de pelo menos 7 para 1 contra o fundo e os painéis; nos dois idiomas, todos os textos visíveis do menu, das configurações, da partida (também depois de um erro), do resumo e das estatísticas também têm pelo menos 7 para 1 contra o fundo deles; o botão de Configurações liga e desliga o modo e a escolha volta ao reabrir; e, no primeiro acesso, o jogo segue o pedido de mais contraste do aparelho. |

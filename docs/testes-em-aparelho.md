@@ -35,6 +35,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Janela pela metade da tela: nada arrasta para os lados
 - [ ] Fontes OpenDyslexic e Atkinson Hyperlegible (Configurações → Fonte): as letras mudam e nada fica cortado
+- [ ] Alto contraste (Configurações) nos dois temas: textos fortes, contornos grossos e fundo apagado em todas as telas
 
 **Novidades desta versão**
 <!-- o Claude preenche ao postar -->
@@ -70,6 +71,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Fonte Humanista (Gill Sans, só existe no iPhone)
 - [ ] Fontes OpenDyslexic e Atkinson Hyperlegible: as letras mudam, e nas estatísticas em inglês nenhuma palavra fica cortada no meio
+- [ ] Alto contraste nos dois temas, inclusive na partida com o teclado do jogo
 
 **Novidades desta versão**
 <!-- o Claude preenche ao postar -->
