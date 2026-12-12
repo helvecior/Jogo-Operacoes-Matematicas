@@ -54,7 +54,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
 | 41 | [Painel de pendências](#pedido-41--painel-de-pendências) | — |
 | 42 | [Modelo de resposta para os testes em aparelho](#pedido-42--modelo-de-resposta-para-os-testes-em-aparelho) | — |
-| 45 | [Texto principal das Issues de teste e tutorial de testes](#pedido-45--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
+| 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1774,7 +1774,7 @@ Todo o pedido trata do processo de teste e está em `docs/testes-em-aparelho.md`
 - **Regra.** A seção 9 do `CLAUDE.md` e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o que não for citado.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
-### Pedido 45 · Texto principal das Issues de teste e tutorial de testes
+### Pedido 50 · Texto principal das Issues de teste e tutorial de testes
 
 **Versão do jogo:** não muda (só documentos e modelos).
 
@@ -1806,7 +1806,7 @@ Enviado pelo usuário no chat do projeto:
 
 #### O que não pertence a nenhum módulo
 
-Todo o pedido trata do processo de teste e está em `docs/tutorial-de-testes.md`, `docs/testes-em-aparelho.md`, no modelo da Issue e no `CLAUDE.md`. Os números 43 e 44 ficaram para os pedidos da versão 3.12, registrados no branch `versao/3.12`. Este branch inclui os pedidos 41 (painel de pendências) e 42 (modelo de resposta), que ainda não estão no `main`, para os três não entrarem em conflito.
+Todo o pedido trata do processo de teste e está em `docs/tutorial-de-testes.md`, `docs/testes-em-aparelho.md`, no modelo da Issue e no `CLAUDE.md`. Os números 43 a 49 ficaram para os pedidos da versão 3.12, registrados no branch `versao/3.12`. Este branch inclui os pedidos 41 (painel de pendências) e 42 (modelo de resposta), que ainda não estão no `main`, para os três não entrarem em conflito.
 
 #### Verificação
 
