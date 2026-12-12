@@ -34,6 +34,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Janela pela metade da tela: nada arrasta para os lados
+- [ ] Fontes OpenDyslexic e Atkinson Hyperlegible (Configurações → Fonte): as letras mudam e nada fica cortado
 
 **Novidades desta versão**
 <!-- o Claude preenche ao postar -->
@@ -59,8 +60,8 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 **Jogo**
 - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
-- [ ] Nenhuma tela arrasta para os lados, nas quatro fontes
-- [ ] No menu, os nomes das operações (Multiplicação, Subtração...) ficam inteiros dentro dos botões, nas quatro fontes e nos dois idiomas
+- [ ] Nenhuma tela arrasta para os lados, nas seis fontes
+- [ ] No menu, os nomes das operações (Multiplicação, Subtração...) ficam inteiros dentro dos botões, nas seis fontes e nos dois idiomas
 - [ ] Pausa e retomada (tocar no campo ou em ▶)
 - [ ] Troca de tema e de idioma, sem travar o fundo animado
 - [ ] Fundo animado com os desenhos misturados aos símbolos
@@ -68,6 +69,7 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] Gráfico Velocidade no resumo (tocar na barra)
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Fonte Humanista (Gill Sans, só existe no iPhone)
+- [ ] Fontes OpenDyslexic e Atkinson Hyperlegible: as letras mudam, e nas estatísticas em inglês nenhuma palavra fica cortada no meio
 
 **Novidades desta versão**
 <!-- o Claude preenche ao postar -->

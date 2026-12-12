@@ -15,6 +15,7 @@ node tests/partida-no-computador.js
 node tests/fantasma-do-resumo.js
 node tests/nomes-das-operacoes.js
 node tests/link-do-site.js
+node tests/fontes-dislexia.js
 ```
 
 Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
@@ -29,5 +30,6 @@ Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FAL
 | `miniatura-do-link.js` | Sem navegador: a linha da miniatura do Claude fica nos primeiros 8 KB do jogo, o `og:image` aponta para a miniatura com o endereço completo do GitHub Pages e a imagem tem 1200 × 630 px e menos de 1 MB. |
 | `partida-no-computador.js` | No computador, em janelas de 1366 × 860, 1536 × 684, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas: o bônus do acerto (+pontos e tempo) aparece inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação; a partida fica no centro da altura da janela, sem rolar, com o painel da conta ocupando pelo menos 40% da altura e a conta no meio dele. |
 | `fantasma-do-resumo.js` | No computador (1366 × 860) e no iPhone 13, nos dois temas, nos três resultados da comparação (nasceu, vencido e chegou antes): com as animações ligadas, o fantasma muda de lugar, a barra do lençol ondula, o texto ondula e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. |
-| `nomes-das-operacoes.js` | No iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes (a Humanista simulada com uma fonte mais larga): o nome de cada operação fica inteiro dentro do botão, com letra de pelo menos 10 px. |
+| `nomes-das-operacoes.js` | No iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas seis fontes (a Humanista simulada com uma fonte mais larga): o nome de cada operação fica inteiro dentro do botão, com letra de pelo menos 10 px. |
 | `link-do-site.js` | Com um servidor local que imita o GitHub Pages, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: o endereço da raiz do site abre o jogo, guardando o que vem depois do `?` e do `#`, no menu inicial e com a versão no rodapé. Sem navegador, confere a prévia do link curto (`og:image`) e que o primeiro link do `README.md` é o do site. |
+| `fontes-dislexia.js` | Sem internet, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: Configurações mostra as seis fontes; a OpenDyslexic e a Atkinson Hyperlegible carregam de verdade (nos pesos normal e negrito), mudam a largura do texto e ficam guardadas; e, com cada uma, nos dois idiomas e com o alto contraste ligado e desligado, nenhuma tela fica mais larga que o aparelho (menu, configurações, partida com a divisão Master, resumo e estatísticas) e a conta cabe no painel. |

@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -52,6 +52,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
+| 41 | [Fonte para dislexia nas configurações](#pedido-41--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -62,6 +63,16 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.12
+
+**Pedidos:** [Pedido 41](#pedido-41--fonte-para-dislexia-nas-configurações).
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Fontes para dislexia e baixa visão | Configurações → Fonte ganhou a **OpenDyslexic** e a **Atkinson Hyperlegible**, embutidas no arquivo do jogo para funcionar sem internet. As duas ficam para o usuário testar e escolher uma. Com a OpenDyslexic, que é bem larga, as estatísticas do celular se reorganizam para nenhuma palavra ser cortada. [Detalhes](arte/README.md#tipografia) |
+
+**Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas 80 de 80. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 297 de 297.
 
 ### Novidades da versão 3.11
 
@@ -1703,6 +1714,39 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 
 - **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
 - **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 41 · Fonte para dislexia nas configurações
+
+**Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26).
+
+Enviado pelo usuário no chat do projeto, em 12/12/2026, com o PR #25 (versão 3.11) em teste. Os dois itens viraram as Issues #26 e #27, e o usuário escolheu começar "logo depois do merge do PR #25":
+
+> features  novas:
+>
+> * fonte pra dislexia 
+> * alto contraste
+
+**Interpretação.** "Fonte pra dislexia" é uma opção nova em Configurações → Fonte. Como há duas fontes conhecidas para isso, e a regra é deixar opções visuais escolhíveis no próprio jogo, entraram as duas: a OpenDyslexic, feita para dislexia, e a Atkinson Hyperlegible, feita para baixa visão e muito usada também por quem tem dislexia. Depois da escolha do usuário, a outra sai e a versão sobe o último número.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Duas fontes novas | **OpenDyslexic** e **Atkinson Hyperlegible** em Configurações → Fonte, com a mesma amostra das outras. A escolha fica guardada no aparelho e vai no backup. | [Configurações](modulos/configuracoes.md) e [Arte · Tipografia](arte/README.md#tipografia) |
+| Sem internet | As duas fontes vão embutidas no arquivo do jogo, nos pesos normal e negrito. | [Arte · Tipografia](arte/README.md#tipografia) |
+| Telas na largura do celular | Com a OpenDyslexic: sem espaçamento extra entre as letras, indicadores das estatísticas numa coluna e abas em duas linhas, no celular. Em qualquer fonte, o nome da operação nos botões do menu diminui a letra até caber, e o rótulo de um indicador quebra com hífen. | [Interface · Largura das telas](modulos/interface.md#largura-das-telas) |
+
+#### O que não pertence a nenhum módulo
+
+- **Licença.** As duas fontes têm a licença SIL Open Font License 1.1, que permite usar e distribuir junto com o jogo. A licença pede que o texto dela acompanhe a fonte: os arquivos e as licenças estão em `assets/fontes/`, e o código do jogo cita a origem de cada uma.
+- **Tamanho do arquivo.** O jogo passou de cerca de 210 KB para cerca de 560 KB. Quase tudo é a OpenDyslexic (235 KB nos dois pesos), que não pode ser reduzida aos caracteres usados, porque o nome dela é reservado e uma versão modificada teria que mudar de nome. A Atkinson foi reduzida e ocupa 20 KB. Se o usuário escolher a Atkinson, o arquivo volta a ficar perto do tamanho anterior.
+- **Correções encontradas pelo teste.** Com a OpenDyslexic, num celular de 320 px em inglês, o rótulo **Accumulated points** das estatísticas saía da caixa, e **Subtraction** passava 1 px da borda do botão. As duas foram corrigidas antes da entrega.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/fontes-dislexia.js`, 80 de 80. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Antes das correções, 8 casos do primeiro e 6 do segundo falhavam.
+- **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na Issue de teste da versão 3.12.
+
 
 ## Parte 3 · Antes da edição Pro
 
