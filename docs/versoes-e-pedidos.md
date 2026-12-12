@@ -1712,15 +1712,24 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 Enviado pelo usuário no chat do projeto, depois de perguntar onde estava a lista de teste da versão 3.11:
 
 > Vamos fazer uma estrutura que siga a ordem da lista de teste. Pc primeiro, celular depois
+>
+> pode colocar esse modelo no paine igual voce falu
 
-**Interpretação.** O usuário quer um modelo para copiar, preencher e colar no chat ao contar o resultado do teste, na mesma ordem das listas da Issue de teste. O modelo da versão 3.11 foi mandado no chat na hora, e o modelo geral ficou guardado para as próximas versões.
+O Claude mandou um modelo com uma linha por item da lista e o pôs no painel de pendências. Em seguida, o usuário pediu:
+
+> Separe esse modelo do arquivo do painel, pois quero fixá-lo na visualização personalizada.
+>
+> O modelo pode ser mais genérico e não direcionado a um teste em específico. O meu plano é escrever apenas o que está errado ou deve ser elaborado de uma maneira diferente. O que não estiver escrito deverá ser considerado como testado e correto.
+
+**Interpretação.** O pedido final vale mais que o primeiro: o modelo é curto e igual em toda versão, sem uma linha por item. "Elaborado de uma maneira diferente" virou a parte 🟡, para o que funciona mas deve mudar. Como o que não for escrito conta como certo, o modelo ganhou a parte "Não testei", para um item sem teste não ser marcado como correto.
 
 #### Mudanças nos documentos
 
 | Pedido | O que foi feito | Onde está registrado |
 | --- | --- | --- |
-| Modelo de resposta | Nova seção com o modelo: uma linha por item, com um código (PC1 a PC14 no computador, CE1 a CE14 no celular), os sinais ✅ 🟡 ❌ ⏭, as novidades da versão, os problemas e as ideias novas. Uma tabela diz o que o Claude faz na Issue com cada sinal. | [Testes em aparelho · Modelo de resposta](testes-em-aparelho.md#modelo-de-resposta) |
-| Regra de mandar o modelo | Ao abrir a Issue de teste, o Claude manda o modelo no chat, já com as novidades da versão. | `CLAUDE.md`, seção 9 |
+| Modelo genérico | Modelo com computador e celular, cada um com ❌ Não funcionou e 🟡 Funciona, mas deve ficar diferente, e no fim ⏭ Não testei e 💡 Ideias novas. Uma tabela diz o que o Claude faz na Issue com cada parte. | [Testes em aparelho · Modelo de resposta](testes-em-aparelho.md#modelo-de-resposta) |
+| O que não for citado está certo | O Claude marca na Issue de teste as caixas dos itens que o usuário não citou. | `CLAUDE.md`, seção 9, e [Testes em aparelho](testes-em-aparelho.md) |
+| Página própria | O modelo saiu do painel e ganhou a página privada [Modelo de resposta do teste](https://claude.ai/artifact/At4K3L1Pf42Hg3BzNWXpkt), com botão Copiar, para o usuário fixar. O painel tem um link para ela. | `CLAUDE.md`, seção 9 |
 
 #### O que não pertence a nenhum módulo
 
@@ -1728,7 +1737,8 @@ Todo o pedido trata do processo de teste e está em `docs/testes-em-aparelho.md`
 
 #### Verificação
 
-- **Ordem.** Os códigos do modelo seguem a ordem das caixas dos comentários **Teste no computador** e **Teste no celular**.
+- **Página.** A página do modelo foi conferida no celular (390 px), com o texto carregado e o botão Copiar.
+- **Regra.** A seção 9 do `CLAUDE.md` e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o que não for citado.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
