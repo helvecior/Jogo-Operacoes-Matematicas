@@ -52,6 +52,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
+| 41 | [Painel de pendências](#pedido-41--painel-de-pendências) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1703,6 +1704,38 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 
 - **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
 - **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 41 · Painel de pendências
+
+**Versão do jogo:** não mudou (só regras do processo).
+
+O usuário pediu, no chat do projeto, um sumário fixo do que está em andamento e do que falta resolver, atualizado sempre que algo termina ou precisa dele. O Claude propôs duas formas, e o usuário respondeu na thread "Montar o painel de pendências":
+
+> gostaria de ver as duas opções.
+>
+> Também quero que seja fácil de colocar algo que eu escreva eu mesmo na lista. Coloque também dentro, links para redirecionar para os lugares que resolvem a pendência.
+
+O Claude montou as duas: uma página privada do Claude (um artifact) e a Issue #28 "Painel" no GitHub, com as mesmas pendências e os mesmos links. Na escolha entre "Página do Claude", "Issue Painel no GitHub" e "Manter as duas", o usuário escolheu **Página do Claude**.
+
+**Interpretação.** "Fácil de colocar algo que eu escreva" virou um campo no topo da página, com link opcional e a escolha da seção. Na Issue, seria preciso editar o texto no formato `- [ ]`, por isso o Claude recomendou a página.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Painel fixo de pendências | Página [Painel do projeto](https://claude.ai/artifact/HiqAtur82apVj7hoPu4gqv), com as seções Com você, Com o Claude, Em discussão e Feitos. Cada item tem caixa para marcar como feito e links para onde se resolve. Os itens ficam guardados na própria página, então o que o usuário escreve continua lá na próxima visita. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+| Atualização do painel | Regra nova: o Claude atualiza o painel sempre que algo termina ou passa a precisar do usuário, e não apaga item escrito pelo usuário sem ele pedir. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+| Opção não escolhida | A Issue #28 "Painel" foi fechada como não planejada, com um comentário que aponta para a página. | [Issue #28](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/28) |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
+
+#### Verificação
+
+- **Página.** Conferida no computador (1366 × 860, tema claro) e no celular (390 px, tema escuro), com uma lista de teste: acrescentar um item com link, marcar como feito e ver o item em Feitos, sem rolagem para os lados e sem erros.
+- **Conteúdo.** As pendências e os links foram conferidos no GitHub antes de entrar no painel.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
 
