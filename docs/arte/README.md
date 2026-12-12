@@ -54,7 +54,7 @@ O alto contraste é ligado em Configurações e vale junto com o tema. Toda cor 
 - **Escolha marcada.** Nos seletores (como **Claro** e **Escuro**), a opção marcada fica com as cores invertidas, como os botões de dificuldade. A operação marcada no menu e nas estatísticas fica só com o contorno na cor dela, sem o fundo tingido.
 - **Selos e ícones coloridos.** Os números das questões na tabela do resumo e os ícones das operações nas estatísticas perdem o fundo tingido da mesma cor, que tirava contraste, e ganham um contorno fino. Na tabela, a questão mais rápida troca a faixa dourada por um traço dourado à esquerda; o selo dourado com brilho, o ★ e o tempo em ouro continuam.
 - **Foco.** O contorno do foco do teclado fica com 3,5 px, branco no escuro e azul `#0040D0` no claro.
-- **Fundo.** O brilho colorido do fundo e os pontinhos da página somem. Os símbolos e os desenhos continuam caindo, mais apagados. Os quadriculados da prévia e da partida ficam mais leves que os contornos.
+- **Fundo.** O brilho colorido do fundo e os pontinhos da página somem. Os símbolos e os desenhos continuam caindo e visíveis, um pouco mais apagados que sem o alto contraste: cerca de dois terços da força no escuro e um quinto no claro. Os quadriculados da prévia e da partida ficam mais leves que os contornos.
 - **Sombras.** As sombras das caixas saem, porque o contorno já separa as caixas do fundo.
 - **Erro sem depender da cor.** A tentativa errada continua mostrando a frase abaixo do campo, além do vermelho.
 
@@ -276,7 +276,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, erros em vermelho e a linha dourada da mais rápida.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
-- [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado apagado, sem brilho colorido.
+- [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado mais apagado, sem brilho colorido. No tema escuro, os símbolos do fundo devem continuar aparecendo.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
 [Voltar ao mapa dos módulos](../../README.md)

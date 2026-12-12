@@ -3,6 +3,8 @@
 // contraste desligado e ligado:
 //  - Resposta mais rápida (#32): na tabela do resumo, o selo ★ da questão mais rápida tem fundo dourado e brilho em volta,
 //    e o tempo dela brilha em ouro.
+//  - Fundo no escuro com alto contraste (#33): os símbolos do fundo continuam visíveis, com pelo menos metade da força
+//    que têm no tema escuro normal.
 // Como rodar (na pasta do repositório):  node tests/ajustes-3-12-1.js
 const { chromium, devices } = require('playwright');
 const path = require('path');
@@ -11,6 +13,17 @@ const APARELHOS = [['computador', { viewport: { width: 1366, height: 860 } }], [
   ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }]];
 
 const VERIFICACOES = {
+  // #33: símbolos do fundo visíveis no escuro com alto contraste
+  async fundo(page, { tema, contraste }) {
+    const forca = () => page.evaluate(() => { const v = [...document.querySelectorAll('#bg i')].map(e => parseFloat(getComputedStyle(e).opacity)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; });
+    const agora = await forca();
+    await page.evaluate(() => { S.prefs.contrast = S.prefs.contrast === 'on' ? 'off' : 'on'; applyPrefs(); });
+    const outro = await forca();
+    await page.evaluate(() => { S.prefs.contrast = S.prefs.contrast === 'on' ? 'off' : 'on'; applyPrefs(); });
+    const [alto, normal] = contraste === 'on' ? [agora, outro] : [outro, agora];
+    const ok = alto > 0.03 && (tema === 'light' || alto >= normal * .5);
+    return [ok, `força média dos símbolos do fundo: ${alto.toFixed(3)} com alto contraste, ${normal.toFixed(3)} sem`];
+  },
   // #32: selo dourado com brilho na resposta mais rápida
   async dourado(page) {
     await page.waitForFunction(() => !UI.busy);

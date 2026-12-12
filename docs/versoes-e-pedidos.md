@@ -55,6 +55,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 43 | [Fonte para dislexia nas configurações](#pedido-43--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
 | 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
 | 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](#novidades-da-versão-312) |
+| 46 | [Símbolos do fundo no escuro com alto contraste](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) | [3.12.1](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -68,13 +69,14 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida) (versão 3.12.1).
+**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) (versão 3.12.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Fontes para dislexia e baixa visão | Configurações → Fonte ganhou a **OpenDyslexic** e a **Atkinson Hyperlegible**, embutidas no arquivo do jogo para funcionar sem internet. As duas ficam para o usuário testar e escolher uma. Com a OpenDyslexic, que é bem larga, as estatísticas do celular se reorganizam para nenhuma palavra ser cortada. [Detalhes](arte/README.md#tipografia) |
 | Alto contraste | Novo ajuste **Alto contraste** em Configurações, separado do tema: vale no claro e no escuro, nos dois idiomas. Texto com contraste de pelo menos 7 para 1, contornos fortes e mais grossos, foco mais visível e fundo animado apagado. No primeiro acesso, segue o pedido de mais contraste do aparelho. [Detalhes](arte/README.md#alto-contraste) |
 | Resposta mais rápida em ouro (3.12.1) | Na tabela do resumo, o selo ★ da questão mais rápida ficou dourado de verdade, com brilho em volta do número e da estrela, nos dois temas. [Detalhes](arte/README.md#tabela-do-resumo) |
+| Fundo visível no alto contraste (3.12.1) | No tema escuro com alto contraste, os símbolos e os desenhos do fundo voltaram a aparecer, um pouco mais apagados que no escuro normal. [Detalhes](arte/README.md#alto-contraste) |
 
 **Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
 
@@ -1846,6 +1848,29 @@ Enviado pelo usuário no chat do projeto, em 12/12/2026, com o resultado do test
 #### Verificação
 
 - **Teste automático.** Novo `tests/ajustes-3-12-1.js`, que reúne os ajustes da 3.12.1: confere o selo dourado, o brilho e o tempo brilhando em quatro larguras, dois temas e com o alto contraste ligado e desligado.
+- **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
+
+### Pedido 46 · Símbolos do fundo no escuro com alto contraste
+
+**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#33](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/33).
+
+Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), citado no computador e no celular:
+
+> * No tema escuro com alto contraste ligado, os símbolos do fundo não aparecem. Corrija para que eles apareçam pelo menos um pouco
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Símbolos visíveis | No escuro com alto contraste, a força dos símbolos e dos desenhos do fundo passou de 0,45 para 1,05 (no escuro normal é 1,6). Eles voltam a aparecer, cerca de dois terços tão fortes quanto sem o alto contraste. O tema claro com alto contraste não mudou. | [Arte · Alto contraste](arte/README.md#alto-contraste) |
+
+#### O que não pertence a nenhum módulo
+
+- **Antes.** Com 0,45, a força média dos símbolos ficava em 0,05, perto de invisível no fundo preto. Agora fica em 0,12 (no escuro normal, 0,18).
+
+#### Verificação
+
+- **Teste automático.** `tests/ajustes-3-12-1.js` mede a força média dos símbolos com e sem o alto contraste: no escuro, com ele ligado, ela precisa ser pelo menos metade da força sem ele.
 - **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 ## Parte 3 · Antes da edição Pro
