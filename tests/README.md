@@ -17,6 +17,7 @@ node tests/nomes-das-operacoes.js
 node tests/link-do-site.js
 node tests/fontes-dislexia.js
 node tests/alto-contraste.js
+node tests/ajustes-3-12-1.js
 ```
 
 Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
@@ -35,3 +36,4 @@ Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FAL
 | `link-do-site.js` | Com um servidor local que imita o GitHub Pages, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: o endereço da raiz do site abre o jogo, guardando o que vem depois do `?` e do `#`, no menu inicial e com a versão no rodapé. Sem navegador, confere a prévia do link curto (`og:image`) e que o primeiro link do `README.md` é o do site. |
 | `fontes-dislexia.js` | Sem internet, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: Configurações mostra as seis fontes; a OpenDyslexic e a Atkinson Hyperlegible carregam de verdade (nos pesos normal e negrito), mudam a largura do texto e ficam guardadas; e, com cada uma, nos dois idiomas e com o alto contraste ligado e desligado, nenhuma tela fica mais larga que o aparelho (menu, configurações, partida com a divisão Master, resumo e estatísticas) e a conta cabe no painel. |
 | `alto-contraste.js` | Com um servidor local, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: as cores do alto contraste (texto, cores das operações, acerto, erro e ouro) têm contraste de pelo menos 7 para 1 contra o fundo e os painéis; nos dois idiomas, todos os textos visíveis do menu, das configurações, da partida (também depois de um erro), do resumo e das estatísticas também têm pelo menos 7 para 1 contra o fundo deles; o botão de Configurações liga e desliga o modo e a escolha volta ao reabrir; e, no primeiro acesso, o jogo segue o pedido de mais contraste do aparelho. |
+| `ajustes-3-12-1.js` | Ajustes da versão 3.12.1, pedidos no teste em aparelho da 3.12. No computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas e com o alto contraste ligado e desligado: o selo ★ da questão mais rápida tem fundo dourado e brilho, e o tempo dela brilha em ouro. |

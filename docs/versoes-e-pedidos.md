@@ -54,6 +54,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
 | 43 | [Fonte para dislexia nas configurações](#pedido-43--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
 | 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
+| 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -67,12 +68,13 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste).
+**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida) (versão 3.12.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Fontes para dislexia e baixa visão | Configurações → Fonte ganhou a **OpenDyslexic** e a **Atkinson Hyperlegible**, embutidas no arquivo do jogo para funcionar sem internet. As duas ficam para o usuário testar e escolher uma. Com a OpenDyslexic, que é bem larga, as estatísticas do celular se reorganizam para nenhuma palavra ser cortada. [Detalhes](arte/README.md#tipografia) |
 | Alto contraste | Novo ajuste **Alto contraste** em Configurações, separado do tema: vale no claro e no escuro, nos dois idiomas. Texto com contraste de pelo menos 7 para 1, contornos fortes e mais grossos, foco mais visível e fundo animado apagado. No primeiro acesso, segue o pedido de mais contraste do aparelho. [Detalhes](arte/README.md#alto-contraste) |
+| Resposta mais rápida em ouro (3.12.1) | Na tabela do resumo, o selo ★ da questão mais rápida ficou dourado de verdade, com brilho em volta do número e da estrela, nos dois temas. [Detalhes](arte/README.md#tabela-do-resumo) |
 
 **Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
 
@@ -1775,6 +1777,76 @@ Segundo item da mesma mensagem do [Pedido 43](#pedido-43--fonte-para-dislexia-na
 
 - **Teste automático.** Novo `tests/alto-contraste.js`, 34 de 34. Ele usa um servidor local porque, aberto como arquivo, o navegador de testes às vezes perdia a escolha guardada ao reabrir o jogo; isso era falha do teste, não do jogo.
 - **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30), a Issue de teste da versão 3.12.
+
+### Pedido 45 · Destaque dourado da resposta mais rápida
+
+**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#32](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/32).
+
+Enviado pelo usuário no chat do projeto, em 12/12/2026, com o resultado do teste da versão 3.12 em aparelho de verdade ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)). A mensagem inteira está aqui; os Pedidos 46 a 49 citam o item de cada um. As duas ideias novas viraram as Issues [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37), para o próximo ciclo.
+
+> TESTE DA VERSÃO:
+> Issue de teste: #30
+> Tudo o que não está escrito abaixo foi testado e funcionou.
+>
+> ━━ COMPUTADOR ━━
+> Aparelho e navegador: brave
+>
+> ❌ Não funcionou:
+>
+> * o destaque dourado na resposta mais rápida deve ficar mais dourado, colocar um efeito de brilho em volta do número e da estrela 
+>
+>
+> 🟡 Funciona, mas deve ficar diferente:
+>
+> * No tema escuro com alto contraste ligado, os símbolos do fundo não aparecem. Corrija para que eles apareçam pelo menos um pouco 
+> * Não quero o contador do tempo que se está atrás ou à frente do fantasma.
+>
+>
+> Decisões:
+>
+> * Escolho a fonte Atkinson Hyperlegible
+>
+>
+> ━━ CELULAR ━━
+> Aparelho e navegador:
+>
+> ❌ Não funcionou:
+>
+> *  o destaque dourado na resposta mais rápida deve ficar mais dourado, colocar um efeito de brilho em volta do número e da estrela 
+>
+>
+> 🟡 Funciona, mas deve ficar diferente:
+>
+> * o número da operação está descentralizado com o digite aqui do conteiner de texto. 
+> * No tema escuro com alto contraste ligado, os símbolos do fundo não aparecem. Corrija para que eles apareçam pelo menos um pouco 
+>
+>
+> ⏭ Não testei:
+>
+> * 
+>
+>
+> 💡 Ideias novas:
+>
+> * As todas as telas do jogo devem ficar fixas na tela do aparelho em que estão. Igual o modelo da partida
+> * A cor do fantasma fica vermelha quando você ficou para trás, e ver quando você ficou à frente dele na partida.
+
+**Interpretação.** "Resposta mais rápida" é a linha da questão mais rápida na tabela do resumo, com o selo `★ 1`. "Mais dourado" vale nos dois temas e com o alto contraste. O brilho fica em volta do selo, que tem o número e a estrela.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Selo dourado com brilho | O selo da questão mais rápida passou a ter fundo dourado de verdade, o mesmo nos dois temas, com letra escura e um brilho em volta que pulsa devagar. O tempo da mesma linha brilha em ouro, e a faixa da linha ficou um pouco mais dourada. Com o alto contraste, o selo continua dourado, em vez de ficar só com o contorno. | [Arte · Tabela do resumo](arte/README.md#tabela-do-resumo) e [Arte · Alto contraste](arte/README.md#alto-contraste) |
+
+#### O que não pertence a nenhum módulo
+
+- **Antes.** O selo usava o ouro do tema com 18% de opacidade e um brilho fraco. No tema claro, esse ouro é um marrom-dourado (`#A26C00`), por isso o selo parecia bege.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/ajustes-3-12-1.js`, que reúne os ajustes da 3.12.1: confere o selo dourado, o brilho e o tempo brilhando em quatro larguras, dois temas e com o alto contraste ligado e desligado.
+- **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 ## Parte 3 · Antes da edição Pro
 

@@ -52,7 +52,7 @@ O alto contraste é ligado em Configurações e vale junto com o tema. Toda cor 
 
 - **Contornos.** Os contornos usam 62% e 92% do branco (escuro) ou do preto (claro), e os das caixas, botões e campos ficam com 2 px.
 - **Escolha marcada.** Nos seletores (como **Claro** e **Escuro**), a opção marcada fica com as cores invertidas, como os botões de dificuldade. A operação marcada no menu e nas estatísticas fica só com o contorno na cor dela, sem o fundo tingido.
-- **Selos e ícones coloridos.** Os números das questões na tabela do resumo e os ícones das operações nas estatísticas perdem o fundo tingido da mesma cor, que tirava contraste, e ganham um contorno fino. Na tabela, a questão mais rápida troca a faixa dourada por um traço dourado à esquerda; o ★ e o tempo em ouro continuam.
+- **Selos e ícones coloridos.** Os números das questões na tabela do resumo e os ícones das operações nas estatísticas perdem o fundo tingido da mesma cor, que tirava contraste, e ganham um contorno fino. Na tabela, a questão mais rápida troca a faixa dourada por um traço dourado à esquerda; o selo dourado com brilho, o ★ e o tempo em ouro continuam.
 - **Foco.** O contorno do foco do teclado fica com 3,5 px, branco no escuro e azul `#0040D0` no claro.
 - **Fundo.** O brilho colorido do fundo e os pontinhos da página somem. Os símbolos e os desenhos continuam caindo, mais apagados. Os quadriculados da prévia e da partida ficam mais leves que os contornos.
 - **Sombras.** As sombras das caixas saem, porque o contorno já separa as caixas do fundo.
@@ -221,14 +221,14 @@ A opção **Tabela** do resumo mostra uma linha por questão.
 
 | Coluna | Aparência |
 | --- | --- |
-| **#** | O número da questão num selo arredondado, com a cor da operação em fundo claro. A resposta mais rápida ganha ★ e o selo em ouro, com brilho. |
+| **#** | O número da questão num selo arredondado, com a cor da operação em fundo claro. A resposta mais rápida ganha ★ e um selo dourado de verdade, o mesmo nos dois temas, com letra escura e brilho em volta do número e da estrela, que pulsa devagar. |
 | **Questão** | A conta com o sinal da operação colorido e o resultado em negrito. |
-| **Tempo** | O tempo da resposta; o da mais rápida fica em ouro. |
+| **Tempo** | O tempo da resposta; o da mais rápida fica em ouro, com brilho. |
 | **Erros** | Um traço cinza quando não houve erro; com erro, o número num selo vermelho. |
 | **Bônus** | Um medidor curto, na cor da operação, cheio até a velocidade da resposta, ao lado do valor. Some em telas de até 480 px. |
 | **Pontos** | Em negrito, um pouco maior. |
 
-O cabeçalho tem fundo próprio, as linhas se alternam em dois tons, a linha da mais rápida tem um fundo dourado bem leve e o total fica numa faixa separada por um fio mais grosso. Nenhuma coluna alarga a tela do celular.
+O cabeçalho tem fundo próprio, as linhas se alternam em dois tons, a linha da mais rápida tem um fundo dourado leve e o total fica numa faixa separada por um fio mais grosso. Nenhuma coluna alarga a tela do celular.
 
 ## Miniatura de compartilhamento
 
@@ -272,6 +272,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] No tema escuro, conferir os símbolos do fundo em verde-lima; no tema claro, em azul. Nos dois, eles devem se destacar do fundo sem chamar mais atenção que o menu.
 - [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
 - [ ] no resumo, conferir que os tempos em cima das barras não se misturam com a linha da média, que os das pontas ficam centralizados sobre as barras e que a mais rápida aparece em ouro, brilhando. Tocar numa barra, tocar de novo nela e conferir que o texto explicativo volta. Tocar numa barra e depois no vão acima de outra: nada deve ser selecionado e o texto explicativo deve voltar.
+- [ ] No resumo, conferir o selo `★ 1` da questão mais rápida dourado, com brilho em volta pulsando devagar, e o tempo brilhando em ouro, nos dois temas e com o alto contraste.
 - [ ] conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, erros em vermelho e a linha dourada da mais rápida.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
