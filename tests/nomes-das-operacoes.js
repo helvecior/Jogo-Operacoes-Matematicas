@@ -1,5 +1,5 @@
 // Teste: no menu, o nome de cada operação (Adição, Subtração, Multiplicação, Divisão) cabe inteiro dentro do botão,
-// com letra de pelo menos 10 px, nas quatro fontes, nos dois idiomas e nos dois temas.
+// com letra de pelo menos 10 px, nas cinco fontes (inclusive a Atkinson Hyperlegible), nos dois idiomas e nos dois temas.
 // Como rodar (na pasta do repositório):  node tests/nomes-das-operacoes.js
 // Precisa do Playwright com o Chromium instalado.
 // A fonte Humanista usa a Gill Sans do iPhone, que não existe no ambiente de testes; ela é simulada com a DejaVu Sans,
@@ -21,9 +21,9 @@ const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['i
     await page.goto(URL);
     await page.waitForFunction(() => !UI.busy && UI.screen === 'home');
     await page.addStyleTag({ content: '[data-font=humanist]{--font:"DejaVu Sans",sans-serif}' });
-    for (const idioma of ['pt', 'en']) for (const fonte of ['system', 'humanist', 'serif', 'mono']) {
-      const r = await page.evaluate(([l, f]) => {
-        S.prefs.lang = l; S.prefs.font = f; applyPrefs(); show('home');
+    for (const idioma of ['pt', 'en']) for (const fonte of ['system', 'humanist', 'serif', 'mono', 'atkinson']) {
+      const r = await page.evaluate(async ([l, f]) => {
+        S.prefs.lang = l; S.prefs.font = f; applyPrefs(); await document.fonts.ready; show('home');
         return [...document.querySelectorAll('.opt')].map(o => {
           const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
           const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
