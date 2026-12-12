@@ -52,8 +52,8 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
-| 41 | [Fonte para dislexia nas configurações](#pedido-41--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
-| 42 | [Modo de alto contraste](#pedido-42--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
+| 43 | [Fonte para dislexia nas configurações](#pedido-43--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
+| 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -67,7 +67,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 41](#pedido-41--fonte-para-dislexia-nas-configurações) e [Pedido 42](#pedido-42--modo-de-alto-contraste).
+**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -1717,7 +1717,7 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 - **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
 - **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
-### Pedido 41 · Fonte para dislexia nas configurações
+### Pedido 43 · Fonte para dislexia nas configurações
 
 **Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26).
 
@@ -1749,11 +1749,11 @@ Enviado pelo usuário no chat do projeto, em 12/12/2026, com o PR #25 (versão 3
 - **Teste automático.** Novo `tests/fontes-dislexia.js`, 80 de 80. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Antes das correções, 8 casos do primeiro e 6 do segundo falhavam.
 - **Aparelho físico.** Pendente, no computador e no iPhone do usuário, no Brave. Registrado na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30), a Issue de teste da versão 3.12.
 
-### Pedido 42 · Modo de alto contraste
+### Pedido 44 · Modo de alto contraste
 
 **Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#27](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/27).
 
-Segundo item da mesma mensagem do [Pedido 41](#pedido-41--fonte-para-dislexia-nas-configurações):
+Segundo item da mesma mensagem do [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações):
 
 > * alto contraste
 
