@@ -125,19 +125,31 @@ O botão de conferir da partida tem fundo verde-menta, texto verde-escuro, canto
 | Escuro | `#C2E7DA` | `#17382E` |
 | Claro | `#B2DFCD` | `#10372A` |
 
-### Nascimento do fantasma
+### Fantasma da comparação
 
-Na primeira partida de uma configuração, o resumo anuncia que o fantasma nasceu com uma pequena cena. A cena começa quando a comparação com o fantasma aparece: logo ao abrir o resumo, com o fantasma ligado, ou ao tocar no botão **Comparar com o fantasma**, com ele desligado:
+No resumo, a mensagem da comparação com o fantasma tem sempre um fantasma em movimento ao lado do texto: quando ele nasce (primeira partida da configuração), quando é vencido e quando chega antes. A cena começa quando a comparação aparece: logo ao abrir o resumo, com o fantasma ligado, ou ao tocar no botão **Comparar com o fantasma**, com ele desligado. Ela nunca acontece por baixo da transição.
 
-| Momento | Movimento |
+O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, com um brilho suave e uma sombra no chão. Quando ele nasce ou é vencido, a cor é o verde de acerto; quando chega antes, é a cor do texto, um pouco apagada.
+
+**Entrada.** Cada resultado tem a sua, e depois o fantasma passa a flutuar:
+
+| Resultado | Entrada |
 | --- | --- |
-| 0 a 0,4 s | Uma ondulação se abre no chão e o fantasma sai dele, de baixo para cima. |
-| 0,4 a 1,5 s | Ele sobe e dá uma volta completa no ar, girando junto com o caminho. |
-| 1,5 a 2,1 s | Ele desce e pousa no chão. |
-| 2,1 a 2,6 s | Ele se achata um pouco no pouso e volta ao formato. |
-| Depois | Ele levita devagar, subindo 5 px e balançando 2°. A sombra diminui quando ele sobe. |
+| Nasceu | Uma ondulação se abre no chão e o fantasma sai dele, esticado, como se saísse da água. Ele sobe um pouco além do ponto de flutuar, desce devagar, se achata de leve e volta ao formato (2,2 s). |
+| Vencido (novo recorde) | Ele aparece pequeno e dá dois pulinhos de alegria no ar, achatando-se um pouco a cada descida (1,3 s). |
+| Chegou antes | Ele chega deslizando pela direita, inclinado, e para no lugar (1,1 s). |
 
-O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, na cor verde de acerto, com um brilho verde suave e uma sombra verde no chão. O aviso ao lado tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com as animações desligadas, o fantasma aparece parado no chão e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, ou se a comparação for fechada e aberta de novo, o fantasma já aparece levitando.
+**Flutuação.** O fantasma nunca toca o chão: fica uns 7 px acima da sombra. Três movimentos lentos e contínuos se somam e deixam o movimento parecido com o de um fantasma de desenho animado:
+
+| Movimento | Como é |
+| --- | --- |
+| Sobe e desce | 5 px, num ciclo de 2,6 s. A sombra diminui e clareia quando ele sobe. |
+| De um lado para o outro | 8 px, num ciclo de 5,2 s, com a sombra junto. Somado ao sobe e desce, desenha um oito deitado. |
+| Inclinação | Até 6°, para o lado em que vai, mais forte no meio do caminho, onde ele anda mais rápido. |
+| Barra do lençol | As pontas da barra sobem e descem uma depois da outra, numa onda que corre pela barra a cada 1,5 s. |
+| Olhos | Acompanham o lado para onde ele vai e piscam a cada 4,6 s. |
+
+O texto da mensagem tem uma onda lenta que percorre as letras da esquerda para a direita, com apenas 1,6 px de altura para não atrapalhar a leitura. Leitores de tela recebem o texto inteiro, sem a divisão em letras. Com as animações desligadas, o fantasma aparece parado acima da sombra e o texto fica parado. Se a tela for redesenhada, por exemplo ao trocar o idioma, ou se a comparação for fechada e aberta de novo, o fantasma já aparece flutuando, sem a entrada.
 
 No menu principal, com o fantasma ligado, o fantasma da linha acima de **Iniciar jogo** fica em repouso levitando: sobe 2,5 px e balança 4° num ciclo de 3,4 s. Com ele desligado, o ícone fica parado e apagado.
 
@@ -232,7 +244,8 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Deixar o menu aberto e conferir os desenhos caindo entre os símbolos, cada um com seu movimento (raio girando, órbitas, onda deslizando, ponto na parábola, quadrados acendendo, transferidor balançando), nos dois temas e na mesma cor dos símbolos. Eles não devem chamar mais atenção que o menu.
 - [ ] Com **Animações → Desligado**, conferir os desenhos parados entre os símbolos.
 - [ ] Concluir partidas nos dois temas e comparar o símbolo desfocado da caixa de pontuação.
-- [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, dando a volta e pousando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
+- [ ] Concluir a primeira partida de uma configuração nova e acompanhar o fantasma saindo do chão, esticado, e passando a flutuar sem tocar o chão, indo de um lado para o outro, com a barra do lençol ondulando e os olhos piscando. Conferir que o aviso ondula sem ficar difícil de ler. No console, `demoGhost()` repete a cena.
+- [ ] Jogar de novo a mesma configuração, uma vez mais rápido e outra mais devagar. Conferir o pulinho do fantasma na vitória e a chegada deslizando quando ele chega antes, nos dois temas, e o texto ondulando nas duas mensagens. No console, `demoGhost('beat')` e `demoGhost('lost')` mostram essas cenas.
 - [ ] Com o fantasma desligado, conferir o interruptor desligado e o ícone parado no menu. Concluir uma partida, tocar em **Comparar com o fantasma** e conferir a seta virando e a mensagem aparecendo. Ligar o interruptor e conferir a bolinha deslizando e o fantasma do menu voltando a levitar, nos dois temas.
 - [ ] Observar os ícones dos três modos por alguns segundos, nos dois temas.
 - [ ] No resumo, escolher **Velocidade** e conferir as barras subindo em cascata, nas cores das operações, com a mais rápida marcada por ★. Tocar numa barra e conferir o detalhe abaixo do gráfico. Concluir outra partida e conferir que o resumo abre de novo no gráfico. Com 30 questões, no celular, arrastar o dedo sobre o gráfico e conferir a seleção.

@@ -1,0 +1,45 @@
+// Teste: no menu, o nome de cada operação (Adição, Subtração, Multiplicação, Divisão) cabe inteiro dentro do botão,
+// com letra de pelo menos 10 px, nas quatro fontes, nos dois idiomas e nos dois temas.
+// Como rodar (na pasta do repositório):  node tests/nomes-das-operacoes.js
+// Precisa do Playwright com o Chromium instalado.
+// A fonte Humanista usa a Gill Sans do iPhone, que não existe no ambiente de testes; ela é simulada com a DejaVu Sans,
+// que é mais larga, para o teste ficar do lado seguro.
+const { chromium, devices } = require('playwright');
+const path = require('path');
+const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
+const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['iPhone SE']],
+  ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }], ['computador', { viewport: { width: 1366, height: 860 } }]];
+
+(async () => {
+  const browser = await chromium.launch();
+  let falhas = 0;
+  for (const [aparelho, opcoes] of APARELHOS) for (const tema of ['dark', 'light']) {
+    const ctx = await browser.newContext({ ...opcoes, locale: 'pt-BR' });
+    await ctx.addInitScript(t => localStorage.setItem('operacoes-pro:v1', JSON.stringify({ v: 3, prefs: { lang: 'pt', theme: t }, introSeen: true })), tema);
+    const page = await ctx.newPage();
+    const erros = []; page.on('pageerror', e => erros.push(e.message));
+    await page.goto(URL);
+    await page.waitForFunction(() => !UI.busy && UI.screen === 'home');
+    await page.addStyleTag({ content: '[data-font=humanist]{--font:"DejaVu Sans",sans-serif}' });
+    for (const idioma of ['pt', 'en']) for (const fonte of ['system', 'humanist', 'serif', 'mono']) {
+      const r = await page.evaluate(([l, f]) => {
+        S.prefs.lang = l; S.prefs.font = f; applyPrefs(); show('home');
+        return [...document.querySelectorAll('.opt')].map(o => {
+          const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
+          const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
+          const dentro = tx.left >= b.left + parseFloat(estilo.paddingLeft) - 1 && tx.right <= b.right - parseFloat(estilo.paddingRight) + 1;
+          return { nome: sm.textContent, dentro: dentro && sm.scrollWidth <= sm.clientWidth, letra: parseFloat(getComputedStyle(sm).fontSize) };
+        });
+      }, [idioma, fonte]);
+      const ruins = r.filter(x => !x.dentro || x.letra < 10);
+      const menor = r.reduce((m, x) => Math.min(m, x.letra), 99);
+      const ok = !ruins.length && !erros.length;
+      if (!ok) falhas++;
+      console.log(`${ok ? 'ok   ' : 'FALHA'} ${aparelho} (${tema}, ${idioma}, ${fonte}): ${ruins.length ? 'vazando: ' + ruins.map(x => x.nome).join(', ') : 'os quatro nomes cabem'}, menor letra ${menor.toFixed(1)}px${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
+    }
+    await ctx.close();
+  }
+  await browser.close();
+  console.log(falhas ? `${falhas} falha(s)` : 'todos passaram');
+  process.exit(falhas ? 1 : 0);
+})();

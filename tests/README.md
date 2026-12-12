@@ -11,6 +11,9 @@ node tests/tela-cheia-celular.js
 node tests/sem-rolagem-computador.js
 node tests/troca-de-idioma.js
 node tests/miniatura-do-link.js
+node tests/partida-no-computador.js
+node tests/fantasma-do-resumo.js
+node tests/nomes-das-operacoes.js
 node tests/link-do-site.js
 ```
 
@@ -20,8 +23,11 @@ Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FAL
 
 | Arquivo | O que confere |
 | --- | --- |
-| `tela-cheia-celular.js` | No iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas, a partida ocupa a altura toda da tela: o teclado termina no máximo 30 px acima da borda de baixo, a página não rola e não fica mais larga que a tela; arrastar o dedo na partida não move a página, e o toque numa tecla continua funcionando. |
+| `tela-cheia-celular.js` | No iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas, a partida ocupa a altura toda da tela: o teclado termina no máximo 30 px acima da borda de baixo, a página não rola e não fica mais larga que a tela; arrastar o dedo na partida não move a página, e o toque numa tecla continua funcionando. Também simula o jogo aberto pelo ícone da Tela de Início (iPhone 13 e iPhone 15 Pro Max, com a faixa da hora e a barra de gestos) e uma sobra de 10 px, em que a tela precisa continuar parada. |
 | `sem-rolagem-computador.js` | No computador, em janelas de 1366 × 860, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas: a partida não rola, nem com a rodinha do mouse; o resumo só rola o tanto que o conteúdo passa da janela; e o **Esc** volta ao menu inicial da partida (com a partida guardada para Continuar), do resumo e das estatísticas. |
 | `troca-de-idioma.js` | No iPhone 13, no iPhone SE e no computador (1366 × 860), nos dois temas: a troca de idioma termina em inglês, o fundo animado continua com os mesmos símbolos em movimento, e a fusão da página inteira só é usada no computador. |
 | `miniatura-do-link.js` | Sem navegador: a linha da miniatura do Claude fica nos primeiros 8 KB do jogo, o `og:image` aponta para a miniatura com o endereço completo do GitHub Pages e a imagem tem 1200 × 630 px e menos de 1 MB. |
+| `partida-no-computador.js` | No computador, em janelas de 1366 × 860, 1536 × 684, 1366 × 657, 1280 × 560, 1920 × 960 e 1024 × 600, nos dois temas: o bônus do acerto (+pontos e tempo) aparece inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação; a partida fica no centro da altura da janela, sem rolar, com o painel da conta ocupando pelo menos 40% da altura e a conta no meio dele. |
+| `fantasma-do-resumo.js` | No computador (1366 × 860) e no iPhone 13, nos dois temas, nos três resultados da comparação (nasceu, vencido e chegou antes): com as animações ligadas, o fantasma muda de lugar, a barra do lençol ondula, o texto ondula e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. |
+| `nomes-das-operacoes.js` | No iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes (a Humanista simulada com uma fonte mais larga): o nome de cada operação fica inteiro dentro do botão, com letra de pelo menos 10 px. |
 | `link-do-site.js` | Com um servidor local que imita o GitHub Pages, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos dois temas: o endereço da raiz do site abre o jogo, guardando o que vem depois do `?` e do `#`, no menu inicial e com a versão no rodapé. Sem navegador, confere a prévia do link curto (`og:image`) e que o primeiro link do `README.md` é o do site. |

@@ -29,8 +29,10 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] Espaço pausa e retoma de qualquer lugar da tela
 - [ ] Esc fecha as janelas abertas (ajuda, confirmações) e, sem janela aberta, volta ao menu inicial
 - [ ] Nenhuma tela rola com a roda do mouse quando tudo cabe na janela
+- [ ] A partida fica no centro da altura da janela, com o painel da conta grande, e os pontos de cada acerto aparecem inteiros acima do contador **Pontos**
 - [ ] Explosão de pontos no fim da partida
 - [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
+- [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Janela pela metade da tela: nada arrasta para os lados
 
 **Novidades desta versão**
@@ -58,11 +60,13 @@ O Claude abre a Issue pelo modelo [Teste em aparelho de verdade](../.github/ISSU
 - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
 - [ ] Nenhuma tela arrasta para os lados, nas quatro fontes
+- [ ] No menu, os nomes das operações (Multiplicação, Subtração...) ficam inteiros dentro dos botões, nas quatro fontes e nos dois idiomas
 - [ ] Pausa e retomada (tocar no campo ou em ▶)
 - [ ] Troca de tema e de idioma, sem travar o fundo animado
 - [ ] Fundo animado com os desenhos misturados aos símbolos
 - [ ] Explosão de pontos no fim da partida
 - [ ] Gráfico Velocidade no resumo (tocar na barra)
+- [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Fonte Humanista (Gill Sans, só existe no iPhone)
 
 **Novidades desta versão**

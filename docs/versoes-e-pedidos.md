@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -47,6 +47,11 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
 | 34 | [Link do jogo na página do repositório](#pedido-34--link-do-jogo-na-página-do-repositório) | — |
 | 35 | [Link do site e jogo anexado nas releases](#pedido-35--link-do-site-e-jogo-anexado-nas-releases) | — |
+| 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
+| 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
+| 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
+| 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
+| 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -57,6 +62,20 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.11
+
+**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador), [Pedido 39](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) e [Pedido 40](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular).
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Partida parada no modo de app | Com o jogo aberto pelo ícone da Tela de Início do iPhone, a partida não rola mais um pouquinho ao arrastar o dedo. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Bônus do acerto inteiro | No computador, os pontos e o tempo de cada acerto aparecem inteiros acima do contador **Pontos**, sem serem cortados pela barra do topo. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Partida no centro e maior | No computador, a partida ocupa a altura da janela: o painel da conta cresce, a conta, o campo e o botão ficam maiores e no meio dele, e não sobra faixa vazia embaixo. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Fantasma do resumo em movimento | A mensagem da comparação com o fantasma tem sempre um fantasma em movimento e texto em onda, também na vitória e quando ele chega antes. O fantasma agora flutua sem tocar o chão, de um lado para o outro, com a barra do lençol ondulando e os olhos piscando, no lugar da volta completa no ar. [Detalhes](arte/README.md#fantasma-da-comparação) |
+| Nomes das operações no celular | No menu do celular, os botões das operações ficam em duas linhas de dois, e **Multiplicação** não vaza mais para fora do botão, em nenhuma fonte e em nenhum idioma. [Detalhes](modulos/interface.md#menu-principal) |
+
+**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Novo `tests/fantasma-do-resumo.js`: o fantasma se mexe e o texto ondula nos três resultados, e tudo para com as animações desligadas, 24 de 24. Novo `tests/nomes-das-operacoes.js`: os nomes das operações cabem nos botões em quatro larguras, duas línguas, quatro fontes e dois temas, 64 de 64. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
 
@@ -178,7 +197,7 @@ A versão 3.7.1 traz os ajustes escolhidos pelo jogador depois de testar as opç
 | Pedido | O que foi feito |
 | --- | --- |
 | Transição mais leve | A espiral de 36 símbolos virou uma constelação de 12, ligados por linhas finas. Eles se aproximam devagar do centro sem nunca se encostar: o jogo mede a menor distância entre eles e reduz os tamanhos se faltar espaço. A duração padrão caiu de 3,2 s para 2 s. [Detalhes](arte/README.md#movimento-entre-as-telas) |
-| Nascimento do fantasma | Na primeira partida de uma configuração, o fantasma sai do chão, dá uma volta no ar, pousa e fica levitando. O aviso ondula devagar, letra a letra, com 1,6 px de altura. [Detalhes](arte/README.md#nascimento-do-fantasma) |
+| Nascimento do fantasma | Na primeira partida de uma configuração, o fantasma sai do chão, dá uma volta no ar, pousa e fica levitando. O aviso ondula devagar, letra a letra, com 1,6 px de altura. [Detalhes](arte/README.md#fantasma-da-comparação) |
 | Ícones dos modos | O raio do Clássico dá um estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Detalhes](arte/README.md#ícones-dos-modos) |
 | Troca de tema sincronizada | Antes, alguns elementos trocavam de cor na hora e outros em 0,55 s. Os cartões dos modos, por exemplo, ficavam brancos enquanto o texto ainda estava claro. Agora o tema novo é revelado por um círculo que sai do botão tocado, e em cada ponto fundo e texto mudam juntos. [Detalhes](arte/README.md#troca-de-tema) |
 | Fundo no tema claro | Os símbolos do fundo passaram para azul-claro, um pouco mais visíveis, sem competir com o menu. |
@@ -393,7 +412,7 @@ O jogo passou para a versão 3.2.
 | Mais rápida | A duração padrão caiu de 3,2 s para 2 s. Quem estava com o padrão antigo passa para o novo automaticamente, e quem tinha escolhido outro valor o mantém. | [Configurações](modulos/configuracoes.md) |
 | Sem símbolos embolados | As posições são sorteadas bem espalhadas. O jogo mede a menor distância entre dois símbolos e, se faltar espaço, reduz todos os tamanhos. O crescimento caiu de 4,6× para 1,3×. Em 5 000 constelações de teste, em cinco tamanhos de tela, nenhum par de símbolos se aproximou a menos de 1,38 vez o tamanho deles. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas) |
 | Constelação que converge devagar | Cada símbolo se liga ao vizinho mais próximo por uma linha fina. A constelação se aproxima 36% do centro, gira levemente e nenhum símbolo encosta em outro. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas) |
-| Nascimento do fantasma | Uma ondulação se abre no chão, o fantasma sai dele, dá uma volta completa no ar, desce, se achata no pouso e passa a levitar, subindo 5 px e balançando 2°. A cena só começa quando o resumo aparece. O aviso tem uma onda lenta de 1,6 px que percorre as letras, e leitores de tela recebem o texto inteiro. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados), [Arte · Nascimento do fantasma](arte/README.md#nascimento-do-fantasma) e [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) |
+| Nascimento do fantasma | Uma ondulação se abre no chão, o fantasma sai dele, dá uma volta completa no ar, desce, se achata no pouso e passa a levitar, subindo 5 px e balançando 2°. A cena só começa quando o resumo aparece. O aviso tem uma onda lenta de 1,6 px que percorre as letras, e leitores de tela recebem o texto inteiro. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados), [Arte · Nascimento do fantasma](arte/README.md#fantasma-da-comparação) e [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) |
 | Ícones dos modos | O raio do Clássico dá um pequeno estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem, em ciclos de 3,4 a 4,2 s. | [Interface · Menu principal](modulos/interface.md#menu-principal) e [Arte · Ícones dos modos](arte/README.md#ícones-dos-modos) |
 | Troca de tema sincronizada | Fotos quadro a quadro, com as animações desaceleradas, mostraram a causa: alguns elementos, como os botões da barra do topo (redesenhados na troca) e o fundo dos cartões dos modos, mudavam de cor na hora, enquanto os textos levavam 0,55 s. Por um instante, havia texto claro sobre cartão branco. A troca passou a ser revelada por um círculo que nasce no botão tocado. Em cada ponto da tela, fundo e texto mudam no mesmo instante. | [Arte · Troca de tema na edição Pro](arte/README.md#troca-de-tema) e [Configurações](modulos/configuracoes.md) |
 | Fundo azul-claro no tema claro | Os símbolos do fundo ficaram em azul-claro (`#74A9DE`), com opacidade de 22 a 29%. | [Arte · Fundo dinâmico na edição Pro](arte/README.md#fundo-dinâmico) |
@@ -467,9 +486,9 @@ O jogo passou para a versão 3.3.
 | --- | --- | --- |
 | Troca de tema como antes | O círculo saiu e as cores voltaram a passar suavemente, em 0,55 s. Para que todas mudem juntas, as cores do tema viraram variáveis registradas no CSS (`@property`) e só a raiz da página as anima; durante a troca, os elementos ficam sem transição própria. A classe da troca sai quando as cores terminam de mudar. | [Arte · Troca de tema na edição Pro](arte/README.md#troca-de-tema) e [Configurações](modulos/configuracoes.md) |
 | Tempo menor nos símbolos animados | Os ícones dos modos repetem o movimento a cada 2,6 s, com movimentos de 0,6 a 1 s. O símbolo da caixa de pontuação entra em 0,6 s, em vez de 1,2 s. | [Arte · Ícones dos modos](arte/README.md#ícones-dos-modos) e [Arte · Símbolo do resultado](arte/README.md#símbolo-do-resultado) |
-| Fantasma do menu em repouso | O ícone do fantasma da linha acima de **Iniciar jogo** levita: sobe 2,5 px e balança 4° num ciclo de 3,4 s. | [Interface · Pré-visualização](modulos/interface.md#pré-visualização) e [Arte · Nascimento do fantasma](arte/README.md#nascimento-do-fantasma) |
+| Fantasma do menu em repouso | O ícone do fantasma da linha acima de **Iniciar jogo** levita: sobe 2,5 px e balança 4° num ciclo de 3,4 s. | [Interface · Pré-visualização](modulos/interface.md#pré-visualização) e [Arte · Nascimento do fantasma](arte/README.md#fantasma-da-comparação) |
 | Botão Conferir no estilo antigo | Fundo verde-menta, texto verde-escuro, cantos de 12 px e borda inferior em relevo que afunda ao toque, como em `Codigo-do-jogo.html`. O texto voltou a ser **Conferir resposta**. No iPhone SE, a fonte da tecla diminui um pouco para o texto caber. | [Arte · Botão Conferir resposta](arte/README.md#botão-conferir-resposta), [Interface](modulos/interface.md#durante-a-partida) e [Partida](modulos/partida.md) |
-| Fantasma do resumo no estilo do menu | O fantasma branco com bochechas deu lugar ao mesmo desenho de contorno do ícone do menu, maior e em verde. A cena (sair do chão, volta no ar, pouso e levitação) continua igual. | [Arte · Nascimento do fantasma](arte/README.md#nascimento-do-fantasma) |
+| Fantasma do resumo no estilo do menu | O fantasma branco com bochechas deu lugar ao mesmo desenho de contorno do ícone do menu, maior e em verde. A cena (sair do chão, volta no ar, pouso e levitação) continua igual. | [Arte · Nascimento do fantasma](arte/README.md#fantasma-da-comparação) |
 | Constelação só no fim da partida, 1 s | A constelação aparece apenas na passagem do jogo para o resumo. A duração padrão das transições passou para 1 s, ajustável de 0,5 a 5 s. Quem tinha um padrão antigo (3,2 s ou 2 s) passa para 1 s; outros valores ficam, limitados a 5 s. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas), [Interface · Percursos com animação](modulos/interface.md#percursos-com-animação) e [Configurações](modulos/configuracoes.md) |
 | Fundo sem travar | A constelação não cobre mais a página: a camada é transparente e a tela do jogo esmaece por baixo dela. O esmaecer anima só a opacidade da área das telas, no compositor do navegador. A troca de tema não usa mais uma captura da tela, que congelava o fundo. A constelação passou a ser desenhada em no máximo 1,5× a resolução da tela. | [Arte · Movimento de entrada e saída](arte/README.md#movimento-entre-as-telas) |
 | Troca de idioma suave | Os textos se fundem em 0,4 s: o antigo esmaece enquanto o novo aparece no mesmo lugar. Só a área das telas e a barra do topo participam; o fundo segue ao vivo. | [Arte · Troca de idioma na edição Pro](arte/README.md#troca-de-idioma) e [Configurações](modulos/configuracoes.md) |
@@ -1546,6 +1565,144 @@ Todo o pedido trata do processo de entrega e está no `CLAUDE.md`.
 
 - **Arquivo da v3.10.2.** Tirado do `main` (`2d4cc4f`), com `VERSION = '3.10.2'`, em `/mnt/project-files/releases/v3.10.2/`.
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
+### Pedido 36 · Partida parada no modo de app do iPhone
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#14](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/14).
+
+Anotado pelo usuário no teste da versão 3.10.2 no iPhone ([Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7)) e guardado na Issue #14 para a versão seguinte:
+
+> Fazendo o teste disso, tiver que fazer isso pelo safari, a opção não apareceu pelo brave.
+>
+> Abri o ícone e ao jogar a partida, tinha como descer e subir, apenas um pouquinho.
+
+#### Mudanças no jogo e onde foram registradas
+
+O jogo passou para a versão 3.11.
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tela parada no modo de app | O jogo passou a medir a altura real da barra do topo, que no modo de app inclui a faixa da hora e da bateria, em vez de usar um número fixo. Assim a partida cabe certinho na tela. Além disso, uma sobra de poucos pixels não solta mais a tela: a rolagem só volta quando a partida passa mais de 48 px da janela, como no celular deitado. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa provável.** No modo de app, a faixa da hora e a barra de gestos mudam a altura disponível. A partida passava alguns pixels da tela, e o jogo entendia que ela não cabia e liberava a rolagem.
+- **Rascunho.** A correção foi esboçada no fim da versão 3.10.2 e aplicada agora, no ciclo da 3.11, como combinado na Issue. `Closes #14` vai no commit.
+
+#### Verificação
+
+- **Teste automático.** `tests/tela-cheia-celular.js` ganhou três medidas: o iPhone 13 e o iPhone 15 Pro Max como app, com a faixa da hora e a barra de gestos simuladas, e uma sobra de 10 px em que a tela precisa continuar parada. 13 de 13 passaram.
+- **Aparelho físico.** Pendente, no iPhone do usuário, pelo ícone da Tela de Início (Safari). Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 37 · Bônus do acerto sem corte no computador
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#18](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/18).
+
+Enviado pelo usuário no chat do projeto, com uma captura de tela, como primeiro item de "Problemas encontrados versão PC" (link usado: o artifact do jogo):
+
+> valor que mostra os pontos e velocidade de resposta no canto direito superior está sendo cortado pelo topo da tela. (imagem 1 em anexo)
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Bônus inteiro acima dos pontos | Na partida, no computador, a área das telas ganhou uma faixa livre de 28 a 30 px acima dos contadores. Antes, em janelas baixas, essa faixa tinha só 12 px, e o texto `+16,6  2,6 s` subia por baixo da barra do topo. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa.** Pela captura, a janela do usuário tem cerca de 1536 × 684 px de área útil (tela Full HD com a escala de 125% do Windows, menos a barra do Claude). Com menos de 700 px de altura, o jogo usava a partida compacta, com só 12 px acima dos contadores. O bônus sobe 3 px acima do contador e ainda mais 6 px na animação, e passava por baixo da barra do topo, que fica por cima de tudo.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/partida-no-computador.js`: em seis janelas, nos dois temas, o bônus fica inteiro abaixo da barra do topo, mesmo no ponto mais alto da animação. 12 de 12 passaram. Antes da correção, os 12 falhavam.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 38 · Partida no centro e maior no computador
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#19](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/19).
+
+Enviado pelo usuário no chat do projeto, com uma captura de tela, como segundo item de "Problemas encontrados versão PC":
+
+> a caixa de operação não está centralizado na tela do computador (imagem 2), seria melhor se ocupasse mais espaço na tela também
+
+**Interpretação.** "Caixa de operação" é o painel da partida com a conta, o campo e o botão **Conferir resposta**. Na captura, ele estava centralizado na largura, mas encostado no alto, com uma faixa vazia grande embaixo. A correção põe a partida no centro da altura e faz o painel crescer até ocupar o espaço livre.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Partida no centro da altura | No computador, a área das telas passa a ter a altura da janela abaixo da barra do topo, e a partida se estica para ocupá-la. Numa janela muito alta, a partida para em 780 px de altura e fica no meio. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+| Painel e conta maiores | O painel da conta cresce para preencher o espaço, e a conta, o campo e o botão ficam no meio dele. A largura máxima da partida passou de 860 para 1 040 px. A conta, o campo e o botão crescem com a altura da janela. Numa janela de 1536 × 684 px, como a do usuário, a conta passou de cerca de 74 px para 103 px de altura de letra. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Teclado na tela no computador.** Com **Configurações → Teclado na tela → Ligado** num computador com a janela baixa, a partida já rolava antes desta versão, porque o teclado não cabe. Para não piorar esse caso, o painel não cresce quando o teclado na tela está ligado. O problema antigo ficou registrado na [Issue #23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23), para um próximo ciclo.
+
+#### Verificação
+
+- **Teste automático.** `tests/partida-no-computador.js` passou a conferir, em seis janelas e nos dois temas, que o espaço acima e abaixo da partida é parecido, que a página não rola, que o painel ocupa pelo menos 40% da altura e que a conta fica no meio do painel. 24 de 24 passaram. Também conferidos, sem guardar no repositório: as contas mais longas (divisão Especialista 2, Corrente Master e Foco) e a fonte Monoespaçada cabem sem cortes e sem rolar.
+- **Aparelho físico.** Pendente, no computador do usuário, pelo link do Claude. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 39 · Fantasma do resumo em movimento e mais natural
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issues:** [#20](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/20) e [#22](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/22).
+
+Enviado pelo usuário no chat do projeto. O terceiro item de "Problemas encontrados versão PC", com uma captura de tela:
+
+> o fantasma da caixa debaixo não está mexendo, nem o texto está com o efeito em vigor
+
+E a ideia do fim da mensagem:
+
+> Ideia: melhore o movimento do fantasma que fala o resultado da partida da pessoa. ele não está com um movimento realista ou usual.
+
+**Interpretação.** "Caixa debaixo" é a mensagem da comparação, abaixo do botão **Comparar com o fantasma**. Na captura, a mensagem era **O fantasma chegou 5,9 s antes**: nesse caso, o jogo mostrava só um ícone parado e o texto sem a onda, porque o movimento existia apenas no nascimento do fantasma. Os dois itens mexem no mesmo fantasma e foram juntados num pedido e num commit, com uma Issue para cada um.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Fantasma e texto em movimento em todas as mensagens | Nas três mensagens da comparação (nasceu, vencido e chegou antes), o fantasma aparece em movimento e o texto ondula. Na vitória, o troféu deu lugar ao fantasma, que agora "é você". | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) e [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Entrada de cada resultado | Nasceu: sai do chão esticado, passa um pouco do ponto e assenta. Vencido: dois pulinhos de alegria. Chegou antes: entra deslizando pela direita. | [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Movimento mais natural | Saiu a volta completa no ar e o pouso no chão. Agora o fantasma nunca toca o chão: sobe e desce devagar, vai de um lado para o outro (os dois juntos desenham um oito deitado), inclina-se para o lado em que vai, a barra do lençol ondula e os olhos acompanham o movimento e piscam. | [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Tutorial da animação | A linha do fantasma ganhou os nomes das novas animações e os comandos `demoGhost('beat')` e `demoGhost('lost')`. | [Tutorial da animação](tutorial-animacao-transicao.md) |
+
+#### O que não pertence a nenhum módulo
+
+- **Referência do movimento.** Fantasmas de desenho animado costumam flutuar num vaivém suave, com o corpo inclinado na direção do movimento e a barra do lençol ondulando, sem encostar no chão. Girar uma volta inteira no ar e pousar lembrava mais uma bola do que um fantasma.
+- **Barra do lençol.** A onda da barra é feita com uma animação do próprio desenho (SVG), calculada no jogo. Com as animações desligadas, ela não é criada.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/fantasma-do-resumo.js`: no computador e no iPhone 13, nos dois temas, nos três resultados, o fantasma muda de lugar, a barra e o texto ondulam e o fantasma fica acima do chão; com as animações desligadas, tudo fica parado. 24 de 24 passaram.
+- **Aparelho físico.** Pendente, no computador e no celular do usuário. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 40 · Nomes das operações dentro dos botões no celular
+
+**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#21](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/21).
+
+Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de celular":
+
+> * o texto da caixa de opção da multiplicação está vazando para fora da caixa
+>    * em algumas fontes esse efeitos é pior
+>    * corrija isso para as duas línguas e dois temas.
+
+**Interpretação.** "Caixa de opção da multiplicação" é o botão **Multiplicação** na escolha da operação, no menu. A correção vale para os quatro botões, nas quatro fontes.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Nome inteiro dentro do botão | No celular, os botões das operações passaram de uma linha de quatro para duas linhas de dois, com o dobro da largura. De 375 px de largura para cima, o símbolo fica à esquerda do nome; abaixo disso, em cima dele. O nome ainda diminui a letra se não couber, e a menor letra medida foi de 11,6 px (Monoespaçada, em inglês, no iPhone 13). | [Interface · Menu principal](modulos/interface.md#menu-principal) e [Interface · Largura das telas](modulos/interface.md#largura-das-telas) |
+
+#### O que não pertence a nenhum módulo
+
+- **Causa.** O jogo já tinha uma regra para diminuir a letra quando o nome não cabe, mas, dentro do botão, a coluna crescia junto com o texto. Por isso a medida dizia que o nome cabia, e ele passava da borda. Num botão de 59 px (iPhone SE), **Multiplicação** precisava de 72 px na fonte Sistema e de 85 px na Monoespaçada. Mesmo corrigida a medida, a letra ficaria com menos de 8 px na linha de quatro botões, pequena demais para ler. Por isso os botões passaram para duas linhas.
+- **Temas.** A cor não muda a largura do texto, mas o teste roda nos dois temas, como pedido.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
+- **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
 ## Parte 3 · Antes da edição Pro
 
