@@ -52,6 +52,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
+| 42 | [Modelo de resposta para os testes em aparelho](#pedido-42--modelo-de-resposta-para-os-testes-em-aparelho) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1703,6 +1704,32 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 
 - **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
 - **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
+
+### Pedido 42 · Modelo de resposta para os testes em aparelho
+
+**Versão do jogo:** não muda (só documentos). **Issue:** [#29](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/29).
+
+Enviado pelo usuário no chat do projeto, depois de perguntar onde estava a lista de teste da versão 3.11:
+
+> Vamos fazer uma estrutura que siga a ordem da lista de teste. Pc primeiro, celular depois
+
+**Interpretação.** O usuário quer um modelo para copiar, preencher e colar no chat ao contar o resultado do teste, na mesma ordem das listas da Issue de teste. O modelo da versão 3.11 foi mandado no chat na hora, e o modelo geral ficou guardado para as próximas versões.
+
+#### Mudanças nos documentos
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Modelo de resposta | Nova seção com o modelo: uma linha por item, com um código (PC1 a PC14 no computador, CE1 a CE14 no celular), os sinais ✅ 🟡 ❌ ⏭, as novidades da versão, os problemas e as ideias novas. Uma tabela diz o que o Claude faz na Issue com cada sinal. | [Testes em aparelho · Modelo de resposta](testes-em-aparelho.md#modelo-de-resposta) |
+| Regra de mandar o modelo | Ao abrir a Issue de teste, o Claude manda o modelo no chat, já com as novidades da versão. | `CLAUDE.md`, seção 9 |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de teste e está em `docs/testes-em-aparelho.md` e no `CLAUDE.md`. O número 41 ficou para o pedido do painel de pendências, registrado em outro branch.
+
+#### Verificação
+
+- **Ordem.** Os códigos do modelo seguem a ordem das caixas dos comentários **Teste no computador** e **Teste no celular**.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
 
