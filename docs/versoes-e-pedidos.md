@@ -57,6 +57,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](#novidades-da-versão-312) |
 | 46 | [Símbolos do fundo no escuro com alto contraste](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) | [3.12.1](#novidades-da-versão-312) |
 | 47 | [Sem o contador de tempo do fantasma na partida](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) | [3.12.1](#novidades-da-versão-312) |
+| 48 | [Escolha da fonte Atkinson Hyperlegible](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) | [3.12.1](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -70,7 +71,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) (versão 3.12.1).
+**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida), [Pedido 48](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) (versão 3.12.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -79,6 +80,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Resposta mais rápida em ouro (3.12.1) | Na tabela do resumo, o selo ★ da questão mais rápida ficou dourado de verdade, com brilho em volta do número e da estrela, nos dois temas. [Detalhes](arte/README.md#tabela-do-resumo) |
 | Fundo visível no alto contraste (3.12.1) | No tema escuro com alto contraste, os símbolos e os desenhos do fundo voltaram a aparecer, um pouco mais apagados que no escuro normal. [Detalhes](arte/README.md#alto-contraste) |
 | Fantasma sem contador de tempo (3.12.1) | Na partida, com o fantasma ligado, sai o texto de segundos à frente ou atrás dele. Fica só o progresso do fantasma, como **Fantasma 3/10**. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
+| Só a Atkinson Hyperlegible (3.12.1) | A fonte escolhida para dislexia foi a **Atkinson Hyperlegible**. A OpenDyslexic saiu, e o arquivo do jogo voltou a ter cerca de 245 KB. [Detalhes](arte/README.md#tipografia) |
 
 **Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
 
@@ -1894,6 +1896,30 @@ Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-respo
 #### Verificação
 
 - **Teste automático.** `tests/ajustes-3-12-1.js` joga uma partida para gravar o recorde, começa outra igual com o fantasma ligado e confere o texto depois de três acertos.
+- **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
+
+### Pedido 48 · Escolha da fonte Atkinson Hyperlegible
+
+**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26).
+
+Decisão do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), sobre as duas fontes do [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações):
+
+> * Escolho a fonte Atkinson Hyperlegible
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Só a Atkinson Hyperlegible | A OpenDyslexic saiu de Configurações → Fonte e do arquivo do jogo, com os ajustes de tela que só ela usava (espaçamento entre letras, indicadores numa coluna e abas em duas linhas no celular). Ficam cinco fontes. Quem tinha escolhido a OpenDyslexic passa automaticamente para a Atkinson Hyperlegible. | [Configurações](modulos/configuracoes.md), [Arte · Tipografia](arte/README.md#tipografia) e [Interface · Largura das telas](modulos/interface.md#largura-das-telas) |
+
+#### O que não pertence a nenhum módulo
+
+- **Tamanho do arquivo.** O jogo voltou de cerca de 560 KB para cerca de 245 KB. Os arquivos e a licença da OpenDyslexic saíram de `assets/fontes/`.
+- **O que ficou.** Duas correções feitas por causa da OpenDyslexic valem para qualquer fonte e continuam: o nome da operação nos botões do menu diminui até caber, e o rótulo de um indicador das estatísticas quebra com hífen.
+
+#### Verificação
+
+- **Teste automático.** `tests/fontes-dislexia.js` passou a conferir só a Atkinson Hyperlegible, as cinco fontes em Configurações e a troca da escolha antiga. `tests/nomes-das-operacoes.js` confere as cinco fontes.
 - **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 ## Parte 3 · Antes da edição Pro

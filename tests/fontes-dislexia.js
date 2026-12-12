@@ -1,17 +1,18 @@
-// Teste: fontes para dislexia e baixa visão (OpenDyslexic e Atkinson Hyperlegible).
+// Teste: fonte para dislexia e baixa visão (Atkinson Hyperlegible).
 // Confere, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro:
-//  1. Configurações → Fonte mostra as seis fontes, e tocar numa das novas troca a fonte do jogo e a guarda.
+//  1. Configurações → Fonte mostra as cinco fontes, e tocar na Atkinson troca a fonte do jogo e a guarda.
 //  2. A fonte embutida carrega de verdade, sem internet: o navegador a encontra e o texto muda de largura.
-//  3. Com cada fonte nova, nos dois idiomas e com o alto contraste ligado e desligado, nenhuma tela fica mais larga que a
+//  3. Com ela, nos dois idiomas e com o alto contraste ligado e desligado, nenhuma tela fica mais larga que a
 //     do aparelho (menu, configurações, partida com a divisão Master, resumo e estatísticas), e a conta da partida cabe
 //     inteira no painel.
+//  4. Quem tinha escolhido a OpenDyslexic, que saiu na 3.12.1, passa para a Atkinson Hyperlegible.
 // Como rodar (na pasta do repositório):  node tests/fontes-dislexia.js
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
 const APARELHOS = [['computador', { viewport: { width: 1366, height: 860 } }], ['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['iPhone SE']],
   ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }]];
-const NOMES = { dyslexic: 'OpenDyslexic', atkinson: 'Atkinson Hyperlegible' };
+const NOMES = { atkinson: 'Atkinson Hyperlegible' };
 
 (async () => {
   const browser = await chromium.launch();
@@ -25,7 +26,7 @@ const NOMES = { dyslexic: 'OpenDyslexic', atkinson: 'Atkinson Hyperlegible' };
     await page.goto(URL);
     await page.waitForFunction(() => !UI.busy && UI.screen === 'home');
     const nome = `${aparelho} (${tema})`;
-    for (const fonte of ['dyslexic', 'atkinson']) {
+    for (const fonte of ['atkinson']) {
       // 1 e 2. escolha pelas configurações e carregamento da fonte
       await page.evaluate(() => navigate('settings', { instant: true }));
       await page.waitForFunction(() => UI.screen === 'settings' && !UI.busy);
@@ -37,7 +38,7 @@ const NOMES = { dyslexic: 'OpenDyslexic', atkinson: 'Atkinson Hyperlegible' };
         return { ativa: document.documentElement.dataset.font === f && S.prefs.font === f, achou: document.fonts.check(`400 16px "${n}"`) && document.fonts.check(`700 16px "${n}"`),
           muda: Math.abs(larg(`"${n}", monospace`) - larg('monospace')) > 5, guardada: JSON.parse(localStorage.getItem('operacoes-pro:v1')).prefs.font === f };
       }, [fonte, NOMES[fonte]]);
-      linha(botoes.length === 6 && r.ativa && r.achou && r.muda && r.guardada, `${nome}, ${NOMES[fonte]}: ${botoes.length} fontes em Configurações, escolhida${r.ativa ? '' : ' (não ativou)'}, carregada sem internet${r.achou && r.muda ? '' : ' (NÃO carregou)'}, guardada${r.guardada ? '' : ' (NÃO)'}`);
+      linha(botoes.length === 5 && !botoes.includes('dyslexic') && r.ativa && r.achou && r.muda && r.guardada, `${nome}, ${NOMES[fonte]}: ${botoes.length} fontes em Configurações, escolhida${r.ativa ? '' : ' (não ativou)'}, carregada sem internet${r.achou && r.muda ? '' : ' (NÃO carregou)'}, guardada${r.guardada ? '' : ' (NÃO)'}`);
 
       // 3. largura das telas
       for (const contraste of ['off', 'on']) for (const idioma of ['pt', 'en']) {
@@ -64,6 +65,15 @@ const NOMES = { dyslexic: 'OpenDyslexic', atkinson: 'Atkinson Hyperlegible' };
       }
       await page.evaluate(() => { S.prefs.contrast = 'off'; S.prefs.lang = 'pt'; applyPrefs(); renderTop(); });
     }
+    await ctx.close();
+  }
+  // 4. quem tinha escolhido a OpenDyslexic (que saiu na 3.12.1) passa para a Atkinson Hyperlegible
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 860 } });
+    await ctx.addInitScript(() => localStorage.setItem('operacoes-pro:v1', JSON.stringify({ v: 3, prefs: { lang: 'pt', theme: 'dark', font: 'dyslexic' }, introSeen: true })));
+    const page = await ctx.newPage(); await page.goto(URL); await page.waitForFunction(() => typeof S !== 'undefined');
+    const f = await page.evaluate(() => [S.prefs.font, document.documentElement.dataset.font]);
+    linha(f[0] === 'atkinson' && f[1] === 'atkinson', `escolha antiga da OpenDyslexic vira ${f[0]}`);
     await ctx.close();
   }
   await browser.close();
