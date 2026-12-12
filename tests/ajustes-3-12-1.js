@@ -5,6 +5,8 @@
 //    e o tempo dela brilha em ouro.
 //  - Fundo no escuro com alto contraste (#33): os símbolos do fundo continuam visíveis, com pelo menos metade da força
 //    que têm no tema escuro normal.
+//  - Fantasma na partida (#34): com o fantasma ligado e um recorde guardado, o texto ao lado da barra de progresso mostra
+//    só "Fantasma n/10", sem segundos à frente ou atrás, também depois de acertos.
 // Como rodar (na pasta do repositório):  node tests/ajustes-3-12-1.js
 const { chromium, devices } = require('playwright');
 const path = require('path');
@@ -13,6 +15,32 @@ const APARELHOS = [['computador', { viewport: { width: 1366, height: 860 } }], [
   ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }]];
 
 const VERIFICACOES = {
+  // #34: sem o contador de tempo à frente ou atrás do fantasma
+  async fantasma(page) {
+    await page.waitForFunction(() => !UI.busy);
+    await page.evaluate(() => { navigate('home', { instant: true }); });
+    await page.waitForFunction(() => !UI.busy);
+    // joga uma partida para gravar o recorde e começa outra igual, com o fantasma ligado
+    await page.evaluate(() => { S.cfg.mode = 'classic'; S.cfg.op = 'add'; S.cfg.diff = 'ini'; S.cfg.count = 10; });
+    await page.evaluate(() => { startMatch(); });
+    await page.waitForFunction(() => UI.screen === 'game' && !UI.busy);
+    for (let i = 0; i < 40 && await page.evaluate(() => UI.screen === 'game'); i++) {
+      await page.evaluate(() => { if (G && !G.locked && G.m.cur) { document.querySelector('#ans').value = fmtMilli(G.m.cur.ansM, G.m.cur.dec); onCheck(); } });
+      await page.waitForTimeout(420);
+    }
+    await page.waitForFunction(() => UI.screen === 'result' && !UI.busy, null, { timeout: 15000 });
+    await page.evaluate(() => { navigate('home', { instant: true }); }); await page.waitForFunction(() => !UI.busy);
+    await page.evaluate(() => { startMatch(); }); await page.waitForFunction(() => UI.screen === 'game' && !UI.busy);
+    const textos = [];
+    for (let i = 0; i < 3; i++) {
+      await page.evaluate(() => { if (G && !G.locked && G.m.cur) { document.querySelector('#ans').value = fmtMilli(G.m.cur.ansM, G.m.cur.dec); onCheck(); } });
+      await page.waitForTimeout(420);
+      textos.push(await page.evaluate(() => { updateGhost(); return document.querySelector('#tl').textContent; }));
+    }
+    await page.evaluate(() => { navigate('home', { instant: true }); });
+    const ok = textos.every(x => /^Fantasma \d+\/10$/.test(x));
+    return [ok, `texto ao lado da barra: ${textos.map(x => `"${x}"`).join(', ')}`];
+  },
   // #33: símbolos do fundo visíveis no escuro com alto contraste
   async fundo(page, { tema, contraste }) {
     const forca = () => page.evaluate(() => { const v = [...document.querySelectorAll('#bg i')].map(e => parseFloat(getComputedStyle(e).opacity)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; });

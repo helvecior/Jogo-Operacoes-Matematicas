@@ -56,6 +56,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
 | 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](#novidades-da-versão-312) |
 | 46 | [Símbolos do fundo no escuro com alto contraste](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) | [3.12.1](#novidades-da-versão-312) |
+| 47 | [Sem o contador de tempo do fantasma na partida](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) | [3.12.1](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -69,7 +70,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) (versão 3.12.1).
+**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) (versão 3.12.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -77,6 +78,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Alto contraste | Novo ajuste **Alto contraste** em Configurações, separado do tema: vale no claro e no escuro, nos dois idiomas. Texto com contraste de pelo menos 7 para 1, contornos fortes e mais grossos, foco mais visível e fundo animado apagado. No primeiro acesso, segue o pedido de mais contraste do aparelho. [Detalhes](arte/README.md#alto-contraste) |
 | Resposta mais rápida em ouro (3.12.1) | Na tabela do resumo, o selo ★ da questão mais rápida ficou dourado de verdade, com brilho em volta do número e da estrela, nos dois temas. [Detalhes](arte/README.md#tabela-do-resumo) |
 | Fundo visível no alto contraste (3.12.1) | No tema escuro com alto contraste, os símbolos e os desenhos do fundo voltaram a aparecer, um pouco mais apagados que no escuro normal. [Detalhes](arte/README.md#alto-contraste) |
+| Fantasma sem contador de tempo (3.12.1) | Na partida, com o fantasma ligado, sai o texto de segundos à frente ou atrás dele. Fica só o progresso do fantasma, como **Fantasma 3/10**. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
 
 **Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
 
@@ -1871,6 +1873,27 @@ Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-respo
 #### Verificação
 
 - **Teste automático.** `tests/ajustes-3-12-1.js` mede a força média dos símbolos com e sem o alto contraste: no escuro, com ele ligado, ela precisa ser pelo menos metade da força sem ele.
+- **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
+
+### Pedido 47 · Sem o contador de tempo do fantasma na partida
+
+**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#34](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/34).
+
+Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), citado no computador:
+
+> * Não quero o contador do tempo que se está atrás ou à frente do fantasma.
+
+**Interpretação.** Sai o texto que aparecia ao lado da barra de progresso depois de cada acerto, como **1,4 s à frente** ou **0,8 s atrás**. O marcador do fantasma na barra continua, e o texto passa a mostrar só o progresso dele, como **Fantasma 3/10**. A ideia de mostrar à frente ou atrás pela cor do fantasma ficou para o próximo ciclo, na [Issue #37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Sem segundos à frente ou atrás | Com o fantasma ligado, o texto ao lado da barra de progresso mostra sempre **Fantasma n/total**, do começo ao fim da partida. Os textos "à frente" e "atrás" saíram do jogo, nos dois idiomas. A comparação do resumo não mudou. | [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) |
+
+#### Verificação
+
+- **Teste automático.** `tests/ajustes-3-12-1.js` joga uma partida para gravar o recorde, começa outra igual com o fantasma ligado e confere o texto depois de três acertos.
 - **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 ## Parte 3 · Antes da edição Pro

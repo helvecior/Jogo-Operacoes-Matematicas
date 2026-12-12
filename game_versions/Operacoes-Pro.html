@@ -947,7 +947,7 @@ pt: {
   sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'sem erros', sp_e1:'1 erro', sp_eN:'{n} erros',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
   needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
-  ahead:'{t} à frente', behind:'{t} atrás', firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', pauseT:'Pausar', resumeT:'Continuar', pausedKey:'Pausado · digite ou aperte Espaço para continuar', pausedTap:'Pausado · toque para continuar', pausedLive:'Partida pausada.', resumedLive:'Partida retomada.', carry:'Resultado anterior', chainStart:'Início da corrente',
+  firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', pauseT:'Pausar', resumeT:'Continuar', pausedKey:'Pausado · digite ou aperte Espaço para continuar', pausedTap:'Pausado · toque para continuar', pausedLive:'Partida pausada.', resumedLive:'Partida retomada.', carry:'Resultado anterior', chainStart:'Início da corrente',
   correctLive:'Correto: {v}.', wrongLive:'Incorreto.',
   res_title:'Partida concluída', res_total:'Pontuação total:', res_base:'Base', res_bonus:'Velocidade', res_time:'Tempo total', res_acc:'Precisão', res_avg:'Média por questão',
   res_newGhost:'Novo recorde de tempo — agora o fantasma é você.', res_beat:'Você venceu o fantasma por {t}.', res_lost:'O fantasma chegou {t} antes. Repita para alcançá-lo.', res_first:'Primeiro registro desta configuração: o fantasma nasceu.', res_focus:'As contas desta partida atualizaram o seu mapa da tabuada.', res_newPts:'Novo recorde de pontos!', res_cmp:'Comparar com o fantasma',
@@ -1011,7 +1011,7 @@ en: {
   sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'no mistakes', sp_e1:'1 mistake', sp_eN:'{n} mistakes',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
   needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
-  ahead:'{t} ahead', behind:'{t} behind', firstTry:'{n} first-try', pauseHome:'Pause and go home', pauseT:'Pause', resumeT:'Resume', pausedKey:'Paused · type or press Space to resume', pausedTap:'Paused · tap to resume', pausedLive:'Match paused.', resumedLive:'Match resumed.', carry:'Previous answer', chainStart:'Chain start',
+  firstTry:'{n} first-try', pauseHome:'Pause and go home', pauseT:'Pause', resumeT:'Resume', pausedKey:'Paused · type or press Space to resume', pausedTap:'Paused · tap to resume', pausedLive:'Match paused.', resumedLive:'Match resumed.', carry:'Previous answer', chainStart:'Chain start',
   correctLive:'Correct: {v}.', wrongLive:'Incorrect.',
   res_title:'Game complete', res_total:'Total score:', res_base:'Base', res_bonus:'Speed', res_time:'Total time', res_acc:'Accuracy', res_avg:'Average per question',
   res_newGhost:'New time record — you are the ghost now.', res_beat:'You beat the ghost by {t}.', res_lost:'The ghost finished {t} earlier. Play again to catch it.', res_first:'First record for this setup: the ghost is born.', res_focus:'This game updated your times-table map.', res_newPts:'New points record!', res_cmp:'Compare with the ghost',
@@ -1888,9 +1888,8 @@ function updateGhost() {
   if (!m.ghost) { tl.textContent = t('noGhost'); return; }
   const el = G.mc.ms; let gs = 0; while (gs < m.ghost.cum.length && m.ghost.cum[gs] <= el) gs++;
   const tg = $('#tg'); if (tg) tg.style.left = (gs / m.count * 100) + '%';
-  const i = m.qs.length - 1;
-  if (i >= 0) { const d = m.cum[i] - m.ghost.cum[i]; tl.textContent = t(d <= 0 ? 'ahead' : 'behind', { t: fmtSec(Math.abs(d)) }); tl.style.color = d <= 0 ? 'var(--ok)' : 'var(--bad)'; }
-  else tl.textContent = t('ghost') + ' ' + gs + '/' + m.count;
+  // só o progresso do fantasma: o tempo à frente ou atrás dele não aparece (pedido do usuário na 3.12.1)
+  tl.textContent = t('ghost') + ' ' + gs + '/' + m.count;
 }
 let rafId = 0;
 function tick() {
