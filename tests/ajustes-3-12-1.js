@@ -7,6 +7,8 @@
 //    que têm no tema escuro normal.
 //  - Fantasma na partida (#34): com o fantasma ligado e um recorde guardado, o texto ao lado da barra de progresso mostra
 //    só "Fantasma n/10", sem segundos à frente ou atrás, também depois de acertos.
+//  - Conta no centro (#35): com o teclado do jogo (celular), a conta sem o "=" fica no centro do campo "digite aqui",
+//    com diferença de até 2 px, numa conta curta e na mais longa (subtração Master), e o "=" continua dentro do painel.
 // Como rodar (na pasta do repositório):  node tests/ajustes-3-12-1.js
 const { chromium, devices } = require('playwright');
 const path = require('path');
@@ -15,6 +17,26 @@ const APARELHOS = [['computador', { viewport: { width: 1366, height: 860 } }], [
   ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }]];
 
 const VERIFICACOES = {
+  // #35: conta centralizada com o campo "digite aqui" quando o teclado do jogo aparece
+  async centro(page, { aparelho }) {
+    const res = [];
+    for (const [op, dif] of [['add', 'ini'], ['sub', 'mas']]) {
+      await page.waitForFunction(() => !UI.busy);
+      await page.evaluate(() => { navigate('home', { instant: true }); }); await page.waitForFunction(() => !UI.busy);
+      await page.evaluate(([o, d]) => { S.cfg.mode = 'classic'; S.cfg.op = o; S.cfg.diff = d; startMatch(); }, [op, dif]);
+      await page.waitForFunction(() => UI.screen === 'game' && !UI.busy);
+      res.push(await page.evaluate(() => {
+        const ex = document.querySelector('#ex'), k = [...ex.children], eq = k[k.length - 1];
+        const conta = (k[0].getBoundingClientRect().left + k[k.length - 2].getBoundingClientRect().right) / 2;
+        const a = document.querySelector('#ans').getBoundingClientRect(), st = document.querySelector('.stage').getBoundingClientRect();
+        return { teclado: !!document.querySelector('.game.haskp'), dif: Math.abs(conta - (a.left + a.width / 2)), dentro: eq.getBoundingClientRect().right <= st.right + 1 && k[0].getBoundingClientRect().left >= st.left - 1 };
+      }));
+    }
+    await page.evaluate(() => { navigate('home', { instant: true }); });
+    if (aparelho === 'computador') return [res.every(r => !r.teclado && r.dentro), 'computador sem teclado do jogo: o campo fica ao lado do botão, como antes'];
+    const ok = res.every(r => r.teclado && r.dif <= 2 && r.dentro);
+    return [ok, `conta a ${res.map(r => r.dif.toFixed(1)).join(' e ')} px do centro do campo${res.every(r => r.dentro) ? '' : ' (o "=" sai do painel)'}`];
+  },
   // #34: sem o contador de tempo à frente ou atrás do fantasma
   async fantasma(page) {
     await page.waitForFunction(() => !UI.busy);

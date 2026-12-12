@@ -42,7 +42,11 @@ function medirTextos() {
     const camadas = []; e = el;
     while (e) { const c = rgba(getComputedStyle(e).backgroundColor); if (c.a > 0) camadas.push(c); if (c.a >= 1) break; e = e.parentElement; }
     let fundo = fundoPagina; for (const c of camadas.reverse()) fundo = sobre(c, fundo);
-    const k = razao(sobre(fg, fundo), fundo); menor = Math.min(menor, k);
+    let k = razao(sobre(fg, fundo), fundo);
+    // fundo em degradê no próprio elemento (como o selo dourado da questão mais rápida): vale a pior cor do degradê
+    const deg = st.backgroundImage.includes('gradient') ? st.backgroundImage.match(/(rgba?|color)\([^)]*\)/g) : null;
+    if (deg) k = Math.min(...deg.map(c => { const f = sobre(rgba(c), fundo); return razao(sobre(fg, f), f); }));
+    menor = Math.min(menor, k);
     if (k < 7) ruins.push(`"${el.textContent.trim().slice(0, 24)}" ${k.toFixed(2)}`);
   }
   return { menor, ruins };

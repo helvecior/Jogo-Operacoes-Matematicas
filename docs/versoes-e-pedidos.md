@@ -58,6 +58,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 46 | [Símbolos do fundo no escuro com alto contraste](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) | [3.12.1](#novidades-da-versão-312) |
 | 47 | [Sem o contador de tempo do fantasma na partida](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) | [3.12.1](#novidades-da-versão-312) |
 | 48 | [Escolha da fonte Atkinson Hyperlegible](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) | [3.12.1](#novidades-da-versão-312) |
+| 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](#novidades-da-versão-312) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -71,7 +72,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.12
 
-**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida), [Pedido 48](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) (versão 3.12.1).
+**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida), [Pedido 48](#pedido-48--escolha-da-fonte-atkinson-hyperlegible), [Pedido 49](#pedido-49--conta-no-centro-do-campo-no-celular) (versão 3.12.1).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -81,8 +82,11 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Fundo visível no alto contraste (3.12.1) | No tema escuro com alto contraste, os símbolos e os desenhos do fundo voltaram a aparecer, um pouco mais apagados que no escuro normal. [Detalhes](arte/README.md#alto-contraste) |
 | Fantasma sem contador de tempo (3.12.1) | Na partida, com o fantasma ligado, sai o texto de segundos à frente ou atrás dele. Fica só o progresso do fantasma, como **Fantasma 3/10**. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
 | Só a Atkinson Hyperlegible (3.12.1) | A fonte escolhida para dislexia foi a **Atkinson Hyperlegible**. A OpenDyslexic saiu, e o arquivo do jogo voltou a ter cerca de 245 KB. [Detalhes](arte/README.md#tipografia) |
+| Conta no centro do campo (3.12.1) | No celular, a conta fica no centro do campo **digite aqui**, sem contar o `=`, e o sinal da operação fica alinhado com o texto do campo. [Detalhes](modulos/interface.md#durante-a-partida) |
 
 **Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
+
+**Testes da 3.12.1.** Novo `tests/ajustes-3-12-1.js`: selo dourado com brilho, símbolos do fundo visíveis no escuro com alto contraste, partida sem o contador de tempo do fantasma e conta no centro do campo no celular, em quatro aparelhos, dois temas e com o alto contraste ligado e desligado, 64 de 64. `tests/fontes-dislexia.js` passou a conferir só a Atkinson e a troca da escolha antiga, 41 de 41. `tests/nomes-das-operacoes.js` com as cinco fontes, 80 de 80. `tests/alto-contraste.js` passou a ler o fundo em degradê do selo dourado (era uma falha do próprio teste, não do jogo), 34 de 34. Repetidos sem mudança: 121 testes dos outros sete arquivos. No total, 340 de 340.
 
 ### Novidades da versão 3.11
 
@@ -1920,6 +1924,33 @@ Decisão do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-r
 #### Verificação
 
 - **Teste automático.** `tests/fontes-dislexia.js` passou a conferir só a Atkinson Hyperlegible, as cinco fontes em Configurações e a troca da escolha antiga. `tests/nomes-das-operacoes.js` confere as cinco fontes.
+- **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
+
+### Pedido 49 · Conta no centro do campo no celular
+
+**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#35](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/35).
+
+Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), citado no celular:
+
+> * o número da operação está descentralizado com o digite aqui do conteiner de texto.
+
+**Interpretação.** No celular, a conta e o texto **digite aqui** do campo de resposta não ficavam alinhados no centro. A conta e o sinal `=` eram centralizados juntos, então a conta em si ficava à esquerda do centro do campo.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Conta no centro do campo | Com o teclado do jogo, a conta fica no centro do campo sem contar o `=`, que fica à direita. Um `=` invisível à esquerda equilibra o da direita, e o ajuste que diminui a conta quando ela não cabe passou a contar esse espaço. No computador nada mudou, porque lá o campo fica ao lado do botão **Conferir resposta**. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Medida.** No iPhone 13, numa divisão Master, o sinal da operação ficava em 173 px e o centro do campo em 195 px: 22 px de diferença. Agora a diferença é 0, no iPhone 13, no iPhone SE e em 320 px.
+- **Texto que faltava.** O módulo Interface ainda falava da vantagem ou do atraso do fantasma na barra do topo, que saiu no [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida). O texto foi corrigido junto.
+
+#### Verificação
+
+- **Teste automático.** `tests/ajustes-3-12-1.js` mede a distância entre o centro da conta e o centro do campo numa conta curta e na mais longa, e confere que o `=` continua dentro do painel.
+- **Testes repetidos.** Todos os testes do repositório, 340 de 340. Antes, `tests/alto-contraste.js` falhou 4 vezes no selo dourado do [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida): ele lia só o fundo da linha e não o degradê do próprio selo. Era uma falha do teste, não do jogo. O teste passou a usar a pior cor do degradê e o contraste do selo é de pelo menos 7 para 1.
 - **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 ## Parte 3 · Antes da edição Pro

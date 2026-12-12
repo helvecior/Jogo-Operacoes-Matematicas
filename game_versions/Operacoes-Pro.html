@@ -359,6 +359,9 @@ main[inert]{pointer-events:none}
   font-size:min(clamp(2.6rem,8.5vw,5.6rem),calc(92vw / (var(--len,8) * .62)));font-size:min(clamp(2.6rem,8.5vw,5.6rem),calc(94cqi / (var(--len,8) * .6)));transition:color .18s;white-space:nowrap}
 .expr .o{color:var(--hue)}
 .expr .eq{color:var(--faint)}
+/* com o teclado do jogo (celular), o campo ocupa a largura toda: a conta fica no centro dele sem contar o "=", que fica
+   pendurado à direita. Um "=" invisível à esquerda equilibra o da direita */
+.game.haskp .expr::before{content:"=";visibility:hidden}
 .expr.good,.expr.good .o,.expr.good .eq{color:var(--ok)}
 .expr.bad,.expr.bad .o,.expr.bad .eq{color:var(--bad)}
 .expr.enter{animation:qin .32s cubic-bezier(.2,.8,.2,1) both}
@@ -1574,7 +1577,9 @@ function fitExpr() {
   const ex = $('#ex'); if (!ex || !ex.children.length) return;
   ex.style.fontSize = '';
   const a = ex.firstElementChild, z = ex.lastElementChild, room = ex.clientWidth;
-  const need = z.offsetLeft + z.offsetWidth - a.offsetLeft;
+  // com o "=" invisível à esquerda (teclado do jogo), a conta precisa de mais um "=" e um espaço de largura
+  const extra = getComputedStyle(ex, '::before').content === '"="' ? z.offsetWidth + (parseFloat(getComputedStyle(ex).columnGap) || 0) : 0;
+  const need = z.offsetLeft + z.offsetWidth - a.offsetLeft + extra;
   if (room && need > room) ex.style.fontSize = (parseFloat(getComputedStyle(ex).fontSize) * room / need * .97).toFixed(2) + 'px';
 }
 let fitRaf = 0;
