@@ -28,12 +28,15 @@ const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['i
         // carregar). Sem isso, num computador mais lento, como o do GitHub Actions, a medida saía com a fonte reserva.
         document.body.offsetWidth; await document.fonts.ready;
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const diag = el => { const c = document.createElement('canvas').getContext('2d'), e = getComputedStyle(el);
+          const w = fam => { c.font = `${e.fontWeight} ${e.fontSize} ${fam}`; return c.measureText(el.textContent).width.toFixed(1); };
+          return `peso ${e.fontWeight}, dpr ${devicePixelRatio}, canvas atkinson ${w('"Atkinson Hyperlegible"')} reserva ${w('sans-serif')}, letra ${e.letterSpacing}`; };
         return [...document.querySelectorAll('.opt')].map(o => {
           const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
           const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
           const dentro = tx.left >= b.left + parseFloat(estilo.paddingLeft) - 1 && tx.right <= b.right - parseFloat(estilo.paddingRight) + 1;
           return { nome: sm.textContent, dentro: dentro && sm.scrollWidth <= sm.clientWidth, letra: parseFloat(getComputedStyle(sm).fontSize),
-            medidas: `texto ${tx.width.toFixed(1)}px, espaço ${(b.width - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight)).toFixed(1)}px, scroll ${sm.scrollWidth}/${sm.clientWidth}, fontes ${[...document.fonts].map(x => x.status).join('/')}` };
+            medidas: `texto ${tx.width.toFixed(1)}px, espaço ${(b.width - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight)).toFixed(1)}px, scroll ${sm.scrollWidth}/${sm.clientWidth}, fontes ${[...document.fonts].map(x => x.status).join('/')}, ${diag(sm)}` };
         });
       }, [idioma, fonte]);
       const ruins = r.filter(x => !x.dentro || x.letra < 10);
