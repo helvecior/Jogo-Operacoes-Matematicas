@@ -24,19 +24,12 @@ const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['i
     for (const idioma of ['pt', 'en']) for (const fonte of ['system', 'humanist', 'serif', 'mono', 'atkinson']) {
       const r = await page.evaluate(async ([l, f]) => {
         S.prefs.lang = l; S.prefs.font = f; applyPrefs(); await document.fonts.ready; show('home');
-        // Espera a fonte nova carregar e o jogo reajustar os nomes (o fitText que roda quando uma fonte termina de
-        // carregar). Sem isso, num computador mais lento, como o do GitHub Actions, a medida saía com a fonte reserva.
-        document.body.offsetWidth; await document.fonts.ready;
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const diag = el => { const c = document.createElement('canvas').getContext('2d'), e = getComputedStyle(el);
-          const w = fam => { c.font = `${e.fontWeight} ${e.fontSize} ${fam}`; return c.measureText(el.textContent).width.toFixed(1); };
-          return `peso ${e.fontWeight}, dpr ${devicePixelRatio}, canvas atkinson ${w('"Atkinson Hyperlegible"')} reserva ${w('sans-serif')} dejavu ${w('"DejaVu Sans"')} serif ${w('serif')} 400 ${(c.font = `400 ${e.fontSize} "Atkinson Hyperlegible"`, c.measureText(el.textContent).width.toFixed(1))} check ${document.fonts.check(`650 ${e.fontSize} "Atkinson Hyperlegible"`)}, letra ${e.letterSpacing}`; };
         return [...document.querySelectorAll('.opt')].map(o => {
           const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
           const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
           const dentro = tx.left >= b.left + parseFloat(estilo.paddingLeft) - 1 && tx.right <= b.right - parseFloat(estilo.paddingRight) + 1;
           return { nome: sm.textContent, dentro: dentro && sm.scrollWidth <= sm.clientWidth, letra: parseFloat(getComputedStyle(sm).fontSize),
-            medidas: `texto ${tx.width.toFixed(1)}px, espaço ${(b.width - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight)).toFixed(1)}px, scroll ${sm.scrollWidth}/${sm.clientWidth}, fontes ${[...document.fonts].map(x => x.status).join('/')}, ${diag(sm)}` };
+            medidas: `texto ${tx.width.toFixed(1)}px, espaço do nome ${sm.clientWidth}px` };
         });
       }, [idioma, fonte]);
       const ruins = r.filter(x => !x.dentro || x.letra < 10);

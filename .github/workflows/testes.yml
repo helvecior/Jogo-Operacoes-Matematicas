@@ -37,6 +37,19 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
+      # No Linux, o Chromium pergunta ao fontconfig como desenhar cada fonte. No computador do GitHub, ele respondia
+      # "engrossar" para o negrito da Atkinson Hyperlegible, que já vem em negrito no jogo, e o texto ficava
+      # uns 17% mais largo. Celulares e computadores de verdade não fazem isso; esta regra desliga o negrito artificial.
+      - name: Desligar o negrito artificial das fontes
+        run: |
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <match target="font"><edit name="embolden" mode="assign"><bool>false</bool></edit></match>
+          </fontconfig>
+          XML
       - name: Rodar tests/${{ matrix.arquivo }}
         run: |
           set +e
