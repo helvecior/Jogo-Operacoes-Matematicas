@@ -1,0 +1,41 @@
+# Testes automáticos: a cada envio de código (push) para qualquer branch, roda cada teste de tests/
+# num computador do GitHub, com o Playwright e o Chromium. O resultado aparece no commit e no pull request.
+name: Testes automáticos
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    outputs:
+      arquivos: ${{ steps.lista.outputs.arquivos }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: lista
+        run: echo "arquivos=$(ls tests/*.js | xargs -n 1 basename | jq -R -s -c 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+
+  teste:
+    needs: listar
+    name: ${{ matrix.arquivo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        arquivo: ${{ fromJSON(needs.listar.outputs.arquivos) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Instalar o Playwright e o Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Rodar tests/${{ matrix.arquivo }}
+        run: node tests/${{ matrix.arquivo }}

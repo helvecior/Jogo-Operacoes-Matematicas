@@ -1,0 +1,57 @@
+# Release automática: quando uma versão nova do jogo entra no main, cria a tag vX.Y.Z e a release,
+# com o arquivo do jogo anexado como Operacoes-Pro-vX.Y.Z.html, marcada como a mais nova (Latest).
+# O título e o resumo vêm da linha "**Release vX.Y.Z** · título · resumo" de docs/versoes-e-pedidos.md.
+name: Release da versão nova
+
+on:
+  push:
+    branches: [main]
+    paths: [game_versions/Operacoes-Pro.html]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Criar a release da versão do jogo
+        run: |
+          versao=$(grep -oP "^const VERSION = '\K[0-9]+(\.[0-9]+)+(?=';)" game_versions/Operacoes-Pro.html | head -n 1)
+          if [ -z "$versao" ]; then
+            echo "::error::Não encontrei a constante VERSION em game_versions/Operacoes-Pro.html."
+            exit 1
+          fi
+          tag="v$versao"
+          echo "Versão do jogo no main: $versao"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "A release $tag já existe. Nada a fazer."
+            exit 0
+          fi
+
+          linha=$(grep -m 1 -F "**Release $tag** · " docs/versoes-e-pedidos.md || true)
+          if [ -n "$linha" ]; then
+            resto=${linha#*"**Release $tag** · "}
+            titulo=${resto%% · *}
+            resumo=${resto#* · }
+          else
+            echo "::warning::Não achei a linha **Release $tag** em docs/versoes-e-pedidos.md. A release sai com um texto curto."
+            titulo="Versão $versao"
+            resumo="Novidades da versão $versao."
+          fi
+
+          .github/scripts/criar-release.sh "$tag" "$GITHUB_SHA" game_versions/Operacoes-Pro.html \
+            "Operacoes-Pro-$tag.html" "$titulo" "$resumo" true
