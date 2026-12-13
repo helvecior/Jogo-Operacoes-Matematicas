@@ -509,7 +509,15 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .qtab .qn{display:inline-grid;place-items:center;line-height:1;min-width:26px;height:26px;padding:0 6px;border-radius:9px;font-size:.78rem;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
 .qtab .qx{font-weight:600}.qtab .qx .o{color:var(--c);font-weight:800}.qtab .qx b{font-weight:800}
 .qtab .z{color:var(--faint)}
-.qtab .ep{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad);font-weight:800;font-size:.8rem}
+/* barra de precisão (Arte → Barra de precisão): vermelho em 0%, amarelo em 50%, verde em 100%; o número fica ao lado */
+.acc{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end;font-weight:700}
+.acc .am{flex:none;width:42px;height:6px;border-radius:9px;background:var(--surface-3);overflow:hidden}
+.acc .am i{display:block;height:100%;width:var(--ap);border-radius:inherit;background:var(--ac)}
+.kpis3 .acc{display:grid;gap:6px;justify-items:stretch;margin:0}
+.kpis3 .acc .tnum{display:block;order:-1;font-size:1.05rem;color:var(--text);text-transform:none;letter-spacing:0;font-weight:700;white-space:nowrap}
+.kpis3 .acc .am{display:block;width:100%;height:7px}
+.qtab .wv{display:block;margin-top:3px;font-size:.74rem;font-weight:650;color:color-mix(in srgb,var(--bad) 85%,var(--text));white-space:normal}
+.qtab .wv s{text-decoration-thickness:1.5px;margin-right:.35em}
 .qtab .bo{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
 .qtab .mt{width:42px;height:6px;border-radius:9px;background:var(--surface-3);overflow:hidden}
 .qtab .mt i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--c)}
@@ -522,7 +530,7 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 @keyframes goldglow{50%{box-shadow:0 0 0 1px #ffd54a,0 0 14px 4px rgba(255,200,40,.9),0 0 30px 8px rgba(255,190,20,.5)}}
 .qtab tr.best .tm{color:var(--gold);font-weight:800;text-shadow:0 0 10px rgba(255,196,40,.75)}
 .qtab tfoot td{border-top:2px solid var(--line-2);padding-top:13px;padding-bottom:13px;font-size:.95rem}
-@media (max-width:480px){.qtab .mt{display:none}.qtab td.pt,.qtab tfoot td{font-size:.9rem}.qtab .qn{min-width:22px;height:22px;padding:0 4px;font-size:.72rem;border-radius:7px}}
+@media (max-width:480px){.qtab .mt{display:none}.qtab .acc{display:inline-grid;gap:4px;justify-items:end}.qtab .acc .tnum{order:-1}.qtab .acc .am{width:100%;min-width:30px;height:5px}.qtab td.pt,.qtab tfoot td{font-size:.9rem}.qtab .qn{min-width:22px;height:22px;padding:0 4px;font-size:.72rem;border-radius:7px}}
 @media (min-width:381px) and (max-width:480px){.qtab th,.qtab td{padding-left:.45em;padding-right:.45em}}
 .res-right{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .resview{justify-self:start}
@@ -631,6 +639,12 @@ details.fact summary .ex{font-size:1.05rem}
 .st.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
 details.fact .body{padding:0 4px 14px;color:var(--muted);font-size:.88rem;display:flex;gap:18px;flex-wrap:wrap}
 .nums{display:grid;gap:7px}
+/* trocas mais comuns: conta, número digitado (riscado) e vezes */
+.swaps ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;font-size:.9rem;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.swap .sx{font-weight:600}.swap .sx b{font-weight:800;font-size:inherit;letter-spacing:0}.swap .sw{color:var(--muted)}
+.swap s{color:color-mix(in srgb,var(--bad) 85%,var(--text));font-weight:750;text-decoration-thickness:1.5px}
+.swap .sc{font-weight:800;min-width:2.2em;text-align:right}
 .nrow{display:grid;grid-template-columns:22px 1fr 92px;gap:10px;align-items:center;font-size:.84rem}
 .nrow b{text-align:center}
 .nrow span{text-align:right;color:var(--muted)}
@@ -858,7 +872,7 @@ html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.12.1';
+const VERSION = '3.13';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -936,14 +950,14 @@ pt: {
   rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
   sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
   sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão e de novo para voltar. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
-  sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'sem erros', sp_e1:'1 erro', sp_eN:'{n} erros',
+  sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'de primeira', sp_tries:'tentativas: {v}', sp_acc:'precisão {p}', and:' e ',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
-  needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.',
+  needNumber:'Digite um número completo antes de conferir.', tryAgain:'Ainda não. Tente de novo — o relógio continua.', wrongV:'{v} não é a resposta. Tente de novo — o relógio continua.', sameV:'Você já tentou {v}. Tente outro número.',
   firstTry:'{n} de primeira', pauseHome:'Pausar e voltar ao início', pauseT:'Pausar', resumeT:'Continuar', pausedKey:'Pausado · digite ou aperte Espaço para continuar', pausedTap:'Pausado · toque para continuar', pausedLive:'Partida pausada.', resumedLive:'Partida retomada.', carry:'Resultado anterior', chainStart:'Início da corrente',
   correctLive:'Correto: {v}.', wrongLive:'Incorreto.',
   res_title:'Partida concluída', res_total:'Pontuação total:', res_base:'Base', res_bonus:'Velocidade', res_time:'Tempo total', res_acc:'Precisão', res_avg:'Média por questão',
   res_newGhost:'Novo recorde de tempo — agora o fantasma é você.', res_beat:'Você venceu o fantasma por {t}.', res_lost:'O fantasma chegou {t} antes. Repita para alcançá-lo.', res_first:'Primeiro registro desta configuração: o fantasma nasceu.', res_focus:'As contas desta partida atualizaram o seu mapa da tabuada.', res_newPts:'Novo recorde de pontos!', res_cmp:'Comparar com o fantasma',
-  col_n:'#', col_q:'Questão', col_t:'Tempo', col_e:'Erros', col_b:'Base', col_bo:'Bônus', col_p:'Pontos', col_sum:'Total',
+  col_n:'#', col_q:'Questão', col_t:'Tempo', col_e:'Precisão', col_w:'Tentativas erradas: {v}', col_b:'Base', col_bo:'Bônus', col_p:'Pontos', col_sum:'Total',
   btn_repeat:'Repetir partida', btn_other:'Escolher outra partida', btn_menu:'Voltar ao menu', btn_share:'Compartilhar resultado', copied:'Resultado copiado para a área de transferência.',
   share_txt:'Operações · {cfg} · {n} questões — {p} pts em {t}',
   st_title:'Estatísticas', st_sub:'Seu histórico fica salvo neste aparelho e funciona sem internet.',
@@ -954,7 +968,7 @@ pt: {
   det_m:'Partidas', det_s:'Resolvidas', det_c:'Corretas', det_w:'Incorretas', det_acc:'Precisão', det_best:'Melhor tempo', det_rec:'Recorde', det_am:'Média/partida', det_aq:'Média/questão', det_sub:'Subtotal', det_classic:'Considera as partidas do modo Clássico.',
   f_cov:'Domínio da tabuada', f_covn:'{d} de {t} fatos dominados', f_table:'Tabuada do {n}', f_tablen:'{d} de 9 dominadas', f_map:'Mapa de calor · linha = tabuada, coluna = posição',
   st_none:'Não estudada', st_rv:'Revisar', st_ok:'Dominada', f_hits:'{c}/{a} acertos', f_noHist:'Ainda sem tentativas para esta conta.',
-  f_nums:'Desempenho dos números de 1 a 9', f_numsD:'Usa todas as tentativas da operação, inclusive contas com mais algarismos.', f_best:'Melhor precisão: {n}', f_worst:'Menor precisão: {n}', f_insuf:'Amostra insuficiente: um número precisa de pelo menos 5 tentativas para entrar no destaque.', f_att:'{p} · {a} tent.',
+  f_nums:'Desempenho dos números de 1 a 9', f_swaps:'Trocas mais comuns', f_swapsD:'Respostas erradas que mais se repetem nas contas da tabuada, em todos os modos. O Foco treina essas contas primeiro.', f_swapsNone:'Nenhuma troca registrada ainda. As respostas erradas das próximas partidas aparecem aqui.', f_typed:'digitou {v}', f_times:'{n}×', f_swapsF:'Trocas', f_numsD:'Usa todas as tentativas da operação, inclusive contas com mais algarismos.', f_best:'Melhor precisão: {n}', f_worst:'Menor precisão: {n}', f_insuf:'Amostra insuficiente: um número precisa de pelo menos 5 tentativas para entrar no destaque.', f_att:'{p} · {a} tent.',
   cal_days:'Dias treinados', cal_cur:'Sequência atual', cal_max:'Maior sequência', cal_on:'{d}: treinou neste dia.', cal_off:'{d}: sem treino neste dia.', cal_pick:'Toque em um dia para ver os detalhes.', days:'{n} dias', day1:'1 dia',
   reset:'Reiniciar as Estatísticas', reset_d:'Apaga partidas, recordes, fantasmas, domínio e datas. Preferências são mantidas.',
   reset_1:'Tem certeza? Todas as partidas, recordes, fantasmas, o domínio da tabuada e as datas de treino serão apagados.', reset_2:'Esta ação não pode ser desfeita. Deseja mesmo continuar?', reset_3:'Última confirmação: apagar todo o histórico agora?',
@@ -968,10 +982,10 @@ pt: {
   cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
   cfg_data:'Dados e backup', cfg_dataD:'Leve seu histórico para outro aparelho.', export:'Exportar backup', import:'Importar backup', imported:'Backup importado.', importErr:'Arquivo inválido. Nada foi alterado.', cfg_intro:'Rever apresentação',
   help_title:'Como funciona o jogo?', help_sub:'Treine as quatro operações no seu ritmo. Tudo fica salvo neste aparelho, mesmo sem internet.', gotIt:'Entendi', close:'Fechar',
-  h_play:'Como jogar', h_play1:'Escolha modo, operação, dificuldade e 10, 20 ou 30 questões.', h_play2:'Digite a resposta: ao completar o valor certo, o jogo avança sozinho.', h_play3:'<b>Conferir</b> com um valor errado registra um erro. Tente quantas vezes quiser.', h_play4:'Use <code>−</code> para negativos e vírgula para decimais.',
+  h_play:'Como jogar', h_play1:'Escolha modo, operação, dificuldade e 10, 20 ou 30 questões.', h_play2:'Digite a resposta: ao completar o valor certo, o jogo avança sozinho.', h_play3:'Quando o número digitado chega ao tamanho da resposta, o jogo confere sozinho. <b>Conferir</b> também confere um número menor. Cada número errado conta uma vez por questão; tente quantas vezes quiser.', h_play4:'Use <code>−</code> para negativos e vírgula para decimais.',
   h_modes:'Modos de jogo', h_m1:'<b>Clássico</b> — a operação e o nível que você escolher.', h_m2:'<b>Corrente</b> — operações misturadas; o resultado de uma conta é o primeiro número da próxima.', h_m3:'<b>Foco</b> — monta a partida com as contas da tabuada que você mais erra ou nunca treinou.',
   h_levels:'Níveis', h_l1:'Iniciante a Master aumentam a quantidade de algarismos.', h_l2:'<b>Especial</b> alterna os cinco níveis; na divisão, traz quocientes com até 3 casas decimais.', h_l3:'Na divisão, Intermediário e Especialista têm uma variação <b>2</b> com um algarismo a mais no dividendo.',
-  h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr. No resumo, escolha <b>Velocidade</b> para ver o bônus de cada resposta num gráfico de barras.',
+  h_score:'Pontuação', h_formula:'B de t é igual a 10 dividido por 1 mais t sobre 5, com t em segundos', h_s1:'Cada acerto vale a base do nível (10 a 35) mais um bônus de velocidade de até 10 pontos:', h_s2:'Errar não tira pontos — só deixa o relógio correr. No resumo, a <b>Precisão</b> mostra quantas tentativas acertaram, e as tentativas erradas aparecem riscadas embaixo da conta. Escolha <b>Velocidade</b> para ver o bônus de cada resposta num gráfico de barras.',
   h_ghost:'O fantasma', h_g1:'Seu melhor tempo em cada configuração vira um fantasma. Ele começa desligado: ligue-o no menu, acima de <b>Iniciar jogo</b>, ou em Configurações, e ele corre ao seu lado na barra de progresso. Desligado, o jogo continua guardando os recordes, e o botão com o fantasminha no resumo mostra a comparação quando você quiser.',
   h_keys:'Atalhos', h_k1:'<code>Enter</code> confere · <code>Espaço</code> pausa e retoma · <code>Esc</code> fecha janelas ou volta ao menu inicial · o tempo pausa se você sair da aba.',
   imp_confirm:'Substituir o histórico atual pelo backup?', ok:'OK',
@@ -1000,14 +1014,14 @@ en: {
   rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
   sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
   sp_avg:'average {v}', sp_tap:'Tap a bar to see the question, and again to go back. ★ marks the fastest; a red top means a wrong attempt.',
-  sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'no mistakes', sp_e1:'1 mistake', sp_eN:'{n} mistakes',
+  sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'first try', sp_tries:'attempts: {v}', sp_acc:'accuracy {p}', and:' and ',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
-  needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.',
+  needNumber:'Type a complete number before checking.', tryAgain:'Not yet. Try again — the clock keeps running.', wrongV:'{v} is not the answer. Try again — the clock keeps running.', sameV:'You already tried {v}. Try another number.',
   firstTry:'{n} first-try', pauseHome:'Pause and go home', pauseT:'Pause', resumeT:'Resume', pausedKey:'Paused · type or press Space to resume', pausedTap:'Paused · tap to resume', pausedLive:'Match paused.', resumedLive:'Match resumed.', carry:'Previous answer', chainStart:'Chain start',
   correctLive:'Correct: {v}.', wrongLive:'Incorrect.',
   res_title:'Game complete', res_total:'Total score:', res_base:'Base', res_bonus:'Speed', res_time:'Total time', res_acc:'Accuracy', res_avg:'Average per question',
   res_newGhost:'New time record — you are the ghost now.', res_beat:'You beat the ghost by {t}.', res_lost:'The ghost finished {t} earlier. Play again to catch it.', res_first:'First record for this setup: the ghost is born.', res_focus:'This game updated your times-table map.', res_newPts:'New points record!', res_cmp:'Compare with the ghost',
-  col_n:'#', col_q:'Problem', col_t:'Time', col_e:'Errors', col_b:'Base', col_bo:'Bonus', col_p:'Points', col_sum:'Total',
+  col_n:'#', col_q:'Problem', col_t:'Time', col_e:'Accuracy', col_w:'Wrong attempts: {v}', col_b:'Base', col_bo:'Bonus', col_p:'Points', col_sum:'Total',
   btn_repeat:'Play again', btn_other:'Choose another game', btn_menu:'Back to menu', btn_share:'Share result', copied:'Result copied to clipboard.',
   share_txt:'Operations · {cfg} · {n} questions — {p} pts in {t}',
   st_title:'Statistics', st_sub:'Your history is stored on this device and works offline.',
@@ -1018,7 +1032,7 @@ en: {
   det_m:'Games', det_s:'Solved', det_c:'Correct', det_w:'Incorrect', det_acc:'Accuracy', det_best:'Best time', det_rec:'Record', det_am:'Avg/game', det_aq:'Avg/question', det_sub:'Subtotal', det_classic:'Counts Classic mode games.',
   f_cov:'Times-table mastery', f_covn:'{d} of {t} facts mastered', f_table:'Table of {n}', f_tablen:'{d} of 9 mastered', f_map:'Heat map · row = table, column = position',
   st_none:'Not studied', st_rv:'Review', st_ok:'Mastered', f_hits:'{c}/{a} correct', f_noHist:'No attempts for this fact yet.',
-  f_nums:'Performance of numbers 1 to 9', f_numsD:'Uses every attempt of the operation, including problems with more digits.', f_best:'Best accuracy: {n}', f_worst:'Lowest accuracy: {n}', f_insuf:'Not enough data: a number needs at least 5 attempts to be highlighted.', f_att:'{p} · {a} att.',
+  f_nums:'Performance of numbers 1 to 9', f_swaps:'Most common mix-ups', f_swapsD:'Wrong answers that repeat the most in times-table facts, in every mode. Focus trains these facts first.', f_swapsNone:'No mix-ups yet. Wrong answers from your next games will show up here.', f_typed:'typed {v}', f_times:'{n}×', f_swapsF:'Mix-ups', f_numsD:'Uses every attempt of the operation, including problems with more digits.', f_best:'Best accuracy: {n}', f_worst:'Lowest accuracy: {n}', f_insuf:'Not enough data: a number needs at least 5 attempts to be highlighted.', f_att:'{p} · {a} att.',
   cal_days:'Days trained', cal_cur:'Current streak', cal_max:'Longest streak', cal_on:'{d}: you trained on this day.', cal_off:'{d}: no training on this day.', cal_pick:'Tap a day to see details.', days:'{n} days', day1:'1 day',
   reset:'Reset Statistics', reset_d:'Erases games, records, ghosts, mastery and dates. Preferences are kept.',
   reset_1:'Are you sure? Every game, record, ghost, times-table mastery and training date will be erased.', reset_2:'This cannot be undone. Do you really want to continue?', reset_3:'Final confirmation: erase the whole history now?',
@@ -1032,10 +1046,10 @@ en: {
   cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
   cfg_data:'Data and backup', cfg_dataD:'Move your history to another device.', export:'Export backup', import:'Import backup', imported:'Backup imported.', importErr:'Invalid file. Nothing was changed.', cfg_intro:'Show introduction again',
   help_title:'How does the game work?', help_sub:'Practise the four operations at your own pace. Everything is saved on this device, even offline.', gotIt:'Got it', close:'Close',
-  h_play:'How to play', h_play1:'Choose mode, operation, difficulty and 10, 20 or 30 questions.', h_play2:'Type the answer: once the right value is complete, the game moves on by itself.', h_play3:'<b>Check</b> with a wrong value records an error. Try as many times as you like.', h_play4:'Use <code>−</code> for negatives and a point for decimals.',
+  h_play:'How to play', h_play1:'Choose mode, operation, difficulty and 10, 20 or 30 questions.', h_play2:'Type the answer: once the right value is complete, the game moves on by itself.', h_play3:'When the number you type reaches the length of the answer, the game checks it by itself. <b>Check</b> also checks a shorter number. Each wrong number counts once per question; try as many times as you like.', h_play4:'Use <code>−</code> for negatives and a point for decimals.',
   h_modes:'Game modes', h_m1:'<b>Classic</b> — the operation and level you pick.', h_m2:'<b>Chain</b> — mixed operations; each answer is the first number of the next problem.', h_m3:'<b>Focus</b> — builds the game from times-table facts you miss most or never practised.',
   h_levels:'Levels', h_l1:'Beginner to Master add more digits.', h_l2:'<b>Special</b> cycles the five levels; in division it brings quotients with up to 3 decimal places.', h_l3:'In division, Intermediate and Expert have a <b>2</b> variation with one extra digit in the dividend.',
-  h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run. In the summary, choose <b>Speed</b> to see each answer\'s bonus as a bar chart.',
+  h_score:'Scoring', h_formula:'B of t equals 10 divided by 1 plus t over 5, with t in seconds', h_s1:'Each correct answer is worth the level base (10 to 35) plus a speed bonus of up to 10 points:', h_s2:'Mistakes take no points away — they just let the clock run. In the summary, <b>Accuracy</b> shows how many attempts were right, and wrong attempts appear crossed out under the problem. Choose <b>Speed</b> to see each answer\'s bonus as a bar chart.',
   h_ghost:'The ghost', h_g1:'Your best time in each setup becomes a ghost. It starts switched off: turn it on in the menu, above <b>Start game</b>, or in Settings, and it races beside you on the progress bar. While it is off, the game still saves your records, and the little ghost button in the summary shows the comparison whenever you want.',
   h_keys:'Shortcuts', h_k1:'<code>Enter</code> checks · <code>Space</code> pauses and resumes · <code>Esc</code> closes dialogs or goes back to the main menu · time pauses when you leave the tab.',
   imp_confirm:'Replace the current history with the backup?', ok:'OK',
@@ -1060,6 +1074,15 @@ function fmtMilli(m, dec) {
   const ip = Math.floor(m / 1000), fp = String(m % 1000).padStart(3, '0').slice(0, dec);
   return (neg ? '−' : '') + groupInt(ip) + (dec ? DSEP() + fp : '');
 }
+/** Casas decimais que um valor em milésimos precisa (zeros à direita não contam). */
+function decOf(m) { m = Math.abs(m) % 1000; return m === 0 ? 0 : m % 100 === 0 ? 1 : m % 10 === 0 ? 2 : 3; }
+const fmtVal = m => fmtMilli(m, decOf(m));
+/** Lista curta: 54 e 58 · 54, 58 e 60. */
+function joinList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + t('and') + a[a.length - 1]; }
+/** Cor da precisão: vermelho em 0%, amarelo em 50% e verde em 100%, com as cores do tema atual. */
+function accColor(p) { p = Math.max(0, Math.min(1, p)); return p < .5 ? `color-mix(in oklab, var(--warn) ${Math.round(p * 200)}%, var(--bad))` : `color-mix(in oklab, var(--ok) ${Math.round((p - .5) * 200)}%, var(--warn))`; }
+/** Barra da precisão com o número ao lado (Arte → Barra de precisão). */
+function accBar(p, cls = '') { return `<span class="acc ${cls}" style="--ap:${(p * 100).toFixed(1)}%;--ac:${accColor(p)}"><span class="am" aria-hidden="true"><i></i></span><span class="tnum">${fmtPct(p)}</span></span>`; }
 function fmtFixed(x, d) { return Number(x).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }); }
 const fmtPts = tenths => fmtFixed(tenths / 10, 1);
 const fmtInt = n => Number(n).toLocaleString(locale());
@@ -1196,16 +1219,48 @@ function distinctFacts(op) {
 }
 function factStatus(f) { if (!f || !f.a) return 'none'; return f.c / f.a >= .8 ? 'ok' : 'rv'; }
 
+/** Trocas: os números errados guardados em cada fato da tabuada, de todas as partidas concluídas e de todos os modos.
+ *  Resultado: { chave do fato: { n: total de trocas, v: { valor em milésimos: vezes } } }. */
+function computeSwaps() {
+  const sw = {};
+  for (const m of S.matches) for (const q of m.qs || []) {
+    if (!q.w || !q.w.length) continue;
+    const k = factKey(q); if (!k) continue;
+    const r = sw[k] || (sw[k] = { n: 0, v: {} });
+    for (const v of q.w) { r.n++; r.v[v] = (r.v[v] || 0) + 1; }
+  }
+  return sw;
+}
+/** Trocas de uma operação, da mais repetida para a menos: [{ key, n, k, v, c }]. */
+function swapList(op, sw = computeSwaps()) {
+  const out = [];
+  for (const [key, r] of Object.entries(sw)) {
+    if (!key.startsWith(op + ':')) continue;
+    const [n, k] = key.slice(op.length + 1).split(',').map(Number);
+    for (const [v, c] of Object.entries(r.v)) out.push({ key, n, k, v: +v, c });
+  }
+  return out.sort((x, y) => y.c - x.c || x.n - y.n || x.k - y.k || x.v - y.v);
+}
+/** Ordem do Foco (Geração de operações → Modo Foco): 1) fatos em Revisar, da menor precisão para a maior (no empate,
+ *  o que tem mais trocas); 2) na multiplicação, os fatos cujo resultado foi digitado por engano num fato em Revisar
+ *  (quem responde 54 em 7 × 8 treina também 6 × 9); 3) não estudados, sorteados; 4) dominados, menos tentativas primeiro. */
 function focusPool(op) {
-  const facts = computeFacts();
+  const facts = computeFacts(), sw = computeSwaps(), pair = new Set();
+  if (op === 'mul') for (const [key, r] of Object.entries(sw)) {
+    if (!key.startsWith('mul:') || factStatus(facts[key]) !== 'rv') continue;
+    for (const v of Object.keys(r.v)) {
+      const p = +v / 1000; if (!Number.isInteger(p)) continue;
+      for (let a = 1; a <= 9; a++) if (p % a === 0 && p / a >= a && p / a <= 9 && tableKey('mul', a, p / a) !== key) pair.add(tableKey('mul', a, p / a));
+    }
+  }
   return distinctFacts(op).filter(([n, k]) => {
     if (op === 'mul' && n === 1 && k === 1) return false; // 1 nunca como segundo fator
     if (op === 'div' && n === 1) return false;             // divisor 1 proibido
     return true;
   }).map(([n, k]) => {
-    const f = facts[tableKey(op, n, k)]; const st = factStatus(f);
-    const acc = f && f.a ? f.c / f.a : 1;
-    const rank = st === 'rv' ? acc : st === 'none' ? 1 + Math.random() * .5 : 2 + (f.a / 1000) + acc * .1;
+    const key = tableKey(op, n, k), f = facts[key]; const st = factStatus(f);
+    const acc = f && f.a ? f.c / f.a : 1, swn = sw[key] ? Math.min(sw[key].n, 99) : 0;
+    const rank = st === 'rv' ? acc - swn * 1e-4 : pair.has(key) ? .9 : st === 'none' ? 1 + Math.random() * .5 : 2 + (f.a / 1000) + acc * .1;
     return { n, k, st, rank };
   }).sort((x, y) => x.rank - y.rank);
 }
@@ -1237,7 +1292,7 @@ function makeQuestion(m) {
     q.base = (m.op === 'div' && m.diff === 'spe') ? DIVSPE_BASE[q.dec] : BASE[lvl];
     if (q.ansM < 0 || q.a < 0 || q.b < 0) m.neg++;
   }
-  q.e = 0;
+  q.e = 0; q.w = [];
   return q;
 }
 /** Teto de incidência de negativos por partida: 40% na subtração, 20% na multiplicação. */
@@ -1896,10 +1951,16 @@ function tick() {
   };
   rafId = requestAnimationFrame(loop);
 }
+/** Tamanho da resposta certa como o jogador a digita: sinal, algarismos e vírgula, sem zeros à direita. */
+function ansLen(q) { return fmtVal(q.ansM).replace(/\s/g, '').length; }
+/** Acerto: avança sozinho. Número errado do tamanho da resposta (ou maior): conta a tentativa sozinho, sem Conferir.
+ *  Um número menor que a resposta fica no campo, porque pode ser completado (Partida → Digitação e conferência). */
 function onType() {
   if (!G || G.locked) return;
-  const v = parseAnswer($('#ans').value);
-  if (v !== null && v === G.m.cur.ansM) onCorrect();
+  const s = $('#ans').value, v = parseAnswer(s);
+  if (v === null) return;
+  if (v === G.m.cur.ansM) { onCorrect(); return; }
+  if (s.replace(/\s/g, '').length >= ansLen(G.m.cur)) onWrong(v);
 }
 function onCheck() {
   if (!G || G.locked || UI.screen !== 'game') return;
@@ -1908,24 +1969,29 @@ function onCheck() {
   const hint = $('#hint');
   if (v === null) { hint.textContent = t('needNumber'); hint.className = 'hint err'; const ex = $('#ex'); ex.classList.remove('shake'); void ex.offsetWidth; ex.classList.add('shake'); return; }
   if (v === G.m.cur.ansM) { onCorrect(); return; }
-  onWrong();
+  onWrong(v);
 }
-function onWrong() {
-  const m = G.m; m.cur.e++; m.combo = 0; persistActive();
+/** Tentativa errada. O mesmo número errado conta uma vez só por questão; os números errados ficam guardados
+ *  para o resumo, as trocas mais comuns e o Foco. */
+function onWrong(v) {
+  const m = G.m, q = m.cur; if (!q.w) q.w = [];
+  const ok = Number.isFinite(v), again = ok && q.w.includes(v);
+  if (!again) { q.e++; if (ok) q.w.push(v); }
+  m.combo = 0; persistActive();
   const ex = $('#ex'), inp = $('#ans');
   ex.classList.remove('enter', 'shake'); void ex.offsetWidth; ex.classList.add('bad', 'shake'); inp.classList.add('bad');
   setTimeout(() => { ex.classList.remove('bad'); inp.classList.remove('bad'); }, 350);
   buzz(); if (navigator.vibrate) navigator.vibrate(35);
   inp.value = ''; if (!useKeypad()) inp.focus({ preventScroll: true });
-  const hint = $('#hint'); hint.textContent = t('tryAgain'); hint.className = 'hint err';
-  $('#live').textContent = t('wrongLive');
+  const hint = $('#hint'); hint.textContent = ok ? t(again ? 'sameV' : 'wrongV', { v: fmtVal(v) }) : t('tryAgain'); hint.className = 'hint err';
+  $('#live').textContent = t('wrongLive') + ' ' + hint.textContent;
   updateHud();
 }
 function onCorrect() {
   const m = G.m, q = m.cur;
   G.locked = true; G.qc.pause(); G.mc.pause();
   const ms = Math.max(1, Math.round(G.qc.ms)), bT = bonusTenths(ms), pT = q.base * 10 + bT;
-  m.qs.push({ op: q.op, a: q.a, b: q.b, ansM: q.ansM, dec: q.dec, lvl: q.lvl, base: q.base, e: q.e, t: ms, bT, pT });
+  m.qs.push({ op: q.op, a: q.a, b: q.b, ansM: q.ansM, dec: q.dec, lvl: q.lvl, base: q.base, e: q.e, w: (q.w || []).slice(), t: ms, bT, pT });
   m.cum.push(Math.round(G.mc.ms));
   m.combo = q.e === 0 ? m.combo + 1 : 0;
   if (m.mode === 'chain') m.v = q.ansM / 1000;
@@ -2054,7 +2120,7 @@ function renderResult() {
         <div><div style="font-weight:700;color:var(--muted)">${t('res_total')}</div><div class="total tnum fit">${fmtPts(r.pts)}</div></div>
         <div class="parts"><span class="part">${t('res_base')} <b class="tnum">${fmtPts(r.baseT)}</b></span><span class="part">${t('res_bonus')} <b class="tnum">${fmtPts(r.bonusT)}</b></span>
           ${L.newPts ? `<span class="part" style="color:var(--ok);border-color:var(--ok)"><b style="color:inherit">${t('res_newPts')}</b></span>` : ''}</div>
-        <div class="kpis3"><div><span class="fit">${t('res_time')}</span><b class="tnum fit">${fmtClockTenth(r.dur)}</b></div><div><span class="fit">${t('res_acc')}</span><b class="tnum fit">${fmtPct(r.qs.length / att)}</b></div><div><span class="fit">${t('res_avg')}</span><b class="tnum fit">${fmtSec(r.qs.reduce((s, q) => s + q.t, 0) / r.qs.length)}</b></div></div>
+        <div class="kpis3"><div><span class="fit">${t('res_time')}</span><b class="tnum fit">${fmtClockTenth(r.dur)}</b></div><div class="kacc"><span class="fit">${t('res_acc')}</span>${accBar(r.qs.length / att, 'big')}</div><div><span class="fit">${t('res_avg')}</span><b class="tnum fit">${fmtSec(r.qs.reduce((s, q) => s + q.t, 0) / r.qs.length)}</b></div></div>
         ${cmpHtml}
       </section>
       <div class="res-actions">
@@ -2083,19 +2149,25 @@ function resTable(r) {
   const rows = r.qs.map((q, i) => {
     const b = q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b);
     return `<tr${i === best ? ' class="best"' : ''} style="--c:var(--c-${q.op})"><td><span class="qn tnum">${i === best ? '★ ' : ''}${i + 1}</span></td>
-    <td class="tnum qx">${fmtOperand(q.a)} <span class="o">${SYM[q.op]}</span> ${b} = <b>${fmtMilli(q.ansM, q.dec)}</b></td>
-    <td class="tnum tm">${fmtSec(q.t)}</td><td class="tnum">${q.e ? `<span class="ep">${q.e}</span>` : '<span class="z">—</span>'}</td>
+    <td class="tnum qx">${fmtOperand(q.a)} <span class="o">${SYM[q.op]}</span> ${b} = <b>${fmtMilli(q.ansM, q.dec)}</b>${wrongList(q)}</td>
+    <td class="tnum tm">${fmtSec(q.t)}</td><td class="tnum">${accBar(1 / (1 + (q.e || 0)))}</td>
     <td class="tnum"><span class="bo"><span class="mt" aria-hidden="true"><i style="--w:${q.bT}%"></i></span>${fmtPts(q.bT)}</span></td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`;
   }).join('');
   return `<section class="panel tablewrap"><table class="qtab">
         <thead><tr><th>${t('col_n')}</th><th>${t('col_q')}</th><th>${t('col_t')}</th><th>${t('col_e')}</th><th>${t('col_bo')}</th><th>${t('col_p')}</th></tr></thead>
         <tbody>${rows}</tbody>
-        <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${err}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
+        <tfoot><tr><td></td><td>${t('col_sum')}</td><td class="tnum">${fmtClockTenth(r.dur)}</td><td class="tnum">${accBar(r.qs.length / (r.qs.length + err))}</td><td class="tnum">${fmtPts(r.bonusT)}</td><td class="tnum pt">${fmtPts(r.pts)}</td></tr></tfoot>
       </table></section>`;
 }
-/** Texto de uma barra do gráfico: questão, conta, tempo, erros e velocidade. */
+/** Números errados de uma questão, riscados, embaixo da conta na tabela do resumo. Partidas antigas não os têm. */
+function wrongList(q) {
+  if (!q.w || !q.w.length) return '';
+  return `<span class="wv" aria-label="${t('col_w', { v: joinList(q.w.map(fmtVal)) })}">${q.w.map(v => `<s>${fmtVal(v)}</s>`).join(' ')}</span>`;
+}
+/** Texto de uma barra do gráfico: questão, conta, tempo, tentativas erradas e velocidade. */
 function speedInfo(q, i) {
-  return t('sp_info', { n: i + 1, q: qText(q, false), t: fmtSec(q.t), e: q.e ? t(q.e === 1 ? 'sp_e1' : 'sp_eN', { n: q.e }) : t('sp_e0'), v: fmtFixed(q.bT / 10, 1) });
+  const e = q.w && q.w.length ? t('sp_tries', { v: joinList(q.w.map(fmtVal)) }) : q.e ? t('sp_acc', { p: fmtPct(1 / (1 + q.e)) }) : t('sp_e0');
+  return t('sp_info', { n: i + 1, q: qText(q, false), t: fmtSec(q.t), e, v: fmtFixed(q.bT / 10, 1) });
 }
 /** Gráfico de velocidade (Arte → Gráfico de velocidade). Uma barra por questão, na cor da operação. A altura é a
  *  velocidade da resposta: o bônus de velocidade da questão, de 0 a 10 pontos. Barra mais alta, resposta mais
@@ -2267,7 +2339,7 @@ function statsDetail() {
   return h + '</div>';
 }
 function statsFacts() {
-  const op = UI.factOp, n = UI.factTable, facts = computeFacts();
+  const op = UI.factOp, n = UI.factTable, facts = computeFacts(), sw = computeSwaps();
   const total = op === 'add' || op === 'mul' ? 45 : 81;
   const done = distinctFacts(op).filter(([a, b]) => factStatus(facts[tableKey(op, a, b)]) === 'ok').length;
   let heat = `<div class="heat" role="group"><span></span>`;
@@ -2285,7 +2357,7 @@ function statsFacts() {
     const f = facts[tableKey(op, n, k)], st = factStatus(f); if (st === 'ok') tdone++;
     const [x, s, y, z] = tableExpr(op, n, k);
     rows += `<details class="fact"><summary><span class="ex tnum">${x} ${s} ${y} = <b>${z}</b></span><span class="st ${st}">${t('st_' + st)}${f && f.a ? ' · ' + fmtPct(f.c / f.a) : ''}</span></summary>
-      <div class="body">${f && f.a ? `<span>${t('det_acc')}: <b>${fmtPct(f.c / f.a)}</b></span><span>${t('f_hits', { c: f.c, a: f.a })}</span><span>${t('det_w')}: ${f.a - f.c}</span>` : t('f_noHist')}</div></details>`;
+      <div class="body">${f && f.a ? `<span>${t('det_acc')}: <b>${fmtPct(f.c / f.a)}</b></span><span>${t('f_hits', { c: f.c, a: f.a })}</span><span>${t('det_w')}: ${f.a - f.c}</span>${swapsOf(sw[tableKey(op, n, k)])}` : t('f_noHist')}</div></details>`;
   }
   const nums = numberPerf(op);
   const elig = Object.entries(nums).filter(([, v]) => v.a >= 5).map(([k, v]) => [+k, v.c / v.a]);
@@ -2304,6 +2376,7 @@ function statsFacts() {
       <div class="cov"><span class="eyebrow">${t('f_cov')} · ${t('op_' + op)}</span><b class="tnum">${fmtPct(done / total)}</b><div class="bar"><i style="width:${done / total * 100}%"></i></div><small style="color:var(--muted)">${t('f_covn', { d: done, t: total })}</small></div>
       <div class="cov"><span class="eyebrow">${t('f_map')}</span>${heat}
         <div class="legend"><span><i></i>${t('st_none')}</span><span><i class="rv"></i>${t('st_rv')}</span><span><i class="ok"></i>${t('st_ok')}</span></div></div>
+      ${swapsCard(op, sw)}
       <div class="cov"><span class="eyebrow">${t('f_nums')}</span><p class="note" style="margin:0">${t('f_numsD')}</p><div class="nums">${numsH}</div>
         <p class="note">${elig.length ? `${t('f_best', { n: best.join(', ') })}${worst.length ? ' · ' + t('f_worst', { n: worst.join(', ') }) : ''}` : t('f_insuf')}</p></div>
     </div>
@@ -2311,6 +2384,19 @@ function statsFacts() {
       <div class="tsel" role="group">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button data-act="ftable" data-v="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div>
       <div>${rows}</div></div>
   </div>`;
+}
+/** Trocas de uma conta, no detalhe dela: Trocas: 54 (3×), 58. */
+function swapsOf(r) {
+  if (!r) return '';
+  const vs = Object.entries(r.v).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([v, c]) => fmtVal(+v) + (c > 1 ? ' (' + t('f_times', { n: c }) + ')' : ''));
+  return `<span>${t('f_swapsF')}: ${vs.join(', ')}</span>`;
+}
+/** Cartão Trocas mais comuns (Estatísticas → Domínio por operação e tabuada): até seis trocas da operação. */
+function swapsCard(op, sw) {
+  const list = swapList(op, sw).slice(0, 6);
+  const rows = list.map(x => { const [a, s, b, z] = tableExpr(op, x.n, x.k);
+    return `<li class="swap"><span class="sx tnum">${a} ${s} ${b} = <b>${z}</b></span><span class="sw">${t('f_typed', { v: `<s>${fmtVal(x.v)}</s>` })}</span><span class="sc tnum">${t('f_times', { n: x.c })}</span></li>`; }).join('');
+  return `<div class="cov swaps"><span class="eyebrow">${t('f_swaps')}</span><p class="note" style="margin:0">${list.length ? t('f_swapsD') : t('f_swapsNone')}</p>${list.length ? `<ul>${rows}</ul>` : ''}</div>`;
 }
 function statsCalendar() {
   const cs = calendarStats(), today = new Date();
@@ -2396,7 +2482,7 @@ function cleanMatch(m) {
   const n = x => Number.isFinite(+x) ? +x : 0;
   const str = (x, ok) => ok.includes(x) ? x : null;
   const mode = str(m.mode, ['classic', 'chain', 'focus']); if (!mode) return null;
-  const qs = Array.isArray(m.qs) ? m.qs.map(q => ({ op: str(q.op, OPS), a: n(q.a), b: n(q.b), ansM: n(q.ansM), dec: n(q.dec), lvl: String(q.lvl || ''), base: n(q.base), e: n(q.e), t: n(q.t), bT: n(q.bT), pT: n(q.pT) })).filter(q => q.op) : [];
+  const qs = Array.isArray(m.qs) ? m.qs.map(q => ({ op: str(q.op, OPS), a: n(q.a), b: n(q.b), ansM: n(q.ansM), dec: n(q.dec), lvl: String(q.lvl || ''), base: n(q.base), e: n(q.e), ...(Array.isArray(q.w) ? { w: q.w.map(Number).filter(Number.isFinite).slice(0, 50) } : {}), t: n(q.t), bT: n(q.bT), pT: n(q.pT) })).filter(q => q.op) : [];
   return { id: String(m.id || uid()), mode, op: str(m.op, [...OPS, 'mix']) || 'add', diff: String(m.diff || ''), eff: String(m.eff || ''), count: n(m.count), dur: n(m.dur), pts: n(m.pts), baseT: n(m.baseT), bonusT: n(m.bonusT), date: /^\d{4}-\d{2}-\d{2}$/.test(m.date) ? m.date : null, ts: n(m.ts), qs };
 }
 function importDialog() {

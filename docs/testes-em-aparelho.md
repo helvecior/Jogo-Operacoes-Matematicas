@@ -51,6 +51,9 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] A partida fica no centro da altura da janela, com o painel da conta grande, e os pontos de cada acerto aparecem inteiros acima do contador **Pontos**
 - [ ] Explosão de pontos no fim da partida
 - [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
+- [ ] Um número errado do tamanho da resposta conta sozinho, sem Enter, e o mesmo número errado não conta duas vezes
+- [ ] No resumo, a coluna **Precisão** tem barra e número (verde em 100%, amarela em 50%) e os números errados aparecem riscados embaixo da conta
+- [ ] Estatísticas → tabuada: o cartão **Trocas mais comuns** mostra as respostas erradas
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Janela pela metade da tela: nada arrasta para os lados
 - [ ] Fonte Atkinson Hyperlegible (Configurações → Fonte): as letras mudam e nada fica cortado
@@ -87,7 +90,9 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] Troca de tema e de idioma, sem travar o fundo animado
 - [ ] Fundo animado com os desenhos misturados aos símbolos
 - [ ] Explosão de pontos no fim da partida
-- [ ] Gráfico Velocidade no resumo (tocar na barra)
+- [ ] Gráfico Velocidade no resumo (tocar na barra): o detalhe mostra "tentativas: 54 e 58"
+- [ ] Pelo teclado do jogo, um número errado do tamanho da resposta conta sozinho, e a frase abaixo do campo diz qual número não é
+- [ ] No resumo, a coluna **Precisão** (número em cima da barra) e os números errados riscados cabem na tela, sem arrastar para os lados
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes)
 - [ ] Fonte Humanista (Gill Sans, só existe no iPhone)
 - [ ] Fonte Atkinson Hyperlegible: as letras mudam, e nas estatísticas em inglês nenhuma palavra fica cortada no meio

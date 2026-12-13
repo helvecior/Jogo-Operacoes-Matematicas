@@ -95,9 +95,12 @@ O modo Foco monta a partida a partir do mapa da tabuada da operação escolhida 
 
 | Prioridade | Fatos | Ordem dentro do grupo |
 | --- | --- | --- |
-| 1 | Em **Revisar** | Da menor para a maior precisão |
-| 2 | **Não estudados** | Sorteada |
-| 3 | **Dominados** | Menos tentativas primeiro |
+| 1 | Em **Revisar** | Da menor para a maior precisão. No empate, primeiro o que tem mais [trocas](estatisticas.md#trocas-mais-comuns). |
+| 2 | Só na multiplicação: o **par de uma troca** de um fato em Revisar, que não esteja em Revisar | Quem digitou `54` em `7 × 8` treina também `6 × 9`, cujo resultado é 54. Um número errado que não é resultado da tabuada, como `58`, não gera par. |
+| 3 | **Não estudados** | Sorteada |
+| 4 | **Dominados** | Menos tentativas primeiro |
+
+As trocas e a precisão vêm das partidas concluídas dos três modos (Clássico, Corrente e Foco), contando só as contas do mapa da tabuada. Uma partida largada no meio não conta.
 
 A partida usa os primeiros fatos da lista, na quantidade escolhida (10, 20 ou 30), e embaralha a ordem de apresentação. Para respeitar a regra do 1 como segundo operando, o Foco deixa de fora `1 × 1` e as divisões por 1. Na multiplicação com o fator 1, o 1 aparece primeiro, como em `1 × 7`. Todas as contas do Foco pertencem à faixa do Iniciante.
 
@@ -109,6 +112,7 @@ A partida usa os primeiros fatos da lista, na quantidade escolhida (10, 20 ou 30
 - [ ] Na multiplicação, apresentar 24 × 6 e 48 × 32 na ordem indicada. No Especial de adição, subtração e multiplicação, percorrer uma partida e identificar os cinco modos regulares.
 - [ ] Em cada dificuldade regular de divisão, conferir o resto zero e a posição do dividendo. No Especial, exercitar diferenças de um e dois algarismos, as quatro precisões permitidas e os descartes da tabela.
 - [ ] No Corrente, percorrer 30 questões em cada ritmo. O primeiro operando de cada questão deve ser o resultado anterior. Os resultados devem ficar inteiros, entre 2 e o teto, sem negativos.
+- [ ] No Foco da multiplicação, errar `7 × 8` digitando `54` até ele ficar em Revisar. A próxima partida do Foco traz `7 × 8` e também `6 × 9`, mesmo que `6 × 9` nunca tenha sido estudado.
 - [ ] No Foco, com dois fatos em Revisar (60% e 75%) e o restante sem histórico, os dois aparecem na partida de 10 questões, seguidos de fatos não estudados. Nenhuma questão divide por 1.
 
 [Voltar ao mapa dos módulos](../../README.md)

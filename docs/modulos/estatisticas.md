@@ -6,12 +6,12 @@ A referência é o painel de progresso do TabuadaPro. As regras abaixo já incor
 
 ## O que entra no histórico
 
-- **Tentativa** é uma resposta numérica conferida. Um erro confirmado acrescenta uma tentativa incorreta e mantém a questão aberta. Digitar um valor parcial, apagar um caractere ou tocar em conferir com o campo vazio acrescenta zero tentativas.
+- **Tentativa** é uma resposta numérica conferida: pelo botão **Conferir resposta** ou sozinha, quando o número digitado chega ao tamanho da resposta ([Partida](partida.md#digitação-e-conferência)). Um erro acrescenta uma tentativa incorreta e mantém a questão aberta. O mesmo número errado conta uma vez só por questão. Digitar um valor parcial, apagar um número incompleto ou tocar em conferir com o campo vazio acrescenta zero tentativas.
 - **Questão resolvida** é uma questão encerrada pelo acerto. O reconhecimento automático registra esse acerto uma vez, inclusive quando o jogador também toca em conferir durante o avanço. Dois erros seguidos de um acerto produzem **três tentativas, dois erros e uma questão resolvida**.
 - **Partida concluída** é a que chega ao último acerto da quantidade escolhida. Durante o treino, a partida mantém os contadores. Ao concluí-la, incorpora seu resultado ao histórico uma única vez. Uma partida em andamento ou descartada não entra nos cinco painéis. Reabrir o resumo conserva os totais.
 - **Tempo da questão** vai da apresentação ao acerto, incluindo as novas tentativas. **Duração da partida** vai da apresentação da primeira questão ao último acerto. Usar o tempo de cada questão para calcular a média por questão e a duração registrada da partida para a média por partida.
 - Cada partida registra também o **modo de jogo** (Clássico, Corrente ou Foco). A tabela abaixo mostra em quais painéis cada modo entra.
-- Cada partida fornece operação, dificuldade escolhida, variação efetiva, quantidade de questões, duração, pontos finais e data local de conclusão. Para cada questão, guardar dados suficientes para recuperar operandos na ordem exibida, acerto, quantidade de erros e tempo até o acerto. Os pontos vêm do módulo de pontuação. [Partida](partida.md) · [Pontuação](pontuacao.md) · [Armazenamento](armazenamento.md)
+- Cada partida fornece operação, dificuldade escolhida, variação efetiva, quantidade de questões, duração, pontos finais e data local de conclusão. Para cada questão, guardar dados suficientes para recuperar operandos na ordem exibida, acerto, quantidade de erros, os números errados e tempo até o acerto. Partidas de antes da versão 3.13 só têm a quantidade de erros. Os pontos vêm do módulo de pontuação. [Partida](partida.md) · [Pontuação](pontuacao.md) · [Armazenamento](armazenamento.md)
 
 | Painel | Clássico | Corrente e Foco |
 | --- | --- | --- |
@@ -99,6 +99,15 @@ Ao lado da lista, uma grade 9 × 9 resume a operação inteira. Cada linha é um
 
 O modo [Foco](geracao-de-operacoes.md#modo-foco) usa esse mesmo mapa para escolher as contas da partida.
 
+### Trocas mais comuns
+
+Uma **troca** é um número errado digitado numa conta da tabuada, como `54` em `7 × 8`. As trocas vêm dos números errados guardados em cada questão ([Partida](partida.md#digitação-e-conferência)), das partidas concluídas dos três modos, e só das contas que pertencem ao mapa. Por isso, elas valem para as mesmas contas que o Foco usa.
+
+- **Cartão Trocas mais comuns.** Na coluna da esquerda, abaixo do mapa de calor, mostra até seis trocas da operação aberta, da mais repetida para a menos. Cada linha tem a conta com o resultado, o número digitado riscado e quantas vezes ele foi digitado, como `7 × 8 = 56 · digitou 54 · 3×`. Sem trocas, o cartão explica que as respostas erradas das próximas partidas vão aparecer ali.
+- **Detalhe de cada conta.** Ao abrir uma conta na lista da tabuada, a linha **Trocas** mostra os números digitados nela, do mais repetido para o menos, como `Trocas: 54 (3×), 58`.
+- **Fatos invertidos.** Em adição e multiplicação, `7 × 8` e `8 × 7` somam as trocas no mesmo registro, como acontece com a precisão.
+- **Partidas antigas.** As partidas de antes da versão 3.13 não guardavam os números errados, então não entram nas trocas. Elas continuam contando para a precisão.
+
 ### Desempenho dos números de 1 a 9
 
 Além do mapa fixo, calcular a precisão dos números usando **todas as tentativas da operação**, inclusive as questões com mais algarismos. Em adição e multiplicação, atribuir a tentativa a cada operando inteiro entre 1 e 9, uma vez por valor distinto. Em subtração, usar o subtraendo. Em divisão, usar o divisor. Para destacar os números de melhor e pior precisão de cada operação, exigir ao menos cinco tentativas por número. Exibir todos os empatados e informar quando a amostra ainda for insuficiente.
@@ -136,6 +145,7 @@ A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Ca
 - [ ] Concluir duas partidas no domingo e uma na segunda. Na terça, antes de treinar, esperar 2 dias treinados, sequência atual 2 e máxima 2. Na quarta, ainda sem novo treino, esperar 2, 0 e 2. Reabrir o painel deve produzir os mesmos valores para a mesma data.
 - [ ] Concluir uma partida no Corrente com `7 + 5` e outra no Foco com `8 × 7`. As duas aumentam as partidas gerais e os cartões **Modos novos**, sem alterar os cartões por operação. No mapa, `7 + 5` atualiza o fato 5 + 7 da adição e `8 × 7` atualiza o fato 7 × 8 da multiplicação.
 - [ ] No mapa de calor da multiplicação, dominar `7 × 8` e conferir o `✓` nas células (7, 8) e (8, 7). Tocar na linha 8 e conferir a tabuada do 8 aberta.
+- [ ] Errar `7 × 8` digitando `54` em duas partidas e `58` em uma. No painel da tabuada da multiplicação, **Trocas mais comuns** mostra `7 × 8 = 56 · digitou 54 · 2×` antes de `digitou 58 · 1×`, e o detalhe de `7 × 8` mostra `Trocas: 54 (2×), 58`. Uma troca em `48 × 32` não aparece, porque a conta está fora do mapa.
 - [ ] Cancelar na terceira confirmação e conferir os dados ao reabrir o jogo sem internet. Depois, confirmar as três etapas e verificar os cinco painéis no estado inicial, com as preferências preservadas.
 
 [Voltar ao mapa dos módulos](../../README.md)
