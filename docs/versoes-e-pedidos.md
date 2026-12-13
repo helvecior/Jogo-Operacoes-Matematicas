@@ -52,6 +52,8 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
 | 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
 | 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
+| 41 | [Painel de pendências](#pedido-41--painel-de-pendências) | — |
+| 42 | [Modelo de resposta para os testes em aparelho](#pedido-42--modelo-de-resposta-para-os-testes-em-aparelho) | — |
 | 43 | [Fonte para dislexia nas configurações](#pedido-43--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
 | 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
 | 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](#novidades-da-versão-312) |
@@ -59,6 +61,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 47 | [Sem o contador de tempo do fantasma na partida](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) | [3.12.1](#novidades-da-versão-312) |
 | 48 | [Escolha da fonte Atkinson Hyperlegible](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) | [3.12.1](#novidades-da-versão-312) |
 | 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](#novidades-da-versão-312) |
+| 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -1729,6 +1732,73 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 - **Teste automático.** Novo `tests/nomes-das-operacoes.js`: no iPhone 13, no iPhone SE, em 320 px e no computador, nos dois temas, nos dois idiomas e nas quatro fontes, os quatro nomes cabem nos botões com letra de pelo menos 10 px. 64 de 64 passaram. Antes da correção, 44 dos 64 falhavam.
 - **Aparelho físico.** Pendente, no iPhone do usuário, nas quatro fontes. Registrado na [Issue #24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24), a Issue de teste da versão 3.11.
 
+### Pedido 41 · Painel de pendências
+
+**Versão do jogo:** não mudou (só regras do processo).
+
+O usuário pediu, no chat do projeto, um sumário fixo do que está em andamento e do que falta resolver, atualizado sempre que algo termina ou precisa dele. O Claude propôs duas formas, e o usuário respondeu na thread "Montar o painel de pendências":
+
+> gostaria de ver as duas opções.
+>
+> Também quero que seja fácil de colocar algo que eu escreva eu mesmo na lista. Coloque também dentro, links para redirecionar para os lugares que resolvem a pendência.
+
+O Claude montou as duas: uma página privada do Claude (um artifact) e a Issue #28 "Painel" no GitHub, com as mesmas pendências e os mesmos links. Na escolha entre "Página do Claude", "Issue Painel no GitHub" e "Manter as duas", o usuário escolheu **Página do Claude**.
+
+**Interpretação.** "Fácil de colocar algo que eu escreva" virou um campo no topo da página, com link opcional e a escolha da seção. Na Issue, seria preciso editar o texto no formato `- [ ]`, por isso o Claude recomendou a página.
+
+#### Mudanças e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Painel fixo de pendências | Página [Painel do projeto](https://claude.ai/artifact/HiqAtur82apVj7hoPu4gqv), com as seções Com você, Com o Claude, Em discussão e Feitos. Cada item tem caixa para marcar como feito e links para onde se resolve. Os itens ficam guardados na própria página, então o que o usuário escreve continua lá na próxima visita. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+| Atualização do painel | Regra nova: o Claude atualiza o painel sempre que algo termina ou passa a precisar do usuário, e não apaga item escrito pelo usuário sem ele pedir. | [CLAUDE.md](../CLAUDE.md), seção 9 |
+| Opção não escolhida | A Issue #28 "Painel" foi fechada como não planejada, com um comentário que aponta para a página. | [Issue #28](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/28) |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
+
+#### Verificação
+
+- **Página.** Conferida no computador (1366 × 860, tema claro) e no celular (390 px, tema escuro), com uma lista de teste: acrescentar um item com link, marcar como feito e ver o item em Feitos, sem rolagem para os lados e sem erros.
+- **Conteúdo.** As pendências e os links foram conferidos no GitHub antes de entrar no painel.
+
+### Pedido 42 · Modelo de resposta para os testes em aparelho
+
+**Versão do jogo:** não muda (só documentos). **Issue:** [#29](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/29).
+
+Enviado pelo usuário no chat do projeto, depois de perguntar onde estava a lista de teste da versão 3.11:
+
+> Vamos fazer uma estrutura que siga a ordem da lista de teste. Pc primeiro, celular depois
+>
+> pode colocar esse modelo no paine igual voce falu
+
+O Claude mandou um modelo com uma linha por item da lista e o pôs no painel de pendências. Em seguida, o usuário pediu:
+
+> Separe esse modelo do arquivo do painel, pois quero fixá-lo na visualização personalizada.
+>
+> O modelo pode ser mais genérico e não direcionado a um teste em específico. O meu plano é escrever apenas o que está errado ou deve ser elaborado de uma maneira diferente. O que não estiver escrito deverá ser considerado como testado e correto.
+
+**Interpretação.** O pedido final vale mais que o primeiro: o modelo é curto e igual em toda versão, sem uma linha por item. "Elaborado de uma maneira diferente" virou a parte 🟡, para o que funciona mas deve mudar. Como o que não for escrito conta como certo, o modelo ganhou a parte "Não testei", para um item sem teste não ser marcado como correto.
+
+#### Mudanças nos documentos
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Modelo genérico | Modelo com computador e celular, cada um com ❌ Não funcionou e 🟡 Funciona, mas deve ficar diferente, e no fim ⏭ Não testei e 💡 Ideias novas. Uma tabela diz o que o Claude faz na Issue com cada parte. | [Testes em aparelho · Modelo de resposta](testes-em-aparelho.md#modelo-de-resposta) |
+| O que não for citado está certo | O Claude marca na Issue de teste as caixas dos itens que o usuário não citou. | `CLAUDE.md`, seção 9, e [Testes em aparelho](testes-em-aparelho.md) |
+| Página própria | O modelo saiu do painel e ganhou a página privada [Modelo de resposta do teste](https://claude.ai/artifact/At4K3L1Pf42Hg3BzNWXpkt), com botão Copiar, para o usuário fixar. O painel tem um link para ela. | `CLAUDE.md`, seção 9 |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de teste e está em `docs/testes-em-aparelho.md` e no `CLAUDE.md`. O número 41 ficou para o pedido do painel de pendências, registrado em outro branch.
+
+#### Verificação
+
+- **Página.** A página do modelo foi conferida no celular (390 px), com o texto carregado e o botão Copiar.
+- **Regra.** A seção 9 do `CLAUDE.md` e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o que não for citado.
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos.
+
 ### Pedido 43 · Fonte para dislexia nas configurações
 
 **Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26).
@@ -1952,6 +2022,45 @@ Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-respo
 - **Teste automático.** `tests/ajustes-3-12-1.js` mede a distância entre o centro da conta e o centro do campo numa conta curta e na mais longa, e confere que o `=` continua dentro do painel.
 - **Testes repetidos.** Todos os testes do repositório, 340 de 340. Antes, `tests/alto-contraste.js` falhou 4 vezes no selo dourado do [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida): ele lia só o fundo da linha e não o degradê do próprio selo. Era uma falha do teste, não do jogo. O teste passou a usar a pior cor do degradê e o contraste do selo é de pelo menos 7 para 1.
 - **Aparelho físico.** Pendente, na [Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
+
+### Pedido 50 · Texto principal das Issues de teste e tutorial de testes
+
+**Versão do jogo:** não muda (só documentos e modelos).
+
+Enviado pelo usuário no chat do projeto:
+
+> Dúvida: Por que a thread do fonte de dilexia está gastando tantos tokens ?
+>
+> Vamos melhorar o primeiro comentário de cada issue de teste.
+>
+> Os texto estão ficando muito repetitivos. Se for para ensinar sempre como testar e falar as mesmas coisas é mais fácil colocar um tutorial para testes.
+>
+> Coisas que quero na mensagem principal do teste:
+>
+> A versão.
+> O link da versão a ser testada
+> As issues sendo resolvidas no teste da PR
+> As PR's envolvidas com o teste
+> As novidades (brevemente) comentada na mensagem principal
+
+**Interpretação.** A primeira linha é uma pergunta, respondida no chat, e não gerou mudança. "Primeiro comentário" e "mensagem principal" são o texto principal da Issue de teste, o que vem do modelo. Os dois comentários com as listas (computador e celular) continuam, porque são as caixas que o Claude marca. O tutorial ficou num documento próprio, `docs/tutorial-de-testes.md`, e aponta para a página do modelo de resposta. Os itens do Brave e a explicação do motor do navegador saíram de `docs/testes-em-aparelho.md` e foram para o tutorial. As Issues de teste já abertas não mudaram, porque isso depende da resposta do usuário.
+
+#### Mudanças nos documentos
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Texto principal enxuto | O modelo da Issue de teste tem só: versão, link para testar, Issues resolvidas no teste, pull requests, novidades em uma linha cada e o link do tutorial. Saíram "Como testar", a frase sobre os testes simulados e o link para as listas. | [Modelo da Issue de teste](../.github/ISSUE_TEMPLATE/teste-em-aparelho.md) e [Testes em aparelho · Texto principal da Issue](testes-em-aparelho.md#texto-principal-da-issue) |
+| Tutorial de testes | Documento único, igual para toda versão: por que testar num aparelho, antes de começar (link, Brave e Shields), como testar pelas listas, como responder pelo modelo e o que acontece depois. | [Tutorial de testes](tutorial-de-testes.md) |
+| Regra | A regra das Issues de teste diz o que vai no texto principal e que como testar fica só no tutorial. O `README.md` aponta para o tutorial. | `CLAUDE.md`, seção 9, e `README.md` |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de teste e está em `docs/tutorial-de-testes.md`, `docs/testes-em-aparelho.md`, no modelo da Issue e no `CLAUDE.md`. Os números 43 a 49 ficaram para os pedidos das versões 3.12 e 3.12.1. Este branch inclui os pedidos 41 (painel de pendências) e 42 (modelo de resposta), que ainda não estão no `main`, para os três não entrarem em conflito.
+
+#### Verificação
+
+- **Links.** Todos os links e âncoras dos documentos alterados conferidos, inclusive os do tutorial para o modelo de resposta.
+- **Regra.** A seção 9 do `CLAUDE.md`, o modelo da Issue e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o texto principal.
 
 ## Parte 3 · Antes da edição Pro
 
