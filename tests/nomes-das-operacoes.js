@@ -30,7 +30,7 @@ const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['i
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         const diag = el => { const c = document.createElement('canvas').getContext('2d'), e = getComputedStyle(el);
           const w = fam => { c.font = `${e.fontWeight} ${e.fontSize} ${fam}`; return c.measureText(el.textContent).width.toFixed(1); };
-          return `peso ${e.fontWeight}, dpr ${devicePixelRatio}, canvas atkinson ${w('"Atkinson Hyperlegible"')} reserva ${w('sans-serif')}, letra ${e.letterSpacing}`; };
+          return `peso ${e.fontWeight}, dpr ${devicePixelRatio}, canvas atkinson ${w('"Atkinson Hyperlegible"')} reserva ${w('sans-serif')} dejavu ${w('"DejaVu Sans"')} serif ${w('serif')} 400 ${(c.font = `400 ${e.fontSize} "Atkinson Hyperlegible"`, c.measureText(el.textContent).width.toFixed(1))} check ${document.fonts.check(`650 ${e.fontSize} "Atkinson Hyperlegible"`)}, letra ${e.letterSpacing}`; };
         return [...document.querySelectorAll('.opt')].map(o => {
           const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
           const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
