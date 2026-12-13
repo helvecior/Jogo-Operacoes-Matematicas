@@ -28,14 +28,15 @@ const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['i
           const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
           const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
           const dentro = tx.left >= b.left + parseFloat(estilo.paddingLeft) - 1 && tx.right <= b.right - parseFloat(estilo.paddingRight) + 1;
-          return { nome: sm.textContent, dentro: dentro && sm.scrollWidth <= sm.clientWidth, letra: parseFloat(getComputedStyle(sm).fontSize) };
+          return { nome: sm.textContent, dentro: dentro && sm.scrollWidth <= sm.clientWidth, letra: parseFloat(getComputedStyle(sm).fontSize),
+            medidas: `texto ${tx.width.toFixed(1)}px, espaço ${(b.width - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight)).toFixed(1)}px, scroll ${sm.scrollWidth}/${sm.clientWidth}, fontes ${[...document.fonts].map(x => x.status).join('/')}` };
         });
       }, [idioma, fonte]);
       const ruins = r.filter(x => !x.dentro || x.letra < 10);
       const menor = r.reduce((m, x) => Math.min(m, x.letra), 99);
       const ok = !ruins.length && !erros.length;
       if (!ok) falhas++;
-      console.log(`${ok ? 'ok   ' : 'FALHA'} ${aparelho} (${tema}, ${idioma}, ${fonte}): ${ruins.length ? 'vazando: ' + ruins.map(x => x.nome).join(', ') : 'os quatro nomes cabem'}, menor letra ${menor.toFixed(1)}px${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
+      console.log(`${ok ? 'ok   ' : 'FALHA'} ${aparelho} (${tema}, ${idioma}, ${fonte}): ${ruins.length ? 'vazando: ' + ruins.map(x => `${x.nome} (${x.medidas})`).join(', ') : 'os quatro nomes cabem'}, menor letra ${menor.toFixed(1)}px${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
     }
     await ctx.close();
   }
