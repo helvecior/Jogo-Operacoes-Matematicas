@@ -8,7 +8,7 @@ O jogo salva automaticamente no aparelho os resultados e as preferências. Ao fe
 | --- | --- | --- |
 | Partida concluída | Modo de jogo (Clássico, Corrente ou Foco), operação, dificuldade escolhida e efetiva, quantidade de questões, duração, pontuação total com as parcelas de base e de velocidade e data local de conclusão | Resultado, estatísticas e cartões dos modos |
 | Questão resolvida | Operandos na ordem exibida, operação, nível, resposta, tentativas incorretas, tempo até o acerto, base, bônus e pontos | Tempos individuais, médias, precisão e tabuada |
-| Preferências | Tema, idioma, fonte, duração das transições, animações, sons, teclado na tela, visualização do resumo (**Tabela** ou **Velocidade**) e se o fantasma aparece (desligado por padrão) | Interface e configurações |
+| Preferências | Tema, alto contraste, idioma, fonte, duração das transições, animações, sons, teclado na tela, visualização do resumo (**Tabela** ou **Velocidade**) e se o fantasma aparece (desligado por padrão) | Interface e configurações |
 | Apresentação inicial | Indicador de que a ajuda do primeiro acesso já foi fechada | Inicialização |
 | Fantasmas | Para cada configuração, o tempo total, os pontos, a data e o tempo acumulado até cada acerto da partida mais rápida. São gravados mesmo com o fantasma desligado. | Barra de progresso e resumo da partida |
 | Partida em andamento | Questões já resolvidas, questão atual com seus erros, tempos acumulados e configuração | Cartão **Partida em andamento** no menu |
