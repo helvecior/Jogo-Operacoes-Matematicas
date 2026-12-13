@@ -24,6 +24,10 @@ const APARELHOS = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['i
     for (const idioma of ['pt', 'en']) for (const fonte of ['system', 'humanist', 'serif', 'mono', 'atkinson']) {
       const r = await page.evaluate(async ([l, f]) => {
         S.prefs.lang = l; S.prefs.font = f; applyPrefs(); await document.fonts.ready; show('home');
+        // Espera a fonte nova carregar e o jogo reajustar os nomes (o fitText que roda quando uma fonte termina de
+        // carregar). Sem isso, num computador mais lento, como o do GitHub Actions, a medida saía com a fonte reserva.
+        document.body.offsetWidth; await document.fonts.ready;
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         return [...document.querySelectorAll('.opt')].map(o => {
           const sm = o.querySelector('small'), b = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(sm);
           const tx = g.getBoundingClientRect(), estilo = getComputedStyle(o);
