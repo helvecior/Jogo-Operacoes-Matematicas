@@ -2099,7 +2099,8 @@ Todo o pedido trata do processo de entrega, e não das regras do jogo, por isso 
 #### Verificação
 
 - **Simulação.** Os dois workflows de release rodaram no ambiente do Claude com um `gh` falso, que só anota os comandos: criaria v1.0, v1.2, v1.3, v3.0, v3.5, v3.8.1 e v3.11 sem Latest, avisaria que a tag da v3.10.2 está no commit errado e, com `v3.10.2` em **refazer**, apagaria e criaria de novo no commit `2d4cc4f`. A release automática leu a versão 3.12.1 e a linha da release, e recusou criar a tag quando ela já existia em outro commit.
-- **Testes.** Os 11 arquivos de `tests/` passaram no ambiente do Claude antes do envio. O resultado no GitHub Actions aparece no commit deste pedido.
+- **Testes.** Os 11 arquivos de `tests/` passaram no ambiente do Claude. No GitHub Actions, 10 de 11 passaram. O `tests/nomes-das-operacoes.js` falhou em 2 dos 80 casos: no iPhone 13, com a Atkinson Hyperlegible em inglês, **Multiplication** passa 1 px do espaço dele no botão. Lá o negrito dessa fonte sai mais largo que aqui, e o ajuste do jogo (`fitText`) diminui a letra uma vez só, sem conferir de novo. É uma falha pequena do jogo, que o computador do GitHub revelou, e ficou na Issue [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40) para o próximo ciclo. A linha FALHA desse teste passou a mostrar a largura do texto e do espaço.
+- **Falhas no resumo.** Cada linha FALHA de um teste aparece como aviso no resumo do commit e do pull request, sem abrir o registro completo.
 - **Links.** Links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
