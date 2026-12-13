@@ -38,4 +38,10 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Rodar tests/${{ matrix.arquivo }}
-        run: node tests/${{ matrix.arquivo }}
+        run: |
+          set +e
+          node tests/${{ matrix.arquivo }} | tee saida.txt
+          status=${PIPESTATUS[0]}
+          # Cada linha FALHA vira um aviso no resumo do commit e do pull request (até 10).
+          grep '^FALHA' saida.txt | head -n 10 | sed 's/^FALHA */::error title=${{ matrix.arquivo }}::/'
+          exit $status
