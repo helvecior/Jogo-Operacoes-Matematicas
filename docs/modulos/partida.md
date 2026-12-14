@@ -50,6 +50,7 @@ Cada configuração tem um fantasma: o melhor tempo já registrado para aquele m
 Com o fantasma **ligado**:
 
 - Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo. Ao lado da barra, o texto **Fantasma 3/10** diz o mesmo em números. O jogo não mostra quantos segundos o jogador está à frente ou atrás do fantasma.
+- **Cor da disputa.** O marcador do fantasma e o texto **Fantasma 3/10** mudam de cor conforme a disputa: ficam **vermelhos** quando o fantasma já resolveu mais questões que o jogador (o jogador ficou para trás), **verdes** quando o jogador resolveu mais (passou à frente) e na cor neutra de sempre quando os dois estão empatados, como no começo. A troca acontece na hora em que o fantasma passa o jogador ou o jogador passa o fantasma. [Arte](../arte/README.md#sinais-durante-a-partida)
 - Ao concluir, o resumo já abre com a comparação: diz se o fantasma foi superado e por quanto. O botão da comparação aparece pressionado e pode escondê-la.
 
 Com o fantasma **desligado**:
@@ -94,6 +95,7 @@ O resultado apresenta os pontos totais, o tempo de cada questão, a precisão da
 - [ ] Digitar a resposta certa com o teclado físico e com os controles por toque. A última tecla basta para avançar. Um toque adicional em conferir durante a transição conserva o total de um acerto.
 - [ ] Com o fantasma ligado, jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
 - [ ] Com o fantasma ligado, acertar algumas questões e conferir que, ao lado da barra de progresso, aparece só **Fantasma 3/10** (o progresso do fantasma), sem segundos à frente ou atrás.
+- [ ] Com o fantasma ligado, jogar uma configuração que já tem recorde, primeiro devagar: quando o fantasma passar à frente, o marcador e o texto **Fantasma n/10** ficam vermelhos. Acertar depressa até passar o fantasma: os dois ficam verdes. O teste automático `tests/telas-fixas.js` confere as três cores nos dois temas, com e sem alto contraste.
 - [ ] Num aparelho novo, conferir que o fantasma começa desligado. Jogar duas vezes a mesma configuração: na partida não deve haver marcador do fantasma, e o resumo deve abrir sem a comparação. Tocar em **Comparar com o fantasma** e conferir a mensagem; tocar de novo e conferir que ela some. Ligar o fantasma e conferir que o recorde das partidas jogadas com ele desligado aparece no menu.
 - [ ] No computador, apertar **Escape** durante a partida. O jogo deve voltar ao menu inicial com o cartão **Partida em andamento**, e **Continuar** deve voltar à mesma questão, com o tempo parado durante a saída. Apertar **Escape** no resumo, nas estatísticas e nas configurações e conferir que todos voltam ao menu inicial. Com a ajuda aberta, o **Escape** só fecha a ajuda.
 - [ ] Sair de uma partida no meio, fechar e reabrir o jogo. **Continuar** deve voltar à mesma questão, com os erros e o tempo acumulados.

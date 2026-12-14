@@ -352,6 +352,11 @@ main[inert]{pointer-events:none}
 .mk.me{background:var(--hue);box-shadow:0 0 0 4px color-mix(in srgb,var(--hue) 25%,transparent);z-index:2}
 .mk.gh{border:2px dashed var(--muted);background:var(--surface);color:var(--muted);transition:left .25s linear}
 .mk.gh svg{width:12px;height:12px}
+/* cor do fantasma na disputa: vermelho quando o jogador ficou para trás, verde quando passou à frente */
+.mk.gh,.track .tl{transition:left .25s linear,color .3s,border-color .3s,background .3s,box-shadow .3s}
+.mk.gh[data-st=behind]{color:var(--bad);border-color:var(--bad);border-style:solid;background:color-mix(in srgb,var(--bad) 16%,var(--surface));box-shadow:0 0 10px color-mix(in srgb,var(--bad) 45%,transparent)}
+.mk.gh[data-st=ahead]{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.track .tl[data-st=behind]{color:var(--bad)}.track .tl[data-st=ahead]{color:var(--ok)}
 .track .tl{font-size:.72rem;color:var(--muted);font-weight:700;margin-left:14px;white-space:nowrap;min-width:64px;text-align:right}
 .track .tl:empty{display:none}
 .stage{position:relative;container-type:inline-size;padding:clamp(28px,6vw,56px) 18px clamp(22px,4vw,34px);text-align:center;overflow:hidden}
@@ -2038,10 +2043,20 @@ function updateGhost() {
   const m = G.m, tl = $('#tl'); if (!tl) return;
   if (!S.prefs.ghost) { tl.textContent = ''; return; } // desligado: o recorde é gravado, mas não aparece na partida
   if (!m.ghost) { tl.textContent = t('noGhost'); return; }
-  const el = G.mc.ms; let gs = 0; while (gs < m.ghost.cum.length && m.ghost.cum[gs] <= el) gs++;
-  const tg = $('#tg'); if (tg) tg.style.left = (gs / m.count * 100) + '%';
+  const gs = ghostStep();
   // só o progresso do fantasma: o tempo à frente ou atrás dele não aparece (pedido do usuário na 3.12.1)
   tl.textContent = t('ghost') + ' ' + gs + '/' + m.count;
+}
+/** Quantas questões o fantasma já resolveu neste instante. Move o marcador dele na barra e pinta o fantasma conforme a
+ *  disputa (Partida → Fantasma do recorde): vermelho quando o jogador ficou para trás, verde quando passou à frente e
+ *  neutro quando os dois estão empatados. O texto "Fantasma n/10" ganha a mesma cor. */
+function ghostStep() {
+  const m = G.m, el = G.mc.ms; let gs = 0; while (gs < m.ghost.cum.length && m.ghost.cum[gs] <= el) gs++;
+  const tg = $('#tg'); if (!tg) return gs;
+  tg.style.left = (gs / m.count * 100) + '%';
+  const solved = m.qs.length, st = gs > solved ? 'behind' : solved > gs ? 'ahead' : 'even';
+  if (tg.dataset.st !== st) { tg.dataset.st = st; const tl = $('#tl'); if (tl) tl.dataset.st = st; }
+  return gs;
 }
 let rafId = 0;
 function tick() {
@@ -2049,7 +2064,7 @@ function tick() {
   const loop = () => {
     if (!G || UI.screen !== 'game') return;
     const gt = $('#gt'); if (gt) gt.textContent = fmtClockTenth(G.qc.ms);
-    if (G.m.ghost && S.prefs.ghost) { const el = G.mc.ms; let gs = 0; while (gs < G.m.ghost.cum.length && G.m.ghost.cum[gs] <= el) gs++; const tg = $('#tg'); if (tg) tg.style.left = (gs / G.m.count * 100) + '%'; }
+    if (G.m.ghost && S.prefs.ghost) ghostStep();
     rafId = requestAnimationFrame(loop);
   };
   rafId = requestAnimationFrame(loop);

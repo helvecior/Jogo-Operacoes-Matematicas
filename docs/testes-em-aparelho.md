@@ -52,6 +52,7 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] Teclado na tela → Sempre: a partida cabe inteira na janela, com o teclado à vista, sem rolar
 - [ ] A partida fica no centro da altura da janela, com o painel da conta grande, e os pontos de cada acerto aparecem inteiros acima do contador **Pontos**
 - [ ] Explosão de pontos no fim da partida
+- [ ] Fantasma ligado: o marcador e o texto **Fantasma n/10** ficam vermelhos quando o fantasma está à frente e verdes quando você passa dele
 - [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
 - [ ] Um número errado do tamanho da resposta conta sozinho, sem Enter, e o mesmo número errado não conta duas vezes
 - [ ] No resumo, a coluna **Precisão** tem barra e número (verde em 100%, amarela em 50%) e os números errados aparecem riscados embaixo da conta
@@ -86,6 +87,7 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
 - [ ] Telas fixas: nenhuma tela "puxa" ao arrastar o dedo; no menu, **Iniciar jogo** fica preso embaixo enquanto o resto rola, e mudar uma escolha não volta a tela para o topo
 - [ ] No resumo, **Repetir partida** e **Voltar ao menu** ficam presos embaixo; nas estatísticas e nas configurações, o título fica parado e só o conteúdo rola
+- [ ] Fantasma ligado: o marcador e o texto **Fantasma n/10** ficam vermelhos quando o fantasma está à frente e verdes quando você passa dele
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
 - [ ] Na partida, a conta fica no centro do campo **digite aqui** (o sinal da operação alinhado com o texto)
 - [ ] Nenhuma tela arrasta para os lados, nas cinco fontes

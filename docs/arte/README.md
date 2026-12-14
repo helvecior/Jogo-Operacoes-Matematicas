@@ -261,8 +261,10 @@ Mostra a precisão com uma barra curta e o número ao lado, no resumo: na coluna
 | Bônus do acerto | `+pontos` em verde e o tempo em cinza sobem 1,1 s acima do contador **Pontos** e somem | Nenhum |
 | Pausa | A conta, o campo e o teclado na tela ficam com 22% a 45% de opacidade; um aviso escuro e arredondado, com o ícone ⏸, aparece acima da conta | Nenhum |
 | Retomada | A transparência se desfaz em 0,25 s, sem outro movimento | Nenhum |
+| Jogador atrás do fantasma | O marcador do fantasma na barra de progresso fica vermelho (a cor do erro), com contorno contínuo e um brilho leve; o texto **Fantasma n/10** também fica vermelho | Nenhum |
+| Jogador à frente do fantasma | O marcador continua tracejado e fica verde (a cor do acerto), assim como o texto **Fantasma n/10**; no empate, os dois voltam à cor neutra | Nenhum |
 
-A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
+No acerto e no erro, a cor é aplicada aos números da operação. A cor do fantasma muda em 0,3 s e usa o vermelho e o verde do tema, que ficam mais fortes no alto contraste. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
 
 ## Como verificar
 
@@ -289,6 +291,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Concluir uma partida com questões de 0, 1 e 2 erros e conferir as barras de precisão: verde em 100%, amarela em 50% e alaranjada em 33,3%, com o número ao lado, nos dois temas e com o alto contraste.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
+- [ ] Com o fantasma ligado, nos dois temas e com o alto contraste ligado e desligado, ficar para trás do fantasma e conferir o marcador vermelho, de contorno contínuo, e o texto **Fantasma n/10** vermelho. Passar à frente e conferir os dois em verde.
 - [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado mais apagado, sem brilho colorido. No tema escuro, os símbolos do fundo devem continuar aparecendo.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 

@@ -64,6 +64,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
 | 53 | [Todas as telas fixas na tela do aparelho](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) | [3.14](#novidades-da-versão-314) |
+| 54 | [Fantasma vermelho quando o jogador fica para trás](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) | [3.14](#novidades-da-versão-314) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -77,16 +78,17 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.14
 
-**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23).
+**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) e [Pedido 54](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36), [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23) e [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
 
-**Release v3.14** · Telas fixas · Todas as telas presas na tela do aparelho, como a partida.
+**Release v3.14** · Telas fixas e fantasma vermelho · Todas as telas presas na tela do aparelho, como a partida, e o fantasma vermelho quando você fica para trás.
 
 | Pedido | O que foi feito |
 | --- | --- |
 | Telas fixas | A página nunca rola nem "puxa". Cada tela ocupa o espaço entre a barra do topo e o rodapé; o que não cabe rola dentro de uma caixa da própria tela. **Iniciar jogo**, **Repetir partida** e **Voltar ao menu** ficam sempre à vista. No computador, o menu cabe inteiro numa janela de 684 px de altura. [Detalhes](modulos/interface.md#telas-fixas) |
 | Teclado na tela no computador | Com o teclado na tela ligado, a partida cabe na janela, sem rolar: as teclas diminuem com a altura. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Fantasma vermelho | Na barra de progresso, o marcador do fantasma e o texto **Fantasma n/10** ficam vermelhos quando o jogador está atrás e verdes quando está à frente. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
 
-**Testes.** Novo `tests/telas-fixas.js`: telas fixas em quatro janelas de computador e três celulares, nos dois temas, e partida com o teclado na tela em seis janelas.
+**Testes.** Novo `tests/telas-fixas.js`: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; e cores do fantasma nos dois temas, com e sem alto contraste.
 
 ### Novidades da versão 3.13
 
@@ -2204,6 +2206,30 @@ Pedido para fazer, no chat do projeto, em 14/12/2026:
 - **Teste automático.** Novo `tests/telas-fixas.js` (partes 1 e 2): em quatro janelas de computador (1366 × 860, 1536 × 684, 1280 × 560 e 1024 × 600) e três celulares (iPhone 13, iPhone SE e 320 px), nos dois temas, nenhuma tela rola a página nem a área das telas; os botões principais ficam dentro da janela; a caixa das estatísticas e das configurações rola; no celular, a caixa do menu fica no mesmo ponto ao mudar a dificuldade, e o toque fora de uma caixa que rola não move nada; com 684 px de altura ou mais, o menu cabe sem rolar nem por dentro. Com o teclado na tela, a partida cabe em seis janelas, com teclas de pelo menos 38 px.
 - **Testes repetidos.** Todos os testes do repositório passaram sem mudança: 510 de 510 nos outros doze arquivos.
 - **Capturas.** Conferidas pelo Claude no computador (1536 × 684, 1366 × 860 e 1024 × 600) e no celular (iPhone 13 e iPhone SE), nos dois temas: menu, resumo com a tabela e com o gráfico, estatísticas, configurações e partida com o teclado na tela.
+- **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
+
+### Pedido 54 · Fantasma vermelho quando o jogador fica para trás
+
+**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issue:** [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
+
+Ideia do usuário no teste da versão 3.12 ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)), guardada na Issue #37 para o próximo ciclo:
+
+> A cor do fantasma fica vermelha quando você ficou para trás, e ver quando você ficou à frente dele na partida.
+
+Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) ("Vamos pegar as coisas combinadas para o proximo ciclo e fazer uma PR que junte elas todas").
+
+**Interpretação.** "Ver quando você ficou à frente" foi feito com a cor verde, a mesma do acerto, como a Issue sugeria. "Para trás" e "à frente" contam questões resolvidas: o fantasma está à frente quando já resolveu mais questões que o jogador no mesmo tempo. No empate, como no começo da partida, o fantasma fica na cor neutra de antes. O texto **Fantasma n/10** muda de cor junto com o marcador.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Fantasma vermelho | Quando o fantasma resolveu mais questões, o marcador dele fica vermelho, com contorno contínuo e um brilho leve, e o texto **Fantasma n/10** também fica vermelho. | [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) e [Arte · Sinais durante a partida](arte/README.md#sinais-durante-a-partida) |
+| Fantasma verde | Quando o jogador resolveu mais, o marcador continua tracejado e fica verde, assim como o texto. | [Arte · Sinais durante a partida](arte/README.md#sinais-durante-a-partida) |
+
+#### Verificação
+
+- **Teste automático.** `tests/telas-fixas.js` (parte 3): no computador e no iPhone 13, nos dois temas e com o alto contraste ligado e desligado, o marcador e o texto ficam na cor do erro quando o jogador está atrás, na cor do acerto quando está à frente e neutros no empate.
 - **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
 
 ## Parte 3 · Antes da edição Pro

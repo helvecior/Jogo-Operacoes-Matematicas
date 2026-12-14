@@ -1,4 +1,4 @@
-// Teste: telas fixas (versão 3.14).
+// Teste: telas fixas e fantasma vermelho (versão 3.14).
 // Como rodar (na pasta do repositório):  node tests/telas-fixas.js
 // Precisa do Playwright com o Chromium instalado.
 //
@@ -11,6 +11,8 @@
 // 684 px de altura (como a janela do usuário, 1536 × 684), o menu cabe inteiro, sem rolar nem por dentro.
 // Parte 2 (teclado na tela no computador, Issue #23). Com Configurações → Teclado na tela → Sempre, a partida cabe na
 // janela em seis tamanhos, com o teclado inteiro à vista.
+// Parte 3 (fantasma vermelho, Issue #37). Com o fantasma ligado, o marcador e o texto "Fantasma n/10" ficam vermelhos
+// quando o jogador está atrás, verdes quando está à frente e neutros no empate.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
@@ -123,6 +125,35 @@ async function parte2(browser) {
   }
 }
 
+async function parte3(browser) {
+  for (const [nome, opcoes] of [['computador', PC([1366, 860])], ['iPhone 13', devices['iPhone 13']]]) for (const tema of ['dark', 'light']) for (const contraste of ['off', 'on']) {
+    const { ctx, page } = await abrir(browser, opcoes, { theme: tema, contrast: contraste, ghost: true });
+    const r = await page.evaluate(() => {
+      S.cfg.mode = 'classic'; S.cfg.op = 'add'; S.cfg.diff = 'ini'; S.cfg.count = 10;
+      const cum = Array.from({ length: 10 }, (_, i) => (i + 1) * 2000);
+      S.ghosts[ghostKey('classic', 'add', 'ini', 10)] = { dur: 20000, cum, pts: 1000, date: dayStr() };
+      show('home'); startMatch(); show('game');
+      const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const px = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
+      const ref = n => { const d = document.createElement('i'); d.style.color = `var(--${n})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return px(c); };
+      const igual = (a, b) => a.every((x, i) => Math.abs(x - b[i]) <= 3);
+      const estado = (ms, feitas) => {
+        G.mc = new Clock(ms); G.m.qs = Array.from({ length: feitas }, () => ({ op: 'add', a: 1, b: 1, ansM: 2000, dec: 0, e: 0, t: 1000, bT: 0, pT: 10 }));
+        updateGhost();
+        const tg = document.querySelector('#tg'), tl = document.querySelector('#tl');
+        tg.style.transition = tl.style.transition = 'none';
+        return { st: tg.dataset.st, cor: px(getComputedStyle(tg).color), borda: px(getComputedStyle(tg).borderTopColor), texto: px(getComputedStyle(tl).color), txt: tl.textContent };
+      };
+      const atras = estado(7000, 1), frente = estado(4500, 4), empate = estado(4500, 2);
+      return { atras: atras.st === 'behind' && igual(atras.cor, ref('bad')) && igual(atras.borda, ref('bad')) && igual(atras.texto, ref('bad')), txt: atras.txt,
+        frente: frente.st === 'ahead' && igual(frente.cor, ref('ok')) && igual(frente.texto, ref('ok')),
+        empate: empate.st === 'even' && !igual(empate.cor, ref('bad')) && !igual(empate.cor, ref('ok')) };
+    });
+    conferir(r.atras && r.frente && r.empate, `${nome} (${tema === 'dark' ? 'escuro' : 'claro'}, contraste ${contraste === 'on' ? 'alto' : 'normal'}) fantasma: vermelho atrás ${r.atras} ("${r.txt}"), verde à frente ${r.frente}, neutro no empate ${r.empate}`);
+    await ctx.close();
+  }
+}
+
 (async () => {
       await document.fonts.ready; show('home');
       return [...document.querySelectorAll('.opt small')].map(s => ({ t: s.textContent, cabe: s.scrollWidth <= s.clientWidth, px: parseFloat(getComputedStyle(s).fontSize) }));
@@ -137,6 +168,7 @@ async function parte2(browser) {
   const browser = await chromium.launch();
   console.log('Parte 1: telas fixas'); await parte1(browser);
   console.log('Parte 2: teclado na tela no computador'); await parte2(browser);
+  console.log('Parte 3: fantasma vermelho'); await parte3(browser);
   await browser.close();
   console.log(falhas ? `${falhas} falha(s)` : 'todos passaram');
   process.exit(falhas ? 1 : 0);
