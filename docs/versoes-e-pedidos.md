@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.14](#novidades-da-versão-314), [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -63,6 +63,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](#novidades-da-versão-312) |
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
+| 53 | [Todas as telas fixas na tela do aparelho](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) | [3.14](#novidades-da-versão-314) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -73,6 +74,19 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.14
+
+**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23).
+
+**Release v3.14** · Telas fixas · Todas as telas presas na tela do aparelho, como a partida.
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Telas fixas | A página nunca rola nem "puxa". Cada tela ocupa o espaço entre a barra do topo e o rodapé; o que não cabe rola dentro de uma caixa da própria tela. **Iniciar jogo**, **Repetir partida** e **Voltar ao menu** ficam sempre à vista. No computador, o menu cabe inteiro numa janela de 684 px de altura. [Detalhes](modulos/interface.md#telas-fixas) |
+| Teclado na tela no computador | Com o teclado na tela ligado, a partida cabe na janela, sem rolar: as teclas diminuem com a altura. [Detalhes](modulos/interface.md#durante-a-partida) |
+
+**Testes.** Novo `tests/telas-fixas.js`: telas fixas em quatro janelas de computador e três celulares, nos dois temas, e partida com o teclado na tela em seis janelas.
 
 ### Novidades da versão 3.13
 
@@ -131,7 +145,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
 | Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
 | Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#rodapé-e-rolagem) |
+| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#telas-fixas) |
 | Partida parada no celular (3.10.2) | Na partida, arrastar o dedo não move mais a tela no celular, nem no efeito de "puxar" do Brave e do Safari do iPhone. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Fundo sem tranco ao trocar o idioma (3.10.2) | No celular, a troca de idioma só esmaece as telas e a barra do topo, e os símbolos do fundo não dão mais um tranco. No computador, a fusão dos textos continua. [Detalhes](arte/README.md#troca-de-idioma) |
 | Miniatura no GitHub Pages (3.10.2) | O link do GitHub Pages também mostra a miniatura escura na prévia do WhatsApp e do Telegram, em vez do ícone verde. [Detalhes](arte/README.md#miniatura-de-compartilhamento) |
@@ -1393,7 +1407,7 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 
 | Pedido | O que foi feito | Onde está registrado |
 | --- | --- | --- |
-| Resumo sem descer a tela sem precisar | A página reservava 90 px vazios embaixo de toda tela para o rodapé, que era puxado para cima por cima do conteúdo. No resumo, isso fazia a tela descer cerca de 20 px mesmo com tudo cabendo na janela. Agora o rodapé fica logo abaixo do conteúdo, sem espaço reservado, e a tela só rola quando o conteúdo é maior que a janela. | [Interface · Rodapé e rolagem](modulos/interface.md#rodapé-e-rolagem) |
+| Resumo sem descer a tela sem precisar | A página reservava 90 px vazios embaixo de toda tela para o rodapé, que era puxado para cima por cima do conteúdo. No resumo, isso fazia a tela descer cerca de 20 px mesmo com tudo cabendo na janela. Agora o rodapé fica logo abaixo do conteúdo, sem espaço reservado, e a tela só rola quando o conteúdo é maior que a janela. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
 | Partida sem rolar com o mouse | O rodapé não aparece mais na partida, também no computador. Em janelas baixas, como o Brave com a barra de favoritos num notebook, a partida fica mais compacta (topo, barra de progresso, conta, campo e botão) e cabe inteira na janela, até 1280 × 560. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
 
 #### O que não pertence a nenhum módulo
@@ -2152,6 +2166,45 @@ Depois da proposta completa do Claude:
 - **Testes repetidos.** Todos os testes do repositório: 510 de 510. `tests/tela-cheia-celular.js` falhou 9 vezes antes do ajuste descrito acima (falha do teste, não do jogo).
 - **Capturas.** Conferidas pelo Claude no computador e no iPhone SE, nos dois temas: partida depois de um erro, resumo, gráfico e trocas.
 - **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
+
+### Pedido 53 · Todas as telas fixas na tela do aparelho
+
+**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23).
+
+Ideia do usuário no teste da versão 3.12 ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)), guardada na Issue #36 para o próximo ciclo:
+
+> As todas as telas do jogo devem ficar fixas na tela do aparelho em que estão. Igual o modelo da partida
+
+Pedido para fazer, no chat do projeto, em 14/12/2026:
+
+> A questão da rolagem (issue#23) será resolvida pelas telas fixas.
+>
+> Vamos pegar as coisas  combinadas para o proximo ciclo e fazer uma PR que junte elas todas, daí eu testo depois.
+
+**Interpretação.** "Fixas na tela do aparelho, igual o modelo da partida" foi lido assim: a página nunca rola nem "puxa", e cada tela ocupa exatamente o espaço entre a barra do topo e o rodapé. Como o menu, o resumo, as estatísticas e as configurações têm mais conteúdo do que cabe num celular, o que não cabe rola dentro de uma caixa da própria tela (uma das soluções da Issue #36), e os botões principais ficam presos, sempre à vista. No computador, as telas ficaram mais compactas em janelas baixas, para o menu e o resumo caberem sem rolar na janela do usuário (1536 × 684). As abas nas configurações, outra solução citada na Issue, não foram usadas: a caixa que rola resolveu sem mudar a organização da tela. A Issue #23 (partida com o teclado na tela no computador) foi resolvida junto, como o usuário disse: a partida agora ocupa a altura da janela e as teclas diminuem com ela.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Página parada | A página não rola em nenhuma tela, nem com a rodinha do mouse, nem ao arrastar o dedo. A barra do topo fica em cima e o rodapé, com a versão, fica embaixo. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Menu | No computador, as duas colunas cabem na janela, com **Iniciar jogo** no pé do painel; em janelas de até 900 px e de até 760 px de altura, o menu fica mais compacto. No celular, o menu rola por dentro e **Iniciar jogo** fica preso embaixo. Mudar uma escolha não volta a tela para o topo. | [Interface · Menu principal](modulos/interface.md#menu-principal) |
+| Resumo | **Repetir partida** e **Voltar ao menu** foram para o pé da tela, sempre à vista; **Escolher outra partida** e **Compartilhar resultado** ficaram lado a lado, abaixo da caixa de pontuação. No computador, a caixa de pontuação e a tabela rolam por dentro, cada uma na sua coluna. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) |
+| Estatísticas e configurações | O título e as abas ficam parados; só o conteúdo rola, numa caixa que se apaga em degradê embaixo. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Toque no celular | Arrastar o dedo só rola uma caixa que tem o que rolar; fora dela, nada se mexe. A barra de **Transições** continua deslizando. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Teclado na tela no computador (Issue #23) | A partida ocupa a altura da janela, até 820 px, e as teclas vão de 58 px a 40 px conforme a altura. Numa janela de 1536 × 684, a partida passava 43 px da janela; agora cabe. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Branch empilhado.** A versão 3.13 ainda está em teste no [PR #43](https://github.com/helvecior/Jogo-Operacoes-Matematicas/pull/43). Para não haver conflito, o branch `versao/3.14` saiu do `versao/3.13`, e o pull request da 3.14 aponta para o `versao/3.13`. Assim ele mostra só as mudanças da 3.14. Quando o PR #43 entrar no `main` e o branch dele for apagado, o GitHub passa o pull request da 3.14 a apontar para o `main` sozinho.
+- **Testes antigos.** `tests/sem-rolagem-computador.js` continua medindo a página; agora ela nunca rola, então a conta do resumo passa sempre.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/telas-fixas.js` (partes 1 e 2): em quatro janelas de computador (1366 × 860, 1536 × 684, 1280 × 560 e 1024 × 600) e três celulares (iPhone 13, iPhone SE e 320 px), nos dois temas, nenhuma tela rola a página nem a área das telas; os botões principais ficam dentro da janela; a caixa das estatísticas e das configurações rola; no celular, a caixa do menu fica no mesmo ponto ao mudar a dificuldade, e o toque fora de uma caixa que rola não move nada; com 684 px de altura ou mais, o menu cabe sem rolar nem por dentro. Com o teclado na tela, a partida cabe em seis janelas, com teclas de pelo menos 38 px.
+- **Testes repetidos.** Todos os testes do repositório passaram sem mudança: 510 de 510 nos outros doze arquivos.
+- **Capturas.** Conferidas pelo Claude no computador (1536 × 684, 1366 × 860 e 1024 × 600) e no celular (iPhone 13 e iPhone SE), nos dois temas: menu, resumo com a tabela e com o gráfico, estatísticas, configurações e partida com o teclado na tela.
+- **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
 
 ## Parte 3 · Antes da edição Pro
 

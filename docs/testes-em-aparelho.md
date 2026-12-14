@@ -47,7 +47,9 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] Troca de tema e de idioma, sem travar o fundo
 - [ ] Espaço pausa e retoma de qualquer lugar da tela
 - [ ] Esc fecha as janelas abertas (ajuda, confirmações) e, sem janela aberta, volta ao menu inicial
-- [ ] Nenhuma tela rola com a roda do mouse quando tudo cabe na janela
+- [ ] Telas fixas: nenhuma página rola com a roda do mouse; o menu cabe inteiro na janela, com **Iniciar jogo** à vista; nas estatísticas e nas configurações só a caixa de baixo rola, com o título parado
+- [ ] No resumo, **Repetir partida** e **Voltar ao menu** ficam no pé da tela, e a tabela rola por dentro
+- [ ] Teclado na tela → Sempre: a partida cabe inteira na janela, com o teclado à vista, sem rolar
 - [ ] A partida fica no centro da altura da janela, com o painel da conta grande, e os pontos de cada acerto aparecem inteiros acima do contador **Pontos**
 - [ ] Explosão de pontos no fim da partida
 - [ ] Gráfico Velocidade: a barra ganha borda ao passar o mouse e o clique alterna a questão
@@ -82,6 +84,8 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 
 **Jogo**
 - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
+- [ ] Telas fixas: nenhuma tela "puxa" ao arrastar o dedo; no menu, **Iniciar jogo** fica preso embaixo enquanto o resto rola, e mudar uma escolha não volta a tela para o topo
+- [ ] No resumo, **Repetir partida** e **Voltar ao menu** ficam presos embaixo; nas estatísticas e nas configurações, o título fica parado e só o conteúdo rola
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
 - [ ] Na partida, a conta fica no centro do campo **digite aqui** (o sinal da operação alinhado com o texto)
 - [ ] Nenhuma tela arrasta para os lados, nas cinco fontes
