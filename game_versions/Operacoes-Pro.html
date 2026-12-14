@@ -1713,8 +1713,12 @@ function boomFrame(p = .3) {
 function fitText() {
   app.querySelectorAll('.fit, .seg button, .opt small').forEach(el => {
     el.style.fontSize = '';
-    const room = el.clientWidth, need = el.scrollWidth;
-    if (room && need > room) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / need * .98).toFixed(2) + 'px';
+    // repete até caber (no máximo 4 vezes): num negrito largo, o texto nem sempre encolhe na mesma proporção da letra
+    for (let i = 0; i < 4; i++) {
+      const room = el.clientWidth, need = el.scrollWidth;
+      if (!room || need <= room) break;
+      el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / need * .98).toFixed(2) + 'px';
+    }
   });
   fitExpr(); fitTable();
 }

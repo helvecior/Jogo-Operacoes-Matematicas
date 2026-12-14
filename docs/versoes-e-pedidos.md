@@ -65,6 +65,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
 | 53 | [Todas as telas fixas na tela do aparelho](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) | [3.14](#novidades-da-versão-314) |
 | 54 | [Fantasma vermelho quando o jogador fica para trás](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) | [3.14](#novidades-da-versão-314) |
+| 55 | [Multiplication dentro do botão com a Atkinson Hyperlegible](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible) | [3.14](#novidades-da-versão-314) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -78,7 +79,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.14
 
-**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) e [Pedido 54](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36), [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23) e [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
+**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho), [Pedido 54](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) e [Pedido 55](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36), [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23), [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37) e [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40).
 
 **Release v3.14** · Telas fixas e fantasma vermelho · Todas as telas presas na tela do aparelho, como a partida, e o fantasma vermelho quando você fica para trás.
 
@@ -87,8 +88,9 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Telas fixas | A página nunca rola nem "puxa". Cada tela ocupa o espaço entre a barra do topo e o rodapé; o que não cabe rola dentro de uma caixa da própria tela. **Iniciar jogo**, **Repetir partida** e **Voltar ao menu** ficam sempre à vista. No computador, o menu cabe inteiro numa janela de 684 px de altura. [Detalhes](modulos/interface.md#telas-fixas) |
 | Teclado na tela no computador | Com o teclado na tela ligado, a partida cabe na janela, sem rolar: as teclas diminuem com a altura. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Fantasma vermelho | Na barra de progresso, o marcador do fantasma e o texto **Fantasma n/10** ficam vermelhos quando o jogador está atrás e verdes quando está à frente. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
+| Nomes das operações | O ajuste do tamanho da letra se repete até o nome caber; **Multiplication** não passa mais do botão. [Detalhes](modulos/interface.md#largura-das-telas) |
 
-**Testes.** Novo `tests/telas-fixas.js`: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; e cores do fantasma nos dois temas, com e sem alto contraste.
+**Testes.** Novo `tests/telas-fixas.js`, 200 de 200: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; cores do fantasma nos dois temas, com e sem alto contraste; e nomes das operações com uma letra que não encolhe na proporção. Repetidos sem mudança: 510 testes dos outros doze arquivos. No total, 710 de 710.
 
 ### Novidades da versão 3.13
 
@@ -2230,6 +2232,30 @@ Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pe
 #### Verificação
 
 - **Teste automático.** `tests/telas-fixas.js` (parte 3): no computador e no iPhone 13, nos dois temas e com o alto contraste ligado e desligado, o marcador e o texto ficam na cor do erro quando o jogador está atrás, na cor do acerto quando está à frente e neutros no empate.
+- **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
+
+### Pedido 55 · Multiplication dentro do botão com a Atkinson Hyperlegible
+
+**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issue:** [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40).
+
+Defeito encontrado pelos testes automáticos no GitHub Actions: no iPhone 13 simulado, com a Atkinson Hyperlegible e o jogo em inglês, **Multiplication** passava 1 px do botão. Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) ("Vamos pegar as coisas combinadas para o proximo ciclo e fazer uma PR que junte elas todas").
+
+**Interpretação.** A correção é a que a Issue descreve: o ajuste do tamanho da letra se repete até o texto caber, como já fazia a tabela do resumo.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Ajuste repetido | Os textos que diminuem para caber (nomes das operações, títulos, números grandes, seletores) medem de novo depois de diminuir e repetem o ajuste, até quatro vezes. | [Interface · Largura das telas](modulos/interface.md#largura-das-telas) |
+
+#### O que não pertence a nenhum módulo
+
+- **Como o teste imita o defeito.** No ambiente do Claude, a Atkinson cabe com folga, e o defeito só aparecia no computador do GitHub. O teste novo coloca 2 px fixos entre as letras, que não diminuem com a letra, como o negrito largo de lá. Com um só ajuste, **Multiplication** passava 3 px do botão no iPhone 13; com o ajuste repetido, cabe com 10,9 px de letra.
+- **GitHub Actions.** Os testes automáticos no GitHub ainda estão no branch `chore/releases-e-testes-automaticos`, sem pull request. Por isso a conferência lá fica para quando ele entrar no `main`.
+
+#### Verificação
+
+- **Teste automático.** `tests/telas-fixas.js` (parte 4): no iPhone 13, no iPhone SE e em 320 px, com 2 px entre as letras, e nas janelas baixas do computador (1536 × 684, 1280 × 560 e 1024 × 600), nos dois idiomas, com a fonte do sistema e com a Atkinson Hyperlegible, os nomes das operações cabem com letra de pelo menos 10 px. `tests/nomes-das-operacoes.js` repetido sem mudança.
 - **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
 
 ## Parte 3 · Antes da edição Pro

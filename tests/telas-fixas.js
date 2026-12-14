@@ -1,4 +1,4 @@
-// Teste: telas fixas e fantasma vermelho (versão 3.14).
+// Teste: telas fixas, fantasma vermelho e nomes das operações (versão 3.14).
 // Como rodar (na pasta do repositório):  node tests/telas-fixas.js
 // Precisa do Playwright com o Chromium instalado.
 //
@@ -13,6 +13,11 @@
 // janela em seis tamanhos, com o teclado inteiro à vista.
 // Parte 3 (fantasma vermelho, Issue #37). Com o fantasma ligado, o marcador e o texto "Fantasma n/10" ficam vermelhos
 // quando o jogador está atrás, verdes quando está à frente e neutros no empate.
+// Parte 4 (nomes das operações, Issue #40). Com uma letra que não encolhe na proporção do tamanho (espaço fixo entre as
+// letras, de 2 px, que imita o negrito largo da Atkinson no computador do GitHub; com um só ajuste, Multiplication
+// passaria 3 px do botão no iPhone 13), o nome de cada operação continua cabendo no
+// botão, com letra de pelo menos 10 px; e, nas janelas baixas do computador, onde os botões ficam mais compactos, os
+// nomes cabem com pelo menos 10 px nos dois idiomas, com a fonte do sistema e com a Atkinson Hyperlegible.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
@@ -154,7 +159,13 @@ async function parte3(browser) {
   }
 }
 
-(async () => {
+async function parte4(browser) {
+  const casos = [['iPhone 13', devices['iPhone 13'], '2px'], ['iPhone SE', devices['iPhone SE'], '2px'], ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }, '2px'],
+    ['computador 1536x684', PC([1536, 684]), '0px'], ['computador 1280x560', PC([1280, 560]), '0px'], ['computador 1024x600', PC([1024, 600]), '0px']];
+  for (const [nome, opcoes, espaco] of casos) for (const lang of ['pt', 'en']) for (const fonte of ['system', 'atkinson']) {
+    const { ctx, page } = await abrir(browser, opcoes, { theme: 'dark', lang, font: fonte });
+    await page.addStyleTag({ content: `.opt small{letter-spacing:${espaco}}` });
+    const r = await page.evaluate(async () => {
       await document.fonts.ready; show('home');
       return [...document.querySelectorAll('.opt small')].map(s => ({ t: s.textContent, cabe: s.scrollWidth <= s.clientWidth, px: parseFloat(getComputedStyle(s).fontSize) }));
     });
@@ -169,6 +180,7 @@ async function parte3(browser) {
   console.log('Parte 1: telas fixas'); await parte1(browser);
   console.log('Parte 2: teclado na tela no computador'); await parte2(browser);
   console.log('Parte 3: fantasma vermelho'); await parte3(browser);
+  console.log('Parte 4: nomes das operações'); await parte4(browser);
   await browser.close();
   console.log(falhas ? `${falhas} falha(s)` : 'todos passaram');
   process.exit(falhas ? 1 : 0);
