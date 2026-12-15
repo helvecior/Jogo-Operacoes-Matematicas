@@ -1,7 +1,7 @@
 ## O que este pull request leva ao `main`
 
 Versão: <!-- exemplo: 3.9.1 -->
-Pedidos: <!-- exemplo: Pedidos 17 e 18, em docs/versoes-e-pedidos.md -->
+Pedidos: <!-- exemplo: #56 e #57, as Issues com a etiqueta pedido -->
 Issues resolvidas: <!-- exemplo: Closes #7 -->
 
 ## Checklist de pronto
@@ -11,7 +11,7 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 - [ ] Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos, e os testes automáticos do GitHub Actions passando no último commit. Resultado:
 - [ ] Versão aumentada na constante `VERSION`, que aparece no rodapé.
 - [ ] Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
-- [ ] `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
+- [ ] Cada pedido na sua Issue, com a etiqueta `pedido` e o comentário do que foi feito. `docs/versoes-e-pedidos.md` com as novidades da versão e o índice.
 - [ ] Links e âncoras dos documentos alterados conferidos.
 - [ ] Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
 - [ ] Jogo republicado no mesmo artifact.
