@@ -13,7 +13,8 @@
 //    Repetir partida e Voltar ao menu (ou de Iniciar jogo) ocupa a largura toda da caixa que rola, tem fundo quase
 //    opaco e uma linha em cima.
 //  - Partida em janela pequena (#51). No computador com janelas de 390 × 560, 440 × 330 e 600 × 480, a partida ocupa a
-//    largura da janela, e a partir de 400 px Conferir resposta fica numa linha só, sem cortar o texto.
+//    largura da janela, o campo tem pelo menos 130 px (mesmo com as fontes mais largas do GitHub) e, a partir de
+//    400 px, Conferir resposta fica numa linha só, sem cortar o texto.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
@@ -131,7 +132,7 @@ async function partidaPequena(browser) {
       const bt = document.querySelector('.checkbtn'), ans = document.querySelector('#ans');
       return { falta: util - g.width, teclado: !!document.querySelector('.game.haskp'), linha: (() => { const tx = [...bt.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); const rg = document.createRange(); rg.selectNodeContents(tx); return new Set([...rg.getClientRects()].map(c => Math.round(c.top))).size === 1; })() && bt.scrollWidth <= bt.clientWidth + 1, campo: ans.getBoundingClientRect().width };
     });
-    const ok = !r.teclado && r.falta <= 1 && (w < 400 || r.linha) && r.campo >= 90;
+    const ok = !r.teclado && r.falta <= 1 && (w < 400 || r.linha) && r.campo >= 130;
     conferir(ok, `${w}x${h} (${op === 'sub' ? 'subtração' : 'divisão'} Master): partida com a largura da janela (faltam ${r.falta.toFixed(1)}px), campo de ${Math.round(r.campo)}px${w >= 400 ? `, Conferir resposta numa linha ${r.linha}` : ''}`);
     await ctx.close();
   }

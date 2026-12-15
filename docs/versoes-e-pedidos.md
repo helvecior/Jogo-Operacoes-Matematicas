@@ -2416,13 +2416,14 @@ Resultado do teste em aparelho do link com as versões 3.13 e 3.14 ([Issue #42](
 | Fantasma vermelho no resumo ([#48](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/48)) | Na mensagem "O fantasma chegou ... antes", o fantasma fica na cor do erro. | [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
 | Resumo em janela estreita ([#49](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/49)) | Até 980 px de largura, as caixas do resumo têm a mesma largura, até 760 px, numa coluna no centro. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) |
 | Faixa presa no pé ([#50](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/50)) | **Repetir partida** e **Voltar ao menu** (e **Iniciar jogo**, no menu do celular) ficam numa faixa da largura toda, com o fundo da tela quase opaco, um leve desfoque e uma linha em cima. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
-| Partida em janela pequena ([#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51)) | Com 640 px de largura ou menos, sem o teclado do jogo, a partida ocupa a largura da janela, o campo cresce e, a partir de 400 px, **Conferir resposta** fica numa linha. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+| Partida em janela pequena ([#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51)) | Com 640 px de largura ou menos, sem o teclado do jogo, a partida ocupa a largura da janela, o campo cresce (pelo menos 140 px) e, a partir de 400 px, **Conferir resposta** fica numa linha. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
 
 #### O que não pertence a nenhum módulo
 
 - **Versão.** Ajustes pedidos no teste, por isso 3.14 → 3.14.1. A linha da release passou para `v3.14.1`, porque a 3.14 ainda não entrou no `main`.
 - **Correção da 3.13.1.** O `versao/3.13`, com o Pedido 56, foi juntado a este branch antes destes ajustes.
 - **Testes em aparelho.** As listas de `docs/testes-em-aparelho.md` mudaram para o degradê, o fantasma do resumo e as janelas estreitas e pequenas.
+- **GitHub Actions.** Na primeira rodada, `tests/ajustes-3-14-1.js` falhou só em 390 × 560: com as fontes mais largas de lá, o botão ficava mais largo e o campo, com 88 px. Era um defeito do jogo, não do teste: o campo agora tem pelo menos 140 px (ou 45% da linha), e o teste exige 130 px.
 
 #### Verificação
 

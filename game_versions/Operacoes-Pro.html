@@ -845,7 +845,7 @@ html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
   [data-screen=game] main{padding-bottom:max(12px,env(safe-area-inset-bottom))}
   /* a partida ocupa a largura da janela também sem o teclado do jogo (janela pequena no computador) */
   [data-screen=game] .game{width:100%}
-  .game:not(.haskp) .ans{flex:1 1 0;min-width:0}
+  .game:not(.haskp) .ans{flex:1 1 0;min-width:min(45%,140px)}
   .game.haskp{display:flex;flex-direction:column}
   .game.haskp .stage{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
   .game.haskp .kp button{height:clamp(46px,8.2dvh,76px)}
