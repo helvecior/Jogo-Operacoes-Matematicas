@@ -8,7 +8,7 @@ Issues resolvidas: <!-- exemplo: Closes #7 -->
 
 Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da seção 8 do [CLAUDE.md](../CLAUDE.md).
 
-- [ ] Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Resultado:
+- [ ] Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos, e os testes automáticos do GitHub Actions passando no último commit. Resultado:
 - [ ] Versão aumentada na constante `VERSION`, que aparece no rodapé.
 - [ ] Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
 - [ ] `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
@@ -25,4 +25,5 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 ## Aprovação e release
 
 - [ ] O usuário aprovou esta versão.
-- [ ] Depois do merge: release criada pelo usuário no site, com a tag da versão.
+- [ ] A seção "Novidades da versão" de `docs/versoes-e-pedidos.md` tem a linha `**Release vX.Y.Z** · título · resumo`.
+- [ ] Depois do merge: release criada pelo GitHub Actions, com a tag da versão e o jogo anexado, conferida pelo Claude.

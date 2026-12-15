@@ -49,10 +49,10 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 ## 4. Versões e releases
 
 - **(usuário)** A versão fica na constante `VERSION` de `game_versions/Operacoes-Pro.html` e aparece no rodapé. O número do meio sobe com uma novidade (3.8 → 3.9) e o último com um ajuste pequeno ou uma escolha entre opções (3.9 → 3.9.1). Pedidos que só mudam documentos não mudam a versão.
-- **(usuário)** Cada versão juntada ao `main` ganha uma release no GitHub, com tag `vX.Y` ou `vX.Y.Z`. O usuário publica a release pelo site, porque o ambiente do Claude não pode criar releases nem tags; o Claude prepara o link do formulário já preenchido. Uma versão que ainda não está no `main` entra como pré-lançamento.
-- **(usuário)** As notas de cada release trazem o link do site (https://helvecior.github.io/Jogo-Operacoes-Matematicas/), que mostra sempre a versão mais atual, e o arquivo do jogo daquela versão anexado, com o nome `Operacoes-Pro-vX.Y.Z.html`, para jogar essa versão no navegador, mesmo sem internet. O site publica uma versão só, por isso não há um link do site para cada versão. O Claude prepara o arquivo em `/mnt/project-files/releases/` e o usuário o arrasta para a release.
-- **(prática)** Depois que o usuário publica uma release, o Claude confere se a tag aponta para um commit em que a constante `VERSION` é a da release.
-- **(prática)** Releases já escolhidas: `v1.0`, `v1.2` e `v1.3` (protótipo feito com o ChatGPT) e `v3.0`, `v3.5` e `v3.8.1` (edição Pro). Links prontos em `/mnt/project-files/releases/criar-releases.md`.
+- **(usuário)** Cada versão juntada ao `main` ganha uma release no GitHub, com tag `vX.Y` ou `vX.Y.Z`. Quem cria a tag e a release é o GitHub Actions (tarefas automáticas que o GitHub roda sozinho, descritas em `.github/workflows/`), porque o ambiente do Claude não pode criar releases nem tags: quando a constante `VERSION` muda no `main`, o workflow `release.yml` cria a tag `vX.Y.Z` no commit do merge e a release marcada como a mais nova (Latest). Se a release daquela versão já existe, ele não faz nada. Uma versão que ainda não está no `main` não ganha release.
+- **(usuário)** As notas de cada release trazem o link do site (https://helvecior.github.io/Jogo-Operacoes-Matematicas/), que mostra sempre a versão mais atual, e o arquivo do jogo daquela versão anexado, com o nome `Operacoes-Pro-vX.Y.Z.html`, para jogar essa versão no navegador, mesmo sem internet. O site publica uma versão só, por isso não há um link do site para cada versão. O workflow anexa o arquivo sozinho. O título e o resumo vêm da linha `**Release vX.Y.Z** · título · resumo`, que o Claude escreve na seção "Novidades da versão" de `docs/versoes-e-pedidos.md` no mesmo trabalho que muda a versão. O título não pode conter ` · `.
+- **(prática)** Depois de cada merge de versão, o Claude confere se a release foi criada e se a tag aponta para um commit em que a constante `VERSION` é a da release.
+- **(usuário)** Releases de versões antigas: ficam na lista `.github/releases-antigas.json` (tag, commit, arquivo do jogo naquele commit, nome do anexo, título e resumo). O usuário cria as que faltam pelo botão **Run workflow** do workflow `releases-antigas.yml`, na aba Actions. Ele pula as que já existem e não marca nenhuma como a mais nova. O campo **refazer** apaga e cria de novo, no commit certo, as releases que o usuário escrever nele, como `v3.10.2`. Releases da lista: `v1.0`, `v1.2` e `v1.3` (protótipo feito com o ChatGPT) e `v3.0`, `v3.5`, `v3.8.1`, `v3.10.2` e `v3.11` (edição Pro).
 
 ## 5. Publicação
 
@@ -64,7 +64,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 ## 6. Testes
 
 - **(usuário)** O jogo é uma versão única e responsiva para computador e celular; não separar versões por aparelho.
-- **(usuário)** Os testes automáticos ficam guardados no repositório, para rodarem iguais em toda entrega. Cada pedido que muda o jogo acrescenta os testes dele. Enquanto a pasta de testes não existir, criá-la é o próximo trabalho de testes.
+- **(usuário)** Os testes automáticos ficam guardados no repositório, para rodarem iguais em toda entrega. Cada pedido que muda o jogo acrescenta os testes dele. O workflow `testes.yml` roda cada arquivo de `tests/` no GitHub Actions a cada push, em qualquer branch, e o resultado aparece no commit e no pull request. Teste novo entra sozinho, sem mudar o workflow.
 - **(prática)** Testes com Playwright no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro.
 - **(prática)** Em cada pedido, repetir todos os testes anteriores: geração das contas, pontuação, os três modos, fantasma, pausa e retomada (Espaço no computador, de qualquer lugar da tela), estatísticas, backup, teclado no celular, troca de tema, transições, fundo com símbolos e desenhos, gráfico de velocidade e comandos do tutorial.
 - **(prática)** Para a largura, medir todas as telas nas quatro fontes e nos dois idiomas, com as contas e os tempos mais longos possíveis. A fonte Humanista é simulada com uma fonte alargada, porque a Gill Sans do iPhone não existe no ambiente de testes.
@@ -79,7 +79,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 ## 8. Checklist de pronto
 
 - **(usuário)** No fim de cada entrega, o Claude mostra no chat esta lista preenchida, com ✅ (feito), ⏳ (pendente) ou "não se aplica", sempre com o motivo. O usuário só lê.
-  1. Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Quando os testes automáticos estiverem no repositório, mostrar o resultado real, como "42 de 42 passaram".
+  1. Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Mostrar o resultado real, como "42 de 42 passaram", e o resultado dos testes automáticos do GitHub Actions no último commit.
   2. Versão aumentada na constante `VERSION`, que aparece no rodapé.
   3. Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
   4. `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
@@ -88,7 +88,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
   7. Jogo republicado no mesmo artifact.
   8. Capturas: conferidas pelo Claude no computador e no celular, nos dois temas. Mandadas no chat só se o usuário pediu.
   9. Teste em aparelho de verdade: pendente, numa Issue com o rótulo `device-test` e os dois comentários prontos (computador e celular), com o número citado.
-- **(usuário)** O modelo de pull request (`.github/pull_request_template.md`) traz a mesma lista e mais dois itens, para o PR que leva a versão aprovada ao `main`: "o usuário aprovou esta versão" e "release criada pelo usuário no site".
+- **(usuário)** O modelo de pull request (`.github/pull_request_template.md`) traz a mesma lista e mais dois itens, para o PR que leva a versão aprovada ao `main`: "o usuário aprovou esta versão" e "release criada pelo GitHub Actions e conferida pelo Claude".
 
 ## 9. Pendências (Issues no GitHub)
 

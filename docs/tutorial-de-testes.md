@@ -51,4 +51,4 @@ Se a Issue pedir uma escolha (por exemplo, entre duas fontes), responda no mesmo
 2. Cada problema ou ideia vira uma Issue própria, com o número citado na Issue de teste.
 3. O pull request em teste fica congelado: só entram nele as correções do que o teste encontrou. As ideias novas ficam para a próxima versão.
 4. Depois das correções, você testa de novo só o que mudou.
-5. Quando tudo estiver certo, você aprova a versão. O pull request entra no `main`, a Issue de teste é fechada e você cria a release no site do GitHub.
+5. Quando tudo estiver certo, você aprova a versão. O pull request entra no `main`, a Issue de teste é fechada e o GitHub Actions cria a release sozinho, com o jogo anexado.
