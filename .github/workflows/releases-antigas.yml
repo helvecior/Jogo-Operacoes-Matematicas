@@ -1,0 +1,64 @@
+# Releases antigas: botão (execução manual) que cria de uma vez as releases das versões de
+# .github/releases-antigas.json que ainda não existem. Nenhuma fica marcada como a mais nova (Latest).
+# As que já existem são puladas, a não ser que a tag esteja no campo "refazer".
+name: Releases antigas
+
+on:
+  workflow_dispatch:
+    inputs:
+      refazer:
+        description: 'Releases para apagar e criar de novo no commit certo, separadas por espaço (exemplo: v3.10.2). Deixe vazio para só criar as que faltam.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      REFAZER: ${{ inputs.refazer }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Criar as releases que faltam
+        run: |
+          falhas=0
+          while read -r r; do
+            tag=$(jq -r .tag <<<"$r")
+            commit=$(jq -r .commit <<<"$r")
+            if [[ " $REFAZER " == *" $tag "* ]]; then
+              if gh release view "$tag" >/dev/null 2>&1; then
+                echo "Apagando a release $tag e a tag dela, para criar de novo no commit ${commit:0:7}."
+                gh release delete "$tag" --cleanup-tag --yes
+              elif git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+                git push origin ":refs/tags/$tag"
+              fi
+              git tag -d "$tag" 2>/dev/null || true
+            elif gh release view "$tag" >/dev/null 2>&1; then
+              atual=$(git rev-list -n 1 "$tag" 2>/dev/null || echo "")
+              if [ "$atual" != "$commit" ]; then
+                echo "::warning::A release $tag já existe, mas a tag aponta para ${atual:0:7} em vez de ${commit:0:7}. Para corrigir, rode de novo com $tag no campo refazer."
+              else
+                echo "A release $tag já existe. Pulada."
+              fi
+              continue
+            fi
+            if ! .github/scripts/criar-release.sh "$tag" "$commit" "$(jq -r .arquivo <<<"$r")" \
+                 "$(jq -r .anexo <<<"$r")" "$(jq -r .titulo <<<"$r")" "$(jq -r .resumo <<<"$r")" false; then
+              falhas=$((falhas + 1))
+            fi
+          done < <(jq -c '.[]' .github/releases-antigas.json)
+          if [ "$falhas" -gt 0 ]; then
+            echo "::error::$falhas release(s) não foram criadas. Veja as mensagens acima."
+            exit 1
+          fi

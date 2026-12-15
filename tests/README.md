@@ -23,6 +23,10 @@ node tests/contagem-de-erros.js
 
 Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
 
+## No GitHub Actions
+
+O workflow [`testes.yml`](../.github/workflows/testes.yml) roda cada arquivo desta pasta sozinho, num computador do GitHub, a cada push (envio de commits) em qualquer branch. Cada arquivo vira uma linha com ✓ ou ✗ no commit e no pull request, na aba **Checks**. Um teste novo entra sozinho: basta criar o arquivo `.js` aqui. O teste falha quando o arquivo termina com erro (o `process.exit(1)` do fim). As linhas **FALHA** aparecem como avisos no resumo, sem precisar abrir o registro completo.
+
 ## Testes
 
 | Arquivo | O que confere |
