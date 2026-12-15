@@ -872,7 +872,7 @@ html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.13';
+const VERSION = '3.13.1';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1952,15 +1952,20 @@ function tick() {
   rafId = requestAnimationFrame(loop);
 }
 /** Tamanho da resposta certa como o jogador a digita: sinal, algarismos e vírgula, sem zeros à direita. */
-function ansLen(q) { return fmtVal(q.ansM).replace(/\s/g, '').length; }
+/** Tamanho da resposta certa sem o sinal de menos: algarismos e vírgula, sem zeros à direita. */
+function ansLen(q) { return fmtVal(Math.abs(q.ansM)).replace(/\s/g, '').length; }
 /** Acerto: avança sozinho. Número errado do tamanho da resposta (ou maior): conta a tentativa sozinho, sem Conferir.
+ *  O tamanho não conta o sinal de menos: em 1 − 8 = −7, digitar 4 já conta. Só os algarismos certos sem o sinal
+ *  (7, quando a resposta é −7) esperam, porque o jogador ainda pode pôr o sinal (no celular, a tecla − vem depois).
  *  Um número menor que a resposta fica no campo, porque pode ser completado (Partida → Digitação e conferência). */
 function onType() {
   if (!G || G.locked) return;
-  const s = $('#ans').value, v = parseAnswer(s);
+  const s = $('#ans').value, v = parseAnswer(s), q = G.m.cur;
   if (v === null) return;
-  if (v === G.m.cur.ansM) { onCorrect(); return; }
-  if (s.replace(/\s/g, '').length >= ansLen(G.m.cur)) onWrong(v);
+  if (v === q.ansM) { onCorrect(); return; }
+  if (s.replace(/[\s\-−]/g, '').length < ansLen(q)) return;
+  if (q.ansM < 0 && v === -q.ansM && !/[-−]/.test(s)) return; // falta só o sinal
+  onWrong(v);
 }
 function onCheck() {
   if (!G || G.locked || UI.screen !== 'game') return;

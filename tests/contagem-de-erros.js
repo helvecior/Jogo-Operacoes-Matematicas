@@ -3,6 +3,7 @@
 //  - um número errado do tamanho da resposta conta sozinho, sem Conferir, e limpa o campo;
 //  - o mesmo número errado, digitado de novo, não conta outra vez;
 //  - apagar um número incompleto não conta;
+//  - o tamanho não conta o sinal de menos: em 3 − 8 = −5, digitar 4 conta, e 5 espera o sinal (Issue #52);
 //  - Conferir com um número menor que a resposta conta;
 //  - os números errados ficam guardados na questão e no histórico, também depois do backup.
 // Parte 2, no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, nos dois
@@ -66,16 +67,27 @@ async function parte1(browser) {
   await page.waitForFunction(() => G.m.qs.length === 1);
   const q = await page.evaluate(() => G.m.qs[0]);
   linha('Acerto guarda os números errados', q.e === 3 && q.w.join() === '54000,6000,64000', `questão: ${q.e} erros, [${q.w}]`);
-  // resposta negativa e decimal: tamanho conta o sinal e a vírgula
+  // resposta negativa: o tamanho não conta o sinal (Issue #52). Em 3 − 8 = −5, "5" espera o sinal; "4" e "-4" contam
   await page.waitForFunction(() => G && !G.locked);
   await page.evaluate(() => { Object.assign(G.m.cur, { op: 'sub', a: 3, b: 8, ansM: -5000, dec: 0, e: 0, w: [] }); });
+  const limpar = () => page.evaluate(() => { const inp = document.querySelector('#ans'); inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); });
   await digitar(page, '5');
   s = await estado(page);
   const neg1 = s.e === 0 && s.campo === '5';
-  await page.evaluate(() => { const inp = document.querySelector('#ans'); inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); });
+  await limpar();
+  await digitar(page, '4');
+  s = await estado(page);
+  const neg2 = s.e === 1 && s.campo === '' && /4 não é/.test(s.dica);
   await digitar(page, '-4');
   s = await estado(page);
-  linha('Resposta negativa (−5)', neg1 && s.e === 1, `"5" fica no campo; "-4" conta (erros ${s.e})`);
+  linha('Resposta negativa (−5)', neg1 && neg2 && s.e === 2, `"5" fica no campo; "4" conta sem o sinal; "-4" conta (erros ${s.e}, guardados [${s.w}])`);
+  // resposta negativa de dois algarismos: "1" espera, "13" conta, "12" espera o sinal
+  await page.evaluate(() => { Object.assign(G.m.cur, { op: 'sub', a: 3, b: 15, ansM: -12000, dec: 0, e: 0, w: [] }); });
+  await digitar(page, '1'); const n1 = (await estado(page)).e === 0; await limpar();
+  await digitar(page, '12'); const n2 = (await estado(page)).campo === '12'; await limpar();
+  await digitar(page, '13'); s = await estado(page);
+  await page.evaluate(() => { Object.assign(G.m.cur, { a: 3, b: 8, ansM: -5000, e: 2, w: [4000, -4000] }); }); // volta à questão −5, com os dois erros dela
+  linha('Resposta negativa (−12)', n1 && n2 && s.e === 1, `"1" espera; "12" espera o sinal; "13" conta (erros ${s.e})`);
   await page.evaluate(() => { const inp = document.querySelector('#ans'); inp.value = '-5'; inp.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.waitForFunction(() => G.m.qs.length === 2 && !G.locked);
   await page.evaluate(() => { Object.assign(G.m.cur, { op: 'div', a: 15, b: 2, ansM: 7500, dec: 1, e: 0, w: [] }); });
@@ -92,8 +104,8 @@ async function parte1(browser) {
     await page.waitForTimeout(50);
   }
   await page.waitForFunction(() => UI.screen === 'result' && !UI.busy, null, { timeout: 15000 });
-  const hist = await page.evaluate(() => { const m = S.matches[S.matches.length - 1]; const b = cleanMatch(JSON.parse(JSON.stringify(m))); return { w: m.qs[0].w, wb: b.qs[0].w, w2: m.qs[2].w }; });
-  linha('Histórico e backup', hist.w.join() === '54000,6000,64000' && hist.wb.join() === hist.w.join() && hist.w2.join() === '7400', `guardado [${hist.w}], depois do backup [${hist.wb}]`);
+  const hist = await page.evaluate(() => { const m = S.matches[S.matches.length - 1]; const b = cleanMatch(JSON.parse(JSON.stringify(m))); return { w: m.qs[0].w, wb: b.qs[0].w, w1: m.qs[1].w, w2: m.qs[2].w }; });
+  linha('Histórico e backup', hist.w.join() === '54000,6000,64000' && hist.wb.join() === hist.w.join() && hist.w2.join() === '7400' && hist.w1.join() === '4000,-4000', `guardado [${hist.w}], depois do backup [${hist.wb}]`);
   await ctx.close();
 }
 

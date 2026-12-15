@@ -64,6 +64,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | 51 | [Releases e testes automáticos com o GitHub Actions](#pedido-51--releases-e-testes-automáticos-com-o-github-actions) | — |
 | 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
+| 56 | [Algarismo errado sem o sinal numa resposta negativa](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) | [3.13.1](#novidades-da-versão-313) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -77,9 +78,9 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.13
 
-**Release v3.13** · Erros contados de verdade e precisão · Novidades da versão 3.13: um número errado conta sozinho quando chega ao tamanho da resposta, o mesmo erro conta uma vez só, a precisão com barra colorida substitui a quantidade de erros no resumo, os números errados aparecem riscados, as trocas mais comuns entram nas estatísticas e o Foco treina as contas trocadas.
+**Release v3.13.1** · Erros contados de verdade e precisão · Novidades das versões 3.13 e 3.13.1: um número errado conta sozinho quando chega ao tamanho da resposta, o mesmo erro conta uma vez só, a precisão com barra colorida substitui a quantidade de erros no resumo, os números errados aparecem riscados, as trocas mais comuns entram nas estatísticas e o Foco treina as contas trocadas.
 
-**Pedidos:** [Pedido 52](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão). **Issue:** [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41).
+**Pedidos:** [Pedido 52](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) (versão 3.13) e [Pedido 56](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) (versão 3.13.1). **Issues:** [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41) e [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
 
 | Pedido | O que foi feito |
 | --- | --- |
@@ -89,8 +90,11 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Números errados à vista | Riscados embaixo da conta, na tabela do resumo, e no detalhe do gráfico de Velocidade: **tentativas: 54 e 58**. [Detalhes](arte/README.md#tabela-do-resumo) |
 | Trocas mais comuns | Novo cartão no painel da tabuada, nas Estatísticas, com as respostas erradas que mais se repetem. [Detalhes](modulos/estatisticas.md#trocas-mais-comuns) |
 | Foco com as trocas | O Foco treina primeiro as contas com mais trocas e, na multiplicação, também a conta trocada: quem digita 54 em 7 × 8 treina 6 × 9. [Detalhes](modulos/geracao-de-operacoes.md#modo-foco) |
+| Resposta negativa (3.13.1) | Numa resposta negativa, o tamanho não conta o sinal de menos: em 1 − 8 = −7, digitar 4 já conta como erro. Digitar 7 sem o sinal espera, para o jogador pôr o sinal. [Detalhes](modulos/partida.md#digitação-e-conferência) |
 
 **Testes.** Novo `tests/contagem-de-erros.js`: a contagem na partida de verdade, o histórico e o backup no computador; e, em quatro aparelhos, dois temas, dois idiomas e com o alto contraste ligado e desligado, o resumo, as cores da barra, o gráfico, as trocas e a largura das telas nas cinco fontes; e a ordem do Foco, 170 de 170. `tests/tela-cheia-celular.js` foi ajustado à conferência sozinha (falha do próprio teste, não do jogo), 13 de 13. Repetidos sem mudança: 327 testes dos outros dez arquivos. No total, 510 de 510.
+
+**Testes da 3.13.1.** `tests/contagem-de-erros.js` passou a conferir as respostas negativas sem o sinal (−5 e −12), 171 de 171. Os outros arquivos rodam no GitHub Actions a cada push.
 
 ### Novidades da versão 3.12
 
@@ -2194,6 +2198,35 @@ Depois da proposta completa do Claude:
 - **Teste automático.** Novo `tests/contagem-de-erros.js`: a contagem na partida de verdade (número do tamanho da resposta, mesmo número de novo, número incompleto apagado, Conferir com número menor, resposta negativa e com vírgula), o histórico e o backup; o resumo, as cores da barra, o gráfico, as trocas e a largura nas cinco fontes, em quatro aparelhos, dois temas, dois idiomas e com o alto contraste ligado e desligado; e a ordem do Foco. 170 de 170.
 - **Testes repetidos.** Todos os testes do repositório: 510 de 510. `tests/tela-cheia-celular.js` falhou 9 vezes antes do ajuste descrito acima (falha do teste, não do jogo).
 - **Capturas.** Conferidas pelo Claude no computador e no iPhone SE, nos dois temas: partida depois de um erro, resumo, gráfico e trocas.
+- **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
+
+### Pedido 56 · Algarismo errado sem o sinal numa resposta negativa
+
+**Versão do jogo:** [3.13.1](#novidades-da-versão-313). **Issue:** [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
+
+Itens 6 e 7 do teste da versão 3.13 ([Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42)), no computador:
+
+> 6. imagem: testei o erro de um dígito para o resultado de um dígito na subtração e não considerou como erro.
+>
+> 7. imagem: quando o resultado digitado é negativo, ele percebe o erro do cálculo
+
+**Interpretação.** Em 1 − 8 = −7, digitar `4` não contava, porque o tamanho da resposta incluía o sinal de menos (`−7` tem dois sinais). Para o usuário, um algarismo errado numa resposta de um algarismo é um erro, com ou sem o sinal. A exceção que ficou: os algarismos certos sem o sinal (`7`) esperam, porque no celular o sinal entra depois, pela tecla `−`.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tamanho sem o sinal | O tamanho da resposta não conta mais o sinal de menos, nem no número digitado. `4` em 1 − 8 conta na hora, como `−4`. `7` sem o sinal fica no campo; **Conferir** com ele conta um erro. | [Partida · Digitação e conferência](modulos/partida.md#digitação-e-conferência) |
+
+#### O que não pertence a nenhum módulo
+
+- **Número do pedido.** Os números 53 a 55 são da versão 3.14, feita num branch em cima deste.
+- **Versão.** Ajuste pequeno, por isso 3.13 → 3.13.1. A linha da release passou para `v3.13.1`, porque a 3.13 ainda não entrou no `main`.
+
+#### Verificação
+
+- **Teste automático.** `tests/contagem-de-erros.js` confere `5`, `4` e `−4` em 3 − 8 = −5 e `1`, `12` e `13` em 3 − 15 = −12, 171 de 171.
+- **Testes repetidos.** No GitHub Actions, a cada push.
 - **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
 
 ## Parte 3 · Antes da edição Pro
