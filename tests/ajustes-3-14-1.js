@@ -18,6 +18,14 @@
 //  - Brilho inteiro (versão 3.14.2, teste da 3.14.1). O brilho em volta de Repetir partida (resumo) e de Iniciar jogo
 //    (menu) cabe inteiro dentro da caixa que corta o que passa da borda, sem a linha reta de corte embaixo: no
 //    computador (1536 × 684 e 1366 × 860) e no iPhone 13, nos dois temas.
+//  - Sombra na troca de tema (versão 3.14.3, teste da 3.14.2). No meio da troca do escuro para o claro (e de volta),
+//    a sombra das caixas também está no meio do caminho, junto com as outras cores, em vez de trocar de uma vez.
+//  - Nome e versão nas Configurações (versão 3.14.3). No celular (iPhone 13, iPhone SE, 320 px) e no computador
+//    (926 × 850 e 1366 × 860), o rodapé com o nome e a versão não aparece no menu, no resumo nem nas Configurações;
+//    o nome e a versão ficam no fim das Configurações, dentro da caixa que rola.
+//  - Voltar à partida (versão 3.14.3). No computador e no iPhone 13, com uma partida em andamento (uma questão já
+//    acertada), as Configurações mostram Voltar à partida, que leva de volta à partida com a questão acertada; sem
+//    partida em andamento, o botão não aparece.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
@@ -160,6 +168,64 @@ async function brilho(browser) {
   }
 }
 
+async function sombraTema(browser) {
+  for (const [de, para] of [['dark', 'light'], ['light', 'dark']]) {
+    const { ctx, page } = await abrir(browser, PC(1366, 860), { theme: de, motion: 'on' });
+    const r = await page.evaluate(([de, para]) => {
+      const caixa = document.querySelector('.panel');
+      const sombra = () => getComputedStyle(caixa).boxShadow;
+      const cor = sh => { const m = sh.match(/rgba?\([^)]*\)/g); return m ? m[m.length - 1] : ''; };
+      const antes = cor(sombra());
+      setTheme(para);
+      const runs = document.documentElement.getAnimations();
+      runs.forEach(a => { a.pause(); a.currentTime = 275; });
+      const meio = cor(sombra()), linha = getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+      runs.forEach(a => { a.currentTime = 550; a.play(); });
+      return { antes, meio, depois: cor(getComputedStyle(document.documentElement).getPropertyValue('--sh-c')) || getComputedStyle(document.documentElement).getPropertyValue('--sh-c').trim(), animando: runs.length };
+    }, [de, para]);
+    await page.waitForTimeout(700);
+    const fim = await page.evaluate(() => { const c = document.querySelector('.panel'); const m = getComputedStyle(c).boxShadow.match(/rgba?\([^)]*\)/g); return m ? m[m.length - 1] : ''; });
+    const ok = r.animando > 0 && r.meio !== r.antes && r.meio !== fim && r.antes !== fim;
+    conferir(ok, `troca de tema ${de === 'dark' ? 'escuro → claro' : 'claro → escuro'}: sombra das caixas no meio do caminho (${r.antes} → ${r.meio} → ${fim})`);
+    await ctx.close();
+  }
+}
+
+async function rodape(browser) {
+  const casos = [['iPhone 13', devices['iPhone 13'], false], ['iPhone SE', devices['iPhone SE'], false], ['320 px', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }, false],
+    ['computador 926x850', PC(926, 850), false], ['computador 1366x860', PC(1366, 860), false]];
+  for (const [nome, opcoes, larga] of casos) {
+    const { ctx, page } = await abrir(browser, opcoes, { theme: 'dark' });
+    const r = await page.evaluate(() => {
+      const vis = () => { const w = document.querySelector('#wm'); return getComputedStyle(w).display !== 'none' && w.getBoundingClientRect().height > 0; };
+      const menu = vis(); demoGhost('lost'); const res = vis(); show('settings'); const cfg = vis();
+      const cr = document.querySelector('.scrbox .credit');
+      return { menu, res, cfg, credito: !!cr && cr.textContent.includes('v' + VERSION) && cr.textContent.includes('Helvecio') };
+    });
+    const ok = r.credito && !r.cfg && (larga ? r.menu && r.res : !r.menu && !r.res);
+    conferir(ok, `${nome}: rodapé no menu ${r.menu}, no resumo ${r.res}, nas Configurações ${r.cfg}; nome e versão no fim das Configurações ${r.credito}`);
+    await ctx.close();
+  }
+}
+
+async function voltarPartida(browser) {
+  for (const [nome, opcoes] of [['computador 1366x860', PC(1366, 860)], ['iPhone 13', devices['iPhone 13']]]) {
+    const { ctx, page } = await abrir(browser, opcoes, { theme: 'dark' });
+    const semPartida = await page.evaluate(() => { show('settings'); return !!document.querySelector('.backgame'); });
+    await page.evaluate(() => { S.cfg.mode = 'classic'; S.cfg.op = 'mul'; S.cfg.diff = 'ini'; show('home'); startMatch(); });
+    await page.waitForFunction(() => UI.screen === 'game' && !UI.busy && G && !G.locked);
+    await page.evaluate(() => { document.querySelector('#ans').value = fmtVal(G.m.cur.ansM); onType(); });
+    await page.waitForFunction(() => G.m.qs.length === 1 && !G.locked);
+    await page.evaluate(() => navigate('settings')); await page.waitForFunction(() => UI.screen === 'settings' && !UI.busy);
+    const botao = await page.evaluate(() => { const b = document.querySelector('.backgame'); return !!b && b.getBoundingClientRect().height > 0; });
+    if (botao) await page.click('.backgame');
+    const volta = botao && await page.waitForFunction(() => UI.screen === 'game' && !UI.busy, null, { timeout: 8000 }).then(() => true, () => false);
+    const feitas = volta ? await page.evaluate(() => G.m.qs.length) : -1;
+    conferir(!semPartida && botao && volta && feitas === 1, `${nome}: sem partida, nada de Voltar à partida (${!semPartida}); com partida, o botão aparece (${botao}) e volta à partida com ${feitas} questão acertada`);
+    await ctx.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   console.log('Fantasma em degradê (#47)'); await degrade(browser);
@@ -168,6 +234,9 @@ async function brilho(browser) {
   console.log('Faixa presa no pé (#50)'); await faixa(browser);
   console.log('Partida em janela pequena (#51)'); await partidaPequena(browser);
   console.log('Brilho inteiro dos botões presos (3.14.2)'); await brilho(browser);
+  console.log('Sombra na troca de tema (3.14.3)'); await sombraTema(browser);
+  console.log('Nome e versão nas Configurações (3.14.3)'); await rodape(browser);
+  console.log('Voltar à partida (3.14.3)'); await voltarPartida(browser);
   await browser.close();
   console.log(falhas ? `${falhas} falha(s)` : 'todos passaram');
   process.exit(falhas ? 1 : 0);

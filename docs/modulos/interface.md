@@ -99,7 +99,7 @@ Em telas estreitas (até 980 px de largura, como uma janela pela metade da tela)
 
 ## Telas fixas
 
-Todas as telas ficam presas na tela do aparelho, como a partida. A página nunca rola, nem "puxa" ao arrastar o dedo no Safari e no Brave do iPhone. A barra do topo fica em cima, o rodapé com o nome do autor e a versão fica embaixo (menos na partida, onde ele some) e cada tela ocupa exatamente o espaço entre os dois.
+Todas as telas ficam presas na tela do aparelho, como a partida. A página nunca rola, nem "puxa" ao arrastar o dedo no Safari e no Brave do iPhone. A barra do topo fica em cima e cada tela ocupa o espaço abaixo dela. Não há rodapé fixo: **Iniciar jogo** e os botões do resumo ficam sozinhos no pé da tela. O nome do autor e a versão aparecem só no fim das Configurações, rolando com elas. [Configurações](configuracoes.md)
 
 O que não cabe rola por dentro de uma caixa da própria tela, e os botões principais ficam sempre à vista:
 
@@ -133,6 +133,8 @@ Em qualquer fonte, um rótulo de indicador das estatísticas com uma palavra que
 - [ ] Telas fixas no computador: na janela do dia a dia (por exemplo, 1536 × 684), o menu cabe inteiro, sem rolar, com **Iniciar jogo** à vista, também com uma partida em andamento. No resumo, **Repetir partida** e **Voltar ao menu** ficam no pé da tela, e a tabela rola por dentro. Nas estatísticas e nas configurações, o título fica parado e só a caixa de baixo rola com a rodinha. O teste automático `tests/telas-fixas.js` mede isso em quatro janelas e três celulares.
 - [ ] Janela pela metade da tela no computador (cerca de 930 px de largura): no resumo, a caixa de pontuação, os botões, as abas e a tabela ou o gráfico começam e terminam na mesma linha, numa coluna no centro. Rolar até o gráfico: **Repetir partida** e **Voltar ao menu** ficam numa faixa da largura toda, e as barras do gráfico somem por baixo dela. O teste automático `tests/ajustes-3-14-1.js` mede isso.
 - [ ] No resumo e no menu, conferir que o brilho em volta de **Repetir partida** e de **Iniciar jogo** termina suave embaixo, sem uma linha reta de corte, no computador e no celular. O teste automático `tests/ajustes-3-14-1.js` mede isso.
+- [ ] No computador e no celular, conferir que o pé do menu e do resumo mostra só os botões, sem o nome e a versão, e que o nome e a versão aparecem no fim das Configurações, rolando com elas. O teste automático `tests/ajustes-3-14-1.js` mede isso.
+- [ ] Começar uma partida, ir às Configurações e tocar em **Voltar à partida**: a partida volta na mesma questão.
 - [ ] Janela pequena no computador (por exemplo, 440 × 330): iniciar uma partida e conferir que ela ocupa a largura da janela, com **Conferir resposta** numa linha só.
 - [ ] Telas fixas no celular: no menu, rolar até o fim e conferir **Iniciar jogo** preso embaixo o tempo todo; mudar a dificuldade e conferir que a tela não volta ao topo. No resumo, conferir **Repetir partida** e **Voltar ao menu** presos embaixo. Arrastar o dedo na barra do topo: nada se mexe. Puxar para baixo no topo de cada tela: a página não deve "puxar".
 - [ ] No computador, com **Configurações → Teclado na tela → Sempre**, iniciar uma partida numa janela baixa (por exemplo, 1536 × 684) e girar a rodinha: a partida cabe inteira, com o teclado à vista, sem rolar.

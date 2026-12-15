@@ -104,7 +104,7 @@ Eles giram menos que os símbolos, no máximo 9° na queda inteira, para as letr
 
 ## Troca de tema
 
-As cores passam suavemente de um tema para o outro, em 0,55 s. Todas as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. Assim, fundo, texto, painéis, ícones, degradês e os símbolos do fundo mudam juntos, no mesmo ritmo, inclusive os elementos redesenhados durante a troca. A curva de tempo acelera no meio, para que o instante em que texto e fundo têm tons próximos seja o mais curto possível. O fundo animado continua se movendo durante a troca. Com as animações desligadas, a troca é imediata.
+As cores passam suavemente de um tema para o outro, em 0,55 s. Todas as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. Assim, fundo, texto, painéis, ícones, degradês, as sombras das caixas e os símbolos do fundo mudam juntos, no mesmo ritmo, inclusive os elementos redesenhados durante a troca. A sombra das caixas é montada com partes registradas (cor, deslocamento e desfoque), para também mudar aos poucos em vez de trocar de uma vez. A curva de tempo acelera no meio, para que o instante em que texto e fundo têm tons próximos seja o mais curto possível. O fundo animado continua se movendo durante a troca. Com as animações desligadas, a troca é imediata.
 
 As letras nunca podem ficar da mesma cor do fundo durante a troca, para não desaparecerem.
 

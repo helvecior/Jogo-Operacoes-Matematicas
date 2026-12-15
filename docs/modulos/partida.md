@@ -81,7 +81,7 @@ O **Espaço** funciona com o foco em qualquer lugar da tela, inclusive depois de
 
 Os relógios também param sozinhos quando uma janela se abre (como a ajuda) e quando a aba ou o aplicativo fica oculto, e voltam quando eles se fecham.
 
-**Sair da partida.** Os atalhos **Início** e a casinha do topo, o **Escape** no computador ou qualquer outra seção pausam os relógios e levam ao menu. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida ou tocar em **Descartar** apaga a anterior, que não entra nas estatísticas.
+**Sair da partida.** Os atalhos **Início** e a casinha do topo, o **Escape** no computador ou qualquer outra seção pausam os relógios e levam ao menu. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. Nas Configurações, o botão **Voltar à partida** também retoma a partida, sem passar pelo menu. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida ou tocar em **Descartar** apaga a anterior, que não entra nas estatísticas.
 
 ## Encerramento
 

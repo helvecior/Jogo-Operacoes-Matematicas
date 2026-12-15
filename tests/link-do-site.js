@@ -1,7 +1,7 @@
 // Teste: o link curto do site leva ao jogo.
 // Serve o repositório como o GitHub Pages serve (um servidor local, com a raiz do repositório na raiz do site)
 // e abre o endereço da raiz. A página index.html precisa levar ao jogo, guardando o que vem depois do "?" e do "#",
-// e o jogo precisa abrir no menu inicial com a versão no rodapé.
+// e o jogo precisa abrir no menu inicial, com a versão no fim das Configurações (antes da 3.14.3, ela ficava no rodapé).
 // Também confere, sem navegador, a prévia do link curto (og:image) e o link "Jogar" no topo do README.
 // Como rodar (na pasta do repositório):  node tests/link-do-site.js
 // Precisa do Playwright com o Chromium instalado.
@@ -48,9 +48,9 @@ const servidor = http.createServer((req, res) => {
     await page.waitForURL(/game_versions\/Operacoes-Pro\.html/);
     await page.waitForFunction(() => typeof UI !== 'undefined' && !UI.busy && UI.screen === 'home');
     const u = new URL(page.url());
-    const rodape = await page.evaluate(() => document.body.innerText);
+    const rodape = await page.evaluate(() => { show('settings'); const c = document.querySelector('.credit'); return c ? c.innerText : ''; });
     conferir(u.pathname === '/game_versions/Operacoes-Pro.html' && u.search === '?v=teste' && u.hash === '#x' && rodape.includes(versao) && !erros.length,
-      `${nome} · ${tema}: a raiz do site abre o jogo (${u.pathname}${u.search}${u.hash}), menu inicial, versão ${versao} no rodapé${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
+      `${nome} · ${tema}: a raiz do site abre o jogo (${u.pathname}${u.search}${u.hash}), menu inicial, versão ${versao} nas Configurações${erros.length ? ', erros: ' + erros.join('; ') : ''}`);
     await ctx.close();
   }
   await browser.close();

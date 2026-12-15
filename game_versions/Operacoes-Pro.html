@@ -56,6 +56,12 @@
 @property --check-fg{syntax:'<color>';inherits:true;initial-value:#17382e}
 @property --check-edge{syntax:'<color>';inherits:true;initial-value:#719d89}
 @property --chalk-o{syntax:'<number>';inherits:true;initial-value:1.6}
+/* sombra das caixas em partes registradas, para ela também mudar devagar na troca de tema (antes trocava de uma vez) */
+@property --sh-in{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.04)}
+@property --sh-c{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.85)}
+@property --sh-y{syntax:'<length>';inherits:true;initial-value:24px}
+@property --sh-b{syntax:'<length>';inherits:true;initial-value:60px}
+@property --sh-s{syntax:'<length>';inherits:true;initial-value:-28px}
 @property --glow-1{syntax:'<color>';inherits:true;initial-value:#d7ff4a}
 @property --glow-2{syntax:'<color>';inherits:true;initial-value:#5cc8ff}
 @property --glow-1p{syntax:'<percentage>';inherits:true;initial-value:13%}
@@ -71,7 +77,8 @@
   --start-bg:#d7ff4a;--start-sym:rgba(0,0,0,.2);--bg-ink:#d7ff4a;--chalk-o:1.6;
   --check-bg:#c2e7da;--check-fg:#17382e;--check-edge:#719d89;
   --glow-1:#d7ff4a;--glow-2:#5cc8ff;--glow-1p:13%;--glow-2p:8%;--focus:#d7ff4a;
-  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -28px rgba(0,0,0,.85);--r:20px;--r-s:12px;
+  --sh-in:rgba(255,255,255,.04);--sh-c:rgba(0,0,0,.85);--sh-y:24px;--sh-b:60px;--sh-s:-28px;
+  --shadow:0 1px 0 var(--sh-in) inset,0 var(--sh-y) var(--sh-b) var(--sh-s) var(--sh-c);--r:20px;--r-s:12px;
   --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
@@ -85,7 +92,7 @@
   --start-bg:#2a3039;--start-sym:rgba(0,0,0,.55);--bg-ink:#5f9bd6;--chalk-o:3;
   --check-bg:#b2dfcd;--check-fg:#10372a;--check-edge:#719d89;
   --glow-1:#0072b0;--glow-2:#b86a00;--glow-1p:11%;--glow-2p:7%;--focus:#3b6fd8;
-  --shadow:0 22px 50px -26px rgba(40,36,20,.28);color-scheme:light;
+  --sh-in:rgba(255,255,255,0);--sh-c:rgba(40,36,20,.28);--sh-y:22px;--sh-b:50px;--sh-s:-26px;color-scheme:light;
 }
 [data-font=humanist]{--font:"Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",Calibri,"Segoe UI",sans-serif}
 [data-font=serif]{--font:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
@@ -138,7 +145,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(
 @supports (overflow:clip){html,body{overflow-x:clip}}
 /* troca de tema: durante a classe .theming, a raiz anima as cores (curva rápida no meio, para o instante em que texto e
    fundo têm tons próximos durar o mínimo) e os demais elementos ficam sem transição própria, para não se atrasarem */
-html.theming{transition:--bg .55s cubic-bezier(.65,0,.35,1),--dot .55s cubic-bezier(.65,0,.35,1),--surface .55s cubic-bezier(.65,0,.35,1),--surface-2 .55s cubic-bezier(.65,0,.35,1),--surface-3 .55s cubic-bezier(.65,0,.35,1),--line .55s cubic-bezier(.65,0,.35,1),--line-2 .55s cubic-bezier(.65,0,.35,1),--text .55s cubic-bezier(.65,0,.35,1),--muted .55s cubic-bezier(.65,0,.35,1),--faint .55s cubic-bezier(.65,0,.35,1),--primary .55s cubic-bezier(.65,0,.35,1),--on-primary .55s cubic-bezier(.65,0,.35,1),--ok .55s cubic-bezier(.65,0,.35,1),--bad .55s cubic-bezier(.65,0,.35,1),--warn .55s cubic-bezier(.65,0,.35,1),--c-add .55s cubic-bezier(.65,0,.35,1),--c-sub .55s cubic-bezier(.65,0,.35,1),--c-mul .55s cubic-bezier(.65,0,.35,1),--c-div .55s cubic-bezier(.65,0,.35,1),--c-mix .55s cubic-bezier(.65,0,.35,1),--start-bg .55s cubic-bezier(.65,0,.35,1),--start-sym .55s cubic-bezier(.65,0,.35,1),--bg-ink .55s cubic-bezier(.65,0,.35,1),--check-bg .55s cubic-bezier(.65,0,.35,1),--check-fg .55s cubic-bezier(.65,0,.35,1),--check-edge .55s cubic-bezier(.65,0,.35,1),--chalk-o .55s cubic-bezier(.65,0,.35,1),--glow-1 .55s cubic-bezier(.65,0,.35,1),--glow-2 .55s cubic-bezier(.65,0,.35,1),--glow-1p .55s cubic-bezier(.65,0,.35,1),--glow-2p .55s cubic-bezier(.65,0,.35,1),--focus .55s cubic-bezier(.65,0,.35,1)}
+html.theming{transition:--bg .55s cubic-bezier(.65,0,.35,1),--dot .55s cubic-bezier(.65,0,.35,1),--surface .55s cubic-bezier(.65,0,.35,1),--surface-2 .55s cubic-bezier(.65,0,.35,1),--surface-3 .55s cubic-bezier(.65,0,.35,1),--line .55s cubic-bezier(.65,0,.35,1),--line-2 .55s cubic-bezier(.65,0,.35,1),--text .55s cubic-bezier(.65,0,.35,1),--muted .55s cubic-bezier(.65,0,.35,1),--faint .55s cubic-bezier(.65,0,.35,1),--primary .55s cubic-bezier(.65,0,.35,1),--on-primary .55s cubic-bezier(.65,0,.35,1),--ok .55s cubic-bezier(.65,0,.35,1),--bad .55s cubic-bezier(.65,0,.35,1),--warn .55s cubic-bezier(.65,0,.35,1),--c-add .55s cubic-bezier(.65,0,.35,1),--c-sub .55s cubic-bezier(.65,0,.35,1),--c-mul .55s cubic-bezier(.65,0,.35,1),--c-div .55s cubic-bezier(.65,0,.35,1),--c-mix .55s cubic-bezier(.65,0,.35,1),--start-bg .55s cubic-bezier(.65,0,.35,1),--start-sym .55s cubic-bezier(.65,0,.35,1),--bg-ink .55s cubic-bezier(.65,0,.35,1),--check-bg .55s cubic-bezier(.65,0,.35,1),--check-fg .55s cubic-bezier(.65,0,.35,1),--check-edge .55s cubic-bezier(.65,0,.35,1),--chalk-o .55s cubic-bezier(.65,0,.35,1),--glow-1 .55s cubic-bezier(.65,0,.35,1),--glow-2 .55s cubic-bezier(.65,0,.35,1),--glow-1p .55s cubic-bezier(.65,0,.35,1),--glow-2p .55s cubic-bezier(.65,0,.35,1),--focus .55s cubic-bezier(.65,0,.35,1),--sh-in .55s cubic-bezier(.65,0,.35,1),--sh-c .55s cubic-bezier(.65,0,.35,1),--sh-y .55s cubic-bezier(.65,0,.35,1),--sh-b .55s cubic-bezier(.65,0,.35,1),--sh-s .55s cubic-bezier(.65,0,.35,1)}
 html.theming *{transition:none!important}
 /* troca de idioma: só a área das telas e a barra do topo fazem a fusão dos textos; o resto segue ao vivo */
 html.langfx #app{view-transition-name:app}
@@ -816,6 +823,11 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
    O painel da conta cresce para preencher o espaço e o teclado fica embaixo, com teclas que acompanham a altura. */
 /* na partida o rodapé some em qualquer tela; no computador, a partida se ajusta à altura da janela para não rolar */
 [data-screen=game] .wm{display:none}
+/* o nome do autor e a versão ficam só no fim das Configurações, rolando com elas; o rodapé fixo não aparece, para
+   Iniciar jogo e os botões presos ficarem sozinhos no pé da tela */
+.wm{display:none!important}
+.credit{margin:26px 0 6px;text-align:center;font-size:.78rem;color:var(--faint);letter-spacing:.04em}
+.credit b{font-weight:700}
 /* acima dos contadores fica sempre espaço livre para o bônus do acerto (+pontos e tempo), que não pode passar por baixo da barra do topo */
 @media (min-width:641px){
   [data-screen=game] main{padding-top:30px;padding-bottom:22px}
@@ -938,7 +950,7 @@ main>.screen{flex:1 1 auto;min-height:0}
   .config{display:contents}
   .cfgbody{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
   /* faixa presa no pé: ocupa a largura toda, com fundo próprio e uma linha em cima; o conteúdo some por baixo dela */
-  .startbar,.resbar{position:sticky;bottom:0;z-index:3;margin:0 -6px;padding:12px max(6px,calc((100% - 748px) / 2)) 16px;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 18px -12px rgb(0 0 0 / .45)}
+  .startbar,.resbar{position:sticky;bottom:0;z-index:3;margin:0 -6px;padding:12px max(6px,calc((100% - 748px) / 2)) max(16px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 18px -12px rgb(0 0 0 / .45)}
   .screen.res{gap:14px;align-items:stretch}
   /* janela estreita no computador (ou tablet): as caixas do resumo formam uma coluna centralizada, todas da mesma largura */
   .screen.res>:not(.resbar){width:100%;max-width:760px;margin-inline:auto}
@@ -987,7 +999,7 @@ main>.screen{flex:1 1 auto;min-height:0}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.14.2';
+const VERSION = '3.14.3';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1056,7 +1068,7 @@ pt: {
   heroLede:'Escolha um modo, ajuste o desafio e responda. O jogo reconhece o acerto sozinho — e errar não custa pontos, só tempo.',
   qk_streak:'dias seguidos', qk_points:'pontos no total', qk_mastery:'da tabuada × dominada',
   lbl_mode:'Modo de jogo', lbl_op:'Operação', lbl_diff:'Dificuldade', lbl_level:'Ritmo da corrente', lbl_count:'Questões', lbl_var:'Variação',
-  start:'Iniciar jogo', resume_t:'Partida em andamento', resume_d:'{d} · questão {i} de {n}', resume_btn:'Continuar', discard:'Descartar', discarded:'Partida descartada.',
+  start:'Iniciar jogo', resume_t:'Partida em andamento', resume_d:'{d} · questão {i} de {n}', resume_btn:'Continuar', back_game:'Voltar à partida', discard:'Descartar', discarded:'Partida descartada.',
   pv_title:'Prévia', pv_base:'<b>{b} pts</b> por acerto', pv_baseRange:'<b>{a}–{b} pts</b> por acerto', pv_bonus:'+ até <b>10</b> de velocidade',
   pv_level:'Nível {i}/5 · {n}', pv_cycle:'Alterna os cinco níveis', pv_chain:'O resultado de cada conta abre a próxima.', pv_dec:'Até 3 casas decimais',
   pv_focus:'{r} para revisar · {n} não estudadas · {d} dominadas', pv_focusEmpty:'Ainda sem histórico: o Foco começa pelas contas não estudadas.',
@@ -1120,7 +1132,7 @@ en: {
   heroLede:'Pick a mode, tune the challenge and answer. The game recognises the right answer on its own — mistakes cost no points, only time.',
   qk_streak:'day streak', qk_points:'total points', qk_mastery:'of × table mastered',
   lbl_mode:'Game mode', lbl_op:'Operation', lbl_diff:'Difficulty', lbl_level:'Chain pace', lbl_count:'Questions', lbl_var:'Variation',
-  start:'Start game', resume_t:'Game in progress', resume_d:'{d} · question {i} of {n}', resume_btn:'Continue', discard:'Discard', discarded:'Game discarded.',
+  start:'Start game', resume_t:'Game in progress', resume_d:'{d} · question {i} of {n}', resume_btn:'Continue', back_game:'Back to game', discard:'Discard', discarded:'Game discarded.',
   pv_title:'Preview', pv_base:'<b>{b} pts</b> per correct answer', pv_baseRange:'<b>{a}–{b} pts</b> per correct answer', pv_bonus:'+ up to <b>10</b> for speed',
   pv_level:'Level {i}/5 · {n}', pv_cycle:'Cycles through the five levels', pv_chain:'Each answer opens the next problem.', pv_dec:'Up to 3 decimal places',
   pv_focus:'{r} to review · {n} not studied · {d} mastered', pv_focusEmpty:'No history yet: Focus starts with facts you have not studied.',
@@ -2589,7 +2601,7 @@ function renderSettings() {
   const P = S.prefs;
   const seg = (act, cur, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   paint(`<div class="screen fixed">
-    <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2 class="fit">${t('cfg_title')}</h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2 class="fit">${t('cfg_title')}</h2></div>${S.active ? `<button class="btn primary backgame" data-act="resume">${ic('play')}${t('back_game')}</button>` : ''}</div>
     <div class="scr scrbox" data-scr="cfg"><div class="sgrid">
       <section class="panel sbox"><h3>${t('cfg_theme')}</h3><p class="d">${t('cfg_themeD')}</p>${seg('settheme', P.theme, [['light', t('theme_light')], ['dark', t('theme_dark')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_contrast')}</h3><p class="d">${t('cfg_contrastD')}</p>${seg('setcontrast', P.contrast, [['on', t('on')], ['off', t('off')]])}</section>
@@ -2608,7 +2620,7 @@ function renderSettings() {
         <div class="srow" style="justify-content:flex-start"><button class="btn" data-act="export">${ic('down')}${t('export')}</button><button class="btn" data-act="import">${ic('up')}${t('import')}</button>
         <button class="btn ghost" data-act="intro">${ic('help')}${t('cfg_intro')}</button></div>
         <input type="file" id="impf" accept="application/json,.json" hidden></section>
-    </div></div></div>`);
+    </div><p class="credit"><b>Helvecio Resende Chaves</b> · v${VERSION}</p></div></div>`);
   const r = $('#dur');
   r.addEventListener('input', () => { S.prefs.dur = Math.round(parseFloat(r.value) * 10) / 10; $('#durv').textContent = fmtFixed(S.prefs.dur, 1) + ' s'; save(); });
   $('#impf').addEventListener('change', importBackup);

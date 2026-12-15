@@ -61,6 +61,9 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] Janela pela metade da tela: nada arrasta para os lados; no resumo, as caixas ficam alinhadas numa coluna no centro, e **Repetir partida** e **Voltar ao menu** ficam numa faixa da largura toda, sem o gráfico aparecer ao lado
 - [ ] Janela pequena (por exemplo, um quarto da tela): a partida ocupa a largura da janela, com **Conferir resposta** numa linha só
 - [ ] O brilho em volta de **Repetir partida** e de **Iniciar jogo** termina suave embaixo, sem corte reto
+- [ ] Troca de tema: as bordas e as sombras das caixas mudam junto com o resto, sem escurecer antes
+- [ ] No pé do menu e do resumo aparecem só os botões; o nome e a versão ficam só no fim das Configurações
+- [ ] Com uma partida em andamento, **Voltar à partida** nas Configurações volta à mesma questão
 - [ ] Fonte Atkinson Hyperlegible (Configurações → Fonte): as letras mudam e nada fica cortado
 - [ ] Alto contraste (Configurações) nos dois temas: textos fortes, contornos grossos e fundo apagado em todas as telas
 
@@ -89,6 +92,8 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] A partida ocupa a tela inteira, com o teclado do jogo embaixo, sem rolar e sem espaço vazio, e fica parada ao arrastar o dedo
 - [ ] Telas fixas: nenhuma tela "puxa" ao arrastar o dedo; no menu, **Iniciar jogo** fica preso embaixo enquanto o resto rola, e mudar uma escolha não volta a tela para o topo
 - [ ] No resumo, **Repetir partida** e **Voltar ao menu** ficam presos embaixo; nas estatísticas e nas configurações, o título fica parado e só o conteúdo rola
+- [ ] No pé do menu e do resumo aparecem só os botões, sem o nome e a versão; o nome e a versão ficam no fim das Configurações
+- [ ] Com uma partida em andamento, **Voltar à partida** nas Configurações volta à mesma questão
 - [ ] Fantasma ligado: o marcador e o texto **Fantasma n/10** vão ficando vermelhos quanto mais você fica para trás (vermelho cheio com 3 s) e verdes quanto mais passa à frente
 - [ ] O teclado numérico do jogo funciona e não cobre a conta
 - [ ] Na partida, a conta fica no centro do campo **digite aqui** (o sinal da operação alinhado com o texto)
