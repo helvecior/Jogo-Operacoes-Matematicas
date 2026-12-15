@@ -62,6 +62,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 48 | [Escolha da fonte Atkinson Hyperlegible](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) | [3.12.1](#novidades-da-versão-312) |
 | 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](#novidades-da-versão-312) |
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
+| 51 | [Releases e testes automáticos com o GitHub Actions](#pedido-51--releases-e-testes-automáticos-com-o-github-actions) | — |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -74,6 +75,8 @@ A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
 
 ### Novidades da versão 3.12
+
+**Release v3.12.1** · Fonte para dislexia e alto contraste · Novidades das versões 3.12 e 3.12.1: fonte Atkinson Hyperlegible para quem tem dislexia, modo de alto contraste nos dois temas, selo dourado com brilho na resposta mais rápida, partida sem o contador de tempo do fantasma e conta no centro do campo no celular.
 
 **Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida), [Pedido 48](#pedido-48--escolha-da-fonte-atkinson-hyperlegible), [Pedido 49](#pedido-49--conta-no-centro-do-campo-no-celular) (versão 3.12.1).
 
@@ -93,6 +96,8 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 
 ### Novidades da versão 3.11
 
+**Release v3.11** · Partida no centro, fantasma em movimento e correções · Novidades da versão 3.11: partida no centro e maior no computador, bônus do acerto sem corte, fantasma do resumo em movimento e mais natural, nomes das operações dentro dos botões no celular e partida parada no modo de app do iPhone.
+
 **Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador), [Pedido 39](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) e [Pedido 40](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular).
 
 | Pedido | O que foi feito |
@@ -106,6 +111,8 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 **Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Novo `tests/fantasma-do-resumo.js`: o fantasma se mexe e o texto ondula nos três resultados, e tudo para com as animações desligadas, 24 de 24. Novo `tests/nomes-das-operacoes.js`: os nomes das operações cabem nos botões em quatro larguras, duas línguas, quatro fontes e dois temas, 64 de 64. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
 
 ### Novidades da versão 3.10
+
+**Release v3.10.2** · Tela inteira no celular e correções · Novidades das versões 3.8 a 3.10.2: gráfico do resumo e tabela novos, desenhos do protótipo no fundo, miniatura do link, partida ocupando a tela toda do celular, Esc que volta ao menu, telas sem rolar à toa e as correções do teste no iPhone.
 
 **Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1), [Pedido 28](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular), [Pedido 29](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) e [Pedido 30](#pedido-30--miniatura-do-link-também-no-github-pages) (versão 3.10.2).
 
@@ -2061,6 +2068,40 @@ Todo o pedido trata do processo de teste e está em `docs/tutorial-de-testes.md`
 
 - **Links.** Todos os links e âncoras dos documentos alterados conferidos, inclusive os do tutorial para o modelo de resposta.
 - **Regra.** A seção 9 do `CLAUDE.md`, o modelo da Issue e `docs/testes-em-aparelho.md` dizem a mesma coisa sobre o texto principal.
+
+### Pedido 51 · Releases e testes automáticos com o GitHub Actions
+
+**Versão do jogo:** não muda (só automação e documentos). Issue [#39](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/39).
+
+Enviado pelo usuário no chat do projeto, depois da proposta de usar o GitHub Actions para as releases:
+
+> Com certeza, o que compensa fazer:
+>
+> * fazer o que você sugeriu agora ou;
+> * esperar eu fazer os releases que estão pendentes ou;
+> * o actions consegue fazer os releases de todas as versões até agora (isso não ficaria muitas coisas (uma bagunça talvez...)) ?
+
+**Interpretação.** "Com certeza" aceita a proposta: o GitHub Actions cria a release de cada versão nova que entra no `main`, roda os testes de `tests/` e cria de uma vez as releases antigas que faltam. A resposta às perguntas foi dada no chat: compensa fazer agora, e o Actions cria todas as que faltam. Não vira bagunça, porque o GitHub ordena as releases pela data do commit de cada tag e só a mais nova fica marcada como Latest. A v3.10.2 já existia, mas com a tag no commit do jogo 3.7.1 e sem o arquivo anexado. Refazê-la apaga a release antiga, por isso ela só é refeita se o usuário escrever `v3.10.2` no campo **refazer** do botão.
+
+#### Mudanças no repositório
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Release automática | Quando `game_versions/Operacoes-Pro.html` muda no `main`, o workflow lê a constante `VERSION` e, se a release não existe, cria a tag `vX.Y.Z` no commit do merge e a release marcada como Latest, com o jogo anexado como `Operacoes-Pro-vX.Y.Z.html`. Título e resumo vêm da linha `**Release vX.Y.Z** · título · resumo` da seção "Novidades da versão". Para a 3.12.1, a 3.11 e a 3.10.2, essa linha foi escrita agora. | [`release.yml`](../.github/workflows/release.yml), [`criar-release.sh`](../.github/scripts/criar-release.sh) e `CLAUDE.md`, seção 4 |
+| Testes automáticos | A cada push, em qualquer branch, cada arquivo de `tests/` roda num computador do GitHub com o Playwright e o Chromium, em paralelo. O resultado aparece no commit e no pull request. | [`testes.yml`](../.github/workflows/testes.yml), [`tests/README.md`](../tests/README.md#no-github-actions) e `CLAUDE.md`, seção 6 |
+| Releases antigas | Botão **Run workflow** que cria as releases que faltam da lista, sem marcar nenhuma como Latest e pulando as que já existem. O arquivo anexado sai do próprio commit da versão. | [`releases-antigas.yml`](../.github/workflows/releases-antigas.yml), [`releases-antigas.json`](../.github/releases-antigas.json) e `CLAUDE.md`, seção 4 |
+| Checklist e tutorial | O modelo de pull request pede a linha da release e os testes do Actions; o tutorial de testes diz que a release sai sozinha depois do merge. | [Modelo de pull request](../.github/pull_request_template.md), [Tutorial de testes](tutorial-de-testes.md#5-o-que-acontece-depois) e `CLAUDE.md`, seção 8 |
+
+#### O que não pertence a nenhum módulo
+
+Todo o pedido trata do processo de entrega, e não das regras do jogo, por isso nenhum módulo mudou. A lista das releases antigas usa os mesmos títulos e textos preparados em `/mnt/project-files/releases/`. O arquivo de cada versão foi conferido byte a byte com o arquivo guardado no commit daquela versão.
+
+#### Verificação
+
+- **Simulação.** Os dois workflows de release rodaram no ambiente do Claude com um `gh` falso, que só anota os comandos: criaria v1.0, v1.2, v1.3, v3.0, v3.5, v3.8.1 e v3.11 sem Latest, avisaria que a tag da v3.10.2 está no commit errado e, com `v3.10.2` em **refazer**, apagaria e criaria de novo no commit `2d4cc4f`. A release automática leu a versão 3.12.1 e a linha da release, e recusou criar a tag quando ela já existia em outro commit.
+- **Testes.** Os 11 arquivos de `tests/` passaram no ambiente do Claude. No GitHub Actions, 10 de 11 passaram. O `tests/nomes-das-operacoes.js` falhou em 2 dos 80 casos: no iPhone 13, com a Atkinson Hyperlegible em inglês, **Multiplication** passa 1 px do espaço dele no botão. Lá o negrito dessa fonte sai mais largo que aqui, e o ajuste do jogo (`fitText`) diminui a letra uma vez só, sem conferir de novo. É uma falha pequena do jogo, que o computador do GitHub revelou, e ficou na Issue [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40) para o próximo ciclo. A linha FALHA desse teste passou a mostrar a largura do texto e do espaço.
+- **Falhas no resumo.** Cada linha FALHA de um teste aparece como aviso no resumo do commit e do pull request, sem abrir o registro completo.
+- **Links.** Links e âncoras dos documentos alterados conferidos.
 
 ## Parte 3 · Antes da edição Pro
 

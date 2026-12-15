@@ -1,0 +1,66 @@
+[
+  {
+    "tag": "v1.0",
+    "commit": "5a436651cb284d2a2658532f06ad7c7ad18703f0",
+    "arquivo": "Programa/Código do jogo executavel.html",
+    "anexo": "Operacoes-Prototipo-v1.0.html",
+    "titulo": "Primeiro protótipo em HTML",
+    "resumo": "Primeira versão jogável, feita com o ChatGPT (13 de novembro de 2026). O título da página mostra \"Teste 3.0\"."
+  },
+  {
+    "tag": "v1.2",
+    "commit": "1d48c860d0cc68dac6ef34b288d758de8844ebfb",
+    "arquivo": "game_versions/Codigo-do-jogo.html",
+    "anexo": "Operacoes-Prototipo-v1.2.html",
+    "titulo": "Protótipo para o iPhone",
+    "resumo": "Versão do protótipo feita para o iPhone, que passou a ser o `Codigo-do-jogo.html` (24 de novembro de 2026). Primeira versão com os módulos em `docs/`."
+  },
+  {
+    "tag": "v1.3",
+    "commit": "5a25747bc2a2c8f730f8dc9d254201e7d1edfee8",
+    "arquivo": "game_versions/Codigo-do-jogo.html",
+    "anexo": "Operacoes-Prototipo-v1.3.html",
+    "titulo": "Último protótipo antes da edição Pro",
+    "resumo": "Última versão feita com o ChatGPT (30 de novembro de 2026): estatísticas novas, transição dos menus com ilustrações e o módulo de pontuação novo. O rodapé ainda mostra \"v1.2 · dev\"."
+  },
+  {
+    "tag": "v3.0",
+    "commit": "6e7957ebfd528a644b57e0dc710cac2a836ce360",
+    "arquivo": "game_versions/Operacoes-Pro.html",
+    "anexo": "Operacoes-Pro-v3.0.html",
+    "titulo": "Edição Pro",
+    "resumo": "Primeira versão da edição Pro, escrita do zero com o Claude (8 de dezembro de 2026): um único arquivo offline para computador e celular, com os modos Corrente e Foco, fantasma do recorde, mapa de calor da tabuada, teclado numérico na tela e backup do histórico."
+  },
+  {
+    "tag": "v3.5",
+    "commit": "0c7a76e524b57c3d5d9c4c3900f09e824ae6c18a",
+    "arquivo": "game_versions/Operacoes-Pro.html",
+    "anexo": "Operacoes-Pro-v3.5.html",
+    "titulo": "Fantasma opcional e telas sem rolagem lateral",
+    "resumo": "Edição Pro 3.5 (10 de dezembro de 2026): explosão de pontos no fim da partida e gráfico de velocidade (da 3.4), fantasma opcional, botão de comparação no resumo e nenhuma tela arrastando para os lados no celular."
+  },
+  {
+    "tag": "v3.8.1",
+    "commit": "db03afa4834af7f9754ae537b53d8f8a77afab84",
+    "arquivo": "game_versions/Operacoes-Pro.html",
+    "anexo": "Operacoes-Pro-v3.8.1.html",
+    "titulo": "Resumo legível e tema escuro com mais contraste",
+    "resumo": "Edição Pro 3.8.1 (10 de dezembro de 2026): pausa que só congela o tempo (da 3.7), gráfico do resumo legível, melhor resposta em ouro, tabela nova, tema escuro com mais contraste e colunas do gráfico que alternam ao clicar."
+  },
+  {
+    "tag": "v3.10.2",
+    "commit": "2d4cc4f4728427e706937909aefefdb9e701b303",
+    "arquivo": "game_versions/Operacoes-Pro.html",
+    "anexo": "Operacoes-Pro-v3.10.2.html",
+    "titulo": "Tela inteira no celular e correções",
+    "resumo": "Novidades das versões 3.8 a 3.10.2: gráfico do resumo e tabela novos, desenhos do protótipo no fundo, miniatura do link, partida ocupando a tela toda do celular, Esc que volta ao menu, telas sem rolar à toa e as correções do teste no iPhone."
+  },
+  {
+    "tag": "v3.11",
+    "commit": "94194d509e94fdf0b3e575b29036130e3b990302",
+    "arquivo": "game_versions/Operacoes-Pro.html",
+    "anexo": "Operacoes-Pro-v3.11.html",
+    "titulo": "Partida no centro, fantasma em movimento e correções",
+    "resumo": "Novidades da versão 3.11: partida no centro e maior no computador, bônus do acerto sem corte, fantasma do resumo em movimento e mais natural, nomes das operações dentro dos botões no celular e partida parada no modo de app do iPhone."
+  }
+]
