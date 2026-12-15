@@ -218,6 +218,8 @@ main[inert]{pointer-events:none}
 .btn:hover{background:var(--surface-3)}
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--primary);color:var(--on-primary);border-color:transparent;box-shadow:0 12px 30px -14px var(--primary)}
+/* nos botões presos no pé da tela, o brilho é mais curto, para caber inteiro (sem corte) no espaço de baixo da faixa */
+.resbar .btn.primary,.startbar .btn.primary{box-shadow:0 8px 20px -12px var(--primary)}
 .btn.primary:hover{filter:brightness(1.06)}
 /* botão Conferir no estilo da versão anterior: verde-menta, texto escuro e borda inferior em relevo que afunda ao tocar */
 .btn.checkbtn,.kp .ok{background:var(--check-bg);color:var(--check-fg);border-color:transparent;box-shadow:0 3px 0 var(--check-edge);border-radius:12px;font-weight:720}
@@ -894,7 +896,7 @@ main>.screen{flex:1 1 auto;min-height:0}
   #rv>.tablewrap{max-height:none;flex:0 1 auto;min-height:0;overscroll-behavior:contain}
   #rv>.speed{flex:0 1 auto;min-height:0;overflow-y:auto}
   .splot{height:clamp(130px,calc(100dvh - 450px),300px)}
-  .resbar{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px}
+  .resbar{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;padding-bottom:4px}
 }
 /* janela baixa no computador: o menu fica mais compacto para caber sem rolar */
 @media (min-width:981px) and (max-height:820px){
@@ -924,7 +926,7 @@ main>.screen{flex:1 1 auto;min-height:0}
   .preview{padding:10px 14px 10px}.pv-top{margin-bottom:2px}.pv-expr{min-height:46px}.pv-foot{margin-top:6px}
   .tile{height:40px}.grp.sm .tile{height:34px}
   .ghostline{padding:7px 12px;font-size:.84rem}
-  .startbar{padding:12px 20px 14px}.startbar .btn.big{min-height:50px}
+  .startbar{padding:12px 20px 16px}.startbar .btn.big{min-height:50px}
   .res-actions .btn,.resbar .btn{min-height:46px}
 }
 /* celular e janelas estreitas (uma coluna): a tela inteira rola dentro da própria caixa e os botões principais ficam
@@ -936,7 +938,7 @@ main>.screen{flex:1 1 auto;min-height:0}
   .config{display:contents}
   .cfgbody{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
   /* faixa presa no pé: ocupa a largura toda, com fundo próprio e uma linha em cima; o conteúdo some por baixo dela */
-  .startbar,.resbar{position:sticky;bottom:0;z-index:3;margin:0 -6px;padding:12px max(6px,calc((100% - 748px) / 2)) 8px;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 18px -12px rgb(0 0 0 / .45)}
+  .startbar,.resbar{position:sticky;bottom:0;z-index:3;margin:0 -6px;padding:12px max(6px,calc((100% - 748px) / 2)) 16px;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 18px -12px rgb(0 0 0 / .45)}
   .screen.res{gap:14px;align-items:stretch}
   /* janela estreita no computador (ou tablet): as caixas do resumo formam uma coluna centralizada, todas da mesma largura */
   .screen.res>:not(.resbar){width:100%;max-width:760px;margin-inline:auto}
@@ -985,7 +987,7 @@ main>.screen{flex:1 1 auto;min-height:0}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.14.1';
+const VERSION = '3.14.2';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

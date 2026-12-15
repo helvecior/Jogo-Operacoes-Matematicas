@@ -60,6 +60,7 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] No resumo, o fantasma da comparação se mexe e o texto ondula (nasceu, venceu e chegou antes); ele fica verde quando você vence e vermelho quando chega antes
 - [ ] Janela pela metade da tela: nada arrasta para os lados; no resumo, as caixas ficam alinhadas numa coluna no centro, e **Repetir partida** e **Voltar ao menu** ficam numa faixa da largura toda, sem o gráfico aparecer ao lado
 - [ ] Janela pequena (por exemplo, um quarto da tela): a partida ocupa a largura da janela, com **Conferir resposta** numa linha só
+- [ ] O brilho em volta de **Repetir partida** e de **Iniciar jogo** termina suave embaixo, sem corte reto
 - [ ] Fonte Atkinson Hyperlegible (Configurações → Fonte): as letras mudam e nada fica cortado
 - [ ] Alto contraste (Configurações) nos dois temas: textos fortes, contornos grossos e fundo apagado em todas as telas
 

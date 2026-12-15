@@ -15,6 +15,9 @@
 //  - Partida em janela pequena (#51). No computador com janelas de 390 × 560, 440 × 330 e 600 × 480, a partida ocupa a
 //    largura da janela, o campo tem pelo menos 130 px (mesmo com as fontes mais largas do GitHub) e, a partir de
 //    400 px, Conferir resposta fica numa linha só, sem cortar o texto.
+//  - Brilho inteiro (versão 3.14.2, teste da 3.14.1). O brilho em volta de Repetir partida (resumo) e de Iniciar jogo
+//    (menu) cabe inteiro dentro da caixa que corta o que passa da borda, sem a linha reta de corte embaixo: no
+//    computador (1536 × 684 e 1366 × 860) e no iPhone 13, nos dois temas.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
@@ -138,6 +141,25 @@ async function partidaPequena(browser) {
   }
 }
 
+async function brilho(browser) {
+  const casos = [['computador 1536x684', PC(1536, 684)], ['computador 1366x860', PC(1366, 860)], ['iPhone 13', devices['iPhone 13']]];
+  for (const [nome, opcoes] of casos) for (const tema of ['dark', 'light']) for (const tela of ['res', 'home']) {
+    const { ctx, page } = await abrir(browser, opcoes, { theme: tema });
+    if (tela === 'res') await page.evaluate(() => demoGhost('lost'));
+    const r = await page.evaluate(t => {
+      const bt = document.querySelector(t === 'res' ? '.resbar .btn.primary' : '.startbar .btn.primary');
+      const sh = getComputedStyle(bt).boxShadow.match(/(-?[\d.]+)px/g).map(parseFloat); // x, y, blur, spread
+      const alcance = sh[1] + sh[2] + (sh[3] || 0); // a sombra desce o deslocamento mais o desfoque, menos o encolhimento
+      let e = bt.parentElement; while (e && getComputedStyle(e).overflowY === 'visible' && getComputedStyle(e).overflowX === 'visible') e = e.parentElement;
+      const caixa = e.getBoundingClientRect(), borda = parseFloat(getComputedStyle(e).borderBottomWidth) || 0;
+      const corte = caixa.bottom - borda; // a caixa corta o que passa da borda de dentro dela
+      return { folga: corte - (bt.getBoundingClientRect().bottom + alcance) };
+    }, tela);
+    conferir(r.folga >= -0.5, `${nome} (${tema === 'dark' ? 'escuro' : 'claro'}) ${tela === 'res' ? 'Repetir partida' : 'Iniciar jogo'}: brilho inteiro, ${r.folga.toFixed(1)}px de folga embaixo`);
+    await ctx.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   console.log('Fantasma em degradê (#47)'); await degrade(browser);
@@ -145,6 +167,7 @@ async function partidaPequena(browser) {
   console.log('Resumo em janela estreita (#49)'); await resumoEstreito(browser);
   console.log('Faixa presa no pé (#50)'); await faixa(browser);
   console.log('Partida em janela pequena (#51)'); await partidaPequena(browser);
+  console.log('Brilho inteiro dos botões presos (3.14.2)'); await brilho(browser);
   await browser.close();
   console.log(falhas ? `${falhas} falha(s)` : 'todos passaram');
   process.exit(falhas ? 1 : 0);
