@@ -9,12 +9,19 @@ Origem de cada regra: **(usuário)** foi pedida pelo usuário; **(ambiente)** ve
 - **(usuário)** Este arquivo fica na raiz do repositório, com o nome `CLAUDE.md`, que o Claude Code lê sozinho em toda sessão. O `README.md` tem um link para ele. Não há outra cópia das regras: as instruções do projeto só mandam consultar este arquivo.
 - **(usuário)** Quando o usuário pedir para inserir, mudar ou remover uma regra, este arquivo é atualizado na seção certa, no mesmo trabalho, com a origem marcada, e o commit vai junto.
 - **(prática)** Ao atualizar uma regra, mudar o texto existente em vez de acrescentar uma regra que contradiga a anterior.
-- **(prática)** Números que mudam sempre (versão atual, último pedido) não ficam escritos aqui: a versão está na constante `VERSION` do jogo e o último pedido está no índice de `docs/versoes-e-pedidos.md`.
+- **(prática)** Números que mudam sempre (versão atual, último pedido) não ficam escritos aqui: a versão está na constante `VERSION` do jogo e os pedidos estão nas Issues com a etiqueta `pedido`.
 
 ## 1. Pedidos
 
-- **(usuário)** O usuário pode mandar vários pedidos numa mensagem, numa lista numerada. Cada item vira um "Pedido N" no registro e um commit próprio. Se dois itens mexem na mesma coisa, o Claude avisa que os juntou. Um item que é só pergunta não gera commit.
-- **(prática)** Quando um pedido for ambíguo, escolher a leitura mais provável, fazer, e deixar a interpretação explícita na resposta e no registro de pedidos.
+- **(usuário)** O usuário pode mandar vários pedidos numa mensagem, numa lista numerada. Cada item vai para a Issue dele e ganha um commit próprio. Se dois itens mexem na mesma coisa, o Claude avisa que os juntou. Um item que é só pergunta não gera Issue nem commit.
+- **(usuário)** **Pedidos nas Issues.** Cada pedido fica registrado na Issue da coisa que ele pede (`bug`, `enhancement` ou `documentation`), com a etiqueta `pedido` junto. Não existe Issue só de pedido. O número do pedido é o número da Issue. Vale também para as correções que entrarem nos pull requests já abertos.
+  - Pedido de algo novo: a Issue começa com a parte **Pedido**, sempre no mesmo formato: o texto do usuário palavra por palavra, como citação (`>`), e a linha **Data:** · **Origem:** (chat do projeto, conversa de uma thread ou resposta do teste da versão X). Depois vem "O que fazer". Dentro das citações, títulos (`#`) viram negrito.
+  - Pedido sobre algo que tem Issue aberta: um comentário nela, no mesmo formato.
+  - Pedido sobre algo de uma Issue fechada: uma Issue nova, com "Relacionada à #N" no texto. A Issue fechada só é reaberta quando o que ela entregou não funcionou, por exemplo quando o bug voltou. Assim cada Issue fechada conta a história de uma entrega só.
+  - As respostas do modelo de teste também são pedidos: cada ❌ vira `bug`, e cada 🟡 e cada 💡 vira `enhancement`, todas com `pedido` e com o trecho da resposta citado.
+  - O que foi feito fica num comentário na Issue, com o link do pull request e o que mudou em cada arquivo.
+  - Os pedidos numerados de antes desta regra ("Pedido 1" em diante) continuam em `docs/versoes-e-pedidos.md`, como histórico. Separar as novidades num arquivo próprio e ligar esse histórico às Issues fica para a Issue #57, depois dos merges das versões 3.13 e 3.14.
+- **(prática)** Quando um pedido for ambíguo, escolher a leitura mais provável, fazer, e deixar a interpretação explícita na resposta e na Issue do pedido.
 - **(usuário)** Organização no projeto: o usuário escreve no chat do projeto e o coordenador decide a thread. Uma thread por objetivo; assunto novo abre thread nova com título que descreve o objetivo.
 
 ## 2. Documentação
@@ -22,11 +29,10 @@ Origem de cada regra: **(usuário)** foi pedida pelo usuário; **(ambiente)** ve
 Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário precisar pedir.
 
 - **(usuário)** **Módulos.** `docs/modulos/*.md` e `docs/arte/README.md` descrevem só as regras do jogo atual, as que o Claude usa para escrever, manter e corrigir o código. Não há separação entre versão antiga e edição Pro: a edição Pro é a continuação da versão antiga. Quando uma regra muda, o texto do módulo é reescrito; regra que o jogo não segue mais sai do módulo. Antes de tirar uma regra, ela é conferida no código. Cada novidade ganha uma caixa `- [ ]` em "Como verificar".
-- **(usuário)** **Versões e pedidos.** `docs/versoes-e-pedidos.md` é o único documento de histórico, com um índice no topo:
-  - Parte 1, "Novidades da versão X": resumo das novidades de cada versão, com a linha **Pedidos:** e os **Testes.**
-  - Parte 2, "Pedido N · título": o pedido copiado palavra por palavra como citação (`>`), a linha **Versão do jogo:**, a tabela `Pedido | O que foi feito | Onde está registrado` e as subseções "O que não pertence a nenhum módulo" e "Verificação".
+- **(usuário)** **Versões e pedidos.** `docs/versoes-e-pedidos.md` é o documento de histórico, com um índice no topo. Os pedidos novos não entram nele: ficam nas Issues (seção 1).
+  - Parte 1, "Novidades da versão X": resumo das novidades de cada versão, com a linha **Pedidos:** (os números das Issues, como #56) e os **Testes.** O índice ganha o link de cada versão nova.
+  - Parte 2, "Pedido N · título": os pedidos numerados de antes da regra das Issues, como histórico. Não ganha pedidos novos.
   - Parte 3: os pedidos e relatórios de antes da edição Pro.
-  - O índice ganha uma linha a cada pedido. Dentro das citações, títulos (`#`) viram negrito, para não atrapalhar o sumário do documento.
 - **(usuário)** **README.** O `README.md` não repete as novidades nem o número da versão: só diz como abrir o jogo e aponta para `docs/versoes-e-pedidos.md`.
 - **(usuário)** Não há relatórios separados nem outros arquivos de prompts.
 - **(usuário)** O tutorial para o usuário modificar e testar a animação de fim de partida acompanha qualquer mudança nela. Arquivo: `docs/tutorial-animacao-transicao.md`.
@@ -82,7 +88,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
   1. Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Mostrar o resultado real, como "42 de 42 passaram", e o resultado dos testes automáticos do GitHub Actions no último commit.
   2. Versão aumentada na constante `VERSION`, que aparece no rodapé.
   3. Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
-  4. `docs/versoes-e-pedidos.md` com o pedido, as novidades da versão e o índice.
+  4. Cada pedido na sua Issue, com a etiqueta `pedido` e o comentário do que foi feito. `docs/versoes-e-pedidos.md` com as novidades da versão e o índice.
   5. Links e âncoras dos documentos alterados conferidos.
   6. Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
   7. Jogo republicado no mesmo artifact.
@@ -92,13 +98,13 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 
 ## 9. Pendências (Issues no GitHub)
 
-- **(usuário)** Pendências, ideias e bugs viram Issues no GitHub, em português. Só os rótulos ficam em inglês: `bug` (defeito), `enhancement` (ideia ou melhoria), `documentation` (documentos), `device-test` (teste em aparelho de verdade) e `waiting-for-owner` (espera uma decisão ou ação do usuário).
+- **(usuário)** Pendências, ideias e bugs viram Issues no GitHub, em português. Os rótulos ficam em inglês, menos `pedido`: `bug` (defeito), `enhancement` (ideia ou melhoria), `documentation` (documentos), `device-test` (teste em aparelho de verdade), `waiting-for-owner` (espera uma decisão ou ação do usuário) e `pedido` (tem um pedido do usuário, palavra por palavra; veja a seção 1).
 - **(usuário)** O que fica pendente numa entrega vira uma Issue, com a descrição do que falta fazer. Antes de começar um trabalho, o Claude consulta as Issues abertas.
 - **(usuário)** **Issues de teste.** Cada versão ganha uma Issue de teste em aparelho de verdade, aberta pelo modelo `.github/ISSUE_TEMPLATE/teste-em-aparelho.md`. O texto principal da Issue tem só a versão, o link para testar, as Issues resolvidas no teste, os pull requests envolvidos, as novidades em poucas palavras e um link para o tutorial `docs/tutorial-de-testes.md`. Como testar e como responder fica só no tutorial, que vale para toda versão, e não se repete nas Issues. Logo depois de abrir, o Claude posta dois comentários prontos, copiados de `docs/testes-em-aparelho.md`: **Teste no computador** e **Teste no celular**, com os itens do navegador Brave, que o usuário usa. Em cada comentário, o Claude preenche "Novidades desta versão" com o que a versão mudou. Se uma Issue de teste cobrir mais de uma versão, os comentários dizem quais. Quando uma regra do jogo muda, as listas de `docs/testes-em-aparelho.md` mudam junto.
 - **(usuário)** **Modelo de resposta do teste.** O modelo de resposta é genérico, igual em toda versão, e fica em `docs/testes-em-aparelho.md` e na página privada [Modelo de resposta do teste](https://claude.ai/artifact/At4K3L1Pf42Hg3BzNWXpkt) (artifact `50033880-5f4a-4262-ba86-a3cb51c4a26d`), com botão Copiar. O usuário escreve só o que não funcionou (❌), o que funciona mas deve ficar diferente (🟡), o que não testou (⏭) e as ideias novas (💡). Tudo o que ele não escrever conta como testado e correto.
 - **(usuário)** Para pedir a solução, o usuário dá a ordem no chat do projeto, por exemplo "resolva a #7". Detalhes a mais vão no chat ou num comentário na Issue.
-- **(usuário)** **Resultado dos testes em aparelho.** O usuário não edita os comentários das Issues de teste. Ele conta no chat o que deu errado, de preferência pelo modelo de resposta. O Claude anota tudo na Issue de teste: marca as caixas dos itens que o usuário não citou, deixa vazias as do que falhou ou não foi testado, escreve "Em partes:" ao lado do item que deve ficar diferente, com a explicação, e lista os problemas em "Problemas encontrados", cada um com a Issue `bug` ou `enhancement` que ele abriu. Se não der para saber a que item um problema se refere, ele pergunta antes de marcar.
-- **(usuário)** O commit ou o PR que resolve uma Issue leva `Closes #N` na mensagem; a Issue fecha quando o PR entra no `main`. O pedido em `docs/versoes-e-pedidos.md` cita o número da Issue.
+- **(usuário)** **Resultado dos testes em aparelho.** O usuário não edita os comentários das Issues de teste. Ele conta no chat o que deu errado, de preferência pelo modelo de resposta. O Claude anota tudo na Issue de teste: marca as caixas dos itens que o usuário não citou, deixa vazias as do que falhou ou não foi testado, escreve "Em partes:" ao lado do item que deve ficar diferente, com a explicação, e lista os problemas em "Problemas encontrados", cada um com a Issue `bug` ou `enhancement` que ele abriu, com a etiqueta `pedido` (seção 1). Se não der para saber a que item um problema se refere, ele pergunta antes de marcar.
+- **(usuário)** O commit ou o PR que resolve uma Issue leva `Closes #N` na mensagem; a Issue fecha quando o PR entra no `main`. Antes do merge, a Issue recebe o comentário do que foi feito.
 - **(usuário)** **Painel de pendências.** O sumário fixo do que está em andamento e do que falta resolver é a página privada [Painel do projeto](https://claude.ai/artifact/HiqAtur82apVj7hoPu4gqv), um artifact do Claude (slug `87696639-c812-43b9-b1e1-851f004f4289`). Ela tem três seções: **Com você** (o que só o usuário pode fazer), **Com o Claude** e **Em discussão**, e uma lista de **Feitos**. Cada item tem link para o lugar que o resolve: PR, Issue, Settings, release ou thread. O Claude atualiza o painel sempre que algo termina ou passa a precisar do usuário: acrescenta, corrige ou marca como feito. O usuário pode escrever itens dele no campo do topo e marcar o que fez; o Claude não apaga um item escrito pelo usuário sem ele pedir. As Issues continuam sendo o registro de cada pendência; o painel só junta tudo num lugar.
 
 ## 10. Estilo de resposta
@@ -111,8 +117,8 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 
 - **(usuário)** Uma fonte para cada assunto. Este arquivo trata só do processo: como pedir, documentar, versionar, testar e entregar. As regras do jogo (comportamento, telas, cores, animações e decisões de design) ficam só nos módulos: `docs/modulos/*.md` e `docs/arte/README.md`. Não são repetidas aqui.
 - **(usuário)** Antes de mudar qualquer coisa no jogo, abrir o mapa dos módulos no `README.md` ("Onde fazer cada alteração") e ler o módulo da área.
-- **(usuário)** Nada nos módulos muda sem um pedido do usuário. O motivo de cada mudança fica em `docs/versoes-e-pedidos.md`.
+- **(usuário)** Nada nos módulos muda sem um pedido do usuário. O motivo de cada mudança fica na Issue do pedido.
 
 ## 12. Vocabulário do usuário
 
-- **(prática)** "Modo" no sentido de "módulo", quando o pedido fala em registrar algo "no modo certo". As demais interpretações de pedidos ficam registradas no próprio pedido, em `docs/versoes-e-pedidos.md`.
+- **(prática)** "Modo" no sentido de "módulo", quando o pedido fala em registrar algo "no modo certo". As demais interpretações de pedidos ficam registradas na Issue do próprio pedido.
