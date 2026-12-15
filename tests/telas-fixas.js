@@ -12,7 +12,8 @@
 // Parte 2 (teclado na tela no computador, Issue #23). Com Configurações → Teclado na tela → Sempre, a partida cabe na
 // janela em seis tamanhos, com o teclado inteiro à vista.
 // Parte 3 (fantasma vermelho, Issue #37). Com o fantasma ligado, o marcador e o texto "Fantasma n/10" ficam vermelhos
-// quando o jogador está atrás, verdes quando está à frente e neutros no empate.
+// quando o jogador está 3 s atrás, verdes quando está 4 s à frente e neutros no empate. O degradê entre esses pontos
+// (versão 3.14.1, Issue #47) é conferido em ajustes-3-14-1.js.
 // Parte 4 (nomes das operações, Issue #40). Com uma letra que não encolhe na proporção do tamanho (espaço fixo entre as
 // letras, de 2 px, que imita o negrito largo da Atkinson no computador do GitHub; com um só ajuste, Multiplication
 // passaria 3 px do botão no iPhone 13), o nome de cada operação continua cabendo no botão (aqui não se exige letra
@@ -143,14 +144,15 @@ async function parte3(browser) {
       const px = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
       const ref = n => { const d = document.createElement('i'); d.style.color = `var(--${n})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return px(c); };
       const igual = (a, b) => a.every((x, i) => Math.abs(x - b[i]) <= 3);
-      const estado = (ms, feitas) => {
-        G.mc = new Clock(ms); G.m.qs = Array.from({ length: feitas }, () => ({ op: 'add', a: 1, b: 1, ansM: 2000, dec: 0, e: 0, t: 1000, bT: 0, pT: 10 }));
+      const estado = (ms, feitas, tq = 1000) => {
+        G.mc = new Clock(ms); G.m.qs = Array.from({ length: feitas }, () => ({ op: 'add', a: 1, b: 1, ansM: 2000, dec: 0, e: 0, t: tq, bT: 0, pT: 10 }));
         updateGhost();
         const tg = document.querySelector('#tg'), tl = document.querySelector('#tl');
         tg.style.transition = tl.style.transition = 'none';
         return { st: tg.dataset.st, cor: px(getComputedStyle(tg).color), borda: px(getComputedStyle(tg).borderTopColor), texto: px(getComputedStyle(tl).color), txt: tl.textContent };
       };
-      const atras = estado(7000, 1), frente = estado(4500, 4), empate = estado(4500, 2);
+      // atrás 3 s, à frente 4 s (cor cheia) e empate exato (o jogador e o fantasma resolveram 2 questões em 4 s)
+      const atras = estado(7000, 1), frente = estado(4500, 4), empate = estado(4000, 2, 2000);
       return { atras: atras.st === 'behind' && igual(atras.cor, ref('bad')) && igual(atras.borda, ref('bad')) && igual(atras.texto, ref('bad')), txt: atras.txt,
         frente: frente.st === 'ahead' && igual(frente.cor, ref('ok')) && igual(frente.texto, ref('ok')),
         empate: empate.st === 'even' && !igual(empate.cor, ref('bad')) && !igual(empate.cor, ref('ok')) };

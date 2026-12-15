@@ -352,11 +352,13 @@ main[inert]{pointer-events:none}
 .mk.me{background:var(--hue);box-shadow:0 0 0 4px color-mix(in srgb,var(--hue) 25%,transparent);z-index:2}
 .mk.gh{border:2px dashed var(--muted);background:var(--surface);color:var(--muted);transition:left .25s linear}
 .mk.gh svg{width:12px;height:12px}
-/* cor do fantasma na disputa: vermelho quando o jogador ficou para trás, verde quando passou à frente */
+/* cor do fantasma na disputa, em degradê: o script põe em --gk quanto da cor entra (0% no empate, 100% a partir de 3 s
+   de distância); vermelho quando o jogador ficou para trás, verde quando passou à frente */
 .mk.gh,.track .tl{transition:left .25s linear,color .3s,border-color .3s,background .3s,box-shadow .3s}
-.mk.gh[data-st=behind]{color:var(--bad);border-color:var(--bad);border-style:solid;background:color-mix(in srgb,var(--bad) 16%,var(--surface));box-shadow:0 0 10px color-mix(in srgb,var(--bad) 45%,transparent)}
-.mk.gh[data-st=ahead]{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
-.track .tl[data-st=behind]{color:var(--bad)}.track .tl[data-st=ahead]{color:var(--ok)}
+.mk.gh[data-st=behind],.track .tl[data-st=behind]{--gc:var(--bad)}
+.mk.gh[data-st=ahead],.track .tl[data-st=ahead]{--gc:var(--ok)}
+.mk.gh:is([data-st=behind],[data-st=ahead]){color:color-mix(in srgb,var(--gc) var(--gk,100%),var(--muted));border-color:color-mix(in srgb,var(--gc) var(--gk,100%),var(--muted));border-style:solid;background:color-mix(in srgb,var(--gc) var(--gkb,24%),var(--surface));box-shadow:0 0 12px color-mix(in srgb,var(--gc) var(--gkg,60%),transparent)}
+.track .tl:is([data-st=behind],[data-st=ahead]){color:color-mix(in srgb,var(--gc) var(--gk,100%),var(--muted))}
 .track .tl{font-size:.72rem;color:var(--muted);font-weight:700;margin-left:14px;white-space:nowrap;min-width:64px;text-align:right}
 .track .tl:empty{display:none}
 .stage{position:relative;container-type:inline-size;padding:clamp(28px,6vw,56px) 18px clamp(22px,4vw,34px);text-align:center;overflow:hidden}
@@ -439,6 +441,7 @@ kbd{font:700 .75rem var(--mono);padding:2px 6px;border-radius:6px;border:1px sol
    Entrada: nasce do chão (primeira partida), dá um pulinho de alegria (vitória) ou chega deslizando pela direita (atraso). */
 .verdict.gv{gap:14px;padding:12px 16px 12px 12px;--gc:color-mix(in srgb,var(--text) 72%,transparent)}
 .verdict.gv.win{--gc:var(--ok)}
+.verdict.gv.lost{--gc:var(--bad)}
 .gv.await-reveal:not(.go) *{animation-play-state:paused!important}
 .gstage{position:relative;width:46px;height:54px;flex:none;pointer-events:none}
 .gclip{position:absolute;left:-70px;right:-70px;bottom:0;height:130px;overflow:hidden}
@@ -840,6 +843,9 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
 @media (max-width:640px){
   [data-screen=game] main{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  /* a partida ocupa a largura da janela também sem o teclado do jogo (janela pequena no computador) */
+  [data-screen=game] .game{width:100%}
+  .game:not(.haskp) .ans{flex:1 1 0;min-width:0}
   .game.haskp{display:flex;flex-direction:column}
   .game.haskp .stage{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
   .game.haskp .kp button{height:clamp(46px,8.2dvh,76px)}
@@ -847,6 +853,7 @@ html[data-screen=game],html[data-screen=game] body{overscroll-behavior:none}
   .game.haskp .ans{height:clamp(50px,7.4dvh,66px)}
 }
 @media (max-width:640px) and (max-height:640px){.game.haskp .kp button{height:clamp(40px,7dvh,60px)}.game.haskp .ans{height:48px}main{padding-top:8px}.kp button{height:44px;border-radius:12px}.ans{height:48px}.stage{padding-top:12px}.ansrow{margin-top:10px}.track{height:32px}}
+@media (min-width:400px) and (max-width:640px){.game:not(.haskp) .btn.checkbtn.big{flex:none;white-space:nowrap}}
 @media (max-width:430px){.brand-t{display:none}.tools{gap:0}}
 @media (max-width:380px){td:first-child,th:first-child{display:none}th,td{padding-left:.3em;padding-right:.3em}td:nth-child(2),th:nth-child(2){padding-left:.6em}td:last-child,th:last-child{padding-right:.6em}td:nth-child(2){min-width:4.6em}.quick{grid-template-columns:1fr 1fr}.quick .qk:last-child{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
 
@@ -928,12 +935,15 @@ main>.screen{flex:1 1 auto;min-height:0}
   .screen.home{gap:24px;align-items:stretch}
   .config{display:contents}
   .cfgbody{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-  .startbar,.resbar{position:sticky;bottom:0;z-index:3;padding:16px 0 8px;margin-top:-22px;background:linear-gradient(transparent,var(--bg) 16px)}
-  .screen.res{gap:14px}
+  /* faixa presa no pé: ocupa a largura toda, com fundo próprio e uma linha em cima; o conteúdo some por baixo dela */
+  .startbar,.resbar{position:sticky;bottom:0;z-index:3;margin:0 -6px;padding:12px max(6px,calc((100% - 748px) / 2)) 8px;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 18px -12px rgb(0 0 0 / .45)}
+  .screen.res{gap:14px;align-items:stretch}
+  /* janela estreita no computador (ou tablet): as caixas do resumo formam uma coluna centralizada, todas da mesma largura */
+  .screen.res>:not(.resbar){width:100%;max-width:760px;margin-inline:auto}
   .res-l{display:grid;gap:12px}
   .res-right{display:grid;gap:12px}
   #rv>.tablewrap{max-height:none}
-  .resbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:-10px}
+  .resbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .resbar .btn{min-height:52px;padding:0 8px;gap:6px;font-size:.94rem;line-height:1.15;white-space:normal;text-align:center}
   .resbar .btn svg.i{width:18px;height:18px}
 }
@@ -975,7 +985,7 @@ main>.screen{flex:1 1 auto;min-height:0}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.14';
+const VERSION = '3.14.1';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2055,14 +2065,29 @@ function updateGhost() {
   tl.textContent = t('ghost') + ' ' + gs + '/' + m.count;
 }
 /** Quantas questões o fantasma já resolveu neste instante. Move o marcador dele na barra e pinta o fantasma conforme a
- *  disputa (Partida → Fantasma do recorde): vermelho quando o jogador ficou para trás, verde quando passou à frente e
- *  neutro quando os dois estão empatados. O texto "Fantasma n/10" ganha a mesma cor. */
+ *  distância em segundos (Partida → Fantasma do recorde): neutro no empate, cada vez mais vermelho quanto mais o jogador
+ *  fica para trás e cada vez mais verde quanto mais passa à frente, com a cor cheia a partir de 3 s. O texto
+ *  "Fantasma n/10" ganha a mesma cor. */
+function ghostLead() {
+  const m = G.m, cum = m.ghost.cum, el = G.mc.ms, solved = Math.min(m.qs.length, cum.length);
+  // vantagem no último acerto: quanto antes (ou depois) do fantasma o jogador chegou ao mesmo número de questões
+  const meu = solved ? (m.cum.length >= solved ? m.cum[solved - 1] : m.qs.slice(0, solved).reduce((a, q) => a + q.t, 0)) : 0;
+  let lead = (solved ? cum[solved - 1] : 0) - meu;
+  // enquanto o jogador pensa, a vantagem cai; depois que o fantasma termina a mesma questão, o atraso cresce com o relógio
+  if (solved < cum.length) lead = Math.min(lead, cum[solved] - el);
+  return lead;
+}
+const GHOST_FULL = 3000;
 function ghostStep() {
   const m = G.m, el = G.mc.ms; let gs = 0; while (gs < m.ghost.cum.length && m.ghost.cum[gs] <= el) gs++;
   const tg = $('#tg'); if (!tg) return gs;
   tg.style.left = (gs / m.count * 100) + '%';
-  const solved = m.qs.length, st = gs > solved ? 'behind' : solved > gs ? 'ahead' : 'even';
-  if (tg.dataset.st !== st) { tg.dataset.st = st; const tl = $('#tl'); if (tl) tl.dataset.st = st; }
+  const lead = ghostLead(), k = Math.min(1, Math.abs(lead) / GHOST_FULL), st = k < .05 ? 'even' : lead < 0 ? 'behind' : 'ahead';
+  const tl = $('#tl'), pc = Math.round(k * 100);
+  for (const e of [tg, tl]) if (e) {
+    if (e.dataset.st !== st) e.dataset.st = st;
+    if (e.dataset.gk !== String(pc)) { e.dataset.gk = pc; e.style.setProperty('--gk', pc + '%'); e.style.setProperty('--gkb', Math.round(pc * .24) + '%'); e.style.setProperty('--gkg', Math.round(pc * .6) + '%'); }
+  }
   return gs;
 }
 let rafId = 0;

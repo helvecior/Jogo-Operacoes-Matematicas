@@ -149,7 +149,7 @@ O botão de conferir da partida tem fundo verde-menta, texto verde-escuro, canto
 
 No resumo, a mensagem da comparação com o fantasma tem sempre um fantasma em movimento ao lado do texto: quando ele nasce (primeira partida da configuração), quando é vencido e quando chega antes. A cena começa quando a comparação aparece: logo ao abrir o resumo, com o fantasma ligado, ou ao tocar no botão **Comparar com o fantasma**, com ele desligado. Ela nunca acontece por baixo da transição.
 
-O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, com um brilho suave e uma sombra no chão. Quando ele nasce ou é vencido, a cor é o verde de acerto; quando chega antes, é a cor do texto, um pouco apagada.
+O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, com um brilho suave e uma sombra no chão. Quando ele nasce ou é vencido, a cor é o verde de acerto; quando chega antes, é o vermelho de erro.
 
 **Entrada.** Cada resultado tem a sua, e depois o fantasma passa a flutuar:
 
@@ -261,10 +261,10 @@ Mostra a precisão com uma barra curta e o número ao lado, no resumo: na coluna
 | Bônus do acerto | `+pontos` em verde e o tempo em cinza sobem 1,1 s acima do contador **Pontos** e somem | Nenhum |
 | Pausa | A conta, o campo e o teclado na tela ficam com 22% a 45% de opacidade; um aviso escuro e arredondado, com o ícone ⏸, aparece acima da conta | Nenhum |
 | Retomada | A transparência se desfaz em 0,25 s, sem outro movimento | Nenhum |
-| Jogador atrás do fantasma | O marcador do fantasma na barra de progresso fica vermelho (a cor do erro), com contorno contínuo e um brilho leve; o texto **Fantasma n/10** também fica vermelho | Nenhum |
-| Jogador à frente do fantasma | O marcador continua tracejado e fica verde (a cor do acerto), assim como o texto **Fantasma n/10**; no empate, os dois voltam à cor neutra | Nenhum |
+| Jogador atrás do fantasma | O marcador do fantasma na barra de progresso ganha contorno contínuo e vai do neutro ao vermelho (a cor do erro) conforme o atraso, com fundo avermelhado e brilho que crescem junto; o texto **Fantasma n/10** acompanha. Com 3 s de atraso, a cor fica cheia | Nenhum |
+| Jogador à frente do fantasma | O mesmo degradê, do neutro ao verde (a cor do acerto), conforme a vantagem; no empate exato, os dois ficam na cor neutra, com o contorno tracejado | Nenhum |
 
-No acerto e no erro, a cor é aplicada aos números da operação. A cor do fantasma muda em 0,3 s e usa o vermelho e o verde do tema, que ficam mais fortes no alto contraste. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
+No acerto e no erro, a cor é aplicada aos números da operação. A cor do fantasma é uma mistura da cor neutra com o vermelho ou o verde do tema, na proporção da distância (0% no empate, 100% a partir de 3 s); cada mudança leva 0,3 s, e as cores ficam mais fortes no alto contraste. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
 
 ## Como verificar
 
@@ -291,7 +291,7 @@ No acerto e no erro, a cor é aplicada aos números da operação. A cor do fant
 - [ ] Concluir uma partida com questões de 0, 1 e 2 erros e conferir as barras de precisão: verde em 100%, amarela em 50% e alaranjada em 33,3%, com o número ao lado, nos dois temas e com o alto contraste.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
-- [ ] Com o fantasma ligado, nos dois temas e com o alto contraste ligado e desligado, ficar para trás do fantasma e conferir o marcador vermelho, de contorno contínuo, e o texto **Fantasma n/10** vermelho. Passar à frente e conferir os dois em verde.
+- [ ] Com o fantasma ligado, nos dois temas e com o alto contraste ligado e desligado, ficar para trás do fantasma e conferir o marcador e o texto **Fantasma n/10** ficando vermelhos aos poucos, até o vermelho cheio com 3 s de atraso. Passar à frente e conferir os dois ficando verdes. No resumo, com `demoGhost('lost')` no console, conferir o fantasma vermelho; com `demoGhost('beat')`, verde.
 - [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado mais apagado, sem brilho colorido. No tema escuro, os símbolos do fundo devem continuar aparecendo.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 
