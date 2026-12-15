@@ -91,7 +91,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Fantasma vermelho | Na barra de progresso, o marcador do fantasma e o texto **Fantasma n/10** ficam vermelhos quando o jogador está atrás e verdes quando está à frente. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
 | Nomes das operações | O ajuste do tamanho da letra se repete até o nome caber; **Multiplication** não passa mais do botão. [Detalhes](modulos/interface.md#largura-das-telas) |
 
-**Testes.** Novo `tests/telas-fixas.js`, 200 de 200: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; cores do fantasma nos dois temas, com e sem alto contraste; e nomes das operações com uma letra que não encolhe na proporção. Repetidos sem mudança: 510 testes dos outros doze arquivos. No total, 710 de 710.
+**Testes.** Novo `tests/telas-fixas.js`, 200 de 200: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; cores do fantasma nos dois temas, com e sem alto contraste; e nomes das operações com uma letra que não encolhe na proporção. Repetidos sem mudança: 510 testes dos outros doze arquivos. No total, 710 de 710, no ambiente do Claude e no GitHub Actions.
 
 ### Novidades da versão 3.13
 
@@ -2294,7 +2294,8 @@ Defeito encontrado pelos testes automáticos no GitHub Actions: no iPhone 13 sim
 #### O que não pertence a nenhum módulo
 
 - **Como o teste imita o defeito.** No ambiente do Claude, a Atkinson cabe com folga, e o defeito só aparecia no computador do GitHub. O teste novo coloca 2 px fixos entre as letras, que não diminuem com a letra, como o negrito largo de lá. Com um só ajuste, **Multiplication** passava 3 px do botão no iPhone 13; com o ajuste repetido, cabe com 10,9 px de letra.
-- **GitHub Actions.** Os testes automáticos no GitHub ainda estão no branch `chore/releases-e-testes-automaticos`, sem pull request. Por isso a conferência lá fica para quando ele entrar no `main`.
+- **GitHub Actions.** Os testes automáticos do GitHub entraram no `main` pelo PR #46 e chegaram a este branch. Lá, `tests/nomes-das-operacoes.js` passou em todos os casos, com **Multiplication** dentro do botão: o defeito está corrigido.
+- **Ajustes depois do GitHub.** A primeira rodada de `tests/telas-fixas.js` no GitHub teve duas falhas, causadas pelas fontes mais largas de lá. Uma era do próprio teste: com os 2 px artificiais entre as letras, os nomes cabiam, mas a letra ficava abaixo de 10 px; agora, com o espaço artificial, o teste só confere que o nome cabe, e a letra mínima de 10 px continua conferida sem esse espaço. A outra era do jogo: em 1366 × 860, com uma fonte larga, o título ocupava três linhas e a coluna da esquerda do menu passava 42 px da janela. Agora, em janelas de até 900 px de altura, o título diminui com a altura, só o modo selecionado mostra a descrição e a lista de modos fica mais junta, como já acontecia até 820 px.
 
 #### Verificação
 

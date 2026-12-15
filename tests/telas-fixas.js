@@ -15,9 +15,10 @@
 // quando o jogador está atrás, verdes quando está à frente e neutros no empate.
 // Parte 4 (nomes das operações, Issue #40). Com uma letra que não encolhe na proporção do tamanho (espaço fixo entre as
 // letras, de 2 px, que imita o negrito largo da Atkinson no computador do GitHub; com um só ajuste, Multiplication
-// passaria 3 px do botão no iPhone 13), o nome de cada operação continua cabendo no
-// botão, com letra de pelo menos 10 px; e, nas janelas baixas do computador, onde os botões ficam mais compactos, os
-// nomes cabem com pelo menos 10 px nos dois idiomas, com a fonte do sistema e com a Atkinson Hyperlegible.
+// passaria 3 px do botão no iPhone 13), o nome de cada operação continua cabendo no botão (aqui não se exige letra
+// mínima, porque o espaço artificial somado às fontes largas do GitHub já encolhe a letra); e, nas janelas baixas do
+// computador, onde os botões ficam mais compactos, os nomes cabem com pelo menos 10 px nos dois idiomas, com a fonte
+// do sistema e com a Atkinson Hyperlegible.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const URL = 'file://' + path.resolve(__dirname, '../game_versions/Operacoes-Pro.html');
@@ -169,8 +170,12 @@ async function parte4(browser) {
       await document.fonts.ready; show('home');
       return [...document.querySelectorAll('.opt small')].map(s => ({ t: s.textContent, cabe: s.scrollWidth <= s.clientWidth, px: parseFloat(getComputedStyle(s).fontSize) }));
     });
-    const ruim = r.filter(x => !x.cabe || x.px < 10);
-    conferir(!ruim.length, `${nome} · ${lang} · ${fonte}${espaco !== '0px' ? ` · espaço de ${espaco} entre as letras` : ''}: nomes das operações cabem com letra ≥ 10 px${ruim.length ? ' — ' + ruim.map(x => `${x.t} ${x.px.toFixed(1)}px${x.cabe ? '' : ' vaza'}`).join(', ') : ''}`);
+    // Com o espaço artificial, só se confere que o nome cabe: a letra mínima de 10 px com as fontes reais é conferida
+    // sem espaço aqui (janelas baixas) e em nomes-das-operacoes.js. As fontes do computador do GitHub são mais largas e,
+    // somadas ao espaço artificial, levariam a letra abaixo de 10 px sem nenhum defeito no jogo.
+    const minimo = espaco === '0px' ? 10 : 0;
+    const ruim = r.filter(x => !x.cabe || x.px < minimo);
+    conferir(!ruim.length, `${nome} · ${lang} · ${fonte}${espaco !== '0px' ? ` · espaço de ${espaco} entre as letras` : ''}: nomes das operações cabem${minimo ? ' com letra ≥ 10 px' : ' no botão'}${ruim.length ? ' — ' + ruim.map(x => `${x.t} ${x.px.toFixed(1)}px${x.cabe ? '' : ' vaza'}`).join(', ') : ''}`);
     await ctx.close();
   }
 }
