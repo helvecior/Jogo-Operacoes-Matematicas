@@ -2,6 +2,9 @@
 
 O jogador personaliza o aspecto, o idioma, as animações, os sons e o teclado do jogo. As preferências são salvas automaticamente no aparelho, sem botão de salvar.
 
+- **Voltar à partida.** Com uma partida em andamento, o botão **Voltar à partida** aparece ao lado do título e retoma a partida na mesma questão, com as configurações novas, sem passar pelo menu principal. [Partida](partida.md#pausa-e-retomada)
+- **Nome e versão.** O nome do autor e a versão do jogo ficam no fim da tela, rolando com as configurações. Eles não aparecem em nenhuma outra tela.
+
 | Preferência | Opções | Efeito ao escolher |
 | --- | --- | --- |
 | Tema | Claro e escuro. No primeiro acesso, segue o tema do sistema. | As cores passam suavemente de um tema para o outro, sem perder a leitura. [Arte](../arte/README.md#troca-de-tema) |

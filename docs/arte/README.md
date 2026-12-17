@@ -104,7 +104,7 @@ Eles giram menos que os símbolos, no máximo 9° na queda inteira, para as letr
 
 ## Troca de tema
 
-As cores passam suavemente de um tema para o outro, em 0,55 s. Todas as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. Assim, fundo, texto, painéis, ícones, degradês e os símbolos do fundo mudam juntos, no mesmo ritmo, inclusive os elementos redesenhados durante a troca. A curva de tempo acelera no meio, para que o instante em que texto e fundo têm tons próximos seja o mais curto possível. O fundo animado continua se movendo durante a troca. Com as animações desligadas, a troca é imediata.
+As cores passam suavemente de um tema para o outro, em 0,55 s. Todas as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. Assim, fundo, texto, painéis, ícones, degradês, as sombras das caixas e os símbolos do fundo mudam juntos, no mesmo ritmo, inclusive os elementos redesenhados durante a troca. A sombra das caixas é montada com partes registradas (cor, deslocamento e desfoque), para também mudar aos poucos em vez de trocar de uma vez. A curva de tempo acelera no meio, para que o instante em que texto e fundo têm tons próximos seja o mais curto possível. O fundo animado continua se movendo durante a troca. Com as animações desligadas, a troca é imediata.
 
 As letras nunca podem ficar da mesma cor do fundo durante a troca, para não desaparecerem.
 
@@ -149,7 +149,7 @@ O botão de conferir da partida tem fundo verde-menta, texto verde-escuro, canto
 
 No resumo, a mensagem da comparação com o fantasma tem sempre um fantasma em movimento ao lado do texto: quando ele nasce (primeira partida da configuração), quando é vencido e quando chega antes. A cena começa quando a comparação aparece: logo ao abrir o resumo, com o fantasma ligado, ou ao tocar no botão **Comparar com o fantasma**, com ele desligado. Ela nunca acontece por baixo da transição.
 
-O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, com um brilho suave e uma sombra no chão. Quando ele nasce ou é vencido, a cor é o verde de acerto; quando chega antes, é a cor do texto, um pouco apagada.
+O fantasma tem o mesmo desenho do ícone do menu: contorno com pontas arredondadas, sem preenchimento, e dois pontos como olhos. No resumo ele aparece maior, com um brilho suave e uma sombra no chão. Quando ele nasce ou é vencido, a cor é o verde de acerto; quando chega antes, é o vermelho de erro.
 
 **Entrada.** Cada resultado tem a sua, e depois o fantasma passa a flutuar:
 
@@ -261,8 +261,10 @@ Mostra a precisão com uma barra curta e o número ao lado, no resumo: na coluna
 | Bônus do acerto | `+pontos` em verde e o tempo em cinza sobem 1,1 s acima do contador **Pontos** e somem | Nenhum |
 | Pausa | A conta, o campo e o teclado na tela ficam com 22% a 45% de opacidade; um aviso escuro e arredondado, com o ícone ⏸, aparece acima da conta | Nenhum |
 | Retomada | A transparência se desfaz em 0,25 s, sem outro movimento | Nenhum |
+| Jogador atrás do fantasma | O marcador do fantasma na barra de progresso ganha contorno contínuo e vai do neutro ao vermelho (a cor do erro) conforme o atraso, com fundo avermelhado e brilho que crescem junto; o texto **Fantasma n/10** acompanha. Com 3 s de atraso, a cor fica cheia | Nenhum |
+| Jogador à frente do fantasma | O mesmo degradê, do neutro ao verde (a cor do acerto), conforme a vantagem; no empate exato, os dois ficam na cor neutra, com o contorno tracejado | Nenhum |
 
-A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
+No acerto e no erro, a cor é aplicada aos números da operação. A cor do fantasma é uma mistura da cor neutra com o vermelho ou o verde do tema, na proporção da distância (0% no empate, 100% a partir de 3 s); cada mudança leva 0,3 s, e as cores ficam mais fortes no alto contraste. O som acompanha o mesmo evento. As regras de contagem e de mudança de questão estão em [Partida](../modulos/partida.md).
 
 ## Como verificar
 
@@ -289,6 +291,7 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Concluir uma partida com questões de 0, 1 e 2 erros e conferir as barras de precisão: verde em 100%, amarela em 50% e alaranjada em 33,3%, com o número ao lado, nos dois temas e com o alto contraste.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
+- [ ] Com o fantasma ligado, nos dois temas e com o alto contraste ligado e desligado, ficar para trás do fantasma e conferir o marcador e o texto **Fantasma n/10** ficando vermelhos aos poucos, até o vermelho cheio com 3 s de atraso. Passar à frente e conferir os dois ficando verdes. No resumo, com `demoGhost('lost')` no console, conferir o fantasma vermelho; com `demoGhost('beat')`, verde.
 - [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado mais apagado, sem brilho colorido. No tema escuro, os símbolos do fundo devem continuar aparecendo.
 - [ ] Acertar uma questão e conferir o verde e o sino. Confirmar uma resposta errada e conferir o buzz, o vermelho durante 350 ms e o retorno à cor normal.
 

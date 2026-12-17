@@ -50,6 +50,7 @@ Cada configuração tem um fantasma: o melhor tempo já registrado para aquele m
 Com o fantasma **ligado**:
 
 - Durante a partida, uma barra mostra o progresso do jogador e um marcador tracejado mostra quantas questões o fantasma já tinha resolvido no mesmo tempo. Ao lado da barra, o texto **Fantasma 3/10** diz o mesmo em números. O jogo não mostra quantos segundos o jogador está à frente ou atrás do fantasma.
+- **Cor da disputa.** O marcador do fantasma e o texto **Fantasma 3/10** mudam de cor conforme a disputa: a cor depende da distância em segundos e muda aos poucos, em degradê. No empate exato, como no começo, ficam na cor neutra de sempre. Quanto mais o jogador fica para trás, mais **vermelhos** ficam; quanto mais passa à frente, mais **verdes**; com 3 s de distância ou mais, a cor fica cheia. A distância é medida assim: no último acerto, quanto antes (ou depois) do fantasma o jogador chegou ao mesmo número de questões; enquanto ele pensa, essa vantagem diminui com o relógio e, depois que o fantasma termina a mesma questão, vira atraso e cresce a cada instante. [Arte](../arte/README.md#sinais-durante-a-partida)
 - Ao concluir, o resumo já abre com a comparação: diz se o fantasma foi superado e por quanto. O botão da comparação aparece pressionado e pode escondê-la.
 
 Com o fantasma **desligado**:
@@ -80,7 +81,7 @@ O **Espaço** funciona com o foco em qualquer lugar da tela, inclusive depois de
 
 Os relógios também param sozinhos quando uma janela se abre (como a ajuda) e quando a aba ou o aplicativo fica oculto, e voltam quando eles se fecham.
 
-**Sair da partida.** Os atalhos **Início** e a casinha do topo, o **Escape** no computador ou qualquer outra seção pausam os relógios e levam ao menu. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida ou tocar em **Descartar** apaga a anterior, que não entra nas estatísticas.
+**Sair da partida.** Os atalhos **Início** e a casinha do topo, o **Escape** no computador ou qualquer outra seção pausam os relógios e levam ao menu. O menu principal passa a mostrar o cartão **Partida em andamento**, com **Continuar** e **Descartar**. Nas Configurações, o botão **Voltar à partida** também retoma a partida, sem passar pelo menu. A partida em andamento fica salva no aparelho e pode ser retomada mesmo depois de fechar e reabrir o jogo. Iniciar outra partida ou tocar em **Descartar** apaga a anterior, que não entra nas estatísticas.
 
 ## Encerramento
 
@@ -95,6 +96,7 @@ O resultado apresenta os pontos totais, o tempo de cada questão, a precisão da
 - [ ] Digitar a resposta certa com o teclado físico e com os controles por toque. A última tecla basta para avançar. Um toque adicional em conferir durante a transição conserva o total de um acerto.
 - [ ] Com o fantasma ligado, jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
 - [ ] Com o fantasma ligado, acertar algumas questões e conferir que, ao lado da barra de progresso, aparece só **Fantasma 3/10** (o progresso do fantasma), sem segundos à frente ou atrás.
+- [ ] Com o fantasma ligado, jogar uma configuração que já tem recorde, primeiro devagar: o marcador e o texto **Fantasma n/10** vão ficando vermelhos aos poucos, e 3 s atrás já estão vermelho cheio. Acertar depressa até passar o fantasma: os dois vão ficando verdes. O teste automático `tests/telas-fixas.js` confere as cores cheias e o empate, e `tests/ajustes-3-14-1.js` confere o degradê (1 s, 2 s e 3,5 s atrás), nos dois temas, com e sem alto contraste.
 - [ ] Num aparelho novo, conferir que o fantasma começa desligado. Jogar duas vezes a mesma configuração: na partida não deve haver marcador do fantasma, e o resumo deve abrir sem a comparação. Tocar em **Comparar com o fantasma** e conferir a mensagem; tocar de novo e conferir que ela some. Ligar o fantasma e conferir que o recorde das partidas jogadas com ele desligado aparece no menu.
 - [ ] No computador, apertar **Escape** durante a partida. O jogo deve voltar ao menu inicial com o cartão **Partida em andamento**, e **Continuar** deve voltar à mesma questão, com o tempo parado durante a saída. Apertar **Escape** no resumo, nas estatísticas e nas configurações e conferir que todos voltam ao menu inicial. Com a ajuda aberta, o **Escape** só fecha a ajuda.
 - [ ] Sair de uma partida no meio, fechar e reabrir o jogo. **Continuar** deve voltar à mesma questão, com os erros e o tempo acumulados.

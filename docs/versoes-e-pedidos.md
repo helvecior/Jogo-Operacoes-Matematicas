@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.14](#novidades-da-versão-314), [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -64,7 +64,11 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | 51 | [Releases e testes automáticos com o GitHub Actions](#pedido-51--releases-e-testes-automáticos-com-o-github-actions) | — |
 | 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
+| 53 | [Todas as telas fixas na tela do aparelho](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) | [3.14](#novidades-da-versão-314) |
+| 54 | [Fantasma vermelho quando o jogador fica para trás](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) | [3.14](#novidades-da-versão-314) |
+| 55 | [Multiplication dentro do botão com a Atkinson Hyperlegible](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible) | [3.14](#novidades-da-versão-314) |
 | 56 | [Algarismo errado sem o sinal numa resposta negativa](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) | [3.13.1](#novidades-da-versão-313) |
+| 57 | [Ajustes do teste da versão 3.14](#pedido-57--ajustes-do-teste-da-versão-314) | [3.14.1](#novidades-da-versão-314) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -75,6 +79,29 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.14
+
+**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho), [Pedido 54](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) e [Pedido 55](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible) (versão 3.14), [Pedido 57](#pedido-57--ajustes-do-teste-da-versão-314) (versão 3.14.1) , [#59](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/59) (versão 3.14.2), [#67](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/67), [#68](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/68) e [#69](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/69) (versão 3.14.3; pedidos registrados nas Issues). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36), [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23), [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37), [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40) e, na 3.14.1, [#47](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/47) a [#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51).
+
+**Release v3.14.3** · Telas fixas e fantasma vermelho · Novidades das versões 3.14 a 3.14.3: todas as telas presas na tela do aparelho, como a partida, o resumo alinhado em janelas estreitas e o fantasma que fica vermelho aos poucos quando você fica para trás.
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Telas fixas | A página nunca rola nem "puxa". Cada tela ocupa o espaço entre a barra do topo e o rodapé; o que não cabe rola dentro de uma caixa da própria tela. **Iniciar jogo**, **Repetir partida** e **Voltar ao menu** ficam sempre à vista. No computador, o menu cabe inteiro numa janela de 684 px de altura. [Detalhes](modulos/interface.md#telas-fixas) |
+| Teclado na tela no computador | Com o teclado na tela ligado, a partida cabe na janela, sem rolar: as teclas diminuem com a altura. [Detalhes](modulos/interface.md#durante-a-partida) |
+| Fantasma vermelho | Na barra de progresso, o marcador do fantasma e o texto **Fantasma n/10** ficam vermelhos quando o jogador está atrás e verdes quando está à frente. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
+| Nomes das operações | O ajuste do tamanho da letra se repete até o nome caber; **Multiplication** não passa mais do botão. [Detalhes](modulos/interface.md#largura-das-telas) |
+| Fantasma em degradê (3.14.1) | A cor do fantasma na partida depende da distância em segundos: vai do neutro ao vermelho (atrás) ou ao verde (à frente) aos poucos, com a cor cheia a partir de 3 s. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
+| Fantasma do resumo (3.14.1) | Quando o fantasma chega antes, o fantasma da comparação fica vermelho. [Detalhes](arte/README.md#fantasma-da-comparação) |
+| Resumo em janela estreita (3.14.1) | As caixas do resumo ficam numa coluna no centro, todas da mesma largura, e os botões presos no pé ficam numa faixa da largura toda, com fundo próprio, também no menu do celular. [Detalhes](modulos/interface.md#tela-de-resultados) |
+| Sombra na troca de tema (3.14.3) | A sombra das caixas muda devagar, junto com as outras cores, em vez de trocar de uma vez. [#67](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/67) · [Detalhes](arte/README.md#troca-de-tema) |
+| Nome e versão nas Configurações (3.14.3) | O rodapé fixo com o nome e a versão saiu, e o pé da tela fica só com os botões. O nome e a versão ficam no fim das Configurações. [#68](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/68) · [Detalhes](modulos/configuracoes.md) |
+| Voltar à partida (3.14.3) | Com uma partida em andamento, as Configurações mostram **Voltar à partida**, que retoma a partida sem passar pelo menu. [#69](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/69) · [Detalhes](modulos/configuracoes.md) |
+| Brilho inteiro (3.14.2) | O brilho de **Repetir partida** e de **Iniciar jogo**, presos no pé da tela, ficou mais curto e ganhou espaço embaixo; não aparece mais cortado numa linha reta. [#59](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/59) · [Detalhes](modulos/interface.md#telas-fixas) |
+| Partida em janela pequena (3.14.1) | Com 640 px de largura ou menos, a partida ocupa a largura da janela, e **Conferir resposta** fica numa linha. [Detalhes](modulos/interface.md#durante-a-partida) |
+
+**Testes.** Novo `tests/telas-fixas.js`, 200 de 200: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; cores do fantasma nos dois temas, com e sem alto contraste; e nomes das operações com uma letra que não encolhe na proporção. Repetidos sem mudança: 510 testes dos outros doze arquivos. No total, 710 de 710, no ambiente do Claude e no GitHub Actions. **Testes da 3.14.1.** Novo `tests/ajustes-3-14-1.js`, 28 de 28, e `tests/telas-fixas.js` com o empate exato na parte 3. Repetidos: 711 testes dos outros treze arquivos, com a contagem de erros da 3.13.1 (171). No total, 739 de 739. **Testes da 3.14.2.** `tests/ajustes-3-14-1.js` ganhou o brilho inteiro dos botões presos (12 casos), 40 de 40. No total, 751 de 751. **Testes da 3.14.3.** `tests/ajustes-3-14-1.js` ganhou a sombra na troca de tema (2 casos) o nome e a versão nas Configurações (5 casos) e o botão Voltar à partida (2 casos), 49 de 49. `tests/link-do-site.js` passou a ler a versão no fim das Configurações. No total, 760 de 760.
 
 ### Novidades da versão 3.13
 
@@ -144,7 +171,7 @@ Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras 
 | Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
 | Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
 | Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#rodapé-e-rolagem) |
+| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#telas-fixas) |
 | Partida parada no celular (3.10.2) | Na partida, arrastar o dedo não move mais a tela no celular, nem no efeito de "puxar" do Brave e do Safari do iPhone. [Detalhes](modulos/interface.md#durante-a-partida) |
 | Fundo sem tranco ao trocar o idioma (3.10.2) | No celular, a troca de idioma só esmaece as telas e a barra do topo, e os símbolos do fundo não dão mais um tranco. No computador, a fusão dos textos continua. [Detalhes](arte/README.md#troca-de-idioma) |
 | Miniatura no GitHub Pages (3.10.2) | O link do GitHub Pages também mostra a miniatura escura na prévia do WhatsApp e do Telegram, em vez do ícone verde. [Detalhes](arte/README.md#miniatura-de-compartilhamento) |
@@ -1406,7 +1433,7 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 
 | Pedido | O que foi feito | Onde está registrado |
 | --- | --- | --- |
-| Resumo sem descer a tela sem precisar | A página reservava 90 px vazios embaixo de toda tela para o rodapé, que era puxado para cima por cima do conteúdo. No resumo, isso fazia a tela descer cerca de 20 px mesmo com tudo cabendo na janela. Agora o rodapé fica logo abaixo do conteúdo, sem espaço reservado, e a tela só rola quando o conteúdo é maior que a janela. | [Interface · Rodapé e rolagem](modulos/interface.md#rodapé-e-rolagem) |
+| Resumo sem descer a tela sem precisar | A página reservava 90 px vazios embaixo de toda tela para o rodapé, que era puxado para cima por cima do conteúdo. No resumo, isso fazia a tela descer cerca de 20 px mesmo com tudo cabendo na janela. Agora o rodapé fica logo abaixo do conteúdo, sem espaço reservado, e a tela só rola quando o conteúdo é maior que a janela. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
 | Partida sem rolar com o mouse | O rodapé não aparece mais na partida, também no computador. Em janelas baixas, como o Brave com a barra de favoritos num notebook, a partida fica mais compacta (topo, barra de progresso, conta, campo e botão) e cabe inteira na janela, até 1280 × 560. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
 
 #### O que não pertence a nenhum módulo
@@ -2200,6 +2227,94 @@ Depois da proposta completa do Claude:
 - **Capturas.** Conferidas pelo Claude no computador e no iPhone SE, nos dois temas: partida depois de um erro, resumo, gráfico e trocas.
 - **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
 
+### Pedido 53 · Todas as telas fixas na tela do aparelho
+
+**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23).
+
+Ideia do usuário no teste da versão 3.12 ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)), guardada na Issue #36 para o próximo ciclo:
+
+> As todas as telas do jogo devem ficar fixas na tela do aparelho em que estão. Igual o modelo da partida
+
+Pedido para fazer, no chat do projeto, em 14/12/2026:
+
+> A questão da rolagem (issue#23) será resolvida pelas telas fixas.
+>
+> Vamos pegar as coisas  combinadas para o proximo ciclo e fazer uma PR que junte elas todas, daí eu testo depois.
+
+**Interpretação.** "Fixas na tela do aparelho, igual o modelo da partida" foi lido assim: a página nunca rola nem "puxa", e cada tela ocupa exatamente o espaço entre a barra do topo e o rodapé. Como o menu, o resumo, as estatísticas e as configurações têm mais conteúdo do que cabe num celular, o que não cabe rola dentro de uma caixa da própria tela (uma das soluções da Issue #36), e os botões principais ficam presos, sempre à vista. No computador, as telas ficaram mais compactas em janelas baixas, para o menu e o resumo caberem sem rolar na janela do usuário (1536 × 684). As abas nas configurações, outra solução citada na Issue, não foram usadas: a caixa que rola resolveu sem mudar a organização da tela. A Issue #23 (partida com o teclado na tela no computador) foi resolvida junto, como o usuário disse: a partida agora ocupa a altura da janela e as teclas diminuem com ela.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Página parada | A página não rola em nenhuma tela, nem com a rodinha do mouse, nem ao arrastar o dedo. A barra do topo fica em cima e o rodapé, com a versão, fica embaixo. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Menu | No computador, as duas colunas cabem na janela, com **Iniciar jogo** no pé do painel; em janelas de até 900 px e de até 760 px de altura, o menu fica mais compacto. No celular, o menu rola por dentro e **Iniciar jogo** fica preso embaixo. Mudar uma escolha não volta a tela para o topo. | [Interface · Menu principal](modulos/interface.md#menu-principal) |
+| Resumo | **Repetir partida** e **Voltar ao menu** foram para o pé da tela, sempre à vista; **Escolher outra partida** e **Compartilhar resultado** ficaram lado a lado, abaixo da caixa de pontuação. No computador, a caixa de pontuação e a tabela rolam por dentro, cada uma na sua coluna. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) |
+| Estatísticas e configurações | O título e as abas ficam parados; só o conteúdo rola, numa caixa que se apaga em degradê embaixo. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Toque no celular | Arrastar o dedo só rola uma caixa que tem o que rolar; fora dela, nada se mexe. A barra de **Transições** continua deslizando. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Teclado na tela no computador (Issue #23) | A partida ocupa a altura da janela, até 820 px, e as teclas vão de 58 px a 40 px conforme a altura. Numa janela de 1536 × 684, a partida passava 43 px da janela; agora cabe. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Branch empilhado.** A versão 3.13 ainda está em teste no [PR #43](https://github.com/helvecior/Jogo-Operacoes-Matematicas/pull/43). Para não haver conflito, o branch `versao/3.14` saiu do `versao/3.13`, e o pull request da 3.14 aponta para o `versao/3.13`. Assim ele mostra só as mudanças da 3.14. Quando o PR #43 entrar no `main` e o branch dele for apagado, o GitHub passa o pull request da 3.14 a apontar para o `main` sozinho.
+- **Testes antigos.** `tests/sem-rolagem-computador.js` continua medindo a página; agora ela nunca rola, então a conta do resumo passa sempre.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/telas-fixas.js` (partes 1 e 2): em quatro janelas de computador (1366 × 860, 1536 × 684, 1280 × 560 e 1024 × 600) e três celulares (iPhone 13, iPhone SE e 320 px), nos dois temas, nenhuma tela rola a página nem a área das telas; os botões principais ficam dentro da janela; a caixa das estatísticas e das configurações rola; no celular, a caixa do menu fica no mesmo ponto ao mudar a dificuldade, e o toque fora de uma caixa que rola não move nada; com 684 px de altura ou mais, o menu cabe sem rolar nem por dentro. Com o teclado na tela, a partida cabe em seis janelas, com teclas de pelo menos 38 px.
+- **Testes repetidos.** Todos os testes do repositório passaram sem mudança: 510 de 510 nos outros doze arquivos.
+- **Capturas.** Conferidas pelo Claude no computador (1536 × 684, 1366 × 860 e 1024 × 600) e no celular (iPhone 13 e iPhone SE), nos dois temas: menu, resumo com a tabela e com o gráfico, estatísticas, configurações e partida com o teclado na tela.
+- **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
+
+### Pedido 54 · Fantasma vermelho quando o jogador fica para trás
+
+**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issue:** [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
+
+Ideia do usuário no teste da versão 3.12 ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)), guardada na Issue #37 para o próximo ciclo:
+
+> A cor do fantasma fica vermelha quando você ficou para trás, e ver quando você ficou à frente dele na partida.
+
+Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) ("Vamos pegar as coisas combinadas para o proximo ciclo e fazer uma PR que junte elas todas").
+
+**Interpretação.** "Ver quando você ficou à frente" foi feito com a cor verde, a mesma do acerto, como a Issue sugeria. "Para trás" e "à frente" contam questões resolvidas: o fantasma está à frente quando já resolveu mais questões que o jogador no mesmo tempo. No empate, como no começo da partida, o fantasma fica na cor neutra de antes. O texto **Fantasma n/10** muda de cor junto com o marcador.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Fantasma vermelho | Quando o fantasma resolveu mais questões, o marcador dele fica vermelho, com contorno contínuo e um brilho leve, e o texto **Fantasma n/10** também fica vermelho. | [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) e [Arte · Sinais durante a partida](arte/README.md#sinais-durante-a-partida) |
+| Fantasma verde | Quando o jogador resolveu mais, o marcador continua tracejado e fica verde, assim como o texto. | [Arte · Sinais durante a partida](arte/README.md#sinais-durante-a-partida) |
+
+#### Verificação
+
+- **Teste automático.** `tests/telas-fixas.js` (parte 3): no computador e no iPhone 13, nos dois temas e com o alto contraste ligado e desligado, o marcador e o texto ficam na cor do erro quando o jogador está atrás, na cor do acerto quando está à frente e neutros no empate.
+- **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
+
+### Pedido 55 · Multiplication dentro do botão com a Atkinson Hyperlegible
+
+**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issue:** [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40).
+
+Defeito encontrado pelos testes automáticos no GitHub Actions: no iPhone 13 simulado, com a Atkinson Hyperlegible e o jogo em inglês, **Multiplication** passava 1 px do botão. Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) ("Vamos pegar as coisas combinadas para o proximo ciclo e fazer uma PR que junte elas todas").
+
+**Interpretação.** A correção é a que a Issue descreve: o ajuste do tamanho da letra se repete até o texto caber, como já fazia a tabela do resumo.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Ajuste repetido | Os textos que diminuem para caber (nomes das operações, títulos, números grandes, seletores) medem de novo depois de diminuir e repetem o ajuste, até quatro vezes. | [Interface · Largura das telas](modulos/interface.md#largura-das-telas) |
+
+#### O que não pertence a nenhum módulo
+
+- **Como o teste imita o defeito.** No ambiente do Claude, a Atkinson cabe com folga, e o defeito só aparecia no computador do GitHub. O teste novo coloca 2 px fixos entre as letras, que não diminuem com a letra, como o negrito largo de lá. Com um só ajuste, **Multiplication** passava 3 px do botão no iPhone 13; com o ajuste repetido, cabe com 10,9 px de letra.
+- **GitHub Actions.** Os testes automáticos do GitHub entraram no `main` pelo PR #46 e chegaram a este branch. Lá, `tests/nomes-das-operacoes.js` passou em todos os casos, com **Multiplication** dentro do botão: o defeito está corrigido.
+- **Ajustes depois do GitHub.** A primeira rodada de `tests/telas-fixas.js` no GitHub teve duas falhas, causadas pelas fontes mais largas de lá. Uma era do próprio teste: com os 2 px artificiais entre as letras, os nomes cabiam, mas a letra ficava abaixo de 10 px; agora, com o espaço artificial, o teste só confere que o nome cabe, e a letra mínima de 10 px continua conferida sem esse espaço. A outra era do jogo: em 1366 × 860, com uma fonte larga, o título ocupava três linhas e a coluna da esquerda do menu passava 42 px da janela. Agora, em janelas de até 900 px de altura, o título diminui com a altura, só o modo selecionado mostra a descrição e a lista de modos fica mais junta, como já acontecia até 820 px.
+
+#### Verificação
+
+- **Teste automático.** `tests/telas-fixas.js` (parte 4): no iPhone 13, no iPhone SE e em 320 px, com 2 px entre as letras, e nas janelas baixas do computador (1536 × 684, 1280 × 560 e 1024 × 600), nos dois idiomas, com a fonte do sistema e com a Atkinson Hyperlegible, os nomes das operações cabem com letra de pelo menos 10 px. `tests/nomes-das-operacoes.js` repetido sem mudança.
+- **Aparelho físico.** Pendente, na Issue de teste da versão 3.14.
+
 ### Pedido 56 · Algarismo errado sem o sinal numa resposta negativa
 
 **Versão do jogo:** [3.13.1](#novidades-da-versão-313). **Issue:** [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
@@ -2228,6 +2343,98 @@ Itens 6 e 7 do teste da versão 3.13 ([Issue #42](https://github.com/helvecior/J
 - **Teste automático.** `tests/contagem-de-erros.js` confere `5`, `4` e `−4` em 3 − 8 = −5 e `1`, `12` e `13` em 3 − 15 = −12, 171 de 171.
 - **Testes repetidos.** No GitHub Actions, a cada push.
 - **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
+
+### Pedido 57 · Ajustes do teste da versão 3.14
+
+**Versão do jogo:** [3.14.1](#novidades-da-versão-314). **Issues:** [#47](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/47), [#48](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/48), [#49](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/49), [#50](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/50) e [#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51).
+
+Resultado do teste em aparelho do link com as versões 3.13 e 3.14 ([Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42) e [Issue #44](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/44)), enviado pelo usuário no chat do projeto em 15/12/2026:
+
+> TESTE DA VERSÃO:
+> Issue de teste: #42
+> Tudo o que não está escrito abaixo foi testado e funcionou.
+>
+> ━━ COMPUTADOR ━━
+> Aparelho e navegador:
+>
+> ❌ Não funcionou:
+>
+> *
+>
+>
+> 🟡 Funciona, mas deve ficar diferente:
+>
+> * a cor do fantasma mudou, só que o efeito não ficou tão exagerado assim, 3,5 segundos atrás ficou com a cor meio cinza, poderíamos fazer um gradiente das  cores combinadas
+>
+>
+> 1. imagem
+>
+> * olhe o tempo que fiquei para trás, mesmo assim o fantasma não ficou vermelho
+> * quando eu chego antes do fantasma ele está ficando verde (efeito certo)
+>
+>
+> 2.  imagem: a janela do jogo está ocupando metade da tela, eu não gostei do jeito que  as caixas estão dispostas na tela quando ela não está cheia. Precisa de ser melhorada a divisão dos elementos da tela quando
+>
+> 3. imagem: os elementos persistentes da tela estão com efeito feio ao passar por cima de outros elementos (gráfico no exemplo)
+>
+> 4. e 5. imagens: a partir de um certo tamanho de janela, a caixa que contém as operações fica de um tamanho diferente do padrão usual (a proporção está diferente do comum dos outros tamanhos)
+>
+> 6. imagem: testei o erro de um dígito para o resultado de um dígito na subtração e não considerou como erro.
+>
+> 7. imagem: quando o resultado digitado é negativo, ele percebe o erro do cálculo
+> ━━ CELULAR ━━
+> Aparelho e navegador:
+>
+> ❌ Não funcionou:
+> -
+>
+> 🟡 Funciona, mas deve ficar diferente:
+> -
+>
+> ⏭ Não testei:
+> -
+>
+> 💡 Ideias novas:
+>
+> 1. Colocar para quando o tempo passar de 60 segundos, mudar para a contagem em minutos.
+> 2. retirar das configurações:
+>    1. seção do tema (já tem no canto superior direito)
+>    2. seção de troca de idioma das configurações (á que tem ela na parte superior direita)
+>    3. seção de transições (isso era só para mim e para testar as velocidades)
+>
+> 3. Mover a seção de dados e backup para o fim da tela da seção de estatísticas
+
+**Interpretação.** O usuário escreveu "Issue de teste: #42", mas o link trazia as duas versões; cada item foi anotado na Issue da versão dele. Os itens 6 e 7 são da 3.13 e viraram o [Pedido 56](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa). As ideias novas viraram as Issues [#53](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/53), [#54](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/54) e [#55](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/55), para o próximo ciclo, porque o pull request está em teste. O resto é da 3.14:
+
+- "Gradiente das cores combinadas" foi lido como um degradê entre a cor neutra e o vermelho (ou o verde), conforme a distância em segundos, com a cor cheia a partir de 3 s, para que 3,5 s atrás já fique bem vermelho.
+- Imagem 1: o fantasma da comparação no resumo também fica vermelho quando chega antes.
+- Imagem 2 (frase incompleta no fim): com a janela pela metade, o resumo usa uma coluna; as caixas passam a ter a mesma largura e ficam no centro.
+- Imagem 3: os "elementos persistentes" são os botões presos no pé da tela; eles ganharam uma faixa da largura toda, com fundo próprio, no resumo e no menu do celular.
+- Imagens 4 e 5: em janelas de 640 px de largura ou menos, a partida encolhia até a largura do conteúdo; agora ocupa a largura da janela.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Fantasma em degradê ([#47](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/47)) | A cor do marcador e do texto **Fantasma n/10** mistura a cor neutra com o vermelho ou o verde, na proporção da distância em segundos (0% no empate, 100% a partir de 3 s). A distância parte do último acerto e muda com o relógio enquanto o jogador pensa. | [Partida · Fantasma do recorde](modulos/partida.md#fantasma-do-recorde) e [Arte · Sinais durante a partida](arte/README.md#sinais-durante-a-partida) |
+| Fantasma vermelho no resumo ([#48](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/48)) | Na mensagem "O fantasma chegou ... antes", o fantasma fica na cor do erro. | [Arte · Fantasma da comparação](arte/README.md#fantasma-da-comparação) |
+| Resumo em janela estreita ([#49](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/49)) | Até 980 px de largura, as caixas do resumo têm a mesma largura, até 760 px, numa coluna no centro. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) |
+| Faixa presa no pé ([#50](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/50)) | **Repetir partida** e **Voltar ao menu** (e **Iniciar jogo**, no menu do celular) ficam numa faixa da largura toda, com o fundo da tela quase opaco, um leve desfoque e uma linha em cima. | [Interface · Telas fixas](modulos/interface.md#telas-fixas) |
+| Partida em janela pequena ([#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51)) | Com 640 px de largura ou menos, sem o teclado do jogo, a partida ocupa a largura da janela, o campo cresce (pelo menos 140 px) e, a partir de 400 px, **Conferir resposta** fica numa linha. | [Interface · Durante a partida](modulos/interface.md#durante-a-partida) |
+
+#### O que não pertence a nenhum módulo
+
+- **Versão.** Ajustes pedidos no teste, por isso 3.14 → 3.14.1. A linha da release passou para `v3.14.1`, porque a 3.14 ainda não entrou no `main`.
+- **Correção da 3.13.1.** O `versao/3.13`, com o Pedido 56, foi juntado a este branch antes destes ajustes.
+- **Testes em aparelho.** As listas de `docs/testes-em-aparelho.md` mudaram para o degradê, o fantasma do resumo e as janelas estreitas e pequenas.
+- **GitHub Actions.** Na primeira rodada, `tests/ajustes-3-14-1.js` falhou só em 390 × 560: com as fontes mais largas de lá, o botão ficava mais largo e o campo, com 88 px. Era um defeito do jogo, não do teste: o campo agora tem pelo menos 140 px (ou 45% da linha), e o teste exige 130 px.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/ajustes-3-14-1.js`, 28 de 28; ele falha em todos os casos com o código da 3.14. `tests/telas-fixas.js` (parte 3) passou a conferir o empate exato.
+- **Testes repetidos.** Todos os outros treze arquivos passaram: 711 de 711, com `tests/contagem-de-erros.js` da 3.13.1 (171) e `tests/telas-fixas.js` (200). No total, 739 de 739.
+- **Capturas.** Conferidas pelo Claude: resumo em 926 × 850 (com o gráfico rolado até a faixa), partida em 390 × 560, 440 × 330 e 600 × 480, menu e resumo no iPhone 13, nos dois temas.
+- **Aparelho físico.** Pendente, na [Issue #44](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/44).
 
 ## Parte 3 · Antes da edição Pro
 
