@@ -32,6 +32,9 @@ const APARELHOS = ['iPhone 13', 'iPhone SE', 'iPhone 15 Pro Max', 'Pixel 7', 'Ga
       const ev = new TouchEvent('touchmove', { touches: [t], targetTouches: [t], changedTouches: [t], bubbles: true, cancelable: true });
       el.dispatchEvent(ev); return ev.defaultPrevented;
     });
+    // desde a versão 3.13, um número errado do tamanho da resposta é conferido sozinho e limpa o campo; para o toque
+    // ficar no campo, a resposta da questão passa a ter vários algarismos (uma divisão Master pode ter quociente de 1 algarismo)
+    await page.evaluate(() => { G.m.cur.ansM = 98765000; G.m.cur.dec = 0; });
     const tecla = await page.$('.kp button'); const digito = await tecla.textContent(); await tecla.tap();
     const toque = (await page.evaluate(() => document.querySelector('#ans').value)) === digito.trim();
     const ok = m.pagina <= m.altura && m.largura <= m.telaLargura && sobra >= 0 && sobra <= 30 && parada && toque && !erros.length;

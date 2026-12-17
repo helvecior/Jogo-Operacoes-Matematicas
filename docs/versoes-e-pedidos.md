@@ -6,7 +6,7 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 - **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
 - **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
@@ -63,6 +63,8 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 | 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](#novidades-da-versão-312) |
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | 51 | [Releases e testes automáticos com o GitHub Actions](#pedido-51--releases-e-testes-automáticos-com-o-github-actions) | — |
+| 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
+| 56 | [Algarismo errado sem o sinal numa resposta negativa](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) | [3.13.1](#novidades-da-versão-313) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
@@ -73,6 +75,26 @@ As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../READM
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+### Novidades da versão 3.13
+
+**Release v3.13.1** · Erros contados de verdade e precisão · Novidades das versões 3.13 e 3.13.1: um número errado conta sozinho quando chega ao tamanho da resposta, o mesmo erro conta uma vez só, a precisão com barra colorida substitui a quantidade de erros no resumo, os números errados aparecem riscados, as trocas mais comuns entram nas estatísticas e o Foco treina as contas trocadas.
+
+**Pedidos:** [Pedido 52](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) (versão 3.13) e [Pedido 56](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) (versão 3.13.1). **Issues:** [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41) e [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Chutar passa a contar | Um número errado do tamanho da resposta conta sozinho, sem Enter, e a frase abaixo do campo diz qual número não é a resposta. Apagar um número incompleto não conta. [Detalhes](modulos/partida.md#digitação-e-conferência) |
+| Mesmo erro uma vez só | O mesmo número errado, digitado de novo na mesma questão, não conta outra tentativa. [Detalhes](modulos/partida.md#digitação-e-conferência) |
+| Precisão no lugar dos erros | No resumo, a coluna **Erros** virou **Precisão**, com barra e número, do vermelho (0%) ao amarelo (50%) e ao verde (100%). A precisão da partida também ganhou barra. [Detalhes](arte/README.md#barra-de-precisão) |
+| Números errados à vista | Riscados embaixo da conta, na tabela do resumo, e no detalhe do gráfico de Velocidade: **tentativas: 54 e 58**. [Detalhes](arte/README.md#tabela-do-resumo) |
+| Trocas mais comuns | Novo cartão no painel da tabuada, nas Estatísticas, com as respostas erradas que mais se repetem. [Detalhes](modulos/estatisticas.md#trocas-mais-comuns) |
+| Foco com as trocas | O Foco treina primeiro as contas com mais trocas e, na multiplicação, também a conta trocada: quem digita 54 em 7 × 8 treina 6 × 9. [Detalhes](modulos/geracao-de-operacoes.md#modo-foco) |
+| Resposta negativa (3.13.1) | Numa resposta negativa, o tamanho não conta o sinal de menos: em 1 − 8 = −7, digitar 4 já conta como erro. Digitar 7 sem o sinal espera, para o jogador pôr o sinal. [Detalhes](modulos/partida.md#digitação-e-conferência) |
+
+**Testes.** Novo `tests/contagem-de-erros.js`: a contagem na partida de verdade, o histórico e o backup no computador; e, em quatro aparelhos, dois temas, dois idiomas e com o alto contraste ligado e desligado, o resumo, as cores da barra, o gráfico, as trocas e a largura das telas nas cinco fontes; e a ordem do Foco, 170 de 170. `tests/tela-cheia-celular.js` foi ajustado à conferência sozinha (falha do próprio teste, não do jogo), 13 de 13. Repetidos sem mudança: 327 testes dos outros dez arquivos. No total, 510 de 510.
+
+**Testes da 3.13.1.** `tests/contagem-de-erros.js` passou a conferir as respostas negativas sem o sinal (−5 e −12), 171 de 171. Os outros arquivos rodam no GitHub Actions a cada push.
 
 ### Novidades da versão 3.12
 
@@ -2102,6 +2124,110 @@ Todo o pedido trata do processo de entrega, e não das regras do jogo, por isso 
 - **Testes.** Os 11 arquivos de `tests/` passaram no ambiente do Claude. No GitHub Actions, 10 de 11 passaram. O `tests/nomes-das-operacoes.js` falhou em 2 dos 80 casos: no iPhone 13, com a Atkinson Hyperlegible em inglês, **Multiplication** passa 1 px do espaço dele no botão. Lá o negrito dessa fonte sai mais largo que aqui, e o ajuste do jogo (`fitText`) diminui a letra uma vez só, sem conferir de novo. É uma falha pequena do jogo, que o computador do GitHub revelou, e ficou na Issue [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40) para o próximo ciclo. A linha FALHA desse teste passou a mostrar a largura do texto e do espaço.
 - **Falhas no resumo.** Cada linha FALHA de um teste aparece como aviso no resumo do commit e do pull request, sem abrir o registro completo.
 - **Links.** Links e âncoras dos documentos alterados conferidos.
+
+### Pedido 52 · Contar os erros de verdade e mostrar a precisão
+
+**Versão do jogo:** [3.13](#novidades-da-versão-313). **Issue:** [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41).
+
+Discutido numa thread do projeto. O Claude explicou como os erros eram contados, apontou três pontos fracos e propôs as ideias A a E. O usuário respondeu:
+
+> Quero resolver os pontos fracos:
+>
+> 1. **Chutar não custa nada.**
+>    1.  Isso é um problema pois a ideia é conseguir registrar os erros da pessoa para que ela possa ter uma noção dos pontos fracos e depois conseguir ir resolvê-los no modo foco. 
+> 2. O mesmo número errado, digitado duas vezes, conta como dois erros. 
+>    1. realmente não faz sentido considerar o mesmo erro duas vezes
+> 3. O jogo não guarda qual número errado você digitou. Por isso não dá para mostrar "você respondeu 56" nem descobrir trocas comuns, como 7 × 8 = 54.
+>    1. saber as trocas comuns é uma informação muito importante pois mostra os pontos fracos e isso essa informação pode ser usada para fazer um treino direcionado para o pontos fracos (modo foco) 
+>    2. a ideia de mostrar qual foi o resultado errado digitado é boa, precisamos ver onde vai ficar escrito isso. 
+>
+> Gosto das ideias:
+> A: ótimo, leva em consideração que ela escreveu um dos números corretamente, mas quando a pessoa já escreve errado, o erro aparece de cara, se ela tentar escrever o resultado por completo (qual sugestão para essa situação ?)
+> B: Boa ideia (ainda tem a consideração que fiz acima para levar em conta) 
+> C:Sim
+> D: Não vamos cortar o bônus, não quero fazer um sistema punitivo para um assunto em que as pessoas já costumam sofrer para aprender, quero fazer um aplicativo que a pessoa tenha prazer, vontade de jogar e vontade de compartilhar com as pessoas. 
+> E: Acho que para o momento não vou adicionar esse feat. 
+>
+> O que eu quero além das coisas acima que concordei e fiz considerações:
+>
+> * não deve haver mais a quantidade de erro, mas sim que isso vire um índice de precisão (o que você acha dessa ideia?). 
+> * que a precisão seja representada com número ao lado de uma barra (parecido com o que está na tabela no final da partida) 
+> * quanto mais próximo do valor de 100% de precisão, mais verde a barra fica
+> * quanto mais próximo do valor de 0% de precisão, mais vermelha a barra fica
+>
+> O que me incomoda no sistema de erro ?: 
+>
+> * o fato de não contabilizar os valores digitados errados, afinal, como você mesmo disse, a pessoa pode ir testando um monte de vezes e "não irá errar" a não ser que pressione enter para verificar o valor. 
+> * esse sistema atrapalha a ideia principal de poder verificar e facilitar o processo de localização de padrões de dificuldade e erro do aluno. (impossibilitando o funcionamento do modo foco).
+
+Depois da proposta completa do Claude:
+
+> Concordo com todas as propostas, aplique todas, leve minha consideração em conta. 
+>
+> 1. Adições para suas propostas:
+>
+> * na parte do texto em que o detalhe diz tentou 54 e 58 vamos substituir pelo texto falando "tentativas: 54 e 58". (você entendeu a ideia, formate do jeito que achar melhor para não ficar muito mais informações na tela)
+>
+> Gostei muito da seção de trocas comuns, muito boa mesmo
+>
+> Todos os erros de todos os modos são usados para escolher os números do modo foco né ?
+
+**Interpretação.** A ideia A (contar quando o jogador apaga um número completo e errado) virou a conferência automática pelo tamanho: assim que o número chega ao tamanho da resposta, o jogo confere, e isso já cobre o caso em que o primeiro algarismo está errado. Apagar antes de completar não conta, porque parece erro de dedo. "Não deve haver mais a quantidade de erro" foi lido como valendo para o resumo da partida (tabela e gráfico). Nas Estatísticas, a precisão já era o número principal, e as contagens de tentativas e erros continuam como detalhe, porque mostram o tamanho da amostra. A última linha é uma pergunta, respondida no chat: sim, as partidas concluídas dos três modos alimentam o Foco, mas só as contas da tabuada (números de 1 a 9). Por isso as **Trocas mais comuns** ficaram no painel da tabuada, que usa as mesmas contas. "Fatos com trocas entram primeiro" virou desempate dentro de Revisar, além do par da troca na multiplicação.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Chutar passa a contar | Um número errado do tamanho da resposta conta sozinho, sem Enter, limpa o campo e mostra **54 não é a resposta**. O tamanho conta o sinal de menos e a vírgula. **Conferir** com um número menor continua contando. Apagar um número incompleto não conta. | [Partida · Digitação e conferência](modulos/partida.md#digitação-e-conferência) e [Estatísticas · O que entra no histórico](modulos/estatisticas.md#o-que-entra-no-histórico) |
+| Mesmo erro uma vez só | O mesmo número errado, digitado de novo na mesma questão, sinaliza o erro com **Você já tentou 54**, sem contar outra tentativa. | [Partida · Digitação e conferência](modulos/partida.md#digitação-e-conferência) |
+| Números errados guardados | Cada questão guarda os números errados, na ordem digitada. Eles vão para o histórico, para a partida em andamento e para o backup. | [Armazenamento](modulos/armazenamento.md) |
+| Precisão no lugar dos erros | No resumo, a coluna **Erros** virou **Precisão**, com barra e número. A caixa de pontuação mostra a precisão da partida com uma barra. A barra vai do vermelho (0%) ao amarelo (50%) e ao verde (100%), com as cores do tema e do alto contraste. | [Interface · Tela de resultados](modulos/interface.md#tela-de-resultados) e [Arte · Barra de precisão](arte/README.md#barra-de-precisão) |
+| Onde aparecem os números errados | Riscados embaixo da conta, na tabela do resumo. No detalhe do gráfico de Velocidade: **tentativas: 54 e 58** (ou **de primeira**). Na ajuda, os textos de como jogar e da pontuação explicam a conferência sozinha e a precisão. | [Arte · Tabela do resumo](arte/README.md#tabela-do-resumo) e [Arte · Gráfico de velocidade](arte/README.md#gráfico-de-velocidade) |
+| Trocas mais comuns | Novo cartão no painel da tabuada, nas Estatísticas, com até seis trocas da operação; cada conta da tabuada mostra as suas trocas no detalhe. | [Estatísticas · Trocas mais comuns](modulos/estatisticas.md#trocas-mais-comuns) |
+| Foco com as trocas | Em Revisar, no empate de precisão, entra antes o fato com mais trocas. Na multiplicação, o par de uma troca (6 × 9 depois de 54 em 7 × 8) entra logo depois dos fatos em Revisar. | [Geração de operações · Modo Foco](modulos/geracao-de-operacoes.md#modo-foco) |
+
+#### O que não pertence a nenhum módulo
+
+- **Fica de fora.** Cortar pontos por erro (ideia D), porque o jogo não deve ser punitivo, e refazer as contas erradas no fim da partida (ideia E).
+- **Partidas antigas.** Elas só têm a quantidade de erros. A precisão delas continua certa, mas não há números errados para mostrar nem trocas.
+- **Teste antigo ajustado.** `tests/tela-cheia-celular.js` tocava uma tecla do teclado do jogo e esperava o número no campo. Numa divisão Master de quociente com um algarismo, o toque agora vira tentativa errada e limpa o campo. Era uma suposição do teste, não uma falha do jogo: o teste passou a usar uma resposta longa.
+- **Número do pedido.** O número 51 ficou para o pedido do GitHub Actions, num branch próprio.
+
+#### Verificação
+
+- **Teste automático.** Novo `tests/contagem-de-erros.js`: a contagem na partida de verdade (número do tamanho da resposta, mesmo número de novo, número incompleto apagado, Conferir com número menor, resposta negativa e com vírgula), o histórico e o backup; o resumo, as cores da barra, o gráfico, as trocas e a largura nas cinco fontes, em quatro aparelhos, dois temas, dois idiomas e com o alto contraste ligado e desligado; e a ordem do Foco. 170 de 170.
+- **Testes repetidos.** Todos os testes do repositório: 510 de 510. `tests/tela-cheia-celular.js` falhou 9 vezes antes do ajuste descrito acima (falha do teste, não do jogo).
+- **Capturas.** Conferidas pelo Claude no computador e no iPhone SE, nos dois temas: partida depois de um erro, resumo, gráfico e trocas.
+- **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
+
+### Pedido 56 · Algarismo errado sem o sinal numa resposta negativa
+
+**Versão do jogo:** [3.13.1](#novidades-da-versão-313). **Issue:** [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
+
+Itens 6 e 7 do teste da versão 3.13 ([Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42)), no computador:
+
+> 6. imagem: testei o erro de um dígito para o resultado de um dígito na subtração e não considerou como erro.
+>
+> 7. imagem: quando o resultado digitado é negativo, ele percebe o erro do cálculo
+
+**Interpretação.** Em 1 − 8 = −7, digitar `4` não contava, porque o tamanho da resposta incluía o sinal de menos (`−7` tem dois sinais). Para o usuário, um algarismo errado numa resposta de um algarismo é um erro, com ou sem o sinal. A exceção que ficou: os algarismos certos sem o sinal (`7`) esperam, porque no celular o sinal entra depois, pela tecla `−`.
+
+#### Mudanças no jogo e onde foram registradas
+
+| Pedido | O que foi feito | Onde está registrado |
+| --- | --- | --- |
+| Tamanho sem o sinal | O tamanho da resposta não conta mais o sinal de menos, nem no número digitado. `4` em 1 − 8 conta na hora, como `−4`. `7` sem o sinal fica no campo; **Conferir** com ele conta um erro. | [Partida · Digitação e conferência](modulos/partida.md#digitação-e-conferência) |
+
+#### O que não pertence a nenhum módulo
+
+- **Número do pedido.** Os números 53 a 55 são da versão 3.14, feita num branch em cima deste.
+- **Versão.** Ajuste pequeno, por isso 3.13 → 3.13.1. A linha da release passou para `v3.13.1`, porque a 3.13 ainda não entrou no `main`.
+
+#### Verificação
+
+- **Teste automático.** `tests/contagem-de-erros.js` confere `5`, `4` e `−4` em 3 − 8 = −5 e `1`, `12` e `13` em 3 − 15 = −12, 171 de 171.
+- **Testes repetidos.** No GitHub Actions, a cada push.
+- **Aparelho físico.** Pendente, na [Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
 
 ## Parte 3 · Antes da edição Pro
 

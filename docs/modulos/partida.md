@@ -24,15 +24,20 @@ As regras de digitação, tentativas, tempo e encerramento valem para os três m
 | --- | --- |
 | Começa a digitar | Mantém a questão e o cronômetro ativos. Uma entrada parcial, como o sinal de menos isolado, pode ser completada. |
 | Completa a resposta correta | Reconhece o valor automaticamente, encerra o cronômetro, registra um acerto e calcula os pontos. Após o sinal de acerto, avança uma única vez. |
-| Aciona **Conferir resposta** com um número incorreto | Registra uma tentativa incorreta, sinaliza o erro e mantém a questão. O tempo continua correndo desde a apresentação original. |
-| Tenta novamente | Aceita novas tentativas quantas vezes forem necessárias. |
+| Completa um número errado do tamanho da resposta | Confere sozinho, sem **Conferir resposta**: registra uma tentativa incorreta, sinaliza o erro, limpa o campo e mantém a questão. O tamanho conta os algarismos e a vírgula da resposta certa, sem zeros à direita e sem o sinal de menos. Em 1 − 8 = −7, digitar `4` já conta. Só os algarismos certos sem o sinal (`7`, quando a resposta é `−7`) esperam no campo, porque o jogador ainda pode pôr o sinal; o **Conferir** com eles conta um erro. Um número maior que a resposta é conferido quando chega a esse tamanho. |
+| Aciona **Conferir resposta** com um número incorreto | Faz o mesmo, também com um número menor que a resposta. O tempo continua correndo desde a apresentação original. |
+| Apaga um número antes de completar o tamanho da resposta | Não registra nada. Parece um erro de dedo, e para chutar o jogador teria de completar o número. |
+| Digita de novo um número errado que já tentou na questão | Sinaliza o erro outra vez, mas não conta outra tentativa. Cada número errado conta uma vez por questão. |
+| Tenta novamente | Aceita novas tentativas quantas vezes forem necessárias. Abaixo do campo, a frase diz qual número não é a resposta, como **54 não é a resposta**, ou **Você já tentou 54**. |
 | Acerta a última questão | Fecha a partida, registra o resultado e abre o resumo. |
 
 **Teclado na tela.** Em telas de toque, a partida mostra um teclado numérico próprio, com as teclas `−` (troca o sinal), vírgula, apagar e **Conferir resposta**. Assim, o jogador digita negativos e decimais mesmo quando o teclado do sistema não oferece essas teclas. A preferência fica em [Configurações](configuracoes.md). O estilo do botão **Conferir resposta** está em [Arte](../arte/README.md#botão-conferir-resposta).
 
 **Teclado físico.** No computador, **Enter** confere, a barra de **Espaço** pausa e retoma, e o **Escape** fecha a janela aberta. Sem janela aberta, o **Escape** volta ao menu inicial de qualquer tela; na partida, ele faz o mesmo que a casinha do topo: pausa os relógios e deixa a partida no cartão **Partida em andamento**, para **Continuar** depois. Os números digitados entram no campo de resposta mesmo com o foco em outro lugar da tela.
 
-**Exemplo de digitação.** Em 24 ÷ 2, digitar `1` deixa o campo em edição. Ao completar `12`, o jogo avança. Se o jogador confirmar `1` antes de completá-lo, a partida registra um erro. Em 3 − 8, o jogador pode digitar `-5` também no celular.
+**Exemplo de digitação.** Em 24 ÷ 2, digitar `1` deixa o campo em edição. Ao completar `12`, o jogo avança. Se o jogador confirmar `1` antes de completá-lo, a partida registra um erro. Em 7 × 8, digitar `54` ou `64` registra um erro na hora, sem Enter; digitar `6` e apagar não registra. Em 3 − 8, o jogador pode digitar `-5` também no celular; `5` sozinho fica no campo, esperando o sinal, mas `4` conta um erro na hora, como `−4`. Em 15 ÷ 2, `7,` espera e `7,4` registra um erro.
+
+**Números errados guardados.** Cada questão guarda os números errados, na ordem em que foram digitados. Eles aparecem no resumo e alimentam as [trocas mais comuns](estatisticas.md#trocas-mais-comuns) e o [Foco](geracao-de-operacoes.md#modo-foco).
 
 O que o topo da partida mostra está em [Interface](interface.md#durante-a-partida). A [arte gráfica](../arte/README.md#sinais-durante-a-partida) define os sinais de acerto e erro. A [pontuação](pontuacao.md) usa o tempo total da questão, incluindo tentativas anteriores.
 
@@ -79,12 +84,14 @@ Os relógios também param sozinhos quando uma janela se abre (como a ajuda) e q
 
 ## Encerramento
 
-O resultado apresenta os pontos totais, o tempo de cada questão e a quantidade de erros. **Repetir partida** gera uma nova sequência com o mesmo modo, operação, dificuldade, variação e quantidade. **Escolher outra partida** permite mudar a configuração. **Voltar ao menu** retorna ao menu principal. **Compartilhar resultado** usa o compartilhamento do sistema ou copia um resumo com a configuração, os pontos e o tempo.
+O resultado apresenta os pontos totais, o tempo de cada questão, a precisão da partida e de cada questão e os números errados de cada questão. A precisão é `questões ÷ tentativas`: 10 questões com 12 tentativas dão 83,3%. Numa questão, 1 erro dá 50% e 2 erros dão 33,3%. O jogo não mostra mais a quantidade de erros. [Interface](interface.md#tela-de-resultados) **Repetir partida** gera uma nova sequência com o mesmo modo, operação, dificuldade, variação e quantidade. **Escolher outra partida** permite mudar a configuração. **Voltar ao menu** retorna ao menu principal. **Compartilhar resultado** usa o compartilhamento do sistema ou copia um resumo com a configuração, os pontos e o tempo.
 
 ## Como verificar
 
 - [ ] Iniciar partidas de 10, 20 e 30 questões. Em cada uma, exibir o resultado logo após o último acerto.
-- [ ] Informar duas respostas incorretas para uma questão e depois acertar. O resumo deve mostrar dois erros, um único acerto para a questão e o tempo desde sua primeira exibição.
+- [ ] Informar duas respostas incorretas para uma questão e depois acertar. O resumo deve mostrar a precisão de 33,3% na questão, os dois números riscados embaixo da conta e o tempo desde sua primeira exibição.
+- [ ] Em 1 − 8, digitar `4` sem o sinal: o erro conta na hora. Digitar `7` sem o sinal: o número fica no campo, e tocar em `−` no teclado do jogo completa o acerto.
+- [ ] Em 7 × 8, digitar `54` sem apertar Enter. O erro deve contar na hora, o campo deve ficar vazio e a frase deve dizer **54 não é a resposta**. Digitar `54` de novo: a frase diz **Você já tentou 54** e o resumo mostra 50% nessa questão. Digitar `6`, apagar e depois acertar: a precisão continua 50%.
 - [ ] Digitar a resposta certa com o teclado físico e com os controles por toque. A última tecla basta para avançar. Um toque adicional em conferir durante a transição conserva o total de um acerto.
 - [ ] Com o fantasma ligado, jogar duas vezes a mesma configuração, a segunda mais rápida. Na segunda, o marcador do fantasma deve avançar sozinho e o resumo deve informar a vitória. Jogar uma terceira vez mais devagar e conferir que o fantasma continua o da segunda.
 - [ ] Com o fantasma ligado, acertar algumas questões e conferir que, ao lado da barra de progresso, aparece só **Fantasma 3/10** (o progresso do fantasma), sem segundos à frente ou atrás.

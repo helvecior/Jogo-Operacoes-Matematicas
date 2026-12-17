@@ -210,7 +210,7 @@ O resumo da partida mostra as questões de dois jeitos, à escolha do jogador nu
 | Média | Uma linha tracejada atrás das barras, que aparece nos vãos entre elas. O valor vai no título do gráfico, ao lado da mesma linha em miniatura. |
 | Cursor | No computador, a barra sob o cursor do mouse ganha a mesma borda da barra selecionada: um contorno fino da cor do painel e, por fora, um contorno escuro de 2 px na cor do texto (preto no tema claro, branco no escuro). Numa barra com erro, a faixa vermelha do topo continua visível. |
 | Área clicável | Só a parte colorida de cada barra responde ao clique, ao toque e ao cursor. O vão acima da barra conta como fora do gráfico. |
-| Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os erros e a velocidade. Tocar de novo na mesma barra desfaz a seleção e volta ao texto padrão. Com 20 ou 30 questões, as barras ficam finas: depois de tocar numa barra, arrastar o dedo para os lados seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
+| Detalhe | Tocar numa barra mostra, abaixo do gráfico, a questão, a conta, o tempo, os números errados (**tentativas: 54 e 58**, ou **de primeira**) e a velocidade. Numa partida antiga, sem os números errados guardados, aparece a precisão da questão. Tocar de novo na mesma barra desfaz a seleção e volta ao texto padrão. Com 20 ou 30 questões, as barras ficam finas: depois de tocar numa barra, arrastar o dedo para os lados seleciona a barra mais próxima, e só os rótulos da mais rápida e da selecionada ficam visíveis. |
 | Fora das barras | Clicar ou tocar fora da parte colorida das barras desfaz a seleção, e o texto abaixo do gráfico volta a explicar a estrela e o toque nas barras. |
 
 Ao aparecer, as barras sobem do chão em cascata, uma depois da outra, cada uma em 0,7 s. Entre uma barra e a seguinte há 70 ms numa partida de 10 questões, e menos em partidas maiores, para a última barra sempre começar a subir antes de 0,7 s. O tempo de cada barra surge logo depois que ela sobe, e a linha da média se estende da esquerda para a direita depois da última barra. Com as animações desligadas, o gráfico aparece pronto.
@@ -222,11 +222,13 @@ A opção **Tabela** do resumo mostra uma linha por questão.
 | Coluna | Aparência |
 | --- | --- |
 | **#** | O número da questão num selo arredondado, com a cor da operação em fundo claro. A resposta mais rápida ganha ★ e um selo dourado de verdade, o mesmo nos dois temas, com letra escura e brilho em volta do número e da estrela, que pulsa devagar. |
-| **Questão** | A conta com o sinal da operação colorido e o resultado em negrito. |
+| **Questão** | A conta com o sinal da operação colorido e o resultado em negrito. Embaixo, em letra pequena e vermelha, os números errados riscados, como ~~54~~ ~~58~~. Uma questão acertada de primeira não tem essa linha. |
 | **Tempo** | O tempo da resposta; o da mais rápida fica em ouro, com brilho. |
-| **Erros** | Um traço cinza quando não houve erro; com erro, o número num selo vermelho. |
+| **Precisão** | A [barra de precisão](#barra-de-precisão) da questão: 100% sem erro, 50% com um erro, 33,3% com dois. No total, a precisão da partida. |
 | **Bônus** | Um medidor curto, na cor da operação, cheio até a velocidade da resposta, ao lado do valor. Some em telas de até 480 px. |
 | **Pontos** | Em negrito, um pouco maior. |
+
+No celular (até 480 px), o número da precisão fica em cima da barra, que ocupa a largura dele.
 
 O cabeçalho tem fundo próprio, as linhas se alternam em dois tons, a linha da mais rápida tem um fundo dourado leve e o total fica numa faixa separada por um fio mais grosso. Nenhuma coluna alarga a tela do celular.
 
@@ -240,12 +242,22 @@ A miniatura (em inglês, *thumbnail*) é a imagem que aparece quando alguém com
 - **Imagem atual.** Pôster escuro: o símbolo do jogo e o nome **Operações**, o título **Cálculo mental em ritmo de jogo.** no mesmo degradê do menu, e a conta **7 × 8 = ?** num cartão quadriculado, cercada pelas teclas de adição, subtração e divisão nas cores das operações.
 - **Fonte.** A página que gera a imagem está em `assets/miniaturas/miniaturas.html`, com uma cópia da imagem em `poster-escuro.png`. Para refazer a miniatura, abrir a página num navegador com 1200 × 630 de janela, capturar a tela e salvar como `game_versions/miniatura.png`.
 
+### Barra de precisão
+
+Mostra a precisão com uma barra curta e o número ao lado, no resumo: na coluna **Precisão** da tabela e na caixa de pontuação, onde o número fica em cima de uma barra da largura da caixa.
+
+| Elemento | Aparência |
+| --- | --- |
+| Trilho | 42 px de largura e 6 px de altura, cantos redondos, na cor `--surface-3`. |
+| Preenchimento | Cheio até a precisão. A cor vai do vermelho em 0% (`--bad`) ao amarelo em 50% (`--warn`) e ao verde em 100% (`--ok`), misturando as duas cores vizinhas aos poucos. Usa as cores do tema e do alto contraste. |
+| Número | Ao lado da barra, em negrito, na cor do texto, para que quem não distingue vermelho e verde leia a precisão pelo número. |
+
 ## Sinais durante a partida
 
 | Evento | Sinal visual | Sinal sonoro |
 | --- | --- | --- |
 | Acerto | Os números da operação ficam verdes antes do avanço | Sino |
-| Tentativa incorreta confirmada | Os números ficam vermelhos por **350 ms** e voltam à cor normal | Onda quadrada de 295 Hz |
+| Tentativa incorreta (pelo Conferir ou ao completar o tamanho da resposta) | Os números ficam vermelhos por **350 ms** e voltam à cor normal; o campo fica vazio e a frase abaixo dele diz qual número não é a resposta | Onda quadrada de 295 Hz |
 | Bônus do acerto | `+pontos` em verde e o tempo em cinza sobem 1,1 s acima do contador **Pontos** e somem | Nenhum |
 | Pausa | A conta, o campo e o teclado na tela ficam com 22% a 45% de opacidade; um aviso escuro e arredondado, com o ícone ⏸, aparece acima da conta | Nenhum |
 | Retomada | A transparência se desfaz em 0,25 s, sem outro movimento | Nenhum |
@@ -273,7 +285,8 @@ A cor é aplicada aos números da operação. O som acompanha o mesmo evento. As
 - [ ] Na partida, conferir o botão **Conferir resposta** em verde-menta, com a borda inferior que afunda ao toque.
 - [ ] no resumo, conferir que os tempos em cima das barras não se misturam com a linha da média, que os das pontas ficam centralizados sobre as barras e que a mais rápida aparece em ouro, brilhando. Tocar numa barra, tocar de novo nela e conferir que o texto explicativo volta. Tocar numa barra e depois no vão acima de outra: nada deve ser selecionado e o texto explicativo deve voltar.
 - [ ] No resumo, conferir o selo `★ 1` da questão mais rápida dourado, com brilho em volta pulsando devagar, e o tempo brilhando em ouro, nos dois temas e com o alto contraste.
-- [ ] conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, erros em vermelho e a linha dourada da mais rápida.
+- [ ] conferir a tabela do resumo nos dois temas e num celular de 320 px: selos dos números, sinal colorido, medidores do bônus, barras de precisão, números errados riscados embaixo da conta e a linha dourada da mais rápida.
+- [ ] Concluir uma partida com questões de 0, 1 e 2 erros e conferir as barras de precisão: verde em 100%, amarela em 50% e alaranjada em 33,3%, com o número ao lado, nos dois temas e com o alto contraste.
 - [ ] No tema escuro, conferir que as caixas se destacam bem do fundo em todas as telas.
 - [ ] pausar a partida e conferir a transparência e o aviso acima da conta, nos dois temas. Retomar e conferir que a conta só volta a ficar opaca, sem crescer nem se mexer.
 - [ ] Ligar o alto contraste nos dois temas e passar pelo menu, pela partida (acertar e errar), pela pausa, pelo resumo com a tabela e o gráfico, pelas estatísticas, pelas configurações e pela ajuda. Os textos devem ficar fortes, os contornos grossos, a opção marcada dos seletores invertida e o fundo animado mais apagado, sem brilho colorido. No tema escuro, os símbolos do fundo devem continuar aparecendo.
