@@ -20,7 +20,7 @@ Origem de cada regra: **(usuário)** foi pedida pelo usuário; **(ambiente)** ve
   - Pedido sobre algo de uma Issue fechada: uma Issue nova, com "Relacionada à #N" no texto. A Issue fechada só é reaberta quando o que ela entregou não funcionou, por exemplo quando o bug voltou. Assim cada Issue fechada conta a história de uma entrega só.
   - As respostas do modelo de teste também são pedidos: cada ❌ vira `bug`, e cada 🟡 e cada 💡 vira `enhancement`, todas com `pedido` e com o trecho da resposta citado.
   - O que foi feito fica num comentário na Issue, com o link do pull request e o que mudou em cada arquivo.
-  - Os pedidos numerados de antes desta regra ("Pedido 1" em diante) continuam em `docs/versoes-e-pedidos.md`, como histórico. Separar as novidades num arquivo próprio e ligar esse histórico às Issues fica para a Issue #57, depois dos merges das versões 3.13 e 3.14.
+  - Os pedidos numerados de antes desta regra (Pedido 1 a Pedido 57) ficam em `docs/historico-de-pedidos.md`, como histórico. Cada um tem a linha **Issues** (as que ele resolveu e as que ele citou), e cada uma dessas Issues tem um comentário com o link de volta para o pedido.
 - **(prática)** Quando um pedido for ambíguo, escolher a leitura mais provável, fazer, e deixar a interpretação explícita na resposta e na Issue do pedido.
 - **(usuário)** Organização no projeto: o usuário escreve no chat do projeto e o coordenador decide a thread. Uma thread por objetivo; assunto novo abre thread nova com título que descreve o objetivo.
 
@@ -29,11 +29,9 @@ Origem de cada regra: **(usuário)** foi pedida pelo usuário; **(ambiente)** ve
 Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário precisar pedir.
 
 - **(usuário)** **Módulos.** `docs/modulos/*.md` e `docs/arte/README.md` descrevem só as regras do jogo atual, as que o Claude usa para escrever, manter e corrigir o código. Não há separação entre versão antiga e edição Pro: a edição Pro é a continuação da versão antiga. Quando uma regra muda, o texto do módulo é reescrito; regra que o jogo não segue mais sai do módulo. Antes de tirar uma regra, ela é conferida no código. Cada novidade ganha uma caixa `- [ ]` em "Como verificar".
-- **(usuário)** **Versões e pedidos.** `docs/versoes-e-pedidos.md` é o documento de histórico, com um índice no topo. Os pedidos novos não entram nele: ficam nas Issues (seção 1).
-  - Parte 1, "Novidades da versão X": resumo das novidades de cada versão, com a linha **Pedidos:** (os números das Issues, como #56) e os **Testes.** O índice ganha o link de cada versão nova.
-  - Parte 2, "Pedido N · título": os pedidos numerados de antes da regra das Issues, como histórico. Não ganha pedidos novos.
-  - Parte 3: os pedidos e relatórios de antes da edição Pro.
-- **(usuário)** **README.** O `README.md` não repete as novidades nem o número da versão: só diz como abrir o jogo e aponta para `docs/versoes-e-pedidos.md`.
+- **(usuário)** **Novidades por versão.** `docs/novidades-por-versao.md` reúne num arquivo só as novidades de todas as versões, da mais nova para a mais antiga. Cada versão tem a seção "Novidades da versão X", com a linha **Pedidos:** (os números das Issues, como #56), a linha **Release** (seção 4), a tabela do que mudou e os **Testes.** A lista de versões no topo ganha o link de cada versão nova.
+- **(usuário)** **Histórico de pedidos.** `docs/historico-de-pedidos.md` guarda os pedidos numerados de antes da regra das Issues (Pedido 1 a Pedido 57), palavra por palavra, e os pedidos e relatórios de antes da edição Pro. Ele não ganha pedidos novos: os pedidos ficam nas Issues (seção 1).
+- **(usuário)** **README.** O `README.md` não repete as novidades nem o número da versão: só diz como abrir o jogo e aponta para `docs/novidades-por-versao.md` e para os pedidos.
 - **(usuário)** Não há relatórios separados nem outros arquivos de prompts.
 - **(usuário)** O tutorial para o usuário modificar e testar a animação de fim de partida acompanha qualquer mudança nela. Arquivo: `docs/tutorial-animacao-transicao.md`.
 - **(prática)** Antes de cada entrega, todos os links e âncoras dos documentos alterados são conferidos.
@@ -56,7 +54,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
 
 - **(usuário)** A versão fica na constante `VERSION` de `game_versions/Operacoes-Pro.html` e aparece no rodapé. O número do meio sobe com uma novidade (3.8 → 3.9) e o último com um ajuste pequeno ou uma escolha entre opções (3.9 → 3.9.1). Pedidos que só mudam documentos não mudam a versão.
 - **(usuário)** Cada versão juntada ao `main` ganha uma release no GitHub, com tag `vX.Y` ou `vX.Y.Z`. Quem cria a tag e a release é o GitHub Actions (tarefas automáticas que o GitHub roda sozinho, descritas em `.github/workflows/`), porque o ambiente do Claude não pode criar releases nem tags: quando a constante `VERSION` muda no `main`, o workflow `release.yml` cria a tag `vX.Y.Z` no commit do merge e a release marcada como a mais nova (Latest). Se a release daquela versão já existe, ele não faz nada. Uma versão que ainda não está no `main` não ganha release.
-- **(usuário)** As notas de cada release trazem o link do site (https://helvecior.github.io/Jogo-Operacoes-Matematicas/), que mostra sempre a versão mais atual, e o arquivo do jogo daquela versão anexado, com o nome `Operacoes-Pro-vX.Y.Z.html`, para jogar essa versão no navegador, mesmo sem internet. O site publica uma versão só, por isso não há um link do site para cada versão. O workflow anexa o arquivo sozinho. O título e o resumo vêm da linha `**Release vX.Y.Z** · título · resumo`, que o Claude escreve na seção "Novidades da versão" de `docs/versoes-e-pedidos.md` no mesmo trabalho que muda a versão. O título não pode conter ` · `.
+- **(usuário)** As notas de cada release trazem o link do site (https://helvecior.github.io/Jogo-Operacoes-Matematicas/), que mostra sempre a versão mais atual, e o arquivo do jogo daquela versão anexado, com o nome `Operacoes-Pro-vX.Y.Z.html`, para jogar essa versão no navegador, mesmo sem internet. O site publica uma versão só, por isso não há um link do site para cada versão. O workflow anexa o arquivo sozinho. O título e o resumo vêm da linha `**Release vX.Y.Z** · título · resumo`, que o Claude escreve na seção "Novidades da versão" de `docs/novidades-por-versao.md` no mesmo trabalho que muda a versão. O título não pode conter ` · `.
 - **(prática)** Depois de cada merge de versão, o Claude confere se a release foi criada e se a tag aponta para um commit em que a constante `VERSION` é a da release.
 - **(usuário)** Releases de versões antigas: ficam na lista `.github/releases-antigas.json` (tag, commit, arquivo do jogo naquele commit, nome do anexo, título e resumo). O usuário cria as que faltam pelo botão **Run workflow** do workflow `releases-antigas.yml`, na aba Actions. Ele pula as que já existem e não marca nenhuma como a mais nova. O campo **refazer** apaga e cria de novo, no commit certo, as releases que o usuário escrever nele, como `v3.10.2`. Releases da lista: `v1.0`, `v1.2` e `v1.3` (protótipo feito com o ChatGPT) e `v3.0`, `v3.5`, `v3.8.1`, `v3.10.2` e `v3.11` (edição Pro).
 
@@ -88,7 +86,7 @@ Todo pedido que muda o jogo é documentado no mesmo trabalho, sem o usuário pre
   1. Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos. Mostrar o resultado real, como "42 de 42 passaram", e o resultado dos testes automáticos do GitHub Actions no último commit.
   2. Versão aumentada na constante `VERSION`, que aparece no rodapé.
   3. Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
-  4. Cada pedido na sua Issue, com a etiqueta `pedido` e o comentário do que foi feito. `docs/versoes-e-pedidos.md` com as novidades da versão e o índice.
+  4. Cada pedido na sua Issue, com a etiqueta `pedido` e o comentário do que foi feito. `docs/novidades-por-versao.md` com as novidades da versão e o link dela na lista de versões do topo.
   5. Links e âncoras dos documentos alterados conferidos.
   6. Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
   7. Jogo republicado no mesmo artifact.

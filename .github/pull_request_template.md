@@ -11,7 +11,7 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 - [ ] Testes passando no computador (1366 × 860), no iPhone 13, no iPhone SE e em 320 px, nos temas claro e escuro, com os testes antigos repetidos, e os testes automáticos do GitHub Actions passando no último commit. Resultado:
 - [ ] Versão aumentada na constante `VERSION`, que aparece no rodapé.
 - [ ] Módulos da área atualizados (`docs/modulos/*.md` e `docs/arte/README.md`).
-- [ ] Cada pedido na sua Issue, com a etiqueta `pedido` e o comentário do que foi feito. `docs/versoes-e-pedidos.md` com as novidades da versão e o índice.
+- [ ] Cada pedido na sua Issue, com a etiqueta `pedido` e o comentário do que foi feito. `docs/novidades-por-versao.md` com as novidades da versão e o link dela na lista de versões do topo.
 - [ ] Links e âncoras dos documentos alterados conferidos.
 - [ ] Commit enviado ao branch de trabalho (`versao/X.Y` ou `chore/...`).
 - [ ] Jogo republicado no mesmo artifact.
@@ -25,5 +25,5 @@ Marque cada item ou escreva "não se aplica" com o motivo. A lista é a mesma da
 ## Aprovação e release
 
 - [ ] O usuário aprovou esta versão.
-- [ ] A seção "Novidades da versão" de `docs/versoes-e-pedidos.md` tem a linha `**Release vX.Y.Z** · título · resumo`.
+- [ ] A seção "Novidades da versão" de `docs/novidades-por-versao.md` tem a linha `**Release vX.Y.Z** · título · resumo`.
 - [ ] Depois do merge: release criada pelo GitHub Actions, com a tag da versão e o jogo anexado, conferida pelo Claude.
