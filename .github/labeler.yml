@@ -1,0 +1,51 @@
+# Etiqueta da área em cada pull request, pelo arquivo que ele mudou.
+# Usada pelo workflow .github/workflows/etiquetas.yml (actions/labeler).
+# O jogo é um arquivo só, por isso a área vem do módulo documentado no mesmo trabalho.
+# Módulo novo em docs/modulos/ ganha uma entrada aqui (o teste tests/etiquetas-dos-modulos.js confere).
+
+'modulo: geracao-de-operacoes':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/geracao-de-operacoes.md
+
+'modulo: partida':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/partida.md
+
+'modulo: pontuacao':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/pontuacao.md
+
+'modulo: estatisticas':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/estatisticas.md
+
+'modulo: armazenamento':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/armazenamento.md
+
+'modulo: configuracoes':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/configuracoes.md
+
+'modulo: interface':
+  - changed-files:
+      - any-glob-to-any-file: docs/modulos/interface.md
+
+'modulo: arte':
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/arte/**
+          - assets/arte/**
+          - docs/tutorial-animacao-transicao.md
+
+# Fora do jogo: regras, modelos, workflows e documentos de processo.
+# docs/novidades-por-versao.md fica de fora, porque todo pull request de versão mexe nele.
+projeto:
+  - changed-files:
+      - any-glob-to-any-file:
+          - CLAUDE.md
+          - .github/**
+          - docs/historico-de-pedidos.md
+          - docs/tutorial-de-testes.md
+          - docs/distribuicao.md
+          - docs/tarefas-com-ia.md
