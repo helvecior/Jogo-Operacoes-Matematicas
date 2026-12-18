@@ -48,7 +48,7 @@ Se a Issue pedir uma escolha (por exemplo, entre duas fontes), responda no mesmo
 ## 5. O que acontece depois
 
 1. O Claude anota a resposta na Issue de teste: marca as caixas do que funcionou, escreve "Em partes:" ao lado do que deve ficar diferente e lista os problemas em **Problemas encontrados**. O que ele faz com cada parte da resposta está na tabela do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta).
-2. Cada problema ou ideia vira uma Issue própria, com o número citado na Issue de teste.
+2. Cada problema ou ideia vira uma Issue própria, com o número citado na Issue de teste. Ela fica pendurada como sub-issue (item filho) na Issue de teste, que mostra a lista dos problemas e quais já foram resolvidos.
 3. O pull request em teste fica congelado: só entram nele as correções do que o teste encontrou. As ideias novas ficam para a próxima versão.
 4. Depois das correções, você testa de novo só o que mudou.
 5. Quando tudo estiver certo, você aprova a versão. O pull request entra no `main`, a Issue de teste é fechada e o GitHub Actions cria a release sozinho, com o jogo anexado.
