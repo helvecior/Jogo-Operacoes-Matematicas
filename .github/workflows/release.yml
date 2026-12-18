@@ -1,6 +1,6 @@
 # Release automática: quando uma versão nova do jogo entra no main, cria a tag vX.Y.Z e a release,
 # com o arquivo do jogo anexado como Operacoes-Pro-vX.Y.Z.html, marcada como a mais nova (Latest).
-# O título e o resumo vêm da linha "**Release vX.Y.Z** · título · resumo" de docs/versoes-e-pedidos.md.
+# O título e o resumo vêm da linha "**Release vX.Y.Z** · título · resumo" de docs/novidades-por-versao.md.
 name: Release da versão nova
 
 on:
@@ -42,13 +42,13 @@ jobs:
             exit 0
           fi
 
-          linha=$(grep -m 1 -F "**Release $tag** · " docs/versoes-e-pedidos.md || true)
+          linha=$(grep -m 1 -F "**Release $tag** · " docs/novidades-por-versao.md || true)
           if [ -n "$linha" ]; then
             resto=${linha#*"**Release $tag** · "}
             titulo=${resto%% · *}
             resumo=${resto#* · }
           else
-            echo "::warning::Não achei a linha **Release $tag** em docs/versoes-e-pedidos.md. A release sai com um texto curto."
+            echo "::warning::Não achei a linha **Release $tag** em docs/novidades-por-versao.md. A release sai com um texto curto."
             titulo="Versão $versao"
             resumo="Novidades da versão $versao."
           fi

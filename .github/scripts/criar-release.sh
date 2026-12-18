@@ -9,7 +9,7 @@ set -euo pipefail
 tag=$1 commit=$2 arquivo=$3 anexo=$4 titulo=$5 resumo=$6 latest=$7
 versao=${tag#v}
 site='https://helvecior.github.io/Jogo-Operacoes-Matematicas/'
-historico='https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/main/docs/versoes-e-pedidos.md'
+novidades='https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/main/docs/novidades-por-versao.md'
 
 # A tag não pode existir apontando para outro commit: isso daria uma release com o jogo errado.
 if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
@@ -30,7 +30,7 @@ $resumo
 
 **Jogar esta versão ($versao):** baixe o arquivo \`$anexo\`, anexado abaixo, e abra no navegador. Funciona sem internet.
 
-Detalhes em [docs/versoes-e-pedidos.md]($historico).
+Detalhes em [Novidades por versão]($novidades).
 NOTAS
 
 echo "Release $tag · $titulo (commit ${commit:0:7}, anexo $anexo com $(wc -c < "$pasta/$anexo") bytes, latest=$latest)"

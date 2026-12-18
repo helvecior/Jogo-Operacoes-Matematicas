@@ -1,349 +1,87 @@
-# Versões e pedidos
+# Histórico de pedidos
 
-Este documento reúne a história do jogo em três partes. A primeira resume as novidades de cada versão da edição Pro. A segunda traz os pedidos feitos ao Claude Code, copiados palavra por palavra, com o que foi feito em cada um. A terceira guarda os pedidos anteriores à edição Pro. Cada versão aponta para os pedidos que a geraram, e cada pedido aponta para a versão.
+Este documento guarda os pedidos numerados, do Pedido 1 ao Pedido 57, copiados palavra por palavra, com o que foi feito em cada um, e os pedidos de antes da edição Pro. Ele não ganha pedidos novos: desde 15/12/2026, cada pedido fica na Issue da coisa pedida, com a etiqueta [`pedido`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues?q=label%3Apedido).
 
-As regras de como o jogo funciona não ficam aqui: ficam nos [módulos](../README.md#onde-fazer-cada-alteração), que descrevem sempre o jogo atual.
+Cada pedido tem a linha **Issues**, com as Issues que ele resolveu e as que ele só citou, como a Issue do teste de onde ele veio. Cada uma dessas Issues tem um comentário com o link de volta para o pedido. As novidades de cada versão ficam em [Novidades por versão](novidades-por-versao.md).
 
 ## Índice
 
-- **Parte 1 · [Novidades por versão](#parte-1--novidades-por-versão).** [3.14](#novidades-da-versão-314), [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
-- **Parte 2 · [Pedidos e ações](#parte-2--pedidos-e-ações).** Tabela abaixo.
-- **Parte 3 · [Antes da edição Pro](#parte-3--antes-da-edição-pro).** Pedidos e relatórios do protótipo.
+- **[Pedidos e ações](#pedidos-e-ações).** Tabela abaixo.
+- **[Antes da edição Pro](#antes-da-edição-pro).** Pedidos e relatórios do protótipo.
 
 | Pedido | Assunto | Versão |
 | --- | --- | --- |
-| 1 | [Criar a edição Pro](#pedido-1--criar-a-edição-pro) | [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo) |
-| 2 | [Ajustes e atualização dos módulos](#pedido-2--ajustes-e-atualização-dos-módulos) | [3.1](#novidades-da-versão-31) |
-| 3 | [Constelação, fantasma, ícones e tutorial](#pedido-3--constelação-fantasma-ícones-e-tutorial) | [3.2](#novidades-da-versão-32) |
-| 4 | [Transições, fantasma do menu, botão Conferir e alternativas à constelação](#pedido-4--transições-fantasma-do-menu-botão-conferir-e-alternativas-à-constelação) | [3.3](#novidades-da-versão-33) |
-| 5 | [Explosão de pontos no fim da partida e gráfico de velocidade](#pedido-5--explosão-de-pontos-no-fim-da-partida-e-gráfico-de-velocidade) | [3.4](#novidades-da-versão-34) |
-| 6 | [Tabela sem a base, tela sem arrastar para os lados e fantasma opcional](#pedido-6--tabela-sem-a-base-tela-sem-arrastar-para-os-lados-e-fantasma-opcional) | [3.5](#novidades-da-versão-35) |
-| 7 | [Animações no computador e borda no gráfico](#pedido-7--animações-no-computador-e-borda-no-gráfico) | [3.6](#novidades-da-versão-36) |
-| 8 | [Pausa, Espaço, campo de resposta e bônus do acerto](#pedido-8--pausa-espaço-campo-de-resposta-e-bônus-do-acerto) | [3.7](#novidades-da-versão-37) |
-| 9 | [Escolhas da pausa e do bônus](#pedido-9--escolhas-da-pausa-e-do-bônus) | [3.7.1](#novidades-da-versão-37) |
+| 1 | [Criar a edição Pro](#pedido-1--criar-a-edição-pro) | [3.0](novidades-por-versao.md#versão-30--o-que-muda-em-relação-ao-protótipo) |
+| 2 | [Ajustes e atualização dos módulos](#pedido-2--ajustes-e-atualização-dos-módulos) | [3.1](novidades-por-versao.md#novidades-da-versão-31) |
+| 3 | [Constelação, fantasma, ícones e tutorial](#pedido-3--constelação-fantasma-ícones-e-tutorial) | [3.2](novidades-por-versao.md#novidades-da-versão-32) |
+| 4 | [Transições, fantasma do menu, botão Conferir e alternativas à constelação](#pedido-4--transições-fantasma-do-menu-botão-conferir-e-alternativas-à-constelação) | [3.3](novidades-por-versao.md#novidades-da-versão-33) |
+| 5 | [Explosão de pontos no fim da partida e gráfico de velocidade](#pedido-5--explosão-de-pontos-no-fim-da-partida-e-gráfico-de-velocidade) | [3.4](novidades-por-versao.md#novidades-da-versão-34) |
+| 6 | [Tabela sem a base, tela sem arrastar para os lados e fantasma opcional](#pedido-6--tabela-sem-a-base-tela-sem-arrastar-para-os-lados-e-fantasma-opcional) | [3.5](novidades-por-versao.md#novidades-da-versão-35) |
+| 7 | [Animações no computador e borda no gráfico](#pedido-7--animações-no-computador-e-borda-no-gráfico) | [3.6](novidades-por-versao.md#novidades-da-versão-36) |
+| 8 | [Pausa, Espaço, campo de resposta e bônus do acerto](#pedido-8--pausa-espaço-campo-de-resposta-e-bônus-do-acerto) | [3.7](novidades-por-versao.md#novidades-da-versão-37) |
+| 9 | [Escolhas da pausa e do bônus](#pedido-9--escolhas-da-pausa-e-do-bônus) | [3.7.1](novidades-por-versao.md#novidades-da-versão-37) |
 | 10 | [Registrar os pedidos nos módulos](#pedido-10--registrar-os-pedidos-nos-módulos) | — |
 | 11 | [Co-autoria no histórico e junção ao main](#pedido-11--co-autoria-no-histórico-e-junção-ao-main) | — |
-| 12 | [Gráfico do resumo, tabela e tema escuro](#pedido-12--gráfico-do-resumo-tabela-e-tema-escuro) | [3.8](#novidades-da-versão-38) |
+| 12 | [Gráfico do resumo, tabela e tema escuro](#pedido-12--gráfico-do-resumo-tabela-e-tema-escuro) | [3.8](novidades-por-versao.md#novidades-da-versão-38) |
 | 13 | [Um único arquivo de pedidos](#pedido-13--um-único-arquivo-de-pedidos) | — |
-| 14 | [Clique nas colunas do gráfico](#pedido-14--clique-nas-colunas-do-gráfico) | [3.8.1](#novidades-da-versão-38) |
+| 14 | [Clique nas colunas do gráfico](#pedido-14--clique-nas-colunas-do-gráfico) | [3.8.1](novidades-por-versao.md#novidades-da-versão-38) |
 | 15 | [Releases, padrão de commits e limpeza do repositório](#pedido-15--releases-padrão-de-commits-e-limpeza-do-repositório) | — |
 | 16 | [Documento único de versões e pedidos e módulos com as regras atuais](#pedido-16--documento-único-de-versões-e-pedidos-e-módulos-com-as-regras-atuais) | — |
-| 17 | [Desenhos do protótipo no fundo animado](#pedido-17--desenhos-do-protótipo-no-fundo-animado) | [3.9](#novidades-da-versão-39) |
-| 18 | [Escolha dos desenhos misturados](#pedido-18--escolha-dos-desenhos-misturados) | [3.9.1](#novidades-da-versão-39) |
+| 17 | [Desenhos do protótipo no fundo animado](#pedido-17--desenhos-do-protótipo-no-fundo-animado) | [3.9](novidades-por-versao.md#novidades-da-versão-39) |
+| 18 | [Escolha dos desenhos misturados](#pedido-18--escolha-dos-desenhos-misturados) | [3.9.1](novidades-por-versao.md#novidades-da-versão-39) |
 | 19 | [Revisão das regras de trabalho](#pedido-19--revisão-das-regras-de-trabalho) | — |
 | 20 | [Um branch por versão em andamento e branches de organização](#pedido-20--um-branch-por-versão-em-andamento-e-branches-de-organização) | — |
 | 21 | [Miniatura para compartilhar o jogo](#pedido-21--miniatura-para-compartilhar-o-jogo) | — |
 | 22 | [Apagar a versão de iPhone](#pedido-22--apagar-a-versão-de-iphone) | — |
 | 23 | [Onde estão as primeiras versões](#pedido-23--onde-estão-as-primeiras-versões) | — |
-| 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](#novidades-da-versão-310) |
+| 24 | [Jogo ocupando a tela inteira do celular](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) | [3.10](novidades-por-versao.md#novidades-da-versão-310) |
 | 25 | [Comentários prontos nas Issues de teste](#pedido-25--comentários-prontos-nas-issues-de-teste) | — |
-| 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](#novidades-da-versão-310) |
-| 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](#novidades-da-versão-310) |
-| 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](#novidades-da-versão-310) |
-| 29 | [Fundo sem tranco ao trocar o idioma no celular](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) | [3.10.2](#novidades-da-versão-310) |
-| 30 | [Miniatura do link também no GitHub Pages](#pedido-30--miniatura-do-link-também-no-github-pages) | [3.10.2](#novidades-da-versão-310) |
+| 26 | [Esc volta ao menu inicial](#pedido-26--esc-volta-ao-menu-inicial) | [3.10.1](novidades-por-versao.md#novidades-da-versão-310) |
+| 27 | [Telas do computador sem rolar à toa](#pedido-27--telas-do-computador-sem-rolar-à-toa) | [3.10.1](novidades-por-versao.md#novidades-da-versão-310) |
+| 28 | [Partida parada ao arrastar o dedo no celular](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular) | [3.10.2](novidades-por-versao.md#novidades-da-versão-310) |
+| 29 | [Fundo sem tranco ao trocar o idioma no celular](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) | [3.10.2](novidades-por-versao.md#novidades-da-versão-310) |
+| 30 | [Miniatura do link também no GitHub Pages](#pedido-30--miniatura-do-link-também-no-github-pages) | [3.10.2](novidades-por-versao.md#novidades-da-versão-310) |
 | 31 | [Imagens no chat só quando pedidas](#pedido-31--imagens-no-chat-só-quando-pedidas) | — |
 | 32 | [Resultado dos testes contado no chat](#pedido-32--resultado-dos-testes-contado-no-chat) | — |
 | 33 | [Pull request em teste fica congelado](#pedido-33--pull-request-em-teste-fica-congelado) | — |
 | 34 | [Link do jogo na página do repositório](#pedido-34--link-do-jogo-na-página-do-repositório) | — |
 | 35 | [Link do site e jogo anexado nas releases](#pedido-35--link-do-site-e-jogo-anexado-nas-releases) | — |
-| 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](#novidades-da-versão-311) |
-| 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](#novidades-da-versão-311) |
-| 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](#novidades-da-versão-311) |
-| 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](#novidades-da-versão-311) |
-| 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](#novidades-da-versão-311) |
+| 36 | [Partida parada no modo de app do iPhone](#pedido-36--partida-parada-no-modo-de-app-do-iphone) | [3.11](novidades-por-versao.md#novidades-da-versão-311) |
+| 37 | [Bônus do acerto sem corte no computador](#pedido-37--bônus-do-acerto-sem-corte-no-computador) | [3.11](novidades-por-versao.md#novidades-da-versão-311) |
+| 38 | [Partida no centro e maior no computador](#pedido-38--partida-no-centro-e-maior-no-computador) | [3.11](novidades-por-versao.md#novidades-da-versão-311) |
+| 39 | [Fantasma do resumo em movimento e mais natural](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) | [3.11](novidades-por-versao.md#novidades-da-versão-311) |
+| 40 | [Nomes das operações dentro dos botões no celular](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular) | [3.11](novidades-por-versao.md#novidades-da-versão-311) |
 | 41 | [Painel de pendências](#pedido-41--painel-de-pendências) | — |
 | 42 | [Modelo de resposta para os testes em aparelho](#pedido-42--modelo-de-resposta-para-os-testes-em-aparelho) | — |
-| 43 | [Fonte para dislexia nas configurações](#pedido-43--fonte-para-dislexia-nas-configurações) | [3.12](#novidades-da-versão-312) |
-| 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](#novidades-da-versão-312) |
-| 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](#novidades-da-versão-312) |
-| 46 | [Símbolos do fundo no escuro com alto contraste](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) | [3.12.1](#novidades-da-versão-312) |
-| 47 | [Sem o contador de tempo do fantasma na partida](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) | [3.12.1](#novidades-da-versão-312) |
-| 48 | [Escolha da fonte Atkinson Hyperlegible](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) | [3.12.1](#novidades-da-versão-312) |
-| 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](#novidades-da-versão-312) |
+| 43 | [Fonte para dislexia nas configurações](#pedido-43--fonte-para-dislexia-nas-configurações) | [3.12](novidades-por-versao.md#novidades-da-versão-312) |
+| 44 | [Modo de alto contraste](#pedido-44--modo-de-alto-contraste) | [3.12](novidades-por-versao.md#novidades-da-versão-312) |
+| 45 | [Destaque dourado da resposta mais rápida](#pedido-45--destaque-dourado-da-resposta-mais-rápida) | [3.12.1](novidades-por-versao.md#novidades-da-versão-312) |
+| 46 | [Símbolos do fundo no escuro com alto contraste](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste) | [3.12.1](novidades-por-versao.md#novidades-da-versão-312) |
+| 47 | [Sem o contador de tempo do fantasma na partida](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida) | [3.12.1](novidades-por-versao.md#novidades-da-versão-312) |
+| 48 | [Escolha da fonte Atkinson Hyperlegible](#pedido-48--escolha-da-fonte-atkinson-hyperlegible) | [3.12.1](novidades-por-versao.md#novidades-da-versão-312) |
+| 49 | [Conta no centro do campo no celular](#pedido-49--conta-no-centro-do-campo-no-celular) | [3.12.1](novidades-por-versao.md#novidades-da-versão-312) |
 | 50 | [Texto principal das Issues de teste e tutorial de testes](#pedido-50--texto-principal-das-issues-de-teste-e-tutorial-de-testes) | — |
 | 51 | [Releases e testes automáticos com o GitHub Actions](#pedido-51--releases-e-testes-automáticos-com-o-github-actions) | — |
-| 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](#novidades-da-versão-313) |
-| 53 | [Todas as telas fixas na tela do aparelho](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) | [3.14](#novidades-da-versão-314) |
-| 54 | [Fantasma vermelho quando o jogador fica para trás](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) | [3.14](#novidades-da-versão-314) |
-| 55 | [Multiplication dentro do botão com a Atkinson Hyperlegible](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible) | [3.14](#novidades-da-versão-314) |
-| 56 | [Algarismo errado sem o sinal numa resposta negativa](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) | [3.13.1](#novidades-da-versão-313) |
-| 57 | [Ajustes do teste da versão 3.14](#pedido-57--ajustes-do-teste-da-versão-314) | [3.14.1](#novidades-da-versão-314) |
+| 52 | [Contar os erros de verdade e mostrar a precisão](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) | [3.13](novidades-por-versao.md#novidades-da-versão-313) |
+| 53 | [Todas as telas fixas na tela do aparelho](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) | [3.14](novidades-por-versao.md#novidades-da-versão-314) |
+| 54 | [Fantasma vermelho quando o jogador fica para trás](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) | [3.14](novidades-por-versao.md#novidades-da-versão-314) |
+| 55 | [Multiplication dentro do botão com a Atkinson Hyperlegible](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible) | [3.14](novidades-por-versao.md#novidades-da-versão-314) |
+| 56 | [Algarismo errado sem o sinal numa resposta negativa](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) | [3.13.1](novidades-por-versao.md#novidades-da-versão-313) |
+| 57 | [Ajustes do teste da versão 3.14](#pedido-57--ajustes-do-teste-da-versão-314) | [3.14.1](novidades-por-versao.md#novidades-da-versão-314) |
 | Antes da Pro | [Linha do tempo do protótipo](#linha-do-tempo-do-protótipo) | protótipo v1.0 a v1.3 |
 | Antes da Pro | [Pontuação](#pontuação) | protótipo |
 | Antes da Pro | [Estatísticas](#estatísticas) | protótipo |
 | Antes da Pro | [Animação de abertura e transição dos menus](#animação-de-abertura-e-transição-dos-menus) | protótipo v1.2 |
 
-## Parte 1 · Novidades por versão
-
-A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
-
-Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
-
-### Novidades da versão 3.14
-
-**Pedidos:** [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho), [Pedido 54](#pedido-54--fantasma-vermelho-quando-o-jogador-fica-para-trás) e [Pedido 55](#pedido-55--multiplication-dentro-do-botão-com-a-atkinson-hyperlegible) (versão 3.14), [Pedido 57](#pedido-57--ajustes-do-teste-da-versão-314) (versão 3.14.1) , [#59](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/59) (versão 3.14.2), [#67](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/67), [#68](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/68) e [#69](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/69) (versão 3.14.3; pedidos registrados nas Issues). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36), [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23), [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37), [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40) e, na 3.14.1, [#47](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/47) a [#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51).
-
-**Release v3.14.3** · Telas fixas e fantasma vermelho · Novidades das versões 3.14 a 3.14.3: todas as telas presas na tela do aparelho, como a partida, o resumo alinhado em janelas estreitas e o fantasma que fica vermelho aos poucos quando você fica para trás.
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Telas fixas | A página nunca rola nem "puxa". Cada tela ocupa o espaço entre a barra do topo e o rodapé; o que não cabe rola dentro de uma caixa da própria tela. **Iniciar jogo**, **Repetir partida** e **Voltar ao menu** ficam sempre à vista. No computador, o menu cabe inteiro numa janela de 684 px de altura. [Detalhes](modulos/interface.md#telas-fixas) |
-| Teclado na tela no computador | Com o teclado na tela ligado, a partida cabe na janela, sem rolar: as teclas diminuem com a altura. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Fantasma vermelho | Na barra de progresso, o marcador do fantasma e o texto **Fantasma n/10** ficam vermelhos quando o jogador está atrás e verdes quando está à frente. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
-| Nomes das operações | O ajuste do tamanho da letra se repete até o nome caber; **Multiplication** não passa mais do botão. [Detalhes](modulos/interface.md#largura-das-telas) |
-| Fantasma em degradê (3.14.1) | A cor do fantasma na partida depende da distância em segundos: vai do neutro ao vermelho (atrás) ou ao verde (à frente) aos poucos, com a cor cheia a partir de 3 s. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
-| Fantasma do resumo (3.14.1) | Quando o fantasma chega antes, o fantasma da comparação fica vermelho. [Detalhes](arte/README.md#fantasma-da-comparação) |
-| Resumo em janela estreita (3.14.1) | As caixas do resumo ficam numa coluna no centro, todas da mesma largura, e os botões presos no pé ficam numa faixa da largura toda, com fundo próprio, também no menu do celular. [Detalhes](modulos/interface.md#tela-de-resultados) |
-| Sombra na troca de tema (3.14.3) | A sombra das caixas muda devagar, junto com as outras cores, em vez de trocar de uma vez. [#67](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/67) · [Detalhes](arte/README.md#troca-de-tema) |
-| Nome e versão nas Configurações (3.14.3) | O rodapé fixo com o nome e a versão saiu, e o pé da tela fica só com os botões. O nome e a versão ficam no fim das Configurações. [#68](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/68) · [Detalhes](modulos/configuracoes.md) |
-| Voltar à partida (3.14.3) | Com uma partida em andamento, as Configurações mostram **Voltar à partida**, que retoma a partida sem passar pelo menu. [#69](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/69) · [Detalhes](modulos/configuracoes.md) |
-| Brilho inteiro (3.14.2) | O brilho de **Repetir partida** e de **Iniciar jogo**, presos no pé da tela, ficou mais curto e ganhou espaço embaixo; não aparece mais cortado numa linha reta. [#59](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/59) · [Detalhes](modulos/interface.md#telas-fixas) |
-| Partida em janela pequena (3.14.1) | Com 640 px de largura ou menos, a partida ocupa a largura da janela, e **Conferir resposta** fica numa linha. [Detalhes](modulos/interface.md#durante-a-partida) |
-
-**Testes.** Novo `tests/telas-fixas.js`, 200 de 200: telas fixas em quatro janelas de computador e três celulares, nos dois temas; partida com o teclado na tela em seis janelas; cores do fantasma nos dois temas, com e sem alto contraste; e nomes das operações com uma letra que não encolhe na proporção. Repetidos sem mudança: 510 testes dos outros doze arquivos. No total, 710 de 710, no ambiente do Claude e no GitHub Actions. **Testes da 3.14.1.** Novo `tests/ajustes-3-14-1.js`, 28 de 28, e `tests/telas-fixas.js` com o empate exato na parte 3. Repetidos: 711 testes dos outros treze arquivos, com a contagem de erros da 3.13.1 (171). No total, 739 de 739. **Testes da 3.14.2.** `tests/ajustes-3-14-1.js` ganhou o brilho inteiro dos botões presos (12 casos), 40 de 40. No total, 751 de 751. **Testes da 3.14.3.** `tests/ajustes-3-14-1.js` ganhou a sombra na troca de tema (2 casos) o nome e a versão nas Configurações (5 casos) e o botão Voltar à partida (2 casos), 49 de 49. `tests/link-do-site.js` passou a ler a versão no fim das Configurações. No total, 760 de 760.
-
-### Novidades da versão 3.13
-
-**Release v3.13.1** · Erros contados de verdade e precisão · Novidades das versões 3.13 e 3.13.1: um número errado conta sozinho quando chega ao tamanho da resposta, o mesmo erro conta uma vez só, a precisão com barra colorida substitui a quantidade de erros no resumo, os números errados aparecem riscados, as trocas mais comuns entram nas estatísticas e o Foco treina as contas trocadas.
-
-**Pedidos:** [Pedido 52](#pedido-52--contar-os-erros-de-verdade-e-mostrar-a-precisão) (versão 3.13) e [Pedido 56](#pedido-56--algarismo-errado-sem-o-sinal-numa-resposta-negativa) (versão 3.13.1). **Issues:** [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41) e [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Chutar passa a contar | Um número errado do tamanho da resposta conta sozinho, sem Enter, e a frase abaixo do campo diz qual número não é a resposta. Apagar um número incompleto não conta. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-| Mesmo erro uma vez só | O mesmo número errado, digitado de novo na mesma questão, não conta outra tentativa. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-| Precisão no lugar dos erros | No resumo, a coluna **Erros** virou **Precisão**, com barra e número, do vermelho (0%) ao amarelo (50%) e ao verde (100%). A precisão da partida também ganhou barra. [Detalhes](arte/README.md#barra-de-precisão) |
-| Números errados à vista | Riscados embaixo da conta, na tabela do resumo, e no detalhe do gráfico de Velocidade: **tentativas: 54 e 58**. [Detalhes](arte/README.md#tabela-do-resumo) |
-| Trocas mais comuns | Novo cartão no painel da tabuada, nas Estatísticas, com as respostas erradas que mais se repetem. [Detalhes](modulos/estatisticas.md#trocas-mais-comuns) |
-| Foco com as trocas | O Foco treina primeiro as contas com mais trocas e, na multiplicação, também a conta trocada: quem digita 54 em 7 × 8 treina 6 × 9. [Detalhes](modulos/geracao-de-operacoes.md#modo-foco) |
-| Resposta negativa (3.13.1) | Numa resposta negativa, o tamanho não conta o sinal de menos: em 1 − 8 = −7, digitar 4 já conta como erro. Digitar 7 sem o sinal espera, para o jogador pôr o sinal. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-
-**Testes.** Novo `tests/contagem-de-erros.js`: a contagem na partida de verdade, o histórico e o backup no computador; e, em quatro aparelhos, dois temas, dois idiomas e com o alto contraste ligado e desligado, o resumo, as cores da barra, o gráfico, as trocas e a largura das telas nas cinco fontes; e a ordem do Foco, 170 de 170. `tests/tela-cheia-celular.js` foi ajustado à conferência sozinha (falha do próprio teste, não do jogo), 13 de 13. Repetidos sem mudança: 327 testes dos outros dez arquivos. No total, 510 de 510.
-
-**Testes da 3.13.1.** `tests/contagem-de-erros.js` passou a conferir as respostas negativas sem o sinal (−5 e −12), 171 de 171. Os outros arquivos rodam no GitHub Actions a cada push.
-
-### Novidades da versão 3.12
-
-**Release v3.12.1** · Fonte para dislexia e alto contraste · Novidades das versões 3.12 e 3.12.1: fonte Atkinson Hyperlegible para quem tem dislexia, modo de alto contraste nos dois temas, selo dourado com brilho na resposta mais rápida, partida sem o contador de tempo do fantasma e conta no centro do campo no celular.
-
-**Pedidos:** [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações) e [Pedido 44](#pedido-44--modo-de-alto-contraste) (versão 3.12), [Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida), [Pedido 46](#pedido-46--símbolos-do-fundo-no-escuro-com-alto-contraste), [Pedido 47](#pedido-47--sem-o-contador-de-tempo-do-fantasma-na-partida), [Pedido 48](#pedido-48--escolha-da-fonte-atkinson-hyperlegible), [Pedido 49](#pedido-49--conta-no-centro-do-campo-no-celular) (versão 3.12.1).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Fontes para dislexia e baixa visão | Configurações → Fonte ganhou a **OpenDyslexic** e a **Atkinson Hyperlegible**, embutidas no arquivo do jogo para funcionar sem internet. As duas ficam para o usuário testar e escolher uma. Com a OpenDyslexic, que é bem larga, as estatísticas do celular se reorganizam para nenhuma palavra ser cortada. [Detalhes](arte/README.md#tipografia) |
-| Alto contraste | Novo ajuste **Alto contraste** em Configurações, separado do tema: vale no claro e no escuro, nos dois idiomas. Texto com contraste de pelo menos 7 para 1, contornos fortes e mais grossos, foco mais visível e fundo animado apagado. No primeiro acesso, segue o pedido de mais contraste do aparelho. [Detalhes](arte/README.md#alto-contraste) |
-| Resposta mais rápida em ouro (3.12.1) | Na tabela do resumo, o selo ★ da questão mais rápida ficou dourado de verdade, com brilho em volta do número e da estrela, nos dois temas. [Detalhes](arte/README.md#tabela-do-resumo) |
-| Fundo visível no alto contraste (3.12.1) | No tema escuro com alto contraste, os símbolos e os desenhos do fundo voltaram a aparecer, um pouco mais apagados que no escuro normal. [Detalhes](arte/README.md#alto-contraste) |
-| Fantasma sem contador de tempo (3.12.1) | Na partida, com o fantasma ligado, sai o texto de segundos à frente ou atrás dele. Fica só o progresso do fantasma, como **Fantasma 3/10**. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
-| Só a Atkinson Hyperlegible (3.12.1) | A fonte escolhida para dislexia foi a **Atkinson Hyperlegible**. A OpenDyslexic saiu, e o arquivo do jogo voltou a ter cerca de 245 KB. [Detalhes](arte/README.md#tipografia) |
-| Conta no centro do campo (3.12.1) | No celular, a conta fica no centro do campo **digite aqui**, sem contar o `=`, e o sinal da operação fica alinhado com o texto do campo. [Detalhes](modulos/interface.md#durante-a-partida) |
-
-**Testes.** Novo `tests/fontes-dislexia.js`: as fontes novas carregam sem internet e todas as telas cabem na largura, com cada uma, em quatro larguras, dois temas, dois idiomas e com o alto contraste ligado e desligado, 80 de 80. Novo `tests/alto-contraste.js`: cores e textos das telas com pelo menos 7 para 1, a escolha guardada e o pedido do aparelho no primeiro acesso, 34 de 34. `tests/nomes-das-operacoes.js` passou a conferir as seis fontes, 96 de 96. Repetidos: `tests/tela-cheia-celular.js` (13 de 13), `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6), `tests/miniatura-do-link.js` (4 de 4), `tests/partida-no-computador.js` (24 de 24), `tests/fantasma-do-resumo.js` (24 de 24) e `tests/link-do-site.js` (10 de 10). No total, 331 de 331.
-
-**Testes da 3.12.1.** Novo `tests/ajustes-3-12-1.js`: selo dourado com brilho, símbolos do fundo visíveis no escuro com alto contraste, partida sem o contador de tempo do fantasma e conta no centro do campo no celular, em quatro aparelhos, dois temas e com o alto contraste ligado e desligado, 64 de 64. `tests/fontes-dislexia.js` passou a conferir só a Atkinson e a troca da escolha antiga, 41 de 41. `tests/nomes-das-operacoes.js` com as cinco fontes, 80 de 80. `tests/alto-contraste.js` passou a ler o fundo em degradê do selo dourado (era uma falha do próprio teste, não do jogo), 34 de 34. Repetidos sem mudança: 121 testes dos outros sete arquivos. No total, 340 de 340.
-
-### Novidades da versão 3.11
-
-**Release v3.11** · Partida no centro, fantasma em movimento e correções · Novidades da versão 3.11: partida no centro e maior no computador, bônus do acerto sem corte, fantasma do resumo em movimento e mais natural, nomes das operações dentro dos botões no celular e partida parada no modo de app do iPhone.
-
-**Pedidos:** [Pedido 36](#pedido-36--partida-parada-no-modo-de-app-do-iphone), [Pedido 37](#pedido-37--bônus-do-acerto-sem-corte-no-computador), [Pedido 38](#pedido-38--partida-no-centro-e-maior-no-computador), [Pedido 39](#pedido-39--fantasma-do-resumo-em-movimento-e-mais-natural) e [Pedido 40](#pedido-40--nomes-das-operações-dentro-dos-botões-no-celular).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Partida parada no modo de app | Com o jogo aberto pelo ícone da Tela de Início do iPhone, a partida não rola mais um pouquinho ao arrastar o dedo. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Bônus do acerto inteiro | No computador, os pontos e o tempo de cada acerto aparecem inteiros acima do contador **Pontos**, sem serem cortados pela barra do topo. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Partida no centro e maior | No computador, a partida ocupa a altura da janela: o painel da conta cresce, a conta, o campo e o botão ficam maiores e no meio dele, e não sobra faixa vazia embaixo. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Fantasma do resumo em movimento | A mensagem da comparação com o fantasma tem sempre um fantasma em movimento e texto em onda, também na vitória e quando ele chega antes. O fantasma agora flutua sem tocar o chão, de um lado para o outro, com a barra do lençol ondulando e os olhos piscando, no lugar da volta completa no ar. [Detalhes](arte/README.md#fantasma-da-comparação) |
-| Nomes das operações no celular | No menu do celular, os botões das operações ficam em duas linhas de dois, e **Multiplicação** não vaza mais para fora do botão, em nenhuma fonte e em nenhum idioma. [Detalhes](modulos/interface.md#menu-principal) |
-
-**Testes.** `tests/tela-cheia-celular.js` passou a simular o modo de app: 13 de 13 passaram. Novo `tests/partida-no-computador.js`: o bônus do acerto fica abaixo da barra do topo e a partida fica no centro, em seis janelas, 24 de 24. Novo `tests/fantasma-do-resumo.js`: o fantasma se mexe e o texto ondula nos três resultados, e tudo para com as animações desligadas, 24 de 24. Novo `tests/nomes-das-operacoes.js`: os nomes das operações cabem nos botões em quatro larguras, duas línguas, quatro fontes e dois temas, 64 de 64. Repetidos: `tests/sem-rolagem-computador.js` (40 de 40), `tests/troca-de-idioma.js` (6 de 6) e `tests/miniatura-do-link.js` (4 de 4).
-
-### Novidades da versão 3.10
-
-**Release v3.10.2** · Tela inteira no celular e correções · Novidades das versões 3.8 a 3.10.2: gráfico do resumo e tabela novos, desenhos do protótipo no fundo, miniatura do link, partida ocupando a tela toda do celular, Esc que volta ao menu, telas sem rolar à toa e as correções do teste no iPhone.
-
-**Pedidos:** [Pedido 24](#pedido-24--jogo-ocupando-a-tela-inteira-do-celular) (versão 3.10), [Pedido 26](#pedido-26--esc-volta-ao-menu-inicial) e [Pedido 27](#pedido-27--telas-do-computador-sem-rolar-à-toa) (versão 3.10.1), [Pedido 28](#pedido-28--partida-parada-ao-arrastar-o-dedo-no-celular), [Pedido 29](#pedido-29--fundo-sem-tranco-ao-trocar-o-idioma-no-celular) e [Pedido 30](#pedido-30--miniatura-do-link-também-no-github-pages) (versão 3.10.2).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Partida ocupando a tela toda do celular | A partida ocupa a altura visível inteira do celular, sem rolar e sem espaço vazio embaixo; a conta, o campo e o teclado crescem com a altura do aparelho. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Tela cheia pela Tela de Início | O jogo traz o ícone, as marcações do iPhone e o manifesto do Android para abrir sem as barras do navegador quando adicionado à Tela de Início, servido de um endereço próprio. [Detalhes](distribuicao.md#tela-cheia-no-celular) |
-| Testes automáticos | Criada a pasta `tests/`, com o primeiro teste guardado no repositório. [Detalhes](../tests/README.md) |
-| Esc volta ao menu (3.10.1) | No computador, o **Esc** fecha a janela aberta e, sem janela, volta ao menu inicial de qualquer tela. Na partida, a saída pausa o tempo e a partida fica para **Continuar**. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-| Telas sem rolar à toa (3.10.1) | No computador, a partida não rola mais com a rodinha do mouse, e o resumo só rola quando o conteúdo não cabe na janela. O rodapé saiu da partida e não reserva mais espaço vazio embaixo das telas. [Detalhes](modulos/interface.md#telas-fixas) |
-| Partida parada no celular (3.10.2) | Na partida, arrastar o dedo não move mais a tela no celular, nem no efeito de "puxar" do Brave e do Safari do iPhone. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Fundo sem tranco ao trocar o idioma (3.10.2) | No celular, a troca de idioma só esmaece as telas e a barra do topo, e os símbolos do fundo não dão mais um tranco. No computador, a fusão dos textos continua. [Detalhes](arte/README.md#troca-de-idioma) |
-| Miniatura no GitHub Pages (3.10.2) | O link do GitHub Pages também mostra a miniatura escura na prévia do WhatsApp e do Telegram, em vez do ícone verde. [Detalhes](arte/README.md#miniatura-de-compartilhamento) |
-
-**Testes.** `tests/tela-cheia-celular.js`: 10 de 10 passaram (iPhone 13, iPhone SE, iPhone 15 Pro Max, Pixel 7 e Galaxy S9+, nos dois temas). Repetidos: pausa e retomada com Espaço, bônus acima dos pontos, cliques no gráfico, largura da tabela em 320, 375 e 390 px nas fontes Sistema e Humanista, e a partida no computador (1366 × 860), que não mudou. Nenhum erro no console. Na 3.10.1, `tests/sem-rolagem-computador.js`: 40 de 40 passaram (cinco janelas, nos dois temas), e `tests/tela-cheia-celular.js` continuou com 10 de 10. Na 3.10.2, `tests/tela-cheia-celular.js` passou a conferir o arraste do dedo e o toque (10 de 10), `tests/troca-de-idioma.js` passou em 6 de 6 e `tests/miniatura-do-link.js` em 4 de 4; o `sem-rolagem-computador.js` continuou com 40 de 40.
-
-### Novidades da versão 3.9
-
-**Pedidos:** [Pedido 17](#pedido-17--desenhos-do-protótipo-no-fundo-animado) (versão 3.9) e [Pedido 18](#pedido-18--escolha-dos-desenhos-misturados) (versão 3.9.1).
-
-Os desenhos do protótipo voltaram ao jogo, agora no fundo animado. A versão 3.9 trouxe opções para testar em **Configurações → Desenhos no fundo**; na 3.9.1 ficou a escolhida pelo jogador, com os desenhos misturados aos símbolos, e a opção saiu das configurações.
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Desenhos no fundo, como os símbolos | Círculo trigonométrico, órbitas, onda senoidal, parábola, Pitágoras e transferidor aparecem no fundo, na cor dos símbolos (verde-lima no escuro, azul no claro), cada um com um movimento lento próprio. [Detalhes](arte/README.md#desenhos-no-fundo) |
-| Desenhos misturados aos símbolos | Os desenhos caem com os símbolos, dois em cada profundidade. Na 3.9 havia também **Um por tela** (um desenho grande no canto de cada tela) e **Desligados**; o jogador escolheu os misturados e as outras opções saíram na 3.9.1. |
-| Desenhos na pasta de arte | Os originais saíram de `assets/menus/` e foram para `assets/arte/desenhos/`. |
-
-**Testes.** Menu, partida, resumo, estatísticas e configurações no computador (1366 × 860) e no celular (390 × 844), nos dois temas e nas três opções; troca de opção pelas configurações, escolha guardada ao reabrir e desenhos parados com **Animações → Desligado**. Nenhum erro no console.
-
-### Novidades da versão 3.8
-
-**Pedidos:** [Pedido 12](#pedido-12--gráfico-do-resumo-tabela-e-tema-escuro) (versão 3.8) e [Pedido 14](#pedido-14--clique-nas-colunas-do-gráfico) (versão 3.8.1).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Tempos embolando com a linha da média | Os tempos em cima das barras ganharam um fundo da cor do painel; a linha passa por trás deles. [Detalhes](arte/README.md#gráfico-de-velocidade) |
-| Tempos das pontas desalinhados | Os tempos da primeira e da última barra voltaram a ficar centralizados sobre elas. |
-| Melhor resultado em ouro | A estrela e o tempo da resposta mais rápida ficam em ouro, num selo que brilha de leve, no gráfico e na tabela. |
-| Sair da barra selecionada | Clicar ou tocar fora das barras desfaz a seleção e volta ao texto que explica o gráfico. Na versão 3.8.1, tocar de novo na mesma barra também volta, e só a parte colorida da barra é clicável. |
-| Tabela mais bonita | Selos com o número da questão na cor da operação, sinal colorido na conta, medidor do bônus, erros em selo vermelho, linhas alternadas e a linha da mais rápida em dourado. [Detalhes](arte/README.md#tabela-do-resumo) |
-| Tema escuro com pouco contraste | Painéis, campos e contornos ficaram mais claros; o fundo continua quase preto. [Detalhes](arte/README.md#paleta) |
-
-### Novidades da versão 3.7
-
-**Pedidos:** [Pedido 8](#pedido-8--pausa-espaço-campo-de-resposta-e-bônus-do-acerto) (versão 3.7) e [Pedido 9](#pedido-9--escolhas-da-pausa-e-do-bônus) (versão 3.7.1).
-
-A versão 3.7.1 traz os ajustes escolhidos pelo jogador depois de testar as opções da 3.7.
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Pausa sem sair da partida | O botão ⏸ do topo só congela o tempo da questão e o da partida. A conta, o campo e o teclado na tela ficam transparentes e um aviso acima da conta diz que a partida está pausada. O botão vira ▶. [Detalhes](modulos/partida.md#pausa-e-retomada) |
-| Espaço pausa no computador | A barra de **Espaço** pausa e retoma, com o foco em qualquer lugar da tela, inclusive depois de clicar fora do campo. O **Escape** só fecha janelas. [Detalhes](modulos/partida.md#digitação-e-conferência) |
-| Retomar digitando | Digitar um número, clicar ou tocar no campo, apertar **Espaço** ou tocar em ▶ retoma a partida. A transparência se desfaz em 0,25 s, sem outro movimento. [Detalhes](arte/README.md#sinais-durante-a-partida) |
-| Texto **digite aqui** centralizado | O campo continua ao lado de **Conferir resposta**. Vazio, ele usa o tamanho de letra do texto **digite aqui**, que fica no centro exato da caixa, e o cursor só aparece ao digitar. [Detalhes](modulos/interface.md#durante-a-partida) |
-| Bônus do acerto fora da conta | Os pontos e o tempo do acerto sobem acima do contador **Pontos**, e não mais sobre a conta. [Detalhes](modulos/pontuacao.md#onde-os-pontos-aparecem) |
-
-### Novidades da versão 3.6
-
-**Pedidos:** [Pedido 7](#pedido-7--animações-no-computador-e-borda-no-gráfico).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Animações sumindo no computador | O jogo seguia o ajuste de movimento reduzido do sistema e, com os efeitos de animação do Windows desligados, desligava o fundo, as trocas de tela, de tema e de idioma, a constelação e a explosão. O novo ajuste **Configurações → Animações** vem em **Ligado** e mostra as animações em qualquer aparelho. **Seguir o sistema** e **Desligado** continuam disponíveis. [Detalhes](modulos/configuracoes.md) |
-| Borda na barra sob o cursor | No gráfico de velocidade do resumo, a barra sob o cursor do mouse ganha a mesma borda escura da barra selecionada no toque. [Detalhes](arte/README.md#gráfico-de-velocidade) |
-
-### Novidades da versão 3.5
-
-**Pedidos:** [Pedido 6](#pedido-6--tabela-sem-a-base-tela-sem-arrastar-para-os-lados-e-fantasma-opcional).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Tirar a coluna da base da tabela do resumo | A tabela mostra, por questão, a conta, o tempo, os erros, o bônus e os pontos. O total da base continua no quadro de pontuação. [Detalhes](modulos/pontuacao.md#onde-os-pontos-aparecem) |
-| Tela sem arrastar para os lados | A página foi travada na largura do aparelho. As colunas das grades não crescem mais além da tela. Os títulos, os números grandes, a conta da partida, os botões de escolha e a tabela do resumo diminuem a letra quando não cabem. No celular, a tabela usa espaçamentos menores e a coluna **#** some em telas de até 380 px. As abas das estatísticas viraram quatro colunas iguais. O calendário das estatísticas continua rolando para os lados dentro da própria caixa, como antes, sem mover a página. |
-| Fonte humanista no celular | No iPhone, a **Humanista** usa a Gill Sans. Nos pesos mais grossos (UltraBold) ela é muito mais larga e alargava a tela da partida e o resumo. A conta da partida e os números do resumo agora se ajustam à largura, as teclas do teclado na tela dividem a largura por igual e o texto **Conferir resposta** quebra em duas linhas se precisar. Os números da tabela passaram a usar o negrito comum. [Detalhes](modulos/configuracoes.md) |
-| Fantasma opcional | O fantasma vem desligado. Um interruptor na linha do fantasma, acima de **Iniciar jogo**, e o ajuste **Configurações → Fantasma** ligam e desligam o mesmo ajuste. Desligado, a barra de progresso não mostra o fantasma nem a vantagem, mas os melhores tempos continuam gravados. [Detalhes](modulos/partida.md#fantasma-do-recorde) |
-| Botão de comparação | No resumo, o botão **Comparar com o fantasma**, com o fantasminha do menu, mostra e esconde a mensagem da partida atual contra a melhor. Com o fantasma desligado, o resumo abre com a comparação escondida; ligado, abre com ela à vista. Na primeira partida de uma configuração, abrir a comparação mostra o nascimento do fantasma. [Detalhes](arte/README.md#interruptor-do-fantasma) |
-
-**Testes.** A largura de cada tela (menu nos três modos, partida com as contas mais longas de cada dificuldade, resumo com tabela e gráfico, nascimento do fantasma, estatísticas, configurações e ajuda) foi medida em 320 px, iPhone SE e iPhone 13, nas quatro fontes, em português e inglês, com resumos de pior caso tirados das regras de geração (como `678 − 12 345 = −11 667` e `29 997 ÷ 8 = 3 749,625`, com 59 s e 9 erros). Para simular a Gill Sans larga do iPhone, que não existe no ambiente de testes, a **Humanista** foi trocada por uma fonte de teste alargada em até 45% nos pesos grossos. Em nenhum caso a página ficou mais larga que a tela, e nenhum texto ficou cortado; só o calendário rola dentro da própria caixa, de propósito. O fantasma foi testado desligado num estado novo e num estado antigo sem o ajuste, com o registro gravado sem aparecer na partida, o botão abrindo e fechando a comparação, o nascimento ao abrir, o interruptor do menu e o ajuste das configurações mudando o mesmo valor, a troca de idioma mantendo a comparação aberta, o Foco sem botão e o `demoGhost()` sem gravar nada. Os testes anteriores foram repetidos e continuam passando.
-
-### Novidades da versão 3.4
-
-**Pedidos:** [Pedido 5](#pedido-5--explosão-de-pontos-no-fim-da-partida-e-gráfico-de-velocidade).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Explosão de pontos no fim da partida | A quarta alternativa da prévia substituiu a constelação na passagem do jogo para o resumo. A pontuação da partida salta no centro, um anel se espalha e 34 peças de confete (símbolos e fitas nas cores das operações) explodem, giram e caem enquanto a tela do jogo esmaece. O resumo aparece por baixo do confete. O fundo animado continua à vista. [Detalhes](arte/README.md#movimento-entre-as-telas) |
-| Um pouco mais lenta | A explosão dura 40% a mais que a duração de Configurações: 1,4 s no padrão de 1 s (na prévia, 1 s). O esmaecer das outras telas continua com 1 s. O fator fica no campo `stretch` do objeto `BOOM`. |
-| Gráfico de velocidade | A animação do gráfico de barras foi aproveitada no resumo. Um seletor **Tabela** e **Velocidade** fica acima das questões. Em **Velocidade**, cada barra mostra a velocidade de uma resposta, com o tempo em cima, a mais rápida marcada por ★, uma faixa vermelha nas questões com erro e uma linha tracejada com a média. As barras sobem em cascata. Tocar numa barra mostra os dados dela; com 20 ou 30 questões, arrastar o dedo sobre o gráfico seleciona a barra mais próxima. A escolha fica guardada. [Detalhes](arte/README.md#gráfico-de-velocidade) |
-| Tutorial | O [tutorial da animação de transição](tutorial-animacao-transicao.md) foi reescrito para a explosão, com `testBoom()`, `boomFrame(p)` e os campos do `BOOM`, e ganhou uma seção sobre a animação do gráfico. O botão de Configurações virou **Testar explosão**. |
-
-**Testes.** A explosão foi tocada pelo botão, pelo console e no fim de partidas reais e de exemplo. Com a duração em 1 s, ela durou cerca de 1,45 s, a troca e a revelação aconteceram depois de 45% e 52% do tempo, e ao fim não sobrou nenhuma animação nem peça na tela. Quadros congelados com `boomFrame` e gravações em câmera lenta foram conferidos nos dois temas. No gráfico de velocidade, foram conferidos a alternância com a tabela, o detalhe de cada barra pelo toque e pelo teclado, a seleção arrastando o dedo com 30 questões, a escolha guardada (um valor inválido volta para **Tabela**) e a ausência de estouro horizontal no iPhone 13 e no iPhone SE, em português e inglês. Com movimento reduzido, o resumo aparece na hora. Os testes anteriores foram repetidos e continuam passando.
-
-### Novidades da versão 3.3
-
-**Pedidos:** [Pedido 4](#pedido-4--transições-fantasma-do-menu-botão-conferir-e-alternativas-à-constelação).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Troca de tema como antes | O círculo que crescia a partir do botão saiu. As cores voltaram a passar suavemente de um tema para o outro, em 0,55 s, agora todas no mesmo ritmo: as cores do tema são variáveis registradas no CSS e só a raiz da página as anima. [Detalhes](arte/README.md#troca-de-tema) |
-| Símbolos animados mais rápidos | Os ícones dos modos repetem o movimento a cada 2,6 s (antes, 3,4 a 4,2 s), com movimentos mais curtos. O símbolo da caixa de pontuação entra em 0,6 s (antes, 1,2 s). [Detalhes](arte/README.md#ícones-dos-modos) |
-| Fantasma no menu | O ícone do fantasma, na linha acima de **Iniciar jogo**, fica levitando devagar em repouso. |
-| Botão Conferir | O botão de conferir voltou ao estilo da versão anterior: verde-menta, com borda inferior em relevo que afunda ao toque, e o texto **Conferir resposta**. [Detalhes](arte/README.md#botão-conferir-resposta) |
-| Fantasma do resumo | O fantasma que nasce no resumo passou a ter o mesmo desenho de contorno do fantasma do menu, em tamanho maior. A cena do nascimento continua a mesma. |
-| Transições | Todas as trocas de tela usam um esmaecer simples. A constelação ficou só para o fim da partida, na passagem do jogo para o resumo. As duas duram 1 s por padrão, ajustável de 0,5 a 5 s. Quem usava um padrão antigo passa para 1 s. [Detalhes](arte/README.md#movimento-entre-as-telas) |
-| Fundo sem travar | As transições mudam só a opacidade da área das telas, sem cobrir a página. O fundo animado continua se movendo durante todas elas, inclusive na troca de tema. |
-| Troca de idioma suave | Os textos se fundem em 0,4 s: o antigo esmaece enquanto o novo aparece. [Detalhes](arte/README.md#troca-de-idioma) |
-| Contraste do fundo | Os símbolos do fundo ficaram mais visíveis. No tema escuro, todos usam o verde-lima da marca; no claro, azul. [Detalhes](arte/README.md#fundo-dinâmico) |
-| Quatro alternativas à constelação | A [prévia das transições do fim da partida](../assets/Previa-transicoes-fim-de-partida.html) mostra quatro candidatas de 1 s: **Cronômetro**, **Linha de chegada**, **Gráfico de barras** e **Explosão de pontos**. Elas ainda não estão no jogo: a escolha é do autor. |
-
-**Testes.** Na troca de tema, as cores de dez elementos (fundo da página, título, cartões dos modos e seus textos, linha do fantasma, atalhos do topo, botão Iniciar jogo e símbolos do fundo) foram lidas em 14 instantes, em câmera lenta. A maior diferença de progresso entre eles foi de 0,7%. Também foram conferidos por capturas o esmaecer, a constelação com o fundo visível, a fusão dos textos na troca de idioma, o fantasma de contorno no resumo, o botão Conferir resposta no computador, no iPhone 13 e no iPhone SE, e a migração da duração (3,2 s e 2 s viram 1 s; 8 s vira 5 s). Os testes anteriores foram repetidos e continuam passando.
-
-### Novidades da versão 3.2
-
-**Pedidos:** [Pedido 3](#pedido-3--constelação-fantasma-ícones-e-tutorial).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Transição mais leve | A espiral de 36 símbolos virou uma constelação de 12, ligados por linhas finas. Eles se aproximam devagar do centro sem nunca se encostar: o jogo mede a menor distância entre eles e reduz os tamanhos se faltar espaço. A duração padrão caiu de 3,2 s para 2 s. [Detalhes](arte/README.md#movimento-entre-as-telas) |
-| Nascimento do fantasma | Na primeira partida de uma configuração, o fantasma sai do chão, dá uma volta no ar, pousa e fica levitando. O aviso ondula devagar, letra a letra, com 1,6 px de altura. [Detalhes](arte/README.md#fantasma-da-comparação) |
-| Ícones dos modos | O raio do Clássico dá um estalo, os elos da Corrente se soltam e se encaixam, e os anéis do Foco se contraem. [Detalhes](arte/README.md#ícones-dos-modos) |
-| Troca de tema sincronizada | Antes, alguns elementos trocavam de cor na hora e outros em 0,55 s. Os cartões dos modos, por exemplo, ficavam brancos enquanto o texto ainda estava claro. Agora o tema novo é revelado por um círculo que sai do botão tocado, e em cada ponto fundo e texto mudam juntos. [Detalhes](arte/README.md#troca-de-tema) |
-| Fundo no tema claro | Os símbolos do fundo passaram para azul-claro, um pouco mais visíveis, sem competir com o menu. |
-| Tutorial | O [tutorial da animação de transição](tutorial-animacao-transicao.md) ensina a testar, adicionar símbolos, mudar os componentes e o movimento. No console do navegador, `testVeil()`, `veilFrame(p)` e `demoGhost()` ajudam nos testes. |
-
-**Testes.** Quadros congelados da constelação em computador e celular, nos dois temas. Em 1 000 constelações por tamanho de tela, de 320 × 568 a 1920 × 1080, medidas em 21 instantes da animação, a distância entre os centros de dois símbolos nunca ficou abaixo de 1,38 vez o tamanho deles. Também foram verificados o nascimento do fantasma quadro a quadro, os ícones dos modos, a troca de tema pelo círculo nos dois sentidos, a migração da duração antiga e os comandos do tutorial. Com movimento reduzido, tudo aparece parado.
-
-### Novidades da versão 3.1
-
-**Pedidos:** [Pedido 2](#pedido-2--ajustes-e-atualização-dos-módulos).
-
-| Pedido | O que foi feito |
-| --- | --- |
-| Símbolo no resumo | O brilho verde do canto da caixa de pontuação deu lugar a um símbolo matemático sorteado a cada partida, grande, inclinado e desfocado. No tema escuro ele clareia o fundo e no claro tinge o papel. [Detalhes](arte/README.md#símbolo-do-resultado) |
-| Abertura animada | A caixa **Como funciona o jogo?** voltou a abrir com a ilustração das quatro teclas, agora animada: as teclas caem, são pressionadas em sequência e flutuam. A transição com símbolos passou a seguir a prévia (`assets/Previa-dos-menus.html`), com espiral, órbitas e símbolos com serifa. [Detalhes](arte/README.md#abertura) |
-| Fórmula dos pontos | A ajuda mostra `B(t) = 10 / (1 + t/5)` como fração empilhada: o 10 fica sobre a barra, e o `1 + t/5` embaixo, com `t/5` também empilhado. |
-| Cantos da ajuda | A barra de rolagem ficava na própria caixa e deixava o canto direito reto. A rolagem passou para uma camada interna e a caixa manteve os quatro cantos arredondados. A ajuda também abre sempre no topo. |
-| Título do menu | O fim da segunda linha do destaque era cortado pelo efeito de gradiente no texto inclinado. O texto ganhou uma folga à direita e aparece inteiro. |
-| Botão Iniciar jogo | Vinte símbolos matemáticos sobem pelo fundo do botão, num tom mais escuro que ele. O rótulo tem um fundo da cor do botão que os encobre. [Detalhes](arte/README.md#botão-iniciar-jogo) |
-| Fundo dinâmico | Voltaram os símbolos que caem devagar pelo fundo da página, agora em três profundidades. Os sinais das operações usam suas cores, e o brilho do fundo acompanha a operação em uso. [Detalhes](arte/README.md#fundo-dinâmico) |
-| Botão Início | A barra do topo ganhou uma casinha à esquerda do botão de tema, que leva ao menu principal de qualquer tela. |
-
-**Testes.** Capturas de tela nos dois temas da abertura animada, da fórmula, dos cantos da ajuda, do título, do botão Iniciar jogo, do fundo, da transição e do símbolo do resumo. A ajuda abre no topo, sem erros no console. Os testes anteriores foram repetidos e continuam passando.
-
-### Versão 3.0 · O que muda em relação ao protótipo
-
-**Pedido:** [Pedido 1](#pedido-1--criar-a-edição-pro).
-
-| Recurso | Descrição |
-| --- | --- |
-| **Modo Corrente** | Mistura as quatro operações. O resultado de cada conta vira o primeiro número da próxima, como em `24 × 3 → 72 ÷ 8 → 9 + 27`. Há cinco ritmos, de Iniciante a Master. Uma fita no topo mostra a corrente formada. |
-| **Modo Foco** | Monta a partida com as contas da tabuada que o jogador mais erra. Primeiro entram os fatos em **Revisar**, do menor para o maior aproveitamento, depois os **não estudados**, e só então os dominados com menos tentativas. A prévia mostra as próximas contas. |
-| **Fantasma** | O melhor tempo de cada configuração (modo, operação, dificuldade efetiva e quantidade) é gravado questão a questão. É opcional e vem desligado. Ligado, um marcador tracejado corre na barra de progresso, o jogo mostra a vantagem ou o atraso a cada acerto e o resumo informa se o fantasma foi superado. Desligado, os tempos continuam gravados e o resumo oferece o botão **Comparar com o fantasma**. |
-| **Mapa de calor da tabuada** | Uma grade 9 × 9 por operação. Cada célula mostra o estado do fato (não estudada, revisar ou dominada) com cor e símbolo. Tocar em uma linha abre a tabuada correspondente. |
-| **Teclado numérico na tela** | Aparece automaticamente em telas de toque. Tem as teclas `−` e vírgula, para respostas negativas e decimais sem depender do teclado do sistema. Pode ser fixado em **Sempre** ou **Nunca**. |
-| **Sequência de primeira** | Um indicador mostra quantos acertos seguidos saíram sem erro. É só visual e não altera a pontuação. |
-| **Backup** | **Configurações → Dados e backup** exporta o histórico em JSON, como arquivo ou texto copiado. A importação aceita um arquivo ou o texto colado, valida os campos e pede confirmação. |
-| **Compartilhar resultado** | Usa o compartilhamento do sistema ou copia um resumo da partida. |
-| **Gráfico de velocidade** | No resumo, a opção **Velocidade** troca a tabela das questões por um gráfico de barras. Cada barra é uma questão, na cor da operação, e a altura é o bônus de velocidade, de 0 a 10: quanto mais alta, mais rápida a resposta. |
-
-**O que do protótipo ficou de fora.**
-
-- As três séries de ilustrações dos menus e o código ORB1 da prévia não foram portados. Nas configurações, só a duração da transição pode ser ajustada. Os demais parâmetros da explosão ficam no objeto `BOOM` do código.
-- O seletor de dificuldade usa botões em vez de listas suspensas. Assim, o problema de a lista reabrir ao toque deixa de existir.
-
-**Testes.** Automatizados com Playwright, em 1366 × 860, iPhone 13 e iPhone SE:
-
-- Geração: milhares de questões por dificuldade, conferindo algarismos, zeros, o 1, os negativos, o resto zero e as casas decimais da divisão Especial.
-- Pontuação: 5 s → 5,0, 15 s → 2,5 e 10 s → 3,3. A soma da coluna **Pontos** coincide com o total.
-- Partidas completas nos modos Clássico, Corrente e Foco, com erros, pausa e retomada, fantasma criado e superado.
-- Estatísticas: cancelar na terceira confirmação preserva o histórico e confirmar limpa tudo, mantendo as preferências.
-- Celular: teclado na tela, resposta negativa, partida inteira sem rolagem e sem estouro horizontal.
-
-O teste em aparelhos físicos ainda está pendente, inclusive com a Gill Sans real do iPhone.
-
-## Parte 2 · Pedidos e ações
+## Pedidos e ações
 
 Os pedidos estão transcritos como foram escritos. As mudanças que descrevem o jogo foram registradas nos módulos de cada área. Aqui ficam os pedidos completos, o que foi feito e o que não pertence a nenhum módulo.
 
 ### Pedido 1 · Criar a edição Pro
 
-**Versão do jogo:** [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+**Versão do jogo:** [3.0](novidades-por-versao.md#versão-30--o-que-muda-em-relação-ao-protótipo).
+
+**Issues:** nenhuma.
 
 > Pegue a ideia principal do jogo e faça uma versão em html para computador e celular.
 >
@@ -360,12 +98,14 @@ Os pedidos estão transcritos como foram escritos. As mudanças que descrevem o 
 - **Modos novos.** **Corrente**, em que o resultado de cada conta vira o primeiro número da próxima, e **Foco**, que monta a partida com as contas da tabuada que o jogador mais erra.
 - **Funcionalidades novas.** Fantasma do recorde na barra de progresso, mapa de calor da tabuada, teclado numérico na tela, contador de acertos de primeira, backup do histórico e compartilhamento do resultado.
 - **Identidade visual própria.** Fundo escuro com destaque lima e uma cor para cada operação, sem seguir a paleta do protótipo.
-- **Documentação.** Criadas as [notas da edição Pro](#parte-1--novidades-por-versão) e um link no `README.md`.
+- **Documentação.** Criadas as [notas da edição Pro](novidades-por-versao.md) e um link no `README.md`.
 - **Publicação.** O jogo foi publicado como página privada e enviado ao branch `claude/quirky-allen-mxm14t`.
 
 ### Pedido 2 · Ajustes e atualização dos módulos
 
-**Versão do jogo:** [3.1](#novidades-da-versão-31).
+**Versão do jogo:** [3.1](novidades-por-versao.md#novidades-da-versão-31).
+
+**Issues:** nenhuma.
 
 > Já que houveram novas adições aos conteúdos do jogo, adeque os arquivos dos módulos que descrevem as áreas que tiveram novas adições para que eles reflitam as modificações.
 >
@@ -426,7 +166,7 @@ Cada módulo ganhou parágrafos **Na edição Pro** e itens novos em **Como veri
 - **Adequar os módulos e registrar os pedidos.** São pedidos sobre a documentação. Foram atendidos pelas tabelas acima e por este documento, criado em `arquivos-ia/prompts/`, ao lado dos outros pedidos.
 - **Interpretação de "Tire do botão".** A frase admitia duas leituras. A escolhida foi manter o texto **Iniciar jogo** visível e acrescentar os símbolos ao fundo do botão, sem que passem sobre o rótulo.
 - **Links quebrados.** A seção de arte apontava para `assets/arte/menus/` e `assets/arte/Previa-dos-menus.html`. Os arquivos estão em `assets/menus/` e `assets/Previa-dos-menus.html`, e os links foram corrigidos. O link da prévia em Configurações também foi corrigido.
-- **Notas e README.** As [notas da edição Pro](#parte-1--novidades-por-versão) ganharam a seção **Novidades da versão 3.1**. O `README.md` passou a explicar os parágrafos **Na edição Pro** e a apontar para este documento.
+- **Notas e README.** As [notas da edição Pro](novidades-por-versao.md) ganharam a seção **Novidades da versão 3.1**. O `README.md` passou a explicar os parágrafos **Na edição Pro** e a apontar para este documento.
 
 #### Verificação
 
@@ -454,7 +194,9 @@ Cada módulo ganhou parágrafos **Na edição Pro** e itens novos em **Como veri
 
 ### Pedido 3 · Constelação, fantasma, ícones e tutorial
 
-**Versão do jogo:** [3.2](#novidades-da-versão-32).
+**Versão do jogo:** [3.2](novidades-por-versao.md#novidades-da-versão-32).
+
+**Issues:** nenhuma.
 
 > Pedidos de modificação.
 >
@@ -535,7 +277,9 @@ O jogo passou para a versão 3.2.
 
 ### Pedido 4 · Transições, fantasma do menu, botão Conferir e alternativas à constelação
 
-**Versão do jogo:** [3.3](#novidades-da-versão-33).
+**Versão do jogo:** [3.3](novidades-por-versao.md#novidades-da-versão-33).
+
+**Issues:** nenhuma.
 
 > Pedido de mudança:
 >
@@ -605,7 +349,9 @@ O jogo passou para a versão 3.3.
 
 ### Pedido 5 · Explosão de pontos no fim da partida e gráfico de velocidade
 
-**Versão do jogo:** [3.4](#novidades-da-versão-34).
+**Versão do jogo:** [3.4](novidades-por-versao.md#novidades-da-versão-34).
+
+**Issues:** nenhuma.
 
 > Gostei da quarta animação. Ela será a animação de conclusão da partida.
 >
@@ -644,7 +390,9 @@ O jogo passou para a versão 3.4.
 
 ### Pedido 6 · Tabela sem a base, tela sem arrastar para os lados e fantasma opcional
 
-**Versão do jogo:** [3.5](#novidades-da-versão-35).
+**Versão do jogo:** [3.5](novidades-por-versao.md#novidades-da-versão-35).
+
+**Issues:** nenhuma.
 
 > Modificações pedidas:
 >
@@ -691,7 +439,9 @@ O jogo passou para a versão 3.5.
 
 ### Pedido 7 · Animações no computador e borda no gráfico
 
-**Versão do jogo:** [3.6](#novidades-da-versão-36).
+**Versão do jogo:** [3.6](novidades-por-versao.md#novidades-da-versão-36).
+
+**Issues:** nenhuma.
 
 > Tendo em vista as diferentes demandas entre a versão de desktop e de aparelho móvel, será que não é melhor separar as versões do site para cada tipo de aparelho ? Como os programadores profissionais fazem nos seus projetos ?
 >
@@ -740,7 +490,9 @@ O jogo passou para a versão 3.6.
 
 ### Pedido 8 · Pausa, Espaço, campo de resposta e bônus do acerto
 
-**Versão do jogo:** [3.7](#novidades-da-versão-37).
+**Versão do jogo:** [3.7](novidades-por-versao.md#novidades-da-versão-37).
+
+**Issues:** nenhuma.
 
 > Modificações para a versão de desktop:
 >
@@ -789,7 +541,9 @@ O jogo passou para a versão 3.7. As opções pedidas ficaram em teste nas Confi
 
 ### Pedido 9 · Escolhas da pausa e do bônus
 
-**Versão do jogo:** [3.7.1](#novidades-da-versão-37).
+**Versão do jogo:** [3.7.1](novidades-por-versao.md#novidades-da-versão-37).
+
+**Issues:** nenhuma.
 
 > Centralização:
 >
@@ -837,6 +591,8 @@ O jogo passou para a versão 3.7.1.
 
 **Versão do jogo:** não mudou.
 
+**Issues:** nenhuma.
+
 > Cara, você se esqueceu ou não viu que no outro chat eu pedi para que todo novo pedido fosse inserir.
 >
 > Está numa das mensagens que mandei na seção que não está aqui nesse projeto, infelizmente não consegui colocar a seção aqui nesse projeto.
@@ -863,7 +619,7 @@ O jogo passou para a versão 3.7.1.
 #### O que foi feito
 
 - **Módulos.** Os pedidos 7 a 9 foram registrados em [Configurações](modulos/configuracoes.md), [Partida](modulos/partida.md), [Interface](modulos/interface.md), [Pontuação](modulos/pontuacao.md) e na [seção de arte](arte/README.md), cada um na área a que pertence, com novos itens em **Como verificar**.
-- **Notas e tutorial.** As [notas da edição Pro](#parte-1--novidades-por-versão) ganharam as seções das versões 3.6 e 3.7. O [tutorial da animação](tutorial-animacao-transicao.md) explica o novo ajuste **Animações**. O `README.md` passou a citar a versão 3.7.1.
+- **Notas e tutorial.** As [notas da edição Pro](novidades-por-versao.md) ganharam as seções das versões 3.6 e 3.7. O [tutorial da animação](tutorial-animacao-transicao.md) explica o novo ajuste **Animações**. O `README.md` passou a citar a versão 3.7.1.
 - **Este documento.** Os pedidos 7 a 10 foram acrescentados aqui, palavra por palavra, na mesma estrutura dos anteriores, em vez de criar um documento novo, porque continuam a mesma série de trabalho na edição Pro.
 - **Resumo das regras da outra conversa.** Foi pedido ao jogador que trouxesse o resumo das regras memorizadas na outra conversa, para conferir se alguma ainda não está sendo seguida.
 - **Orientação para as instruções do projeto.** Foi entregue na conversa um texto com as regras e práticas deste projeto, para ser colado nas instruções. As mesmas regras foram guardadas na memória do projeto.
@@ -871,6 +627,8 @@ O jogo passou para a versão 3.7.1.
 ### Pedido 11 · Co-autoria no histórico e junção ao main
 
 **Versão do jogo:** não mudou.
+
+**Issues:** nenhuma.
 
 > Ok, vamos colacor o documento da regras no repositorio que você achar melhor quando o documento estiver revisado e pronto.
 >
@@ -904,7 +662,9 @@ O jogo passou para a versão 3.7.1.
 
 ### Pedido 12 · Gráfico do resumo, tabela e tema escuro
 
-**Versão do jogo:** [3.8](#novidades-da-versão-38).
+**Versão do jogo:** [3.8](novidades-por-versao.md#novidades-da-versão-38).
+
+**Issues:** nenhuma.
 
 > Gostaria de corrigir um detalhe:
 >
@@ -945,6 +705,8 @@ O jogo passou para a versão 3.8.
 
 **Versão do jogo:** não mudou.
 
+**Issues:** nenhuma.
+
 > Você recomenda um único arquivo do prompt da versão pro ?
 >
 > Então aqueles outros arquivos de prompts são desnecessários ? Pode apagar os outros documentos dentro de prompts e os relatorios também já que encontramos um modelo que junta os prompts com os relatorios e fica em um lugar só.
@@ -958,8 +720,8 @@ O jogo não mudou e continua na versão 3.8.
 | Pedido | O que foi feito | Onde está registrado |
 | --- | --- | --- |
 | Um único arquivo de prompts da edição Pro? | Sim. Este documento passa a ser o único registro de pedidos do projeto. Ele ganhou um índice no topo, com o número, o assunto e a versão de cada pedido. | [Índice](#índice) |
-| Apagar os outros documentos de `prompts` | Os três pedidos anteriores à edição Pro (pontuação, estatísticas e animação de abertura) foram copiados palavra por palavra para a seção de histórico. Depois, os três arquivos foram apagados. | [Histórico: antes da edição Pro](#parte-3--antes-da-edição-pro) |
-| Apagar os `relatorios` | O que só existia nos dois relatórios foi levado para o histórico: os recursos descartados das estatísticas e os motivos, as decisões sobre a leitura dos números e as etapas e testes da transição dos menus. O que já estava nos módulos virou link. Depois, a pasta foi apagada. | [Histórico: antes da edição Pro](#parte-3--antes-da-edição-pro) |
+| Apagar os outros documentos de `prompts` | Os três pedidos anteriores à edição Pro (pontuação, estatísticas e animação de abertura) foram copiados palavra por palavra para a seção de histórico. Depois, os três arquivos foram apagados. | [Histórico: antes da edição Pro](#antes-da-edição-pro) |
+| Apagar os `relatorios` | O que só existia nos dois relatórios foi levado para o histórico: os recursos descartados das estatísticas e os motivos, as decisões sobre a leitura dos números e as etapas e testes da transição dos menus. O que já estava nos módulos virou link. Depois, a pasta foi apagada. | [Histórico: antes da edição Pro](#antes-da-edição-pro) |
 
 #### O que não pertence a nenhum módulo
 
@@ -974,7 +736,9 @@ O jogo não mudou e continua na versão 3.8.
 
 ### Pedido 14 · Clique nas colunas do gráfico
 
-**Versão do jogo:** [3.8.1](#novidades-da-versão-38).
+**Versão do jogo:** [3.8.1](novidades-por-versao.md#novidades-da-versão-38).
+
+**Issues:** nenhuma.
 
 > 1. Sobre o menu de conclusão da partida:
 >    1. colocar para que ao clicar na coluna, ela alterne entre mostrar os dados da questão e mostrar a informação padrão.
@@ -1003,6 +767,8 @@ O jogo passou para a versão 3.8.1.
 ### Pedido 15 · Releases, padrão de commits e limpeza do repositório
 
 **Versão do jogo:** não mudou.
+
+**Issues:** nenhuma.
 
 > Sobre as dúvidas que você respondeu:
 >
@@ -1042,6 +808,8 @@ O jogo não mudou e continua na versão 3.8.1.
 ### Pedido 16 · Documento único de versões e pedidos e módulos com as regras atuais
 
 **Versão do jogo:** não mudou.
+
+**Issues:** nenhuma.
 
 > 1. Minha ideia:
 > - Por exemplo, o arquivo edicao-pro, é um resumo e descritivo das novas features de cada versão nova.
@@ -1088,7 +856,9 @@ Regras que o código já seguia e que não estavam escritas: a chave única onde
 
 ### Pedido 17 · Desenhos do protótipo no fundo animado
 
-**Versão do jogo:** [3.9](#novidades-da-versão-39).
+**Versão do jogo:** [3.9](novidades-por-versao.md#novidades-da-versão-39).
+
+**Issues:** nenhuma.
 
 > 1. Sabe que eu gostaria que esses desenhos e animações fossem usados aparecendo no fundo da tela igual aos símbolos que já estão implementados ?...
 >    1. Se você achar melhor, pode colocar eles na pasta de arte (se isso fizer sentido)
@@ -1106,7 +876,7 @@ O jogo passou para a versão 3.9.
 | Desenhos e animações no fundo, como os símbolos | Os seis desenhos do protótipo (círculo trigonométrico, órbitas, onda senoidal, parábola, Pitágoras e transferidor) foram redesenhados no código do jogo com um traço só, sem o fundo, as estrelas e a malha dos originais, e usam a cor e a força dos símbolos do fundo. Cada um ganhou um movimento lento: o raio gira no círculo, as órbitas giram, a onda desliza, o ponto percorre a parábola, os quadrados de Pitágoras se acendem e o transferidor balança. | [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) |
 | Opções para testar | Em **Configurações → Desenhos no fundo**: **Misturados** (padrão), com os desenhos caindo entre os símbolos nas três profundidades; **Um por tela**, com um desenho grande no canto inferior esquerdo de cada tela; e **Desligados**. Depois da escolha do jogador, as opções não escolhidas saem. | [Configurações](modulos/configuracoes.md) e [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) |
 | Desenhos na pasta de arte | `assets/menus/` virou `assets/arte/desenhos/`, ao lado da ilustração de abertura. Nenhum documento atual apontava para a pasta antiga, então não havia link a corrigir. | [Arte · Desenhos no fundo](arte/README.md#desenhos-no-fundo) |
-| Títulos dentro dos pedidos citados | Os títulos `#` e `###` dentro das citações dos pedidos antigos de estatísticas e da animação de abertura viraram negrito, com as mesmas palavras (commit `edd2aec`). | [Parte 3](#parte-3--antes-da-edição-pro) |
+| Títulos dentro dos pedidos citados | Os títulos `#` e `###` dentro das citações dos pedidos antigos de estatísticas e da animação de abertura viraram negrito, com as mesmas palavras (commit `edd2aec`). | [Parte 3](#antes-da-edição-pro) |
 
 #### O que não pertence a nenhum módulo
 
@@ -1122,7 +892,9 @@ O jogo passou para a versão 3.9.
 
 ### Pedido 18 · Escolha dos desenhos misturados
 
-**Versão do jogo:** [3.9.1](#novidades-da-versão-39).
+**Versão do jogo:** [3.9.1](novidades-por-versao.md#novidades-da-versão-39).
+
+**Issues:** nenhuma.
 
 > Prefiro quando estão misturados.
 
@@ -1143,6 +915,8 @@ O jogo passou para a versão 3.9.1.
 ### Pedido 19 · Revisão das regras de trabalho
 
 **Versão do jogo:** não mudou (só documentos).
+
+**Issues:** nenhuma resolvida. Citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 O pedido veio em várias mensagens, de 10 a 11 de dezembro de 2026. Três práticas sugeridas foram discutidas antes em conversas separadas, e as escolhas foram feitas em cartões de decisão.
 
@@ -1234,6 +1008,8 @@ Todo este pedido trata do processo de trabalho, e por isso está no `CLAUDE.md`,
 
 **Versão do jogo:** não mudou (só documentos).
 
+**Issues:** nenhuma.
+
 > Não é necessário uma branch para cada versão. No entanto, acredito que faria sentido haver uma mudança no nome da branch quando a versão muda, não é mesmo ?
 >
 > Outra coisa, você acha que a criação das regras, templates para PR e outras coisas que tem a ver com a organização não mereciam uma branch só para isso ?
@@ -1264,6 +1040,8 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 
 **Versão do jogo:** não mudou. Nada muda dentro do jogo: só a imagem que aparece quando o link é compartilhado.
 
+**Issues:** nenhuma.
+
 > Vamos criar uma thumbnail melhor para o artefato, pois estou compartilhando ele com meus primos para eles verem. Vamos abrir uma thread para isso.
 
 Interpretação: "thumbnail" é a miniatura que aparece na prévia do link quando ele é compartilhado e na galeria de artifacts. Até aqui não havia miniatura, e a prévia era uma captura automática da primeira tela. Como é uma escolha visual, o Claude fez três opções. A regra de pôr opções em Configurações não se aplica, porque a miniatura não aparece dentro do jogo: as opções foram mostradas no chat, e a recomendada (A) foi publicada enquanto o usuário escolhia. Resposta: **A · Pôster escuro**.
@@ -1289,6 +1067,8 @@ A publicação de um segundo arquivo no artifact ficou anotada no [CLAUDE.md](..
 
 **Versão do jogo:** não mudou (só arrumação de arquivos).
 
+**Issues:** nenhuma.
+
 > dentro de game versions, tem o arquivos iphone version, que não faz sentido existir pois já temos uma versão que serve para todas as plataformas.
 
 Interpretação: o arquivo é `game_versions/iphonepromptversion.htm`. Antes de apagar, o Claude abriu o arquivo: ele não é o jogo, e sim uma página do ChatGPT salva pelo navegador, só com a moldura do site ("Início", "Explorar", "Carregando perfil") e sem a conversa nem o código. A versão do jogo feita para o iPhone continua no histórico e virou o `Codigo-do-jogo.html` (veja a [linha do tempo do protótipo](#linha-do-tempo-do-protótipo)).
@@ -1312,6 +1092,8 @@ Os módulos descrevem o jogo e não citavam o arquivo. A regra de manter uma ver
 ### Pedido 23 · Onde estão as primeiras versões
 
 **Versão do jogo:** não mudou (só documentos).
+
+**Issues:** nenhuma.
 
 > a outra versão é uma versão antiga (feita pelo chat gpt), infelizmente, parece que ela não tem o histórico das primeiras versões do jogo (eu não sei onde es~tao ou qual arquivo tem essas informações ou versões.
 
@@ -1337,7 +1119,9 @@ Todo o pedido trata do histórico do projeto, que fica neste documento.
 
 ### Pedido 24 · Jogo ocupando a tela inteira do celular
 
-**Versão do jogo:** [3.10](#novidades-da-versão-310).
+**Versão do jogo:** [3.10](novidades-por-versao.md#novidades-da-versão-310).
+
+**Issues:** nenhuma resolvida. Citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 > Eu tenho um pedido a fazer, eu gostaria que o jogo no site ocupasse toda a tela do iphone (toda a tela de todo celular que puder) para ficar bonito.
 
@@ -1369,6 +1153,8 @@ O jogo passou para a versão 3.10.
 
 **Versão do jogo:** não mudou (só documentos e modelos do GitHub).
 
+**Issues:** nenhuma resolvida. Citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
+
 > As issues de testes poderiam vir com comentários pré feitos para comentarios do teste do computador e do celular, com testes para o navegador brave (que eu uso).
 
 #### Mudanças e onde foram registradas
@@ -1395,7 +1181,9 @@ Todo o pedido trata do processo de teste. As regras do jogo que cada item confer
 
 ### Pedido 26 · Esc volta ao menu inicial
 
-**Versão do jogo:** [3.10.1](#novidades-da-versão-310).
+**Versão do jogo:** [3.10.1](novidades-por-versao.md#novidades-da-versão-310).
+
+**Issues:** nenhuma resolvida. Citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no computador (usando o github pages) (v.3.10.0)":
 
@@ -1422,7 +1210,9 @@ O jogo passou para a versão 3.10.1.
 
 ### Pedido 27 · Telas do computador sem rolar à toa
 
-**Versão do jogo:** [3.10.1](#novidades-da-versão-310).
+**Versão do jogo:** [3.10.1](novidades-por-versao.md#novidades-da-versão-310).
+
+**Issues:** nenhuma resolvida. Citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no computador (usando o github pages) (v.3.10.0)":
 
@@ -1451,7 +1241,9 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 
 ### Pedido 28 · Partida parada ao arrastar o dedo no celular
 
-**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#11](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/11).
+**Versão do jogo:** [3.10.2](novidades-por-versao.md#novidades-da-versão-310).
+
+**Issues:** resolveu [#11](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/11). Também citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), [#12](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/12) e [#13](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/13).
 
 Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no celular", e pedido no chat com "opção 1" (corrigir antes do merge):
 
@@ -1477,7 +1269,9 @@ O jogo passou para a versão 3.10.2.
 
 ### Pedido 29 · Fundo sem tranco ao trocar o idioma no celular
 
-**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#12](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/12).
+**Versão do jogo:** [3.10.2](novidades-por-versao.md#novidades-da-versão-310).
+
+**Issues:** resolveu [#12](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/12). Também citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no comentário "Teste no celular", e pedido no chat com "opção 1":
 
@@ -1502,7 +1296,9 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 
 ### Pedido 30 · Miniatura do link também no GitHub Pages
 
-**Versão do jogo:** [3.10.2](#novidades-da-versão-310). **Issue:** [#13](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/13).
+**Versão do jogo:** [3.10.2](novidades-por-versao.md#novidades-da-versão-310).
+
+**Issues:** resolveu [#13](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/13). Também citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7), no item do [Pedido 21](#pedido-21--miniatura-para-compartilhar-o-jogo) do comentário "Teste no computador", e pedido no chat com "opção 1":
 
@@ -1529,6 +1325,8 @@ Anotado pelo usuário na [Issue #7](https://github.com/helvecior/Jogo-Operacoes-
 
 **Versão do jogo:** não mudou (só regras).
 
+**Issues:** nenhuma.
+
 > não é necessário me mandar imagem sempre, só quando eu pedir, estão fucando muitas imagens
 
 #### Mudanças e onde foram registradas
@@ -1548,6 +1346,8 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`. A mudança f
 ### Pedido 32 · Resultado dos testes contado no chat
 
 **Versão do jogo:** não mudou (só regras).
+
+**Issues:** nenhuma.
 
 O coordenador perguntou se o usuário preferia continuar anotando o teste no comentário da Issue ou contar os problemas no chat para o Claude anotar. Resposta:
 
@@ -1571,6 +1371,8 @@ O coordenador perguntou se o usuário preferia continuar anotando o teste no com
 ### Pedido 33 · Pull request em teste fica congelado
 
 **Versão do jogo:** não mudou (só regras e o modelo de pull request).
+
+**Issues:** nenhuma resolvida. Citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7).
 
 O Claude explicou por que o pull request #8 não parou de crescer: começou como "3.9.1 e regras" e recebeu a miniatura, a 3.10, as correções da 3.10.1 e da 3.10.2 e mais regras, enquanto a Issue #7 testava um alvo que mudava a cada hora. A causa foi pôr cada pedido novo no pull request já aberto, em vez de esperar o merge, somada a três pull requests abertos ao mesmo tempo e a um branch repetido (`versao/3.10`). Ele propôs a regra: quando um pull request entra em teste, fica congelado; pedido novo vira Issue nova, para o próximo ciclo; só entram as correções do que o teste encontrou. E perguntou se devia registrá-la no `CLAUDE.md`. Resposta:
 
@@ -1601,7 +1403,9 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 >
 > Na seção de releases não faria sentido ter apenas o link do site ? (cada versão do site)
 
-**Versão do jogo:** não mudou (o arquivo do jogo não foi alterado). Issue #16.
+**Versão do jogo:** não mudou (o arquivo do jogo não foi alterado).
+
+**Issues:** resolveu [#16](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/16).
 
 Interpretação: "página inicial" é a página do repositório no GitHub, que mostra o `README.md`. "O site" é o GitHub Pages do repositório. A pergunta sobre as releases virou o [pedido 35](#pedido-35--link-do-site-e-jogo-anexado-nas-releases).
 
@@ -1628,7 +1432,9 @@ A página `index.html` e o link no `README.md` tratam de onde o jogo é publicad
 
 > Na seção de releases não faria sentido ter apenas o link do site ? (cada versão do site)
 
-**Versão do jogo:** não mudou (só regras). Issue #16.
+**Versão do jogo:** não mudou (só regras).
+
+**Issues:** resolveu [#16](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/16).
 
 O Claude explicou que o GitHub Pages publica uma versão só, a do `main`. Um link do site para cada versão exigiria guardar uma cópia inteira do jogo por versão. Ele ofereceu três opções: o link do site com o arquivo da versão anexado (a recomendada), uma cópia por versão no site, ou só o link do site atual. Escolha do usuário:
 
@@ -1652,7 +1458,9 @@ Todo o pedido trata do processo de entrega e está no `CLAUDE.md`.
 
 ### Pedido 36 · Partida parada no modo de app do iPhone
 
-**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#14](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/14).
+**Versão do jogo:** [3.11](novidades-por-versao.md#novidades-da-versão-311).
+
+**Issues:** resolveu [#14](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/14). Também citou [#7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7) e [#24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24).
 
 Anotado pelo usuário no teste da versão 3.10.2 no iPhone ([Issue #7](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/7)) e guardado na Issue #14 para a versão seguinte:
 
@@ -1680,7 +1488,9 @@ O jogo passou para a versão 3.11.
 
 ### Pedido 37 · Bônus do acerto sem corte no computador
 
-**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#18](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/18).
+**Versão do jogo:** [3.11](novidades-por-versao.md#novidades-da-versão-311).
+
+**Issues:** resolveu [#18](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/18). Também citou [#24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24).
 
 Enviado pelo usuário no chat do projeto, com uma captura de tela, como primeiro item de "Problemas encontrados versão PC" (link usado: o artifact do jogo):
 
@@ -1703,7 +1513,9 @@ Enviado pelo usuário no chat do projeto, com uma captura de tela, como primeiro
 
 ### Pedido 38 · Partida no centro e maior no computador
 
-**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#19](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/19).
+**Versão do jogo:** [3.11](novidades-por-versao.md#novidades-da-versão-311).
+
+**Issues:** resolveu [#19](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/19). Também citou [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23) e [#24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24).
 
 Enviado pelo usuário no chat do projeto, com uma captura de tela, como segundo item de "Problemas encontrados versão PC":
 
@@ -1729,7 +1541,9 @@ Enviado pelo usuário no chat do projeto, com uma captura de tela, como segundo 
 
 ### Pedido 39 · Fantasma do resumo em movimento e mais natural
 
-**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issues:** [#20](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/20) e [#22](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/22).
+**Versão do jogo:** [3.11](novidades-por-versao.md#novidades-da-versão-311).
+
+**Issues:** resolveu [#20](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/20) e [#22](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/22). Também citou [#24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24).
 
 Enviado pelo usuário no chat do projeto. O terceiro item de "Problemas encontrados versão PC", com uma captura de tela:
 
@@ -1762,7 +1576,9 @@ E a ideia do fim da mensagem:
 
 ### Pedido 40 · Nomes das operações dentro dos botões no celular
 
-**Versão do jogo:** [3.11](#novidades-da-versão-311). **Issue:** [#21](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/21).
+**Versão do jogo:** [3.11](novidades-por-versao.md#novidades-da-versão-311).
+
+**Issues:** resolveu [#21](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/21). Também citou [#24](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/24).
 
 Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de celular":
 
@@ -1791,6 +1607,8 @@ Enviado pelo usuário no chat do projeto, em "Problemas encontrados versão de c
 ### Pedido 41 · Painel de pendências
 
 **Versão do jogo:** não mudou (só regras do processo).
+
+**Issues:** resolveu [#28](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/28).
 
 O usuário pediu, no chat do projeto, um sumário fixo do que está em andamento e do que falta resolver, atualizado sempre que algo termina ou precisa dele. O Claude propôs duas formas, e o usuário respondeu na thread "Montar o painel de pendências":
 
@@ -1821,7 +1639,9 @@ Todo o pedido trata do processo de trabalho e está no `CLAUDE.md`.
 
 ### Pedido 42 · Modelo de resposta para os testes em aparelho
 
-**Versão do jogo:** não muda (só documentos). **Issue:** [#29](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/29).
+**Versão do jogo:** não muda (só documentos).
+
+**Issues:** resolveu [#29](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/29).
 
 Enviado pelo usuário no chat do projeto, depois de perguntar onde estava a lista de teste da versão 3.11:
 
@@ -1857,7 +1677,9 @@ Todo o pedido trata do processo de teste e está em `docs/testes-em-aparelho.md`
 
 ### Pedido 43 · Fonte para dislexia nas configurações
 
-**Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26).
+**Versão do jogo:** [3.12](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26). Também citou [#27](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/27) e [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Enviado pelo usuário no chat do projeto, em 12/12/2026, com o PR #25 (versão 3.11) em teste. Os dois itens viraram as Issues #26 e #27, e o usuário escolheu começar "logo depois do merge do PR #25":
 
@@ -1889,7 +1711,9 @@ Enviado pelo usuário no chat do projeto, em 12/12/2026, com o PR #25 (versão 3
 
 ### Pedido 44 · Modo de alto contraste
 
-**Versão do jogo:** [3.12](#novidades-da-versão-312). **Issue:** [#27](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/27).
+**Versão do jogo:** [3.12](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#27](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/27). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Segundo item da mesma mensagem do [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações):
 
@@ -1916,7 +1740,9 @@ Segundo item da mesma mensagem do [Pedido 43](#pedido-43--fonte-para-dislexia-na
 
 ### Pedido 45 · Destaque dourado da resposta mais rápida
 
-**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#32](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/32).
+**Versão do jogo:** [3.12.1](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#32](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/32). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30), [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
 
 Enviado pelo usuário no chat do projeto, em 12/12/2026, com o resultado do teste da versão 3.12 em aparelho de verdade ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)). A mensagem inteira está aqui; os Pedidos 46 a 49 citam o item de cada um. As duas ideias novas viraram as Issues [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37), para o próximo ciclo.
 
@@ -1986,7 +1812,9 @@ Enviado pelo usuário no chat do projeto, em 12/12/2026, com o resultado do test
 
 ### Pedido 46 · Símbolos do fundo no escuro com alto contraste
 
-**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#33](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/33).
+**Versão do jogo:** [3.12.1](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#33](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/33). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), citado no computador e no celular:
 
@@ -2009,7 +1837,9 @@ Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-respo
 
 ### Pedido 47 · Sem o contador de tempo do fantasma na partida
 
-**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#34](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/34).
+**Versão do jogo:** [3.12.1](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#34](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/34). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30) e [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
 
 Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), citado no computador:
 
@@ -2030,7 +1860,9 @@ Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-respo
 
 ### Pedido 48 · Escolha da fonte Atkinson Hyperlegible
 
-**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26).
+**Versão do jogo:** [3.12.1](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#26](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/26). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Decisão do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), sobre as duas fontes do [Pedido 43](#pedido-43--fonte-para-dislexia-nas-configurações):
 
@@ -2054,7 +1886,9 @@ Decisão do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-r
 
 ### Pedido 49 · Conta no centro do campo no celular
 
-**Versão do jogo:** [3.12.1](#novidades-da-versão-312). **Issue:** [#35](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/35).
+**Versão do jogo:** [3.12.1](novidades-por-versao.md#novidades-da-versão-312).
+
+**Issues:** resolveu [#35](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/35). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-resposta-mais-rápida)), citado no celular:
 
@@ -2082,6 +1916,8 @@ Item do teste da versão 3.12 ([Pedido 45](#pedido-45--destaque-dourado-da-respo
 ### Pedido 50 · Texto principal das Issues de teste e tutorial de testes
 
 **Versão do jogo:** não muda (só documentos e modelos).
+
+**Issues:** nenhuma.
 
 Enviado pelo usuário no chat do projeto:
 
@@ -2120,7 +1956,9 @@ Todo o pedido trata do processo de teste e está em `docs/tutorial-de-testes.md`
 
 ### Pedido 51 · Releases e testes automáticos com o GitHub Actions
 
-**Versão do jogo:** não muda (só automação e documentos). Issue [#39](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/39).
+**Versão do jogo:** não muda (só automação e documentos).
+
+**Issues:** resolveu [#39](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/39). Também citou [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40).
 
 Enviado pelo usuário no chat do projeto, depois da proposta de usar o GitHub Actions para as releases:
 
@@ -2154,7 +1992,9 @@ Todo o pedido trata do processo de entrega, e não das regras do jogo, por isso 
 
 ### Pedido 52 · Contar os erros de verdade e mostrar a precisão
 
-**Versão do jogo:** [3.13](#novidades-da-versão-313). **Issue:** [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41).
+**Versão do jogo:** [3.13](novidades-por-versao.md#novidades-da-versão-313).
+
+**Issues:** resolveu [#41](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/41). Também citou [#42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
 
 Discutido numa thread do projeto. O Claude explicou como os erros eram contados, apontou três pontos fracos e propôs as ideias A a E. O usuário respondeu:
 
@@ -2229,7 +2069,9 @@ Depois da proposta completa do Claude:
 
 ### Pedido 53 · Todas as telas fixas na tela do aparelho
 
-**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issues:** [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23).
+**Versão do jogo:** [3.14](novidades-por-versao.md#novidades-da-versão-314).
+
+**Issues:** resolveu [#36](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/36) e [#23](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/23). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Ideia do usuário no teste da versão 3.12 ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)), guardada na Issue #36 para o próximo ciclo:
 
@@ -2268,7 +2110,9 @@ Pedido para fazer, no chat do projeto, em 14/12/2026:
 
 ### Pedido 54 · Fantasma vermelho quando o jogador fica para trás
 
-**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issue:** [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37).
+**Versão do jogo:** [3.14](novidades-por-versao.md#novidades-da-versão-314).
+
+**Issues:** resolveu [#37](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/37). Também citou [#30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30).
 
 Ideia do usuário no teste da versão 3.12 ([Issue #30](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/30)), guardada na Issue #37 para o próximo ciclo:
 
@@ -2292,7 +2136,9 @@ Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pe
 
 ### Pedido 55 · Multiplication dentro do botão com a Atkinson Hyperlegible
 
-**Versão do jogo:** [3.14](#novidades-da-versão-314). **Issue:** [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40).
+**Versão do jogo:** [3.14](novidades-por-versao.md#novidades-da-versão-314).
+
+**Issues:** resolveu [#40](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/40).
 
 Defeito encontrado pelos testes automáticos no GitHub Actions: no iPhone 13 simulado, com a Atkinson Hyperlegible e o jogo em inglês, **Multiplication** passava 1 px do botão. Pedido para fazer, no chat do projeto, em 14/12/2026: o mesmo do [Pedido 53](#pedido-53--todas-as-telas-fixas-na-tela-do-aparelho) ("Vamos pegar as coisas combinadas para o proximo ciclo e fazer uma PR que junte elas todas").
 
@@ -2317,7 +2163,9 @@ Defeito encontrado pelos testes automáticos no GitHub Actions: no iPhone 13 sim
 
 ### Pedido 56 · Algarismo errado sem o sinal numa resposta negativa
 
-**Versão do jogo:** [3.13.1](#novidades-da-versão-313). **Issue:** [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52).
+**Versão do jogo:** [3.13.1](novidades-por-versao.md#novidades-da-versão-313).
+
+**Issues:** resolveu [#52](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/52). Também citou [#42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42).
 
 Itens 6 e 7 do teste da versão 3.13 ([Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42)), no computador:
 
@@ -2346,7 +2194,9 @@ Itens 6 e 7 do teste da versão 3.13 ([Issue #42](https://github.com/helvecior/J
 
 ### Pedido 57 · Ajustes do teste da versão 3.14
 
-**Versão do jogo:** [3.14.1](#novidades-da-versão-314). **Issues:** [#47](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/47), [#48](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/48), [#49](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/49), [#50](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/50) e [#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51).
+**Versão do jogo:** [3.14.1](novidades-por-versao.md#novidades-da-versão-314).
+
+**Issues:** resolveu [#47](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/47), [#48](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/48), [#49](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/49), [#50](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/50) e [#51](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/51). Também citou [#42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42), [#44](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/44), [#53](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/53), [#54](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/54) e [#55](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/55).
 
 Resultado do teste em aparelho do link com as versões 3.13 e 3.14 ([Issue #42](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/42) e [Issue #44](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/44)), enviado pelo usuário no chat do projeto em 15/12/2026:
 
@@ -2436,7 +2286,7 @@ Resultado do teste em aparelho do link com as versões 3.13 e 3.14 ([Issue #42](
 - **Capturas.** Conferidas pelo Claude: resumo em 926 × 850 (com o gráfico rolado até a faixa), partida em 390 × 560, 440 × 330 e 600 × 480, menu e resumo no iPhone 13, nos dois temas.
 - **Aparelho físico.** Pendente, na [Issue #44](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/44).
 
-## Parte 3 · Antes da edição Pro
+## Antes da edição Pro
 
 #### Linha do tempo do protótipo
 
@@ -2454,7 +2304,7 @@ O arquivo do jogo trocou de nome várias vezes. Por isso a coluna "Nome do arqui
 | 30/11 | [`6fbc14d`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/6fbc14d) | — | **Abertura e transição dos menus**, com as ilustrações. | [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/6fbc14d/game_versions/Codigo-do-jogo.html) |
 | 30/11 | [`c8a2c6c`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/c8a2c6c) | — | **Estatísticas novas.** Última mudança no código do protótipo: é o `Codigo-do-jogo.html` de hoje. | [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/c8a2c6c/game_versions/Codigo-do-jogo.html) |
 | 30/11 | [`5a25747`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/5a25747) | `v1.3` | **Último commit do protótipo**, com o módulo de pontuação novo. O código do jogo é o mesmo de `c8a2c6c`. | [abrir o arquivo](https://github.com/helvecior/Jogo-Operacoes-Matematicas/blob/5a25747/game_versions/Codigo-do-jogo.html) |
-| 08/12 | [`6e7957e`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/6e7957e) | `v3.0` | **Edição Pro**, escrita do zero. Não reaproveita o código do protótipo. Daqui em diante, veja a [Parte 1](#parte-1--novidades-por-versão). | `game_versions/Operacoes-Pro.html` |
+| 08/12 | [`6e7957e`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commit/6e7957e) | `v3.0` | **Edição Pro**, escrita do zero. Não reaproveita o código do protótipo. Daqui em diante, veja as [Novidades por versão](novidades-por-versao.md). | `game_versions/Operacoes-Pro.html` |
 
 A lista completa de commits fica em [Commits do repositório](https://github.com/helvecior/Jogo-Operacoes-Matematicas/commits/main). As releases ainda precisam ser criadas pelo usuário no site.
 
@@ -2634,7 +2484,7 @@ Foram exercitados os formatos de 320 × 640, 390 × 844 e 1366 × 768. A inspeç
 - `README.md`
 - `assets/` e `legacy-files/` (no pedido 15, cópias repetidas apagadas e nomes sem espaço nem acento)
 - `arquivos-ia/prompts/edicao-pro-pedidos-e-acoes.md` (no pedido 16, juntado a este documento; no pedido 13, recebeu o histórico e os outros arquivos de `arquivos-ia/prompts/` e `arquivos-ia/relatorios/` foram apagados)
-- `docs/versoes-e-pedidos.md` (este documento, criado no pedido 16)
+- `docs/historico-de-pedidos.md` (este documento, criado no pedido 16 com o nome `docs/versoes-e-pedidos.md`; renomeado na Issue #57, quando as novidades foram para `docs/novidades-por-versao.md`)
 - `CLAUDE.md` e `.github/pull_request_template.md` (criados no pedido 19)
 - `game_versions/miniatura.png` e `assets/miniaturas/` (criados no pedido 21)
 - `docs/testes-em-aparelho.md` e `.github/ISSUE_TEMPLATE/teste-em-aparelho.md` (criados no pedido 25)
