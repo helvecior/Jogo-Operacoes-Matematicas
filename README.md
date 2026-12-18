@@ -4,6 +4,10 @@
 
 Abre direto no navegador, no computador e no celular. O link sempre mostra a última versão aprovada, que está no `main`.
 
+### [Ver as novidades de cada versão](docs/novidades-por-versao.md)
+
+O que mudou em cada versão do jogo, da mais nova para a mais antiga, num arquivo só.
+
 Jogo individual para praticar as quatro operações matemáticas. O jogador escolhe uma operação, uma dificuldade e uma partida de 10, 20 ou 30 questões. Pode tentar cada questão quantas vezes precisar, acompanhar os tempos e consultar seu desempenho em outras partidas.
 
 **Idealização e programação** · Helvecio Resende Chaves  
