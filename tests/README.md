@@ -21,9 +21,10 @@ node tests/ajustes-3-12-1.js
 node tests/contagem-de-erros.js
 node tests/telas-fixas.js
 node tests/ajustes-3-14-1.js
+node tests/etiquetas-dos-modulos.js
 ```
 
-Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total.
+Cada teste mostra uma linha por aparelho (ou janela) e tema, com **ok** ou **FALHA**, e no fim o total. O teste `etiquetas-dos-modulos.js` não abre o navegador: ele confere que cada módulo de `docs/modulos/` tem a sua etiqueta em `.github/labeler.yml` e no `CLAUDE.md`.
 
 ## No GitHub Actions
 

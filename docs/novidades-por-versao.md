@@ -2,7 +2,7 @@
 
 Este documento resume as novidades de cada versão da edição Pro, da mais nova para a mais antiga, num lugar só. Cada versão aponta para os pedidos que a geraram e traz a linha **Release**, de onde a tarefa automática do GitHub tira o título e o resumo da release.
 
-Os pedidos ficam nas Issues com a etiqueta [`pedido`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues?q=label%3Apedido). Os pedidos numerados de antes dessa regra (Pedido 1 a Pedido 57) ficam no [Histórico de pedidos](historico-de-pedidos.md). As regras de como o jogo funciona ficam nos [módulos](../README.md#onde-fazer-cada-alteração), que descrevem sempre o jogo atual.
+Os pedidos ficam nas [Issues](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues?q=is%3Aissue+-label%3Adevice-test), cada uma com a etiqueta da área (o módulo). Os pedidos numerados de antes dessa regra (Pedido 1 a Pedido 57) ficam no [Histórico de pedidos](historico-de-pedidos.md). As regras de como o jogo funciona ficam nos [módulos](../README.md#onde-fazer-cada-alteração), que descrevem sempre o jogo atual.
 
 **Versões:** [3.14](#novidades-da-versão-314), [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 

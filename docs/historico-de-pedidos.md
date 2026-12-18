@@ -1,6 +1,6 @@
 # Histórico de pedidos
 
-Este documento guarda os pedidos numerados, do Pedido 1 ao Pedido 57, copiados palavra por palavra, com o que foi feito em cada um, e os pedidos de antes da edição Pro. Ele não ganha pedidos novos: desde 15/12/2026, cada pedido fica na Issue da coisa pedida, com a etiqueta [`pedido`](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues?q=label%3Apedido).
+Este documento guarda os pedidos numerados, do Pedido 1 ao Pedido 57, copiados palavra por palavra, com o que foi feito em cada um, e os pedidos de antes da edição Pro. Ele não ganha pedidos novos: desde 15/12/2026, cada pedido fica na [Issue](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues?q=is%3Aissue+-label%3Adevice-test) da coisa pedida, com a etiqueta da área (o módulo).
 
 Cada pedido tem a linha **Issues**, com as Issues que ele resolveu e as que ele só citou, como a Issue do teste de onde ele veio. Cada uma dessas Issues tem um comentário com o link de volta para o pedido. As novidades de cada versão ficam em [Novidades por versão](novidades-por-versao.md).
 

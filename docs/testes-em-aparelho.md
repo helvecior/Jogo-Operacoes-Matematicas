@@ -25,7 +25,7 @@ Logo depois de abrir a Issue, o Claude posta os dois comentários abaixo: um par
 
 Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada um está no [tutorial de testes](tutorial-de-testes.md#2-antes-de-começar).
 
-**Problemas encontrados.** Cada problema vira uma Issue `bug` separada, com o número citado no comentário. Quando as duas listas estiverem conferidas e os problemas tiverem Issue própria, a Issue de teste pode ser fechada.
+**Problemas encontrados.** Cada problema vira uma Issue `bug` separada, com o número citado no comentário e pendurada como sub-issue na Issue de teste. Quando as duas listas estiverem conferidas e os problemas tiverem Issue própria, a Issue de teste pode ser fechada.
 
 ### Comentário do computador
 
