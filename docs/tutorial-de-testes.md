@@ -36,7 +36,7 @@ Não é preciso editar os comentários nem marcar as caixas. Quem marca é o Cla
 
 Responda pela [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif), uma página privada do Claude que só você e o Claude veem. Ela tem quatro abas no topo: **Computador** (no celular, **PC**), **Celular**, **💡 Ideias** e **Histórico**. Cada aba mostra a sua lista, e as abas dos aparelhos mostram quantos itens você marcou com ❌, 🟡 e ⏭.
 
-Nas abas dos aparelhos, as listas ficam separadas por área: **Novidades desta versão**, **Brave**, **Jogo** e **Outro problema**. Cada área é um botão que abre ou fecha a lista dela e mostra quantos itens tem e o que você já marcou. As Novidades começam abertas, e a página lembra quais áreas você deixou abertas.
+Nas abas dos aparelhos, as listas ficam separadas por área: **Novidades desta versão**, **Brave**, **Jogo** e **Outro problema**. Cada área é um botão que abre a lista dela e mostra quantos itens tem e o que você já marcou. Só uma área fica aberta por vez: abrir outra fecha a anterior, e tocar de novo na área aberta fecha a lista. As Novidades começam abertas, e a página lembra a área que você deixou aberta.
 
 Cada item começa como ✅. Você troca só o que precisa:
 
@@ -46,11 +46,11 @@ Cada item começa como ✅. Você troca só o que precisa:
 
 **Tudo o que ficar como ✅ conta como testado e correto.** Ao marcar ❌, 🟡 ou ⏭, abre um campo para você contar o que houve. Nele você pode escrever, tocar em **🎙 Falar** para ditar (só aparece onde o navegador permite) ou anexar uma captura de tela pelo botão **📷 Captura** ou colando a imagem (Ctrl+V).
 
-**Problema de um tema só:** comece o comentário com `/claro` ou `/escuro`. A etiqueta **Só no tema claro** ou **Só no tema escuro** aparece sozinha. Sem etiqueta, o problema vale para os dois temas. Um toque na etiqueta troca o tema.
+**Problema de um tema só:** cada problema tem uma caixinha com três símbolos: sol (só no tema claro), lua (só no tema escuro) e círculo meio cheio (nos dois temas, que é o normal). Toque no símbolo certo, ou escreva `/claro` ou `/escuro` no começo ou no fim do comentário. Um comando novo troca o anterior (`/escuro` depois de `/claro` fica escuro), e o mesmo comando escrito de novo volta para os dois temas.
 
 Não é preciso escrever o aparelho nem o navegador: vale o de sempre. Se um dia testar em outro, toque em **Testei em outro aparelho**, no fim da aba.
 
-Na aba **💡 Ideias**, escreva a ideia e aperte Enter. Sem nada antes, ela vale para os dois aparelhos (etiqueta **Geral**). Começando com `/pc`, ganha a etiqueta **PC**; com `/cell`, a etiqueta **Celular**. A lista se organiza sozinha por etiqueta, e um toque na etiqueta de uma ideia troca o aparelho.
+Na aba **💡 Ideias**, escreva a ideia e aperte Enter. Sem comando, ela vale para os dois aparelhos (etiqueta **Geral**). Com `/pc`, no começo ou no fim, ganha a etiqueta **PC**; com `/cell`, a etiqueta **Celular**. Os comandos funcionam como os de tema: um comando novo troca o anterior, e o mesmo comando de novo volta para **Geral**. Isso vale também no texto de uma ideia já salva. A lista se organiza sozinha por etiqueta, e um toque na etiqueta de uma ideia troca o aparelho.
 
 O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque no botão verde **Enviar pacote de revisão**, que manda os dois aparelhos e as ideias de uma vez, e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. A aba **Histórico** mostra os testes de cada versão.
 

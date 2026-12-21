@@ -67,7 +67,16 @@ label.c input{margin-top:4px}
 .areas button[aria-expanded=true] .seta{transform:rotate(90deg)}
 .grupo[hidden]{display:none}
 .grupo h3{margin-top:18px}
-.tag.tema{cursor:pointer;min-height:36px;padding:0 12px;font-size:13px}
+.tsel{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tsel button{width:40px;height:36px;border:0;border-radius:7px;background:transparent;color:var(--mute);font-size:18px;line-height:1;display:grid;place-items:center}
+.tsel button:hover{background:var(--card2);color:var(--ink)}
+.tsel button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0 6px}
+.cmd{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+.cmd b{display:flex;align-items:center;gap:8px;font:700 17px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ac)}
+.cmd b svg{color:var(--mute)}
+.cmd b.sem{font:600 15px/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
+.cmd span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .tag.tema.dois{background:var(--gerb);color:var(--ger)}
 .tag.tema.claro{background:#efeee8;color:#1f1e1d}
 .tag.tema.escuro{background:#141413;color:#faf9f5;box-shadow:inset 0 0 0 1px #5a5953}
@@ -133,7 +142,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
 <header><div class="wrap">
 <h1 id="titulo">Página de teste</h1>
 <div class="meta" id="meta"><span>Carregando o teste…</span></div>
-<p class="regra"><b>Tudo começa como ✅.</b> Troque só o que falhou (❌), o que deve ficar diferente (🟡) ou o que você não testou (⏭). No comentário, <b>/claro</b> ou <b>/escuro</b> no começo marca um problema de um tema só.</p>
+<p class="regra"><b>Tudo começa como ✅.</b> Troque só o que falhou (❌), o que deve ficar diferente (🟡) ou o que você não testou (⏭).</p>
 </div></header>
 <div class="bar"><div class="wrap topo">
 <div class="tabs" role="tablist" aria-label="Listas">
@@ -152,7 +161,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
 <div id="p-celular" class="painel" role="tabpanel" aria-labelledby="tab-celular" hidden></div>
 <div id="p-ideias" class="painel" role="tabpanel" aria-labelledby="tab-ideias" hidden>
 <h2>Ideias novas</h2>
-<p class="dica">Escreva e aperte Enter. Sem nada antes, a ideia vale para os dois aparelhos. Comece com <b>/pc</b> para o computador ou <b>/cell</b> para o celular: a etiqueta aparece sozinha, e a lista se organiza por aparelho. Toque na etiqueta de uma ideia para trocar.</p>
+<p class="dica">Escreva a ideia e aperte Enter. Para dizer de qual aparelho ela é, use um comando no começo ou no fim do texto. Escrever o mesmo comando de novo tira a etiqueta, e um comando novo troca o anterior.</p>
+<div class="cmds"><div class="cmd"><b class="sem">Sem comando</b><span>Geral: vale para os dois aparelhos</span></div><div class="cmd"><b>/pc</b><span>Só para o computador</span></div><div class="cmd"><b>/cell</b><span>Só para o celular</span></div></div>
 <form class="nova" id="formIdeia" autocomplete="off"><span id="tagNova" class="tag geral" hidden></span><label for="novaIdeia" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Nova ideia</label><input id="novaIdeia" placeholder="Nova ideia…" maxlength="2000"><button class="btn2" type="submit">Adicionar</button></form>
 <div id="listaIdeias"></div>
 </div>
@@ -174,13 +184,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ST={ok:['✅','Ok','Funcionou'],erro:['❌','Falhou','Não funcionou'],dif:['🟡','Diferente','Funciona, mas deve ficar diferente'],pulei:['⏭','Pulei','Não testei']};
 const PH={erro:'O que aconteceu? Em qual tela, com qual configuração?',dif:'Como deve ficar?',pulei:'Por que não testou? (opcional)'};
 const TAG={geral:'Geral',pc:'PC',cell:'Celular'},ORDEM=['geral','pc','cell'],PROX={geral:'pc',pc:'cell',cell:'geral'};
-const PREF=/^\/(pc|computador|cell|cel|celular)(\s+|$)/i;
+const CMD_AP={pc:'pc',computador:'pc',cell:'cell',cel:'cell',celular:'cell'},CMD_TEMA={claro:'claro',light:'claro',escuro:'escuro',dark:'escuro'};
+/* procura um comando de barra em qualquer parte do texto, seguido de espaço ou do fim (fim só ao enviar) */
+function comando(txt,mapa,fim){const re=new RegExp('(^|\\s)\\/('+Object.keys(mapa).join('|')+')(?=\\s'+(fim?'|$':'')+')','i');const m=txt.match(re);if(!m)return null;const ini=m.index+m[1].length,resto=txt.slice(ini+1+m[2].length);return {v:mapa[m[2].toLowerCase()],txt:(txt.slice(0,ini)+resto.replace(/^\s/,'')),pos:ini}}
 const tagDe=p=>/^(pc|computador)$/i.test(p)?'pc':'cell';
 const DEV=Math.random().toString(36).slice(2,10);
 const ABAS=['computador','celular','ideias','historico'];
-const TEMA={claro:'Só no tema claro',escuro:'Só no tema escuro'},PROXT={'':'claro',claro:'escuro',escuro:''};
-const PREFT=/^\/(claro|escuro|light|dark)(\s+|$)/i,temaDe=p=>/^(claro|light)$/i.test(p)?'claro':'escuro';
-let abertos={};try{abertos=JSON.parse(localStorage.getItem('areas-abertas')||'{}')||{}}catch(e){}
+const TEMA={claro:'Só no tema claro',escuro:'Só no tema escuro'},ICO={claro:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',escuro:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',dois:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'},TSEL=[['claro',ICO.claro,'Só no tema claro'],['escuro',ICO.escuro,'Só no tema escuro'],['',ICO.dois,'Nos dois temas']];
+let abertos={};try{abertos=JSON.parse(localStorage.getItem('area-aberta')||'{}')||{}}catch(e){}
 let hotData=null;try{window.claude?.hot?.ready?.(d=>{hotData=d||null})}catch(e){}
 let db=null,assets=null,dic=null,testes=[],rels={},relsOk=false,testesOk=false,cur=null,T=null,R=null,repo='',dirty=false,saving=false,again=false,timer=0,falar=null,alvoFoto=null,tagNova='geral',aba='computador';
 try{window.claude?.hot?.snapshot?.(()=>R?{cur,R,aba}:{aba})}catch(e){}
@@ -214,7 +225,8 @@ function badges(){
 
 /* ---------- desenho ---------- */
 function segHtml(k,s,dois){const vs=dois?['erro','dif']:['ok','erro','dif','pulei'];return '<div class="seg'+(dois?' dois':'')+'" role="group" aria-label="Resultado">'+vs.map(v=>'<button type="button" data-a="st" data-k="'+esc(k)+'" data-v="'+v+'" aria-pressed="'+(s===v)+'" title="'+ST[v][2]+'" aria-label="'+ST[v][2]+'">'+ST[v][0]+'</button>').join('')+'</div>'}
-function temaHtml(k,t){t=TEMA[t]?t:'';return '<button type="button" class="tag tema '+(t||'dois')+'" id="tm-'+esc(k)+'" data-a="tematag" data-k="'+esc(k)+'" title="Trocar o tema deste problema">'+(TEMA[t]||'Nos dois temas')+'</button>'}
+function temaHtml(k,t){t=TEMA[t]?t:'';return '<div class="tsel" role="group" aria-label="Tema do problema" id="tm-'+esc(k)+'">'+TSEL.map(([v,sym,nome])=>'<button type="button" data-a="tsel" data-k="'+esc(k)+'" data-v="'+v+'" aria-pressed="'+(t===v)+'" title="'+nome+'" aria-label="'+nome+'">'+sym+'</button>').join('')+'</div>'}
+function poeTema(k,t){const en=entrada(k,true);if(t)en.tema=t;else delete en.tema;const box=$('tm-'+k);if(box)for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.v===(t||''))}
 function detHtml(k,e,ph,aberto){const ideia=k.startsWith('i.');return '<div class="det" id="det-'+esc(k)+'"'+(aberto?'':' hidden')+'><textarea id="tx-'+esc(k)+'" data-k="'+esc(k)+'" placeholder="'+esc(ph)+'" aria-label="Comentário">'+esc(e?.txt||'')+'</textarea><div class="tools">'+(ideia?'':temaHtml(k,e?.tema))+(dic?'<button type="button" class="btn2 mic" data-a="mic" data-k="'+esc(k)+'" aria-pressed="false">🎙 Falar</button>':'')+(assets?'<button type="button" class="btn2" data-a="foto" data-k="'+esc(k)+'">📷 Captura</button><span class="dica">ou cole a imagem (Ctrl+V)</span>':'')+'</div><div class="fotos" id="fo-'+esc(k)+'">'+fotosHtml(k,e?.fotos)+'</div></div>'}
 function fotosHtml(k,f){return (f||[]).map((id,i)=>'<figure><a href="/_blob/'+encodeURIComponent(id)+'" target="_blank" rel="noopener"><img src="/_blob/'+encodeURIComponent(id)+'" alt="Captura '+(i+1)+'"></a><button type="button" data-a="tirafoto" data-k="'+esc(k)+'" data-i="'+i+'" aria-label="Tirar captura '+(i+1)+'">×</button></figure>').join('')}
 function areaInfo(s,gi){
@@ -223,13 +235,14 @@ function areaInfo(s,gi){
 }
 function areaBtn(s,gi){const a=areaInfo(s,gi),id=s.id+'-'+gi,ab=aberta(s.id,gi);return '<button type="button" data-a="area" data-sec="'+esc(s.id)+'" data-g="'+gi+'" id="ab-'+esc(id)+'" aria-expanded="'+ab+'" aria-controls="gr-'+esc(id)+'"><span class="seta" aria-hidden="true">▶</span><span>'+esc(a.nome)+'</span><span class="qt">'+a.qt+'</span>'+['erro','dif','pulei'].map(v=>a.n[v]?'<span class="bd '+v+'">'+ST[v][0]+' '+a.n[v]+'</span>':'').join('')+'</button>'}
 function areaBadges(s){const ids=(s.grupos||[]).map((g,i)=>i).concat('outro');for(const gi of ids){const b=$('ab-'+s.id+'-'+gi);if(b){const f=document.activeElement===b;b.outerHTML=areaBtn(s,gi);if(f)$('ab-'+s.id+'-'+gi).focus()}}}
-function aberta(sec,gi){const k=sec+'-'+gi;return k in abertos?!!abertos[k]:gi===0}
+function aberta(sec,gi){return sec in abertos?abertos[sec]===String(gi):gi===0}
 function secHtml(s){
  const sc=R.sec[s.id]||(R.sec[s.id]={});const ex=R.extras[s.id]||[];const outro=!!(sc.aparelho||sc.navegador);const gs=(s.grupos||[]).map((g,i)=>i);
- return '<div class="linha"><span class="rot">Áreas para testar</span><span class="dica">Toque numa área para abrir ou fechar a lista.</span></div>'+
+ return '<div class="linha"><span class="rot">Áreas para testar</span><span class="dica">Toque numa área para abrir a lista dela.</span></div>'+
  '<div class="areas">'+gs.concat('outro').map(gi=>areaBtn(s,gi)).join('')+'</div>'+
  gs.map(gi=>{const g=s.grupos[gi],id=s.id+'-'+gi;return '<div class="grupo" id="gr-'+esc(id)+'"'+(aberta(s.id,gi)?'':' hidden')+'><h3>'+esc(g.nome)+'</h3>'+(g.itens||[]).map(it=>{const k=s.id+'.'+it.id,e=R.it[k],st=e?.s||'ok',cr=Number(T.criadas?.[k]);return '<div class="it" id="it-'+esc(k)+'" data-s="'+st+'"><div class="row"><p class="tx">'+rich(it.t)+(cr>0&&repo?' <a class="vir" href="https://github.com/'+repo+'/issues/'+cr+'" target="_blank" rel="noopener">virou #'+cr+'</a>':'')+'</p>'+segHtml(k,st)+'</div>'+detHtml(k,e,PH[st]||'',st!=='ok'||!!e?.txt)+'</div>'}).join('')+'</div>'}).join('')+
  '<div class="grupo" id="gr-'+esc(s.id)+'-outro"'+(aberta(s.id,'outro')?'':' hidden')+'><h3>Outro problema, fora da lista</h3><div id="ex-'+esc(s.id)+'">'+ex.map(x=>extraHtml(s.id,x)).join('')+'</div><button class="btn2 add" type="button" data-a="novoextra" data-sec="'+esc(s.id)+'">+ Outro problema</button></div>'+
+ '<h3>Comandos no comentário de um problema</h3><div class="cmds"><div class="cmd"><b class="sem">Sem comando '+ICO.dois+'</b><span>Vale para os dois temas</span></div><div class="cmd"><b>/claro '+ICO.claro+'</b><span>Só no tema claro</span></div><div class="cmd"><b>/escuro '+ICO.escuro+'</b><span>Só no tema escuro</span></div></div><p class="dica">Escreva o comando no começo ou no fim do texto. O mesmo comando de novo volta para os dois temas, e um comando novo troca o anterior. Também dá para tocar nos símbolos de tema do problema.</p>'+
  '<p><button type="button" class="link" data-a="outro" data-sec="'+esc(s.id)+'" aria-expanded="'+outro+'">Testei em outro aparelho</button></p>'+
  '<div class="campos" id="outro-'+esc(s.id)+'"'+(outro?'':' hidden')+'><label class="c">Aparelho<input id="ap-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="aparelho" value="'+esc(sc.aparelho||'')+'" placeholder="'+esc(s.exAparelho||'')+'"></label><label class="c">Navegador<input id="nv-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="navegador" value="'+esc(sc.navegador||'')+'" placeholder="ex.: Safari"></label></div>';
 }
@@ -307,8 +320,9 @@ document.addEventListener('click',e=>{
   const d=$('det-'+k),t=$('tx-'+k);if(PH[v]&&!k.startsWith('x.'))t.placeholder=PH[v];
   if(v!=='ok'){d.hidden=false;if(v!=='pulei')t.focus()}else if(!t.value&&!(entrada(k)?.fotos||[]).length)d.hidden=true;
   mudou();return}
- if(a==='area'){const sec=b.dataset.sec,gi=b.dataset.g==='outro'?'outro':Number(b.dataset.g),k=sec+'-'+gi,ab=!aberta(sec,gi);abertos[k]=ab;try{localStorage.setItem('areas-abertas',JSON.stringify(abertos))}catch(e){}b.setAttribute('aria-expanded',ab);$('gr-'+k).hidden=!ab;return}
- if(a==='tematag'){const en=entrada(k,true);en.tema=PROXT[TEMA[en.tema]?en.tema:''];if(!en.tema)delete en.tema;b.outerHTML=temaHtml(k,en.tema);$('tm-'+k)?.focus();mudou();return}
+ if(a==='area'){const sec=b.dataset.sec,gi=b.dataset.g,abre=!aberta(sec,gi);abertos[sec]=abre?gi:'';try{localStorage.setItem('area-aberta',JSON.stringify(abertos))}catch(e){}
+  for(const o of document.querySelectorAll('#p-'+CSS.escape(sec)+' .areas button')){const on=abre&&o.dataset.g===gi;o.setAttribute('aria-expanded',on);$('gr-'+sec+'-'+o.dataset.g).hidden=!on}return}
+ if(a==='tsel'){poeTema(k,b.dataset.v);mudou();return}
  if(a==='outro'){const c=$('outro-'+b.dataset.sec);c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden);if(!c.hidden)c.querySelector('input').focus();return}
  if(a==='novoextra'){const sec=b.dataset.sec;const x={k:Date.now().toString(36),s:'erro',txt:'',fotos:[]};(R.extras[sec]=R.extras[sec]||[]).push(x);$('ex-'+sec).insertAdjacentHTML('beforeend',extraHtml(sec,x));$('tx-x.'+sec+'.'+x.k).focus();mudou();return}
  if(a==='tiraextra'){const [,sec,id]=k.split('.');R.extras[sec]=(R.extras[sec]||[]).filter(x=>x.k!==id);$('it-'+k).remove();mudou();return}
@@ -320,14 +334,16 @@ document.addEventListener('click',e=>{
 });
 /* campo de ideia nova: /pc e /cell viram etiqueta */
 function mostrarTag(){const s=$('tagNova');s.hidden=tagNova==='geral';s.className='tag '+tagNova;s.textContent=TAG[tagNova]}
-$('novaIdeia').addEventListener('input',e=>{const el=e.target,m=el.value.match(PREF);if(m&&m[2]){tagNova=tagDe(m[1]);el.value=el.value.slice(m[0].length);mostrarTag()}});
+$('novaIdeia').addEventListener('input',e=>{const el=e.target,c=comando(el.value,CMD_AP);if(c){tagNova=tagNova===c.v?'geral':c.v;el.value=c.txt;el.setSelectionRange(c.pos,c.pos);mostrarTag()}});
 $('novaIdeia').addEventListener('keydown',e=>{if(e.key==='Backspace'&&!e.target.value&&tagNova!=='geral'){tagNova='geral';mostrarTag()}});
-$('formIdeia').addEventListener('submit',e=>{e.preventDefault();if(!R)return;const el=$('novaIdeia');let v=el.value.trim();const m=v.match(PREF);if(m){tagNova=tagDe(m[1]);v=v.slice(m[0].length).trim()}if(!v)return;
+$('formIdeia').addEventListener('submit',e=>{e.preventDefault();if(!R)return;const el=$('novaIdeia');let v=el.value;for(let c;(c=comando(v,CMD_AP,true));){tagNova=tagNova===c.v?'geral':c.v;v=c.txt}v=v.trim();if(!v){el.value='';mostrarTag();return}
  const x={k:Date.now().toString(36),tag:tagNova,txt:v,fotos:[]};R.ideias.push(x);el.value='';tagNova='geral';mostrarTag();ideias();mudou();el.focus()});
 document.addEventListener('input',e=>{
  const el=e.target;if(!R||el.id==='novaIdeia')return;
  if(el.dataset.f){R.sec[el.dataset.sec][el.dataset.f]=el.value;mudou();return}
- if(el.tagName==='TEXTAREA'&&el.dataset.k){const k=el.dataset.k,en=entrada(k,true);if(!en)return;const m=!k.startsWith('i.')&&el.value.match(PREFT);if(m&&m[2]){en.tema=temaDe(m[1]);el.value=el.value.slice(m[0].length);const t=$('tm-'+k);if(t)t.outerHTML=temaHtml(k,en.tema)}en.txt=el.value;mudou()}
+ if(el.tagName==='TEXTAREA'&&el.dataset.k){const k=el.dataset.k,en=entrada(k,true);if(!en)return;const ideia=k.startsWith('i.'),c=comando(el.value,ideia?CMD_AP:CMD_TEMA);
+  if(c){el.value=c.txt;el.setSelectionRange(c.pos,c.pos);if(ideia){const at=TAG[en.tag]?en.tag:'geral';en.tag=at===c.v?'geral':c.v;en.txt=el.value;ideias();const t=$('tx-'+k);if(t){t.focus();t.setSelectionRange(c.pos,c.pos)}mudou();return}poeTema(k,(TEMA[en.tema]?en.tema:'')===c.v?'':c.v)}
+  en.txt=el.value;mudou()}
 });
 document.addEventListener('paste',e=>{
  const el=e.target;if(!assets||!R||el.tagName!=='TEXTAREA'||!el.dataset.k)return;
