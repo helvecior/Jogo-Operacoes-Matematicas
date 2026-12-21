@@ -36,19 +36,23 @@ Não é preciso editar os comentários nem marcar as caixas. Quem marca é o Cla
 
 Responda pela [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif), uma página privada do Claude que só você e o Claude veem. Ela tem quatro abas no topo: **Computador** (no celular, **PC**), **Celular**, **💡 Ideias** e **Histórico**. Cada aba mostra a sua lista, e as abas dos aparelhos mostram quantos itens você marcou com ❌, 🟡 e ⏭.
 
-Nas abas dos aparelhos, cada item começa como ✅ **Ok**. Você troca só o que precisa:
+Nas abas dos aparelhos, as listas ficam separadas por área: **Novidades desta versão**, **Brave**, **Jogo** e **Outro problema**. Cada área é um botão que abre ou fecha a lista dela e mostra quantos itens tem e o que você já marcou. As Novidades começam abertas, e a página lembra quais áreas você deixou abertas.
 
-- ❌ **Falhou**: o que está errado.
-- 🟡 **Diferente**: funciona, mas você quer mudar.
-- ⏭ **Pulei**: o que ficou sem teste, para não ser marcado como certo.
+Cada item começa como ✅. Você troca só o que precisa:
+
+- ❌ o que está errado;
+- 🟡 o que funciona, mas você quer diferente;
+- ⏭ o que ficou sem teste, para não ser marcado como certo.
 
 **Tudo o que ficar como ✅ conta como testado e correto.** Ao marcar ❌, 🟡 ou ⏭, abre um campo para você contar o que houve. Nele você pode escrever, tocar em **🎙 Falar** para ditar (só aparece onde o navegador permite) ou anexar uma captura de tela pelo botão **📷 Captura** ou colando a imagem (Ctrl+V).
 
-Não é preciso escrever o aparelho nem o navegador: vale o de sempre. Se um dia testar em outro, toque em **Testei em outro aparelho**. Cada aparelho tem também o tema usado, num toque, e **Outro problema, fora da lista**.
+**Problema de um tema só:** comece o comentário com `/claro` ou `/escuro`. A etiqueta **Só no tema claro** ou **Só no tema escuro** aparece sozinha. Sem etiqueta, o problema vale para os dois temas. Um toque na etiqueta troca o tema.
+
+Não é preciso escrever o aparelho nem o navegador: vale o de sempre. Se um dia testar em outro, toque em **Testei em outro aparelho**, no fim da aba.
 
 Na aba **💡 Ideias**, escreva a ideia e aperte Enter. Sem nada antes, ela vale para os dois aparelhos (etiqueta **Geral**). Começando com `/pc`, ganha a etiqueta **PC**; com `/cell`, a etiqueta **Celular**. A lista se organiza sozinha por etiqueta, e um toque na etiqueta de uma ideia troca o aparelho.
 
-O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque no botão verde **Enviar teste** e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. A aba **Histórico** mostra os testes de cada versão.
+O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque no botão verde **Enviar pacote de revisão**, que manda os dois aparelhos e as ideias de uma vez, e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. A aba **Histórico** mostra os testes de cada versão.
 
 Se preferir o chat, o botão **Copiar em texto**, na aba **Histórico**, gera o mesmo relatório no formato do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta), pronto para colar.
 
