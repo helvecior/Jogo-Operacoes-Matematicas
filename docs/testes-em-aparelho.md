@@ -128,12 +128,12 @@ A [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif) é a for
 | --- | --- |
 | `titulo`, `versao`, `issue`, `repo`, `link` | O título ("Teste da versão 3.15"), a versão, o número da Issue de teste, o repositório e o link para testar. |
 | `criadoEm` | Data e hora, que ordena o histórico (o mais novo primeiro). |
-| `secoes` | Uma seção por aparelho (`computador` e `celular`), cada uma com os grupos **Novidades desta versão**, **Brave** e **Jogo**. Cada item tem um `id` curto (`n1`, `b1`, `j1`...) e o texto `t`, igual ao do comentário da Issue. |
+| `secoes` | Uma seção por aparelho (`computador` e `celular`), que vira uma aba da página, cada uma com os grupos **Novidades desta versão**, **Brave** e **Jogo**. Cada item tem um `id` curto (`n1`, `b1`, `j1`...) e o texto `t`, igual ao do comentário da Issue. |
 | `criadas` | Preenchido depois do teste: para cada item com problema (`computador.n2`), o número da Issue aberta. A página mostra "virou #N" ao lado do item. |
 
-**O relatório** do usuário fica em `relatorios/<o mesmo nome>`: `sec` (aparelho, navegador e tema de cada seção), `it` (os itens que ele trocou, com `s` = `erro`, `dif`, `pulei` ou `ok`, o texto do item `t`, o comentário `txt` e as capturas `fotos`), `extras` (os problemas fora da lista), `ideias`, `enviado` e `enviadoEm`. Item que não aparece em `it`, ou que voltou para `ok`, conta como testado e correto. As capturas são arquivos da página: o endereço de cada uma é o link da página seguido de `/_blob/<id>`.
+**O relatório** do usuário fica em `relatorios/<o mesmo nome>`: `sec` (o tema usado em cada seção e, só quando ele testou em outro aparelho, `aparelho` e `navegador`; vazio quer dizer o de sempre), `it` (os itens que ele trocou, com `s` = `erro`, `dif`, `pulei` ou `ok`, o texto do item `t`, o comentário `txt` e as capturas `fotos`), `extras` (os problemas fora da lista), `ideias` (cada uma com `tag`: `geral`, `pc` ou `cell`), `enviado` e `enviadoEm`. Item que não aparece em `it`, ou que voltou para `ok`, conta como testado e correto. As capturas são arquivos da página: o endereço de cada uma é o link da página seguido de `/_blob/<id>`.
 
-**Quando o usuário avisa que enviou**, o Claude lê o relatório e anota a Issue de teste pela tabela do [modelo de resposta](#modelo-de-resposta): `erro` é ❌, `dif` é 🟡, `pulei` é ⏭, e cada ideia é 💡. Depois ele grava em `criadas` o número de cada Issue aberta.
+**Quando o usuário avisa que enviou**, o Claude lê o relatório e anota a Issue de teste pela tabela do [modelo de resposta](#modelo-de-resposta): `erro` é ❌, `dif` é 🟡, `pulei` é ⏭, e cada ideia é 💡, com o aparelho da etiqueta. Depois ele grava em `criadas` o número de cada Issue aberta.
 
 ## Modelo de resposta
 

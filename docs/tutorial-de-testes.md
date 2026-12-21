@@ -34,22 +34,23 @@ Não é preciso editar os comentários nem marcar as caixas. Quem marca é o Cla
 
 ## 4. Como responder
 
-Responda pela [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif), uma página privada do Claude que só você e o Claude veem. Ela já traz as listas da Issue de teste, do computador e do celular, e cada item começa como ✅ **Funcionou**. Você troca só o que precisa:
+Responda pela [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif), uma página privada do Claude que só você e o Claude veem. Ela tem quatro abas no topo: **Computador** (no celular, **PC**), **Celular**, **💡 Ideias** e **Histórico**. Cada aba mostra a sua lista, e as abas dos aparelhos mostram quantos itens você marcou com ❌, 🟡 e ⏭.
 
-- ❌ **Não funcionou**: o que está errado.
+Nas abas dos aparelhos, cada item começa como ✅ **Ok**. Você troca só o que precisa:
+
+- ❌ **Falhou**: o que está errado.
 - 🟡 **Diferente**: funciona, mas você quer mudar.
-- ⏭ **Não testei**: o que ficou sem teste, para não ser marcado como certo.
+- ⏭ **Pulei**: o que ficou sem teste, para não ser marcado como certo.
 
-**Tudo o que ficar como ✅ conta como testado e correto.** Ao marcar ❌, 🟡 ou ⏭, abre um campo para você contar o que houve. Nele você pode:
+**Tudo o que ficar como ✅ conta como testado e correto.** Ao marcar ❌, 🟡 ou ⏭, abre um campo para você contar o que houve. Nele você pode escrever, tocar em **🎙 Falar** para ditar (só aparece onde o navegador permite) ou anexar uma captura de tela pelo botão **📷 Captura** ou colando a imagem (Ctrl+V).
 
-- escrever, ou tocar em **🎙 Falar** para ditar (só aparece onde o navegador permite);
-- anexar uma captura de tela pelo botão **📷 Anexar captura** ou colando a imagem no campo (Ctrl+V).
+Não é preciso escrever o aparelho nem o navegador: vale o de sempre. Se um dia testar em outro, toque em **Testei em outro aparelho**. Cada aparelho tem também o tema usado, num toque, e **Outro problema, fora da lista**.
 
-Cada aparelho tem também os campos de aparelho, navegador e tema usado, e **Outro problema, fora da lista**. No fim, **💡 Ideias novas** guarda o que você gostaria de ver no jogo.
+Na aba **💡 Ideias**, escreva a ideia e aperte Enter. Sem nada antes, ela vale para os dois aparelhos (etiqueta **Geral**). Começando com `/pc`, ganha a etiqueta **PC**; com `/cell`, a etiqueta **Celular**. A lista se organiza sozinha por etiqueta, e um toque na etiqueta de uma ideia troca o aparelho.
 
-O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque em **Enviar teste** e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. O **Histórico**, no pé da página, mostra os testes de cada versão.
+O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque no botão verde **Enviar teste** e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. A aba **Histórico** mostra os testes de cada versão.
 
-Se preferir o chat, o botão **Copiar em texto** da página gera o mesmo relatório no formato do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta), pronto para colar.
+Se preferir o chat, o botão **Copiar em texto**, na aba **Histórico**, gera o mesmo relatório no formato do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta), pronto para colar.
 
 Se a Issue pedir uma escolha (por exemplo, entre duas fontes), responda no chat do projeto.
 
