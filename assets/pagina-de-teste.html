@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página de teste</title>
+<meta name="claude:search" content="Formulário para relatar o teste de uma versão no computador e no celular. Cada item da lista começa como funcionou e pode virar não funcionou, deve ficar diferente ou não testei, com um campo de texto, ditado por voz e captura de tela. Tem ideias novas, envio do relatório e histórico dos testes anteriores. Parece uma lista de verificação de controle de qualidade.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a63,#a3a2b4);--card:light-dark(#f4f4f8,#151726);--line:light-dark(#dedfe8,#2a2e46);--ac:light-dark(#1d2bd8,#8d97ff);--onac:light-dark(#fff,#0d0e18);--band:light-dark(#1d2bd8,#161a3a);--onband:#fff;--ok:light-dark(#11733b,#62d394);--err:light-dark(#bd2229,#ff7d83);--dif:light-dark(#8a5800,#f2b84b);--skip:light-dark(#55525b,#b0afc0);--okb:light-dark(#e3f4ea,#12301f);--errb:light-dark(#fbe5e6,#3a1519);--difb:light-dark(#fbf0d9,#382a0c);--skipb:light-dark(#ececf1,#24263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px}
+a{color:var(--ac)}
+header{background:var(--band);color:var(--onband)}
+header a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header .wrap{padding-top:26px;padding-bottom:22px}
+h1{font:600 clamp(30px,5.4vw,46px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
+h2{font:600 clamp(24px,3.6vw,30px)/1.1 Spectral,Georgia,serif;margin:0 0 6px}
+h3{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--mute)}
+p{margin:0 0 8px;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;opacity:.95}
+.regra{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:rgb(255 255 255 / .14);font-size:15px;max-width:none}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+select{min-height:44px;padding:0 10px;max-width:100%}
+header select{border-color:rgb(255 255 255 / .5);background:rgb(0 0 0 / .18);color:#fff}
+header select option{color:#14110f;background:#fff}
+input{min-height:44px;padding:0 12px;width:100%}
+textarea{width:100%;min-height:84px;padding:10px 12px;resize:vertical;line-height:1.45}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:8px;padding-bottom:8px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto}
+.bar nav a{flex:none;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.bar nav a:hover{background:var(--card)}
+#salvo{font-size:13px;color:var(--mute)}
+.btn{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ac);color:var(--onac);font-weight:700}
+.btn2{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600}
+.btn:disabled,.btn2:disabled{opacity:.5;cursor:default}
+section{padding:30px 0 8px;border-bottom:1px solid var(--line)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px;margin:12px 0 4px}
+label.c{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+label.c input{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--bg);border-inline-start-width:6px}
+.it[data-s=ok]{border-inline-start-color:var(--ok)}
+.it[data-s=erro]{border-inline-start-color:var(--err);background:var(--errb)}
+.it[data-s=dif]{border-inline-start-color:var(--dif);background:var(--difb)}
+.it.ideia{border-inline-start-color:var(--ac)}
+.it[data-s=pulei]{border-inline-start-color:var(--skip);background:var(--skipb)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.row .tx{margin:0}
+.seg{display:grid;grid-template-columns:repeat(4,64px);gap:4px}
+.seg.dois{grid-template-columns:repeat(2,64px)}
+.seg button{min-height:50px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:3px 2px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.seg button span{font-size:12px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true][data-v=ok]{background:var(--okb);border-color:var(--ok)}
+.seg button[aria-pressed=true][data-v=erro]{background:var(--errb);border-color:var(--err);outline:1px solid var(--err)}
+.seg button[aria-pressed=true][data-v=dif]{background:var(--difb);border-color:var(--dif);outline:1px solid var(--dif)}
+.seg button[aria-pressed=true][data-v=pulei]{background:var(--skipb);border-color:var(--skip);outline:1px solid var(--skip)}
+.seg button[aria-pressed=true] span{color:var(--ink)}
+.det{margin-top:10px}
+.det[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.tools .btn2{min-height:40px;font-size:14px}
+.mic[aria-pressed=true]{background:var(--err);color:#fff;border-color:var(--err)}
+.dica{font-size:13px;color:var(--mute)}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fotos figure{margin:0;position:relative}
+.fotos img{display:block;width:120px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.fotos button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:14px;border:0;background:rgb(0 0 0 / .65);color:#fff;font-weight:700}
+.vazio{color:var(--mute);font-size:15px}
+.add{margin:10px 0 6px}
+.resumo{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.resumo span{padding:6px 12px;border-radius:20px;background:var(--card);font-weight:600;font-size:15px}
+#envio{padding-bottom:30px}
+#msgEnvio{margin-top:10px;font-weight:600}
+.hist{display:grid;gap:8px;margin-top:10px}
+.hist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.hist button[aria-current=true]{border-color:var(--ac);outline:1px solid var(--ac)}
+.hist b{font-size:16px}
+.hist small{color:var(--mute);font-size:14px}
+.hist .cont{grid-column:1/-1;font-size:14px}
+.pend{font-size:14px;color:var(--mute)}
+.vir{font-size:13px;font-weight:600}
+#aviso{padding:40px 0;color:var(--mute)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:12px;border-radius:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+@media(max-width:640px){.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding-top:6px;padding-bottom:4px}.bar nav{grid-column:1}.bar .btn{padding:0 14px}#salvo{grid-column:1/-1;font-size:12px}.row{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.dois{grid-template-columns:repeat(2,minmax(0,1fr))}#salvo{order:3;width:100%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="titulo">Página de teste</h1>
+<div class="meta" id="meta"><span>Carregando o teste…</span></div>
+<p class="regra"><b>Tudo começa como ✅ Funcionou.</b> Troque só o que falhou (❌), o que deve ficar diferente (🟡) ou o que você não testou (⏭). O que ficar como ✅ conta como testado e correto.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+<nav aria-label="Partes"><a href="#computador">Computador</a><a href="#celular">Celular</a><a href="#ideias">💡 Ideias</a><a href="#envio">Enviar</a><a href="#historico">Histórico</a></nav>
+<span id="salvo" aria-live="polite"></span>
+<button class="btn" type="button" id="enviarTopo" disabled>Enviar teste</button>
+</div></div>
+<main class="wrap">
+<div id="aviso">Carregando…</div>
+<div id="corpo" hidden></div>
+<section id="ideias" hidden>
+<h2>💡 Ideias novas</h2>
+<p class="dica">O que você gostaria de ver no jogo, mesmo fora do que foi testado. Cada ideia vira uma Issue.</p>
+<div id="listaIdeias"></div>
+<button class="btn2 add" type="button" id="novaIdeia">+ Nova ideia</button>
+</section>
+<section id="envio" hidden>
+<h2>Enviar</h2>
+<div class="resumo" id="resumo"></div>
+<p class="dica">O rascunho é salvo sozinho, e você pode continuar em outro aparelho. Quando terminar, envie. Depois, escreva no chat do projeto que enviou o teste.</p>
+<div class="tools"><button class="btn" type="button" id="enviar">Enviar teste</button><button class="btn2" type="button" id="copiar">Copiar em texto</button></div>
+<p id="msgEnvio" aria-live="polite"></p>
+<pre id="txt" hidden></pre>
+</section>
+<section id="historico">
+<h2>Histórico</h2>
+<p class="dica">Os testes de cada versão. Toque num deles para abrir e comparar.</p>
+<div class="hist" id="hist"><span class="vazio">Carregando…</span></div>
+</section>
+<p class="dica" style="padding:20px 0 40px">As capturas que você anexa ficam guardadas nesta página, que só você e o Claude veem.</p>
+</main>
+<input type="file" id="arquivo" accept="image/*" multiple hidden>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={ok:['✅','Ok','Funcionou'],erro:['❌','Falhou','Não funcionou'],dif:['🟡','Diferente','Funciona, mas deve ficar diferente'],pulei:['⏭','Pulei','Não testei']};
+const PH={erro:'O que aconteceu? Onde, em qual tela, com qual configuração?',dif:'Como deve ficar?',pulei:'Por que não testou? (opcional)'};
+const DEV=Math.random().toString(36).slice(2,10);
+let hotData=null;try{window.claude?.hot?.ready?.(d=>{hotData=d||null})}catch(e){}
+try{window.claude?.hot?.snapshot?.(()=>R?{cur,R}:{})}catch(e){}
+let db=null,assets=null,dic=null,testes=[],rels={},relsOk=false,testesOk=false,cur=null,T=null,R=null,repo='',dirty=false,saving=false,again=false,timer=0,falar=null,alvoFoto=null;
+
+/* texto do item: escapa e depois aplica **negrito** e #N */
+function rich(s){let h=esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');if(repo)h=h.replace(/(^|[\s(])#(\d{1,6})\b/g,(m,a,n)=>a+'<a href="https://github.com/'+repo+'/issues/'+n+'" target="_blank" rel="noopener">#'+n+'</a>');return h}
+const hora=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+
+function novoRel(){
+ const r={teste:T.id,versao:T.versao||'',sec:{},it:{},extras:{},ideias:[],enviado:false};
+ /* aparelho e navegador lembrados do último relatório */
+ const ult=Object.values(rels).filter(x=>x.sec).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];
+ for(const s of T.secoes||[]){const o=ult?.sec?.[s.id]||{};r.sec[s.id]={aparelho:o.aparelho||'',navegador:o.navegador||'',tema:''}}
+ return r;
+}
+
+/* ---------- desenho ---------- */
+function segHtml(k,s,dois){const vs=dois?['erro','dif']:['ok','erro','dif','pulei'];return '<div class="seg'+(dois?' dois':'')+'" role="group" aria-label="Resultado">'+vs.map(v=>'<button type="button" data-a="st" data-k="'+esc(k)+'" data-v="'+v+'" aria-pressed="'+(s===v)+'" title="'+ST[v][2]+'">'+ST[v][0]+'<span>'+ST[v][1]+'</span></button>').join('')+'</div>'}
+function detHtml(k,e,ph,aberto){return '<div class="det" id="det-'+esc(k)+'"'+(aberto?'':' hidden')+'><textarea id="tx-'+esc(k)+'" data-k="'+esc(k)+'" placeholder="'+esc(ph)+'">'+esc(e?.txt||'')+'</textarea><div class="tools">'+(dic?'<button type="button" class="btn2 mic" data-a="mic" data-k="'+esc(k)+'" aria-pressed="false">🎙 Falar</button>':'')+(assets?'<button type="button" class="btn2" data-a="foto" data-k="'+esc(k)+'">📷 Anexar captura</button><span class="dica">ou cole a imagem no campo (Ctrl+V)</span>':'')+'</div><div class="fotos" id="fo-'+esc(k)+'">'+fotosHtml(k,e?.fotos)+'</div></div>'}
+function fotosHtml(k,f){return (f||[]).map((id,i)=>'<figure><a href="/_blob/'+encodeURIComponent(id)+'" target="_blank" rel="noopener"><img src="/_blob/'+encodeURIComponent(id)+'" alt="Captura '+(i+1)+'"></a><button type="button" data-a="tirafoto" data-k="'+esc(k)+'" data-i="'+i+'" aria-label="Tirar captura '+(i+1)+'">×</button></figure>').join('')}
+
+function desenhar(){
+ const c=$('corpo');
+ c.innerHTML=(T.secoes||[]).map(s=>{
+  const sc=R.sec[s.id]||(R.sec[s.id]={aparelho:'',navegador:'',tema:''});
+  const ex=R.extras[s.id]||[];
+  return '<section id="'+esc(s.id)+'"><h2>'+esc(s.nome)+'</h2>'+
+  '<div class="campos"><label class="c">Aparelho e sistema<input id="ap-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="aparelho" value="'+esc(sc.aparelho)+'" placeholder="'+esc(s.exAparelho||'ex.: iPhone 13, iOS 18')+'"></label>'+
+  '<label class="c">Navegador e versão<input id="nv-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="navegador" value="'+esc(sc.navegador)+'" placeholder="ex.: Brave 1.73"></label>'+
+  '<div><span class="c" style="font-size:14px;font-weight:600;color:var(--mute)">Tema usado</span><div class="chips">'+[['claro','Claro'],['escuro','Escuro'],['os dois','Os dois']].map(([v,l])=>'<button type="button" data-a="tema" data-sec="'+esc(s.id)+'" data-v="'+v+'" aria-pressed="'+(sc.tema===v)+'">'+l+'</button>').join('')+'</div></div></div>'+
+  (s.grupos||[]).map(g=>'<h3>'+esc(g.nome)+'</h3>'+(g.itens||[]).map(it=>{const k=s.id+'.'+it.id,e=R.it[k],st=e?.s||'ok';return '<div class="it" id="it-'+esc(k)+'" data-s="'+st+'"><div class="row"><p class="tx">'+rich(it.t)+(T.criadas?.[k]?' <a class="vir" href="https://github.com/'+repo+'/issues/'+Number(T.criadas[k])+'" target="_blank" rel="noopener">virou #'+Number(T.criadas[k])+'</a>':'')+'</p>'+segHtml(k,st)+'</div>'+detHtml(k,e,PH[st]||'',st!=='ok'||!!e?.txt)+'</div>'}).join('')).join('')+
+  '<h3>Outro problema, fora da lista</h3><div id="ex-'+esc(s.id)+'">'+ex.map(x=>extraHtml(s.id,x)).join('')+'</div><button class="btn2 add" type="button" data-a="novoextra" data-sec="'+esc(s.id)+'">+ Outro problema</button></section>'
+ }).join('');
+ c.hidden=false;
+ $('listaIdeias').innerHTML=R.ideias.map(ideiaHtml).join('')||'';
+ $('ideias').hidden=false;$('envio').hidden=false;$('aviso').hidden=true;
+ resumo();
+}
+function extraHtml(sec,x){const k='x.'+sec+'.'+x.k;return '<div class="it" id="it-'+esc(k)+'" data-s="'+esc(x.s)+'"><div class="row"><p class="tx"><b>Outro problema</b></p><div style="display:flex;gap:6px;align-items:center">'+segHtml(k,x.s,true)+'<button type="button" class="btn2" data-a="tiraextra" data-k="'+esc(k)+'" aria-label="Apagar este problema">Apagar</button></div></div>'+detHtml(k,x,'Descreva o problema ou o que deve ficar diferente.',true)+'</div>'}
+function ideiaHtml(x){const k='i.'+x.k;return '<div class="it ideia" id="it-'+esc(k)+'"><div class="row"><p class="tx"><b>💡 Ideia</b></p><button type="button" class="btn2" data-a="tiraideia" data-k="'+esc(k)+'">Apagar</button></div>'+detHtml(k,x,'Escreva a ideia.',true)+'</div>'}
+
+/* acha a entrada do relatório pela chave */
+function entrada(k,criar){
+ if(k.startsWith('x.')){const [,sec,id]=k.split('.');return (R.extras[sec]||[]).find(x=>x.k===id)}
+ if(k.startsWith('i.'))return R.ideias.find(x=>x.k===k.slice(2));
+ if(!R.it[k]&&criar){const [sec,id]=k.split('.');const s=T.secoes.find(x=>x.id===sec);let t='';for(const g of s?.grupos||[])for(const i of g.itens||[])if(i.id===id)t=i.t;R.it[k]={s:'ok',t,txt:'',fotos:[]}}
+ return R.it[k];
+}
+
+function resumo(){
+ const n={erro:0,dif:0,pulei:0};
+ for(const e of Object.values(R.it))if(n[e.s]!=null)n[e.s]++;
+ for(const l of Object.values(R.extras))for(const x of l)if(n[x.s]!=null)n[x.s]++;
+ const ide=R.ideias.filter(x=>(x.txt||'').trim()||(x.fotos||[]).length).length;
+ $('resumo').innerHTML='<span>❌ '+n.erro+' não funcionou</span><span>🟡 '+n.dif+' diferente</span><span>⏭ '+n.pulei+' não testei</span><span>💡 '+ide+' ideia'+(ide===1?'':'s')+'</span>';
+ const lbl=R.enviado?(R.mudouDepois?'Enviar de novo':'Enviado ✓'):'Enviar teste';
+ for(const b of [$('enviar'),$('enviarTopo')]){b.textContent=lbl;b.disabled=!db||(R.enviado&&!R.mudouDepois)}
+ $('msgEnvio').textContent=R.enviado?('Enviado em '+hora(R.enviadoEm)+'.'+(R.mudouDepois?' Você mudou algo depois: envie de novo.':' Agora escreva no chat do projeto: "enviei o teste da '+(T.versao||'versão')+'".')):'';
+}
+
+/* ---------- gravação ---------- */
+function mudou(){
+ if(R.enviado)R.mudouDepois=true;
+ dirty=true;$('salvo').textContent='Salvando…';
+ try{localStorage.setItem('rel:'+R.teste,JSON.stringify(R))}catch(e){}
+ clearTimeout(timer);timer=setTimeout(gravar,900);resumo();
+}
+async function gravar(){
+ if(!db||!dirty||!R)return;
+ if(saving){again=true;return}
+ saving=true;dirty=false;R.at=new Date().toISOString();R.dev=DEV;
+ const id=R.teste,dados=clone(R);
+ try{await db.doc('relatorios/'+id).set(dados);$('salvo').textContent='Rascunho salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+ catch(e){dirty=true;$('salvo').textContent=e?.code==='quota_exceeded'?'O espaço da página acabou. Avise o Claude.':'Não consegui salvar. Tento de novo em instantes…';if(e?.code!=='quota_exceeded'&&e?.code!=='invalid_argument')setTimeout(gravar,4000)}
+ saving=false;if(again){again=false;gravar()}
+}
+
+/* ---------- abrir um teste ---------- */
+function abrir(id){
+ const t=testes.find(x=>x.id===id);if(!t||!relsOk)return;
+ if(R&&dirty){clearTimeout(timer);gravar()}
+ cur=id;T=t;repo=/^[\w.-]+\/[\w.-]+$/.test(t.repo||'')?t.repo:'';
+ R=rels[id]?clone(rels[id]):novoRel();
+ if(hotData?.cur===id&&hotData.R){R=clone(hotData.R);hotData=null;dirty=true;clearTimeout(timer);timer=setTimeout(gravar,900)}
+ R.sec=R.sec||{};R.it=R.it||{};R.extras=R.extras||{};R.ideias=R.ideias||[];
+ try{localStorage.setItem('teste-aberto',id)}catch(e){}
+ cabecalho();desenhar();historico();$('salvo').textContent=R.at?'Rascunho salvo em '+hora(R.at):'';
+}
+function cabecalho(){
+ $('titulo').textContent=T.titulo||('Teste da versão '+(T.versao||''));
+ const m=$('meta');m.innerHTML='';
+ if(Number(T.issue)>0&&repo){const s=document.createElement('span');s.append('Issue de teste: ');const a=document.createElement('a');a.href='https://github.com/'+repo+'/issues/'+Number(T.issue);a.target='_blank';a.rel='noopener';a.textContent='#'+Number(T.issue);s.append(a);m.append(s)}
+ if(/^https:\/\//.test(T.link||'')){const a=document.createElement('a');a.href=T.link;a.target='_blank';a.rel='noopener';a.textContent='Abrir o jogo para testar';m.append(a)}
+ if(T.nota){const s=document.createElement('span');s.textContent=T.nota;m.append(s)}
+ if(testes.length>1){const sel=document.createElement('select');sel.id='qualTeste';sel.setAttribute('aria-label','Escolher o teste');for(const t of testes){const o=document.createElement('option');o.value=t.id;o.textContent=t.titulo||('Versão '+(t.versao||t.id));o.selected=t.id===cur;sel.append(o)}sel.addEventListener('change',()=>abrir(sel.value));m.append(sel)}
+}
+function historico(){
+ const h=$('hist');
+ if(!testes.length){h.innerHTML='<span class="vazio">Ainda não há testes.</span>';return}
+ h.innerHTML=testes.map(t=>{const r=rels[t.id];const n={erro:0,dif:0,pulei:0};let ide=0;
+  if(r){for(const e of Object.values(r.it||{}))if(n[e.s]!=null)n[e.s]++;for(const l of Object.values(r.extras||{}))for(const x of l)if(n[x.s]!=null)n[x.s]++;ide=(r.ideias||[]).filter(x=>(x.txt||'').trim()).length}
+  const est=!r?'Não começado':r.enviado?'Enviado em '+hora(r.enviadoEm):'Rascunho';
+  return '<button type="button" data-a="abrir" data-id="'+esc(t.id)+'" aria-current="'+(t.id===cur)+'"><b>'+esc(t.titulo||('Versão '+t.versao))+'</b><small>'+esc(est)+'</small>'+(r?'<span class="cont">❌ '+n.erro+' · 🟡 '+n.dif+' · ⏭ '+n.pulei+' · 💡 '+ide+'</span>':'')+'</button>'}).join('');
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b||!R)return;
+ const a=b.dataset.a,k=b.dataset.k;
+ if(a==='abrir'){abrir(b.dataset.id);$('titulo').scrollIntoView();return}
+ if(a==='st'){
+  const v=b.dataset.v;
+  if(k.startsWith('x.')){const x=entrada(k);x.s=v}else{const en=entrada(k,true);en.s=v}
+  const box=$('it-'+k);box.dataset.s=v;for(const o of box.querySelectorAll('.seg button'))o.setAttribute('aria-pressed',o.dataset.v===v);
+  const d=$('det-'+k),t=$('tx-'+k);if(PH[v]&&!k.startsWith('x.'))t.placeholder=PH[v];
+  if(v!=='ok'){d.hidden=false;if(v!=='pulei')t.focus()}else if(!t.value&&!(entrada(k)?.fotos||[]).length)d.hidden=true;
+  mudou();return}
+ if(a==='tema'){const sc=R.sec[b.dataset.sec];sc.tema=sc.tema===b.dataset.v?'':b.dataset.v;for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o.dataset.v===sc.tema);mudou();return}
+ if(a==='novoextra'){const sec=b.dataset.sec;const x={k:Date.now().toString(36),s:'erro',txt:'',fotos:[]};(R.extras[sec]=R.extras[sec]||[]).push(x);$('ex-'+sec).insertAdjacentHTML('beforeend',extraHtml(sec,x));$('tx-x.'+sec+'.'+x.k).focus();mudou();return}
+ if(a==='tiraextra'){const [,sec,id]=k.split('.');R.extras[sec]=(R.extras[sec]||[]).filter(x=>x.k!==id);$('it-'+k).remove();mudou();return}
+ if(a==='tiraideia'){R.ideias=R.ideias.filter(x=>'i.'+x.k!==k);$('it-'+k).remove();mudou();return}
+ if(a==='foto'){alvoFoto=k;$('arquivo').click();return}
+ if(a==='tirafoto'){const en=entrada(k);en.fotos.splice(Number(b.dataset.i),1);$('fo-'+k).innerHTML=fotosHtml(k,en.fotos);mudou();return}
+ if(a==='mic'){ditar(b,k);return}
+});
+$('novaIdeia').addEventListener('click',()=>{if(!R)return;const x={k:Date.now().toString(36),txt:'',fotos:[]};R.ideias.push(x);$('listaIdeias').insertAdjacentHTML('beforeend',ideiaHtml(x));$('tx-i.'+x.k).focus();mudou()});
+document.addEventListener('input',e=>{
+ const el=e.target;if(!R)return;
+ if(el.dataset.f){R.sec[el.dataset.sec][el.dataset.f]=el.value;mudou();return}
+ if(el.tagName==='TEXTAREA'&&el.dataset.k){const en=entrada(el.dataset.k,true);if(en){en.txt=el.value;mudou()}}
+});
+document.addEventListener('paste',e=>{
+ const el=e.target;if(!assets||!R||el.tagName!=='TEXTAREA'||!el.dataset.k)return;
+ const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));
+ if(fs.length){e.preventDefault();enviarFotos(el.dataset.k,fs)}
+});
+$('arquivo').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(alvoFoto&&fs.length)enviarFotos(alvoFoto,fs)});
+async function enviarFotos(k,fs){
+ const en=entrada(k,true);if(!en)return;en.fotos=en.fotos||[];
+ const box=$('fo-'+k);const st=document.createElement('span');st.className='dica';st.textContent='Enviando '+fs.length+' captura'+(fs.length>1?'s':'')+'…';box.append(st);
+ for(const f of fs){try{const r=await assets.upload(f);en.fotos.push(r.id)}catch(err){st.textContent=err?.message||'Não consegui enviar a captura.';return}}
+ box.innerHTML=fotosHtml(k,en.fotos);$('det-'+k).hidden=false;mudou();
+}
+
+/* ditado por voz */
+function ditar(b,k){
+ if(falar&&falar.k===k){dic.stop().catch(()=>{});return}
+ if(falar){dic.stop().catch(()=>{})}
+ falar={k,b};const p=dic.start();b.setAttribute('aria-pressed','true');b.textContent='■ Parar';
+ p.catch(err=>{fimFala();if(err?.code==='not_granted'||err?.name==='not_granted'){for(const m of document.querySelectorAll('.mic'))m.remove();dic=null}});
+}
+function fimFala(){if(falar){falar.b.setAttribute('aria-pressed','false');falar.b.textContent='🎙 Falar'}falar=null}
+
+/* enviar e copiar */
+async function enviar(){
+ if(!R||!db)return;
+ R.enviado=true;R.enviadoEm=new Date().toISOString();R.mudouDepois=false;
+ dirty=true;clearTimeout(timer);await gravar();resumo();historico();
+}
+$('enviar').addEventListener('click',enviar);
+$('enviarTopo').addEventListener('click',()=>{$('envio').scrollIntoView();enviar()});
+function emTexto(){
+ const L=['TESTE DA VERSÃO: '+(T.versao||''),'Issue de teste: #'+(T.issue||'__'),'Tudo o que não está escrito abaixo foi testado e funcionou.',''];
+ for(const s of T.secoes||[]){const sc=R.sec[s.id]||{};L.push('━━ '+s.nome.toUpperCase()+' ━━','Aparelho e navegador: '+[sc.aparelho,sc.navegador].filter(Boolean).join(', ')+(sc.tema?' (tema '+sc.tema+')':''),'');
+  for(const v of ['erro','dif','pulei']){const it=Object.entries(R.it).filter(([k,e])=>k.startsWith(s.id+'.')&&e.s===v).map(([k,e])=>'- '+e.t.replace(/\*\*/g,'')+(e.txt?' → '+e.txt:''));const ex=(R.extras[s.id]||[]).filter(x=>x.s===v).map(x=>'- '+x.txt);const all=it.concat(ex);if(all.length)L.push(ST[v][0]+' '+ST[v][2]+':',...all,'')}}
+ const ide=R.ideias.filter(x=>(x.txt||'').trim());if(ide.length)L.push('💡 Ideias novas:',...ide.map(x=>'- '+x.txt));
+ return L.join('\n');
+}
+$('copiar').addEventListener('click',async()=>{if(!R)return;const t=emTexto();const p=$('txt');p.textContent=t;try{await navigator.clipboard.writeText(t);$('msgEnvio').textContent='Copiado. É só colar no chat.'}catch(e){p.hidden=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);$('msgEnvio').textContent='Texto selecionado: use Ctrl+C ou Copiar do celular.'}});
+
+/* ---------- ligar ao banco ---------- */
+(async()=>{
+ const tm=setTimeout(()=>{if(!T)$('aviso').textContent='Não consegui carregar os testes agora. Confira a conexão; a página continua tentando.'},10000);
+ try{db=await claude.use('db')}catch(e){}
+ if(!db){clearTimeout(tm);$('aviso').textContent='Para usar a página, abra-a com a sua conta do Claude.';$('hist').innerHTML='';return}
+ try{assets=await claude.use('assets')}catch(e){}
+ try{dic=await claude.use('dictation')}catch(e){}
+ if(dic){dic.onFinal(({text})=>{if(!falar||!text)return;const t=$('tx-'+falar.k);if(!t)return;t.value=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+text;t.dispatchEvent(new Event('input',{bubbles:true}))});dic.onState(({state})=>{if(state!=='listening')fimFala()})}
+ const pronto=()=>{if(!testesOk||!relsOk)return;clearTimeout(tm);
+  if(!testes.length){$('aviso').textContent='Ainda não há teste aberto. O Claude cria um aqui quando uma versão fica pronta para testar.';$('titulo').textContent='Página de teste';$('meta').innerHTML='';historico();return}
+  if(!cur||!testes.find(t=>t.id===cur)){let ult=null;try{ult=localStorage.getItem('teste-aberto')}catch(e){}abrir(testes.find(t=>t.id===ult)?ult:testes[0].id)}
+  else{T=testes.find(t=>t.id===cur);cabecalho();historico()}};
+ db.collection('testes').onSnapshot(q=>{
+  testes=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.criadoEm||'').localeCompare(String(a.criadoEm||'')));
+  if(!q.metadata.fromCache)testesOk=true;
+  if(cur&&T){const n=testes.find(t=>t.id===cur);if(n&&JSON.stringify(n.secoes)!==JSON.stringify(T.secoes)&&!dirty){T=n;desenhar()}}
+  pronto();
+ },()=>{clearTimeout(tm);$('aviso').textContent='A página parou de receber os testes. Recarregue.'});
+ db.collection('relatorios').onSnapshot(q=>{
+  rels={};for(const d of q.docs)rels[d.id]=d.data();
+  if(!q.metadata.fromCache)relsOk=true;
+  /* relatório mudou em outro aparelho: atualiza se não há nada pendente aqui */
+  if(R&&cur&&rels[cur]&&rels[cur].dev!==DEV&&String(rels[cur].at)>String(R.at||'')&&!dirty&&!saving){
+   const f=document.activeElement;if(!(f&&/TEXTAREA|INPUT/.test(f.tagName))){R=clone(rels[cur]);desenhar();$('salvo').textContent='Atualizado de outro aparelho às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}}
+  if(testesOk)historico();
+  pronto();
+ },()=>{$('salvo').textContent='A página parou de receber o relatório. Recarregue.'});
+})();
+}
+</script>
+</body>
+</html>

@@ -34,20 +34,28 @@ Não é preciso editar os comentários nem marcar as caixas. Quem marca é o Cla
 
 ## 4. Como responder
 
-Conte no chat do projeto o que encontrou. O jeito mais rápido é copiar o [modelo de resposta](https://claude.ai/artifact/At4K3L1Pf42Hg3BzNWXpkt), que tem botão **Copiar**, e escrever só o que deu errado:
+Responda pela [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif), uma página privada do Claude que só você e o Claude veem. Ela já traz as listas da Issue de teste, do computador e do celular, e cada item começa como ✅ **Funcionou**. Você troca só o que precisa:
 
 - ❌ **Não funcionou**: o que está errado.
-- 🟡 **Funciona, mas deve ficar diferente**: o que funciona, mas você quer mudar.
+- 🟡 **Diferente**: funciona, mas você quer mudar.
 - ⏭ **Não testei**: o que ficou sem teste, para não ser marcado como certo.
-- 💡 **Ideias novas**: o que você gostaria de ver no jogo.
 
-**Tudo o que você não escrever conta como testado e correto.** Escreva à mão a versão e o número da Issue de teste, porque o modelo é o mesmo em toda versão.
+**Tudo o que ficar como ✅ conta como testado e correto.** Ao marcar ❌, 🟡 ou ⏭, abre um campo para você contar o que houve. Nele você pode:
 
-Se a Issue pedir uma escolha (por exemplo, entre duas fontes), responda no mesmo chat.
+- escrever, ou tocar em **🎙 Falar** para ditar (só aparece onde o navegador permite);
+- anexar uma captura de tela pelo botão **📷 Anexar captura** ou colando a imagem no campo (Ctrl+V).
+
+Cada aparelho tem também os campos de aparelho, navegador e tema usado, e **Outro problema, fora da lista**. No fim, **💡 Ideias novas** guarda o que você gostaria de ver no jogo.
+
+O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque em **Enviar teste** e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. O **Histórico**, no pé da página, mostra os testes de cada versão.
+
+Se preferir o chat, o botão **Copiar em texto** da página gera o mesmo relatório no formato do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta), pronto para colar.
+
+Se a Issue pedir uma escolha (por exemplo, entre duas fontes), responda no chat do projeto.
 
 ## 5. O que acontece depois
 
-1. O Claude anota a resposta na Issue de teste: marca as caixas do que funcionou, escreve "Em partes:" ao lado do que deve ficar diferente e lista os problemas em **Problemas encontrados**. O que ele faz com cada parte da resposta está na tabela do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta).
+1. O Claude anota a resposta na Issue de teste: marca as caixas do que funcionou, escreve "Em partes:" ao lado do que deve ficar diferente e lista os problemas em **Problemas encontrados**. O que ele faz com cada parte da resposta está na tabela do [modelo de resposta](testes-em-aparelho.md#modelo-de-resposta), que vale também para a página de teste.
 2. Cada problema ou ideia vira uma Issue própria, com o número citado na Issue de teste. Ela fica pendurada como sub-issue (item filho) na Issue de teste, que mostra a lista dos problemas e quais já foram resolvidos.
 3. O pull request em teste fica congelado: só entram nele as correções do que o teste encontrou. As ideias novas ficam para a próxima versão.
 4. Depois das correções, você testa de novo só o que mudou.
