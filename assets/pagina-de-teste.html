@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Formulário escuro, em abas, para relatar o teste de uma versão: uma aba para o computador, uma para o celular, uma de ideias e uma de histórico. Cada item começa como funcionou e pode virar não funcionou, deve ficar diferente ou não testei, com texto, ditado por voz e captura de tela. As ideias ganham etiquetas de aparelho ao começar com /pc ou /cell. Parece uma lista de verificação de controle de qualidade.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#262624;--fundo:#1f1e1d;--card:#30302e;--card2:#383835;--line:#45443f;--ink:#faf9f5;--mute:#b5b2a8;--ac:#d97757;--ok:#7cc28f;--err:#f07a70;--dif:#e6b450;--skip:#a9a69c;--okb:#24302a;--errb:#3b2523;--difb:#3a3222;--skipb:#33322f;--verde:#2f9e5b;--verde2:#38b56a;--pc:#7aa7e0;--pcb:#22304a;--cel:#c09be8;--celb:#33284a;--ger:#c2c0b6;--gerb:#3a3936;--acb:#3a2a23}
+:root{color-scheme:dark;--bg:#262624;--fundo:#1f1e1d;--card:#30302e;--card2:#383835;--line:#45443f;--ink:#faf9f5;--mute:#b5b2a8;--ac:#d97757;--ok:#7cc28f;--err:#f07a70;--dif:#e6b450;--skip:#9fb4cf;--okb:#24302a;--errb:#3b2523;--difb:#3a3222;--skipb:#29303a;--verde:#2f9e5b;--verde2:#38b56a;--pc:#7aa7e0;--pcb:#22304a;--cel:#c09be8;--celb:#33284a;--ger:#c2c0b6;--gerb:#3a3936;--acb:#3a2a23}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -29,8 +29,9 @@ input::placeholder,textarea::placeholder{color:#8f8c83}
 button{font:inherit;cursor:pointer;color:var(--ink)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
-.tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+.bar .wrap.msg{display:block;padding:0}.bar .wrap.msg:has(#msgEnvio:not(:empty)){padding-bottom:8px}
+.bar .topo{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.tabs{display:flex;gap:4px;flex:1 0 auto}
 .tabs button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:9px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:15px}
 .tabs button:hover{background:var(--card);color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--card2);color:var(--ink)}
@@ -41,8 +42,8 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 .enviar:hover:not(:disabled){background:var(--verde2)}
 .enviar:disabled{opacity:.55;cursor:default}
 .enviar svg{width:18px;height:18px}
-.acao{flex:none;display:flex;align-items:center;gap:12px}
-#estado{font-size:13px;color:var(--mute);text-align:end;max-width:200px;line-height:1.3}
+.acao{flex:0 1 auto;display:flex;align-items:center;gap:12px;justify-content:flex-end}
+#estado{flex:none;font-size:13px;color:var(--mute);text-align:end;max-width:220px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nm{display:inline-flex;align-items:center;gap:6px}.ct{display:none}.bds{display:inline-flex;gap:4px}.bds:empty{display:none}
 .painel{padding:20px 0 40px}
 .painel[hidden]{display:none}
@@ -133,27 +134,101 @@ button.tag{min-height:30px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:12px;border-radius:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
 #msgEnvio:empty{display:none}
 #msgEnvio{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:var(--okb);color:var(--ok);font-size:14px;font-weight:600;max-width:none}
-@media(max-width:640px){.topo{flex-direction:column;align-items:stretch;gap:6px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{flex-direction:column;justify-content:flex-start;gap:3px;padding:7px 2px 4px;min-height:52px;font-size:14px}.tabs .nm{line-height:20px;height:20px}.tabs .bds,.tabs .bds:empty{display:flex;min-height:17px;align-items:center;gap:3px}.tabs .bd{white-space:nowrap;min-width:18px;text-align:center}.tabs .bd i{display:none}.areas{gap:6px}.areas button{flex:1 1 100%;text-align:start}.areas .qt{margin-inline-start:auto}.lg{display:none}.ct{display:inline}.bd{font-size:10px;padding:0 5px}.acao{width:100%;flex-wrap:wrap;gap:4px 10px}.acao .enviar{flex:1 1 100%;justify-content:center}#estado{order:2;width:100%;text-align:start;max-width:none;font-size:12px}#estado:empty{display:none}.row{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.it.ideia .row{grid-template-columns:auto minmax(0,1fr) auto}}
+/* abas com ícone */
+.tabs .ico{display:grid;place-items:center}.tabs .ico svg{width:18px;height:18px}
+.bdm{display:none}
+.tabs button[aria-selected=true] .ico{color:var(--ac)}
+/* aviso "Tudo começa como" */
+.comoMarcar{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 10px 10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.comoMarcar[hidden]{display:none}
+.comoMarcar .regra{margin:0;flex:1}
+.link.como{display:inline-flex;align-items:center;gap:6px;padding:0;min-height:28px;font-size:15px}
+.link.como svg{width:16px;height:16px}
+.link.como[hidden]{display:none}
+.estadoM{display:none}
+/* filtro */
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 2px;border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;margin-inline-start:auto}
+.switch .trilho{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.switch .bolinha{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mute)}
+.switch:hover{color:var(--ink)}
+.switch[aria-checked=true]{color:var(--ink)}
+.switch[aria-checked=true] .trilho{background:var(--ac);border-color:var(--ac)}
+.switch[aria-checked=true] .bolinha{transform:translateX(16px);background:#fff}
+.resfiltro{display:none}
+.filtro .resfiltro{display:block;margin:6px 0 4px;padding:12px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--ac);border-radius:12px;background:var(--card)}
+.resfiltro p{margin:0 0 8px;max-width:none;font-size:14px;color:var(--mute)}
+.resfiltro p b{color:var(--ink)}
+.resap{display:flex;flex-wrap:wrap;gap:8px}
+.resap button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.resap button:hover{background:var(--card2)}
+.resap .nada{font-weight:500;color:var(--mute);font-size:13px}
+.filtro .areas,.filtro .dicaAreas,.filtro .add,.filtro .outroap{display:none}
+.filtro .grupo[hidden]{display:block}
+.filtro .grupo.semmarca{display:none}
+.filtro .it[data-s=ok]:not(.fica){display:none}
+/* ajuda do tema */
+.ajuda{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:700;font-size:15px;display:grid;place-items:center;padding:0}
+.ajuda:hover,.ajuda[aria-expanded=true]{background:var(--card2);color:var(--ink);border-color:var(--mute)}
+.ajudabox{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ajudabox[hidden]{display:none}
+.ajudabox .cmds{margin:0 0 8px}
+.ajudabox .dica,.legenda .dica{max-width:none;margin:0}
+.legenda{margin:10px 0 6px}
+.legenda .cmds{margin:8px 0 0}
+.cmd b svg{flex:none}
+/* ideias compactas */
+.lideias{display:grid;gap:8px;margin-top:12px}
+.it.ideia{margin:0;padding:4px 6px 4px 10px}
+.irow{display:flex;align-items:center;gap:8px}
+.iresumo{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 8px;border:0;border-radius:8px;background:transparent;text-align:start;color:var(--ink);font-size:15px}
+.iresumo:hover{background:var(--card2)}
+.itx{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.itx:empty::before{content:"(sem texto)";color:var(--mute)}
+.ifo{flex:none;font-size:12px;color:var(--mute)}
+.chev{flex:none;display:grid;color:var(--mute)}
+.iresumo[aria-expanded=true] .chev{transform:rotate(180deg)}
+.it.ideia .det{margin:2px 4px 10px}
+.perigo{margin-inline-start:auto;color:var(--err)}
+.perigo:hover{background:var(--errb);border-color:var(--err)}
+.contaIdeias{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:var(--mute)}
+.seg button:hover{border-color:var(--mute)}
+.enviar.falha{box-shadow:0 0 0 2px var(--err)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+@keyframes pop{40%{transform:scale(1.12)}}
+@media(max-width:1000px){#estado{display:none}.estadoM{display:block;margin:8px 0 0;font-size:12px;color:var(--mute)}.estadoM:empty{display:none}}
+@media(max-width:780px){#enviarTxt{display:none}.enviar{padding:0 13px}}
+@media(max-width:640px){.bar .wrap.topo{gap:8px;padding:6px 10px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.tabs button{position:relative;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px 5px;min-height:54px;font-size:12px}.tabs .ico svg{width:20px;height:20px}.tabs .nm{line-height:16px}.tabs .bds{position:absolute;top:3px;left:calc(50% + 7px)}.tabs .bd:not(.bdm){display:none}.tabs .bdm{display:inline-block;font-size:10px;line-height:15px;padding:0 4px;min-width:16px;text-align:center}.areas{gap:6px}.areas button{flex:1 1 100%;text-align:start}.areas .qt{margin-inline-start:auto}.lg{display:none}.ct{display:inline}.acao{flex:none}.enviar{width:48px;min-height:48px;padding:0;justify-content:center;border-radius:12px}.enviar svg{width:20px;height:20px}#enviarTxt,#estado{display:none}.estadoM{display:block;margin:8px 0 0;font-size:12px;color:var(--mute)}.estadoM:empty{display:none}.comoMarcar{align-items:flex-start;flex-direction:column;gap:8px}.row{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.linha .switch{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){.areas .seta{transition:none}}
-@media(prefers-reduced-motion:no-preference){.seg button,.tabs button,.enviar{transition:background .15s}}
+@media(prefers-reduced-motion:no-preference){
+.painel:not([hidden]){animation:entra .3s cubic-bezier(.2,.7,.2,1)}
+.grupo:not([hidden]),.det:not([hidden]),.ajudabox:not([hidden]),.comoMarcar:not([hidden]),.filtro .resfiltro,.it.nova{animation:entra .22s cubic-bezier(.2,.7,.2,1)}
+.it{transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.seg button{transition:background-color .2s,border-color .2s,box-shadow .2s,transform .12s}
+.seg button:active{transform:scale(.92)}
+.seg button.pop{animation:pop .28s ease}
+.tabs button,.areas button,.enviar,.iresumo,.tsel button,.btn2,.ajuda,.resap button{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.switch .trilho{transition:background-color .2s,border-color .2s}.switch .bolinha{transition:transform .2s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.chev{transition:transform .2s}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <h1 id="titulo">Página de teste</h1>
 <div class="meta" id="meta"><span>Carregando o teste…</span></div>
-<p class="regra"><b>Tudo começa como ✅.</b> Troque só o que falhou (❌), o que deve ficar diferente (🟡) ou o que você não testou (⏭).</p>
+<div class="comoMarcar" id="comoMarcar"><p class="regra"><b>Tudo começa como ✅.</b> Troque só o que falhou (❌), o que deve ficar diferente (🟡) ou o que você não testou (⏭).</p><button type="button" class="btn2" id="fecharAviso">Entendi</button></div>
+<p class="estadoM" id="estadoM" aria-hidden="true"></p>
 </div></header>
 <div class="bar"><div class="wrap topo">
 <div class="tabs" role="tablist" aria-label="Listas">
-<button type="button" role="tab" id="tab-computador" data-tab="computador" aria-controls="p-computador" aria-selected="true"><span class="nm"><span class="lg">Computador</span><span class="ct">PC</span></span><span class="bds"></span></button>
-<button type="button" role="tab" id="tab-celular" data-tab="celular" aria-controls="p-celular" aria-selected="false"><span class="nm">Celular</span><span class="bds"></span></button>
-<button type="button" role="tab" id="tab-ideias" data-tab="ideias" aria-controls="p-ideias" aria-selected="false"><span class="nm">💡 Ideias</span><span class="bds"></span></button>
-<button type="button" role="tab" id="tab-historico" data-tab="historico" aria-controls="p-historico" aria-selected="false"><span class="nm">Histórico</span><span class="bds"></span></button>
+<button type="button" role="tab" id="tab-computador" data-tab="computador" aria-controls="p-computador" aria-selected="true"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="nm"><span class="lg">Computador</span><span class="ct">PC</span></span><span class="bds"></span></button>
+<button type="button" role="tab" id="tab-celular" data-tab="celular" aria-controls="p-celular" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="nm">Celular</span><span class="bds"></span></button>
+<button type="button" role="tab" id="tab-ideias" data-tab="ideias" aria-controls="p-ideias" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="nm">Ideias</span><span class="bds"></span></button>
+<button type="button" role="tab" id="tab-historico" data-tab="historico" aria-controls="p-historico" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="nm">Histórico</span><span class="bds"></span></button>
 </div>
 <div class="acao"><div id="estado" aria-live="polite"></div><button class="enviar" type="button" id="enviar" disabled aria-label="Enviar pacote de revisão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span id="enviarTxt">Enviar pacote de revisão</span></button></div>
 </div>
-<div class="wrap"><p id="msgEnvio" aria-live="polite"></p></div>
+<div class="wrap msg"><p id="msgEnvio" aria-live="polite"></p></div>
 </div>
 <main class="wrap">
 <div id="aviso">Carregando…</div>
@@ -161,8 +236,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
 <div id="p-celular" class="painel" role="tabpanel" aria-labelledby="tab-celular" hidden></div>
 <div id="p-ideias" class="painel" role="tabpanel" aria-labelledby="tab-ideias" hidden>
 <h2>Ideias novas</h2>
-<p class="dica">Escreva a ideia e aperte Enter. Para dizer de qual aparelho ela é, use um comando no começo ou no fim do texto. Escrever o mesmo comando de novo tira a etiqueta, e um comando novo troca o anterior.</p>
-<div class="cmds"><div class="cmd"><b class="sem">Sem comando</b><span>Geral: vale para os dois aparelhos</span></div><div class="cmd"><b>/pc</b><span>Só para o computador</span></div><div class="cmd"><b>/cell</b><span>Só para o celular</span></div></div>
+<div class="legenda"><p class="dica">Escreva a ideia e aperte Enter. Para dizer de qual aparelho ela é, use um comando no começo ou no fim do texto. Escrever o mesmo comando de novo tira a etiqueta, e um comando novo troca o anterior.</p>
+<div class="cmds"><div class="cmd"><b class="sem">Sem comando</b><span>Geral: vale para os dois aparelhos</span></div><div class="cmd"><b>/pc</b><span>Só para o computador</span></div><div class="cmd"><b>/cell</b><span>Só para o celular</span></div></div></div>
 <form class="nova" id="formIdeia" autocomplete="off"><span id="tagNova" class="tag geral" hidden></span><label for="novaIdeia" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Nova ideia</label><input id="novaIdeia" placeholder="Nova ideia…" maxlength="2000"><button class="btn2" type="submit">Adicionar</button></form>
 <div id="listaIdeias"></div>
 </div>
@@ -190,8 +265,10 @@ function comando(txt,mapa,fim){const re=new RegExp('(^|\\s)\\/('+Object.keys(map
 const tagDe=p=>/^(pc|computador)$/i.test(p)?'pc':'cell';
 const DEV=Math.random().toString(36).slice(2,10);
 const ABAS=['computador','celular','ideias','historico'];
+const SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',ICN={"computador": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>", "celular": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "ideias": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z\"/>", "historico": "<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5\"/><path d=\"M12 7.5V12l3 2\"/>"},ico=k=>'<span class="ico">'+SVG+(ICN[k]||ICN.computador)+'</svg></span>',CHEV=SVG+'<path d="m6 9 6 6 6-6"/></svg>',INFO=SVG+'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 const TEMA={claro:'Só no tema claro',escuro:'Só no tema escuro'},ICO={claro:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',escuro:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',dois:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'},TSEL=[['claro',ICO.claro,'Só no tema claro'],['escuro',ICO.escuro,'Só no tema escuro'],['',ICO.dois,'Nos dois temas']];
 let abertos={};try{abertos=JSON.parse(localStorage.getItem('area-aberta')||'{}')||{}}catch(e){}
+let filtro=false,ideiaAberta=new Set(),ultimaNova='',avisoFechado=false;try{avisoFechado=localStorage.getItem('aviso-fechado')==='1'}catch(e){}
 let hotData=null;try{window.claude?.hot?.ready?.(d=>{hotData=d||null})}catch(e){}
 let db=null,assets=null,dic=null,testes=[],rels={},relsOk=false,testesOk=false,cur=null,T=null,R=null,repo='',dirty=false,saving=false,again=false,timer=0,falar=null,alvoFoto=null,tagNova='geral',aba='computador';
 try{window.claude?.hot?.snapshot?.(()=>R?{cur,R,aba}:{aba})}catch(e){}
@@ -216,9 +293,10 @@ function contar(r,sec){const n={erro:0,dif:0,pulei:0};if(!r)return n;for(const [
 const nIdeias=r=>(r?.ideias||[]).filter(x=>(x.txt||'').trim()||(x.fotos||[]).length).length;
 function badges(){
  if(!R)return;
- for(const s of T.secoes||[]){const t=$('tab-'+s.id);if(!t)continue;const n=contar(R,s.id);const ct=s.curto||(s.id==='computador'?'PC':'');const nm=ct&&ct!==s.nome?'<span class="lg">'+esc(s.nome)+'</span><span class="ct">'+esc(ct)+'</span>':esc(s.nome);t.innerHTML='<span class="nm">'+nm+'</span><span class="bds">'+['erro','dif','pulei'].map(v=>n[v]?'<span class="bd '+v+'" title="'+n[v]+' '+ST[v][2].toLowerCase()+'"><i>'+ST[v][0]+' </i>'+n[v]+'</span>':'').join('')+'</span>'}
- const ni=nIdeias(R);$('tab-ideias').innerHTML='<span class="nm">💡 Ideias</span><span class="bds">'+(ni?'<span class="bd n">'+ni+'</span>':'')+'</span>';
+ for(const s of T.secoes||[]){const t=$('tab-'+s.id);if(!t)continue;const n=contar(R,s.id);const ct=s.curto||(s.id==='computador'?'PC':'');const nm=ct&&ct!==s.nome?'<span class="lg">'+esc(s.nome)+'</span><span class="ct">'+esc(ct)+'</span>':esc(s.nome);const tot=n.erro+n.dif+n.pulei,pior=n.erro?'erro':n.dif?'dif':'pulei';t.innerHTML=ico(s.id)+'<span class="nm">'+nm+'</span><span class="bds">'+['erro','dif','pulei'].map(v=>n[v]?'<span class="bd '+v+'" title="'+n[v]+' '+ST[v][2].toLowerCase()+'"><i>'+ST[v][0]+' </i>'+n[v]+'</span>':'').join('')+(tot?'<span class="bd bdm '+pior+'">'+tot+'</span>':'')+'</span>'}
+ const ni=nIdeias(R);$('tab-ideias').innerHTML=ico('ideias')+'<span class="nm">Ideias</span><span class="bds">'+(ni?'<span class="bd n">'+ni+'</span><span class="bd bdm n">'+ni+'</span>':'')+'</span>';
  for(const s of T.secoes||[])areaBadges(s);
+ if(filtro)aplicaFiltro();
  const b=$('enviar'),lbl=R.enviado?(R.mudouDepois?'Enviar o pacote de novo':'Pacote enviado'):'Enviar pacote de revisão';b.disabled=!db||(R.enviado&&!R.mudouDepois);$('enviarTxt').textContent=lbl;b.setAttribute('aria-label',lbl);
  $('msgEnvio').textContent=R.enviado&&!R.mudouDepois?'Pacote enviado em '+hora(R.enviadoEm)+'. Agora escreva no chat do projeto: "enviei o teste da '+(T.versao||'versão')+'".':'';
 }
@@ -227,7 +305,7 @@ function badges(){
 function segHtml(k,s,dois){const vs=dois?['erro','dif']:['ok','erro','dif','pulei'];return '<div class="seg'+(dois?' dois':'')+'" role="group" aria-label="Resultado">'+vs.map(v=>'<button type="button" data-a="st" data-k="'+esc(k)+'" data-v="'+v+'" aria-pressed="'+(s===v)+'" title="'+ST[v][2]+'" aria-label="'+ST[v][2]+'">'+ST[v][0]+'</button>').join('')+'</div>'}
 function temaHtml(k,t){t=TEMA[t]?t:'';return '<div class="tsel" role="group" aria-label="Tema do problema" id="tm-'+esc(k)+'">'+TSEL.map(([v,sym,nome])=>'<button type="button" data-a="tsel" data-k="'+esc(k)+'" data-v="'+v+'" aria-pressed="'+(t===v)+'" title="'+nome+'" aria-label="'+nome+'">'+sym+'</button>').join('')+'</div>'}
 function poeTema(k,t){const en=entrada(k,true);if(t)en.tema=t;else delete en.tema;const box=$('tm-'+k);if(box)for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.v===(t||''))}
-function detHtml(k,e,ph,aberto){const ideia=k.startsWith('i.');return '<div class="det" id="det-'+esc(k)+'"'+(aberto?'':' hidden')+'><textarea id="tx-'+esc(k)+'" data-k="'+esc(k)+'" placeholder="'+esc(ph)+'" aria-label="Comentário">'+esc(e?.txt||'')+'</textarea><div class="tools">'+(ideia?'':temaHtml(k,e?.tema))+(dic?'<button type="button" class="btn2 mic" data-a="mic" data-k="'+esc(k)+'" aria-pressed="false">🎙 Falar</button>':'')+(assets?'<button type="button" class="btn2" data-a="foto" data-k="'+esc(k)+'">📷 Captura</button><span class="dica">ou cole a imagem (Ctrl+V)</span>':'')+'</div><div class="fotos" id="fo-'+esc(k)+'">'+fotosHtml(k,e?.fotos)+'</div></div>'}
+function detHtml(k,e,ph,aberto){const ideia=k.startsWith('i.');return '<div class="det" id="det-'+esc(k)+'"'+(aberto?'':' hidden')+'><textarea id="tx-'+esc(k)+'" data-k="'+esc(k)+'" placeholder="'+esc(ph)+'" aria-label="Comentário">'+esc(e?.txt||'')+'</textarea><div class="tools">'+(ideia?'':temaHtml(k,e?.tema)+'<button type="button" class="ajuda" data-a="ajuda" data-k="'+esc(k)+'" aria-expanded="false" aria-controls="aj-'+esc(k)+'" title="Como marcar o tema" aria-label="Como marcar o tema">?</button>')+(dic?'<button type="button" class="btn2 mic" data-a="mic" data-k="'+esc(k)+'" aria-pressed="false">🎙 Falar</button>':'')+(assets?'<button type="button" class="btn2" data-a="foto" data-k="'+esc(k)+'">📷 Captura</button><span class="dica">ou cole a imagem (Ctrl+V)</span>':'')+(ideia?'<button type="button" class="btn2 perigo" data-a="tiraideia" data-k="'+esc(k)+'">Apagar</button>':'')+'</div>'+(ideia?'':'<div class="ajudabox" id="aj-'+esc(k)+'" hidden></div>')+'<div class="fotos" id="fo-'+esc(k)+'">'+fotosHtml(k,e?.fotos)+'</div></div>'}
 function fotosHtml(k,f){return (f||[]).map((id,i)=>'<figure><a href="/_blob/'+encodeURIComponent(id)+'" target="_blank" rel="noopener"><img src="/_blob/'+encodeURIComponent(id)+'" alt="Captura '+(i+1)+'"></a><button type="button" data-a="tirafoto" data-k="'+esc(k)+'" data-i="'+i+'" aria-label="Tirar captura '+(i+1)+'">×</button></figure>').join('')}
 function areaInfo(s,gi){
  if(gi==='outro'){const l=R.extras[s.id]||[];const n={erro:0,dif:0,pulei:0};for(const x of l)if(n[x.s]!=null)n[x.s]++;return {nome:'Outro problema',qt:l.length,n}}
@@ -238,24 +316,40 @@ function areaBadges(s){const ids=(s.grupos||[]).map((g,i)=>i).concat('outro');fo
 function aberta(sec,gi){return sec in abertos?abertos[sec]===String(gi):gi===0}
 function secHtml(s){
  const sc=R.sec[s.id]||(R.sec[s.id]={});const ex=R.extras[s.id]||[];const outro=!!(sc.aparelho||sc.navegador);const gs=(s.grupos||[]).map((g,i)=>i);
- return '<div class="linha"><span class="rot">Áreas para testar</span><span class="dica">Toque numa área para abrir a lista dela.</span></div>'+
+ return '<div class="linha"><span class="rot">Áreas para testar</span><span class="dica dicaAreas">Toque numa área para abrir a lista dela.</span><button type="button" class="switch" role="switch" data-a="filtro" aria-checked="'+filtro+'"><span class="trilho" aria-hidden="true"><span class="bolinha"></span></span>Só o que marquei</button></div><div class="resfiltro" role="status" id="rf-'+esc(s.id)+'"></div>'+
  '<div class="areas">'+gs.concat('outro').map(gi=>areaBtn(s,gi)).join('')+'</div>'+
  gs.map(gi=>{const g=s.grupos[gi],id=s.id+'-'+gi;return '<div class="grupo" id="gr-'+esc(id)+'"'+(aberta(s.id,gi)?'':' hidden')+'><h3>'+esc(g.nome)+'</h3>'+(g.itens||[]).map(it=>{const k=s.id+'.'+it.id,e=R.it[k],st=e?.s||'ok',cr=Number(T.criadas?.[k]);return '<div class="it" id="it-'+esc(k)+'" data-s="'+st+'"><div class="row"><p class="tx">'+rich(it.t)+(cr>0&&repo?' <a class="vir" href="https://github.com/'+repo+'/issues/'+cr+'" target="_blank" rel="noopener">virou #'+cr+'</a>':'')+'</p>'+segHtml(k,st)+'</div>'+detHtml(k,e,PH[st]||'',st!=='ok'||!!e?.txt)+'</div>'}).join('')+'</div>'}).join('')+
  '<div class="grupo" id="gr-'+esc(s.id)+'-outro"'+(aberta(s.id,'outro')?'':' hidden')+'><h3>Outro problema, fora da lista</h3><div id="ex-'+esc(s.id)+'">'+ex.map(x=>extraHtml(s.id,x)).join('')+'</div><button class="btn2 add" type="button" data-a="novoextra" data-sec="'+esc(s.id)+'">+ Outro problema</button></div>'+
- '<h3>Comandos no comentário de um problema</h3><div class="cmds"><div class="cmd"><b class="sem">Sem comando '+ICO.dois+'</b><span>Vale para os dois temas</span></div><div class="cmd"><b>/claro '+ICO.claro+'</b><span>Só no tema claro</span></div><div class="cmd"><b>/escuro '+ICO.escuro+'</b><span>Só no tema escuro</span></div></div><p class="dica">Escreva o comando no começo ou no fim do texto. O mesmo comando de novo volta para os dois temas, e um comando novo troca o anterior. Também dá para tocar nos símbolos de tema do problema.</p>'+
- '<p><button type="button" class="link" data-a="outro" data-sec="'+esc(s.id)+'" aria-expanded="'+outro+'">Testei em outro aparelho</button></p>'+
- '<div class="campos" id="outro-'+esc(s.id)+'"'+(outro?'':' hidden')+'><label class="c">Aparelho<input id="ap-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="aparelho" value="'+esc(sc.aparelho||'')+'" placeholder="'+esc(s.exAparelho||'')+'"></label><label class="c">Navegador<input id="nv-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="navegador" value="'+esc(sc.navegador||'')+'" placeholder="ex.: Safari"></label></div>';
+ '<div class="outroap"><p><button type="button" class="link" data-a="outro" data-sec="'+esc(s.id)+'" aria-expanded="'+outro+'">Testei em outro aparelho</button></p>'+
+ '<div class="campos" id="outro-'+esc(s.id)+'"'+(outro?'':' hidden')+'><label class="c">Aparelho<input id="ap-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="aparelho" value="'+esc(sc.aparelho||'')+'" placeholder="'+esc(s.exAparelho||'')+'"></label><label class="c">Navegador<input id="nv-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="navegador" value="'+esc(sc.navegador||'')+'" placeholder="ex.: Safari"></label></div></div>';
 }
 function extraHtml(sec,x){const k='x.'+sec+'.'+x.k;return '<div class="it" id="it-'+esc(k)+'" data-s="'+esc(x.s)+'"><div class="row"><p class="tx"><b>Outro problema</b></p><div style="display:flex;gap:6px;align-items:center">'+segHtml(k,x.s,true)+'<button type="button" class="btn2" data-a="tiraextra" data-k="'+esc(k)+'">Apagar</button></div></div>'+detHtml(k,x,'Descreva o problema ou o que deve ficar diferente.',true)+'</div>'}
 function tagHtml(t,k){return k?'<button type="button" class="tag '+t+'" data-a="tag" data-k="'+esc(k)+'" title="Trocar a etiqueta">'+TAG[t]+'</button>':'<span class="tag '+t+'">'+TAG[t]+'</span>'}
-function ideiaHtml(x){const k='i.'+x.k,t=TAG[x.tag]?x.tag:'geral';return '<div class="it ideia '+t+'" id="it-'+esc(k)+'"><div class="row">'+tagHtml(t,k)+'<span></span><button type="button" class="btn2" data-a="tiraideia" data-k="'+esc(k)+'">Apagar</button></div>'+detHtml(k,x,'Escreva a ideia.',true)+'</div>'}
+const resumo=t=>String(t||'').replace(/\s+/g,' ').trim();
+function ideiaHtml(x){const k='i.'+x.k,t=TAG[x.tag]?x.tag:'geral',ab=ideiaAberta.has(k),nf=(x.fotos||[]).length;
+ return '<div class="it ideia '+t+(k===ultimaNova?' nova':'')+'" id="it-'+esc(k)+'"><div class="irow">'+tagHtml(t,k)+'<button type="button" class="iresumo" data-a="abreideia" data-k="'+esc(k)+'" aria-expanded="'+ab+'" aria-controls="det-'+esc(k)+'"><span class="itx" id="itx-'+esc(k)+'">'+esc(resumo(x.txt))+'</span>'+(nf?'<span class="ifo">📷 '+nf+'</span>':'')+'<span class="chev">'+CHEV+'</span></button></div>'+detHtml(k,x,'Escreva a ideia.',ab)+'</div>'}
 function ideias(){
- const l=R.ideias.map(x=>({...x,tag:TAG[x.tag]?x.tag:'geral'}));
- $('listaIdeias').innerHTML=l.length?ORDEM.map(t=>{const g=l.filter(x=>x.tag===t).sort((a,b)=>String(b.k).localeCompare(String(a.k)));return g.length?'<div class="grupoIdeia"><h3>'+tagHtml(t)+' '+g.length+'</h3>'+g.map(ideiaHtml).join('')+'</div>':''}).join(''):'<p class="vazio">Nenhuma ideia ainda.</p>';
+ const l=R.ideias.map(x=>({...x,tag:TAG[x.tag]?x.tag:'geral'})).sort((a,b)=>ORDEM.indexOf(a.tag)-ORDEM.indexOf(b.tag)||String(b.k).localeCompare(String(a.k)));
+ const n=t=>l.filter(x=>x.tag===t).length;
+ $('listaIdeias').innerHTML=l.length?'<div class="contaIdeias">'+l.length+' ideia'+(l.length>1?'s':'')+' ·'+ORDEM.filter(n).map(t=>' '+tagHtml(t)+' '+n(t)).join('')+'</div><div class="lideias">'+l.map(ideiaHtml).join('')+'</div>':'<p class="vazio">Nenhuma ideia ainda.</p>';
+ ultimaNova='';
 }
+function resumoFiltro(sec,tot){
+ const ap=(T.secoes||[]).map(s=>{const n=contar(R,s.id),t=n.erro+n.dif+n.pulei;return '<button type="button" data-a="vaiaba" data-tab="'+esc(s.id)+'"'+(s.id===sec?' aria-current="true"':'')+'>'+esc(s.nome)+(t?['erro','dif','pulei'].map(v=>n[v]?'<span class="bd '+v+'">'+ST[v][0]+' '+n[v]+'</span>':'').join(''):'<span class="nada">nada marcado</span>')+'</button>'}).join('');
+ const ni=nIdeias(R),nome=(T.secoes.find(x=>x.id===sec)||{}).nome||'';
+ return '<p><b>Revisão antes de enviar.</b> Aparecem só os itens com ❌, 🟡 e ⏭. Os outros contam como ✅.</p><div class="resap">'+ap+'<button type="button" data-a="vaiaba" data-tab="ideias">Ideias <span class="bd n">'+ni+'</span></button></div>'+(tot?'':'<p class="vazio" style="margin:10px 0 0">Nada marcado no '+esc(nome.toLowerCase())+': tudo conta como ✅.</p>');
+}
+function aplicaFiltro(){
+ if(!T||!R)return;
+ for(const s of T.secoes||[]){const p=$('p-'+s.id);if(!p)continue;p.classList.toggle('filtro',filtro);const sw=p.querySelector('.switch');if(sw)sw.setAttribute('aria-checked',filtro);
+  if(!filtro){for(const x of p.querySelectorAll('.it.fica'))x.classList.remove('fica');continue}
+  let tot=0;for(const g of p.querySelectorAll('.grupo')){const n=g.querySelectorAll('.it:not([data-s=ok]),.it.fica').length;g.classList.toggle('semmarca',!n);tot+=n}
+  $('rf-'+s.id).innerHTML=resumoFiltro(s.id,tot)}
+}
+function ajudaHtml(){return '<div class="cmds"><div class="cmd"><b>'+ICO.claro+'/claro</b><span>Só no tema claro</span></div><div class="cmd"><b>'+ICO.escuro+'/escuro</b><span>Só no tema escuro</span></div><div class="cmd"><b class="sem">'+ICO.dois+'Sem comando</b><span>Vale para os dois temas</span></div></div><p class="dica">Toque num símbolo ou escreva o comando no começo ou no fim do comentário. Um comando novo troca o anterior, e o mesmo comando de novo volta para os dois temas.</p>'}
 function desenhar(){
  for(const s of T.secoes||[]){const p=$('p-'+s.id);if(p)p.innerHTML=secHtml(s)}
- ideias();$('aviso').hidden=true;mostrar(aba);badges();
+ ideias();$('aviso').hidden=true;mostrar(aba);badges();aplicaFiltro();
 }
 
 function entrada(k,criar){
@@ -276,7 +370,7 @@ async function gravar(){
  if(!db||!dirty||!R)return;
  if(saving){again=true;return}
  saving=true;dirty=false;R.at=new Date().toISOString();R.dev=DEV;
- try{await db.doc('relatorios/'+R.teste).set(clone(R));$('estado').textContent='Rascunho salvo às '+hm()}
+ try{await db.doc('relatorios/'+R.teste).set(clone(R));$('estado').textContent='Salvo às '+hm()}
  catch(e){dirty=true;$('estado').textContent=e?.code==='quota_exceeded'?'O espaço da página acabou. Avise o Claude.':'Não consegui salvar. Tento de novo em instantes…';if(e?.code!=='quota_exceeded'&&e?.code!=='invalid_argument')setTimeout(gravar,4000)}
  saving=false;if(again){again=false;gravar()}
 }
@@ -291,7 +385,7 @@ function abrir(id){
  if(hotData?.aba&&ABAS.includes(hotData.aba))aba=hotData.aba;hotData=null;
  R.sec=R.sec||{};R.it=R.it||{};R.extras=R.extras||{};R.ideias=R.ideias||[];
  try{localStorage.setItem('teste-aberto',id)}catch(e){}
- cabecalho();desenhar();historico();$('estado').textContent=R.at?'Rascunho salvo em '+hora(R.at):'';
+ cabecalho();desenhar();historico();$('estado').textContent=R.at?'Salvo em '+hora(R.at):'';
 }
 function cabecalho(){
  $('titulo').textContent=T.titulo||('Teste da versão '+(T.versao||''));
@@ -300,7 +394,14 @@ function cabecalho(){
  for(const n of [].concat(T.pr??[]).map(Number).filter(n=>n>0)){if(!repo)break;const s=document.createElement('span');s.append('Pull request: ');const a=document.createElement('a');a.href='https://github.com/'+repo+'/pull/'+n;a.target='_blank';a.rel='noopener';a.textContent='#'+n;s.append(a);m.append(s)}
  if(/^https:\/\//.test(T.link||'')){const a=document.createElement('a');a.href=T.link;a.target='_blank';a.rel='noopener';a.textContent='Abrir o jogo para testar';m.append(a)}
  if(T.nota){const s=document.createElement('span');s.textContent=T.nota;m.append(s)}
+ const c=document.createElement('button');c.type='button';c.className='link como';c.id='abrirAviso';c.innerHTML=INFO+'Como marcar';c.hidden=!avisoFechado;c.setAttribute('aria-controls','comoMarcar');m.append(c);
 }
+function aviso(fechar){avisoFechado=fechar;try{localStorage.setItem('aviso-fechado',fechar?'1':'0')}catch(e){}$('comoMarcar').hidden=fechar;const c=$('abrirAviso');if(c)c.hidden=!fechar;if(fechar)c?.focus();else $('fecharAviso').focus()}
+$('comoMarcar').hidden=avisoFechado;
+$('fecharAviso').addEventListener('click',()=>aviso(true));
+document.addEventListener('click',e=>{if(e.target.closest('#abrirAviso'))aviso(false)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const bx=e.target.closest?.('.det')?.querySelector('.ajudabox:not([hidden])');if(bx){bx.hidden=true;const b=document.querySelector('[aria-controls="'+CSS.escape(bx.id)+'"]');b?.setAttribute('aria-expanded','false');b?.focus()}});
+new MutationObserver(()=>{const t=$('estado').textContent;$('estadoM').textContent=t;$('enviar').classList.toggle('falha',/Não consegui|parou|acabou/.test(t))}).observe($('estado'),{childList:true,characterData:true,subtree:true});
 function historico(){
  const h=$('hist');
  if(!testes.length){h.innerHTML='<span class="vazio">Ainda não há testes.</span>';return}
@@ -316,20 +417,24 @@ document.addEventListener('click',e=>{
  if(a==='st'){
   const v=b.dataset.v;
   if(k.startsWith('x.'))entrada(k).s=v;else entrada(k,true).s=v;
-  const box=$('it-'+k);box.dataset.s=v;for(const o of box.querySelectorAll('.seg button'))o.setAttribute('aria-pressed',o.dataset.v===v);
+  const box=$('it-'+k);box.dataset.s=v;if(filtro)box.classList.add('fica');for(const o of box.querySelectorAll('.seg button'))o.setAttribute('aria-pressed',o.dataset.v===v);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   const d=$('det-'+k),t=$('tx-'+k);if(PH[v]&&!k.startsWith('x.'))t.placeholder=PH[v];
   if(v!=='ok'){d.hidden=false;if(v!=='pulei')t.focus()}else if(!t.value&&!(entrada(k)?.fotos||[]).length)d.hidden=true;
   mudou();return}
  if(a==='area'){const sec=b.dataset.sec,gi=b.dataset.g,abre=!aberta(sec,gi);abertos[sec]=abre?gi:'';try{localStorage.setItem('area-aberta',JSON.stringify(abertos))}catch(e){}
   for(const o of document.querySelectorAll('#p-'+CSS.escape(sec)+' .areas button')){const on=abre&&o.dataset.g===gi;o.setAttribute('aria-expanded',on);$('gr-'+sec+'-'+o.dataset.g).hidden=!on}return}
  if(a==='tsel'){poeTema(k,b.dataset.v);mudou();return}
+ if(a==='ajuda'){const bx=$('aj-'+k);if(!bx)return;if(!bx.innerHTML)bx.innerHTML=ajudaHtml();bx.hidden=!bx.hidden;b.setAttribute('aria-expanded',!bx.hidden);return}
+ if(a==='filtro'){filtro=!filtro;aplicaFiltro();return}
+ if(a==='vaiaba'){mostrar(b.dataset.tab);const h=document.querySelector('header').offsetHeight;if(scrollY>h)scrollTo({top:h});return}
+ if(a==='abreideia'){const d=$('det-'+k),ab=d.hidden;d.hidden=!ab;b.setAttribute('aria-expanded',ab);if(ab){ideiaAberta.add(k);const t=$('tx-'+k);t.focus();t.setSelectionRange(t.value.length,t.value.length)}else ideiaAberta.delete(k);return}
  if(a==='outro'){const c=$('outro-'+b.dataset.sec);c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden);if(!c.hidden)c.querySelector('input').focus();return}
  if(a==='novoextra'){const sec=b.dataset.sec;const x={k:Date.now().toString(36),s:'erro',txt:'',fotos:[]};(R.extras[sec]=R.extras[sec]||[]).push(x);$('ex-'+sec).insertAdjacentHTML('beforeend',extraHtml(sec,x));$('tx-x.'+sec+'.'+x.k).focus();mudou();return}
  if(a==='tiraextra'){const [,sec,id]=k.split('.');R.extras[sec]=(R.extras[sec]||[]).filter(x=>x.k!==id);$('it-'+k).remove();mudou();return}
- if(a==='tiraideia'){R.ideias=R.ideias.filter(x=>'i.'+x.k!==k);ideias();mudou();return}
+ if(a==='tiraideia'){R.ideias=R.ideias.filter(x=>'i.'+x.k!==k);ideiaAberta.delete(k);ideias();mudou();return}
  if(a==='tag'){const x=entrada(k);x.tag=PROX[TAG[x.tag]?x.tag:'geral'];ideias();document.querySelector('#it-'+CSS.escape(k)+' .tag')?.focus();mudou();return}
  if(a==='foto'){alvoFoto=k;$('arquivo').click();return}
- if(a==='tirafoto'){const en=entrada(k);en.fotos.splice(Number(b.dataset.i),1);$('fo-'+k).innerHTML=fotosHtml(k,en.fotos);mudou();return}
+ if(a==='tirafoto'){const en=entrada(k);en.fotos.splice(Number(b.dataset.i),1);if(k.startsWith('i.'))ideias();else $('fo-'+k).innerHTML=fotosHtml(k,en.fotos);mudou();return}
  if(a==='mic'){ditar(b,k);return}
 });
 /* campo de ideia nova: /pc e /cell viram etiqueta */
@@ -337,13 +442,13 @@ function mostrarTag(){const s=$('tagNova');s.hidden=tagNova==='geral';s.classNam
 $('novaIdeia').addEventListener('input',e=>{const el=e.target,c=comando(el.value,CMD_AP);if(c){tagNova=tagNova===c.v?'geral':c.v;el.value=c.txt;el.setSelectionRange(c.pos,c.pos);mostrarTag()}});
 $('novaIdeia').addEventListener('keydown',e=>{if(e.key==='Backspace'&&!e.target.value&&tagNova!=='geral'){tagNova='geral';mostrarTag()}});
 $('formIdeia').addEventListener('submit',e=>{e.preventDefault();if(!R)return;const el=$('novaIdeia');let v=el.value;for(let c;(c=comando(v,CMD_AP,true));){tagNova=tagNova===c.v?'geral':c.v;v=c.txt}v=v.trim();if(!v){el.value='';mostrarTag();return}
- const x={k:Date.now().toString(36),tag:tagNova,txt:v,fotos:[]};R.ideias.push(x);el.value='';tagNova='geral';mostrarTag();ideias();mudou();el.focus()});
+ const x={k:Date.now().toString(36),tag:tagNova,txt:v,fotos:[]};R.ideias.push(x);ultimaNova='i.'+x.k;el.value='';tagNova='geral';mostrarTag();ideias();mudou();el.focus()});
 document.addEventListener('input',e=>{
  const el=e.target;if(!R||el.id==='novaIdeia')return;
  if(el.dataset.f){R.sec[el.dataset.sec][el.dataset.f]=el.value;mudou();return}
  if(el.tagName==='TEXTAREA'&&el.dataset.k){const k=el.dataset.k,en=entrada(k,true);if(!en)return;const ideia=k.startsWith('i.'),c=comando(el.value,ideia?CMD_AP:CMD_TEMA);
   if(c){el.value=c.txt;el.setSelectionRange(c.pos,c.pos);if(ideia){const at=TAG[en.tag]?en.tag:'geral';en.tag=at===c.v?'geral':c.v;en.txt=el.value;ideias();const t=$('tx-'+k);if(t){t.focus();t.setSelectionRange(c.pos,c.pos)}mudou();return}poeTema(k,(TEMA[en.tema]?en.tema:'')===c.v?'':c.v)}
-  en.txt=el.value;mudou()}
+  en.txt=el.value;if(ideia){const s2=$('itx-'+k);if(s2)s2.textContent=resumo(el.value)}mudou()}
 });
 document.addEventListener('paste',e=>{
  const el=e.target;if(!assets||!R||el.tagName!=='TEXTAREA'||!el.dataset.k)return;
@@ -355,7 +460,7 @@ async function enviarFotos(k,fs){
  const en=entrada(k,true);if(!en)return;en.fotos=en.fotos||[];
  const box=$('fo-'+k);const st=document.createElement('span');st.className='dica';st.textContent='Enviando '+fs.length+' captura'+(fs.length>1?'s':'')+'…';box.append(st);
  for(const f of fs){try{const r=await assets.upload(f);en.fotos.push(r.id)}catch(err){st.textContent=err?.message||'Não consegui enviar a captura.';return}}
- box.innerHTML=fotosHtml(k,en.fotos);$('det-'+k).hidden=false;mudou();
+ box.innerHTML=fotosHtml(k,en.fotos);$('det-'+k).hidden=false;if(k.startsWith('i.')){ideiaAberta.add(k);ideias()}mudou();
 }
 function ditar(b,k){
  if(falar&&falar.k===k){dic.stop().catch(()=>{});return}

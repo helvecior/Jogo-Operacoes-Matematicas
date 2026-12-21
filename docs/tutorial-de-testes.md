@@ -46,11 +46,15 @@ Cada item começa como ✅. Você troca só o que precisa:
 
 **Tudo o que ficar como ✅ conta como testado e correto.** Ao marcar ❌, 🟡 ou ⏭, abre um campo para você contar o que houve. Nele você pode escrever, tocar em **🎙 Falar** para ditar (só aparece onde o navegador permite) ou anexar uma captura de tela pelo botão **📷 Captura** ou colando a imagem (Ctrl+V).
 
-**Problema de um tema só:** cada problema tem uma caixinha com três símbolos: sol (só no tema claro), lua (só no tema escuro) e círculo meio cheio (nos dois temas, que é o normal). Toque no símbolo certo, ou escreva `/claro` ou `/escuro` no começo ou no fim do comentário. Um comando novo troca o anterior (`/escuro` depois de `/claro` fica escuro), e o mesmo comando escrito de novo volta para os dois temas.
+**Problema de um tema só:** cada problema tem uma caixinha com três símbolos: sol (só no tema claro), lua (só no tema escuro) e círculo meio cheio (nos dois temas, que é o normal). Toque no símbolo certo, ou escreva `/claro` ou `/escuro` no começo ou no fim do comentário. Um comando novo troca o anterior (`/escuro` depois de `/claro` fica escuro), e o mesmo comando escrito de novo volta para os dois temas. O botão **?** ao lado dos símbolos mostra essa explicação.
+
+**Revisar antes de enviar:** ligue **Só o que marquei**, no topo da lista. A página esconde os ✅ e mostra só os ❌, 🟡 e ⏭, com um resumo dos dois aparelhos e das ideias.
+
+O aviso **Tudo começa como ✅**, no topo, fecha com **Entendi** e volta pelo link **Como marcar**.
 
 Não é preciso escrever o aparelho nem o navegador: vale o de sempre. Se um dia testar em outro, toque em **Testei em outro aparelho**, no fim da aba.
 
-Na aba **💡 Ideias**, escreva a ideia e aperte Enter. Sem comando, ela vale para os dois aparelhos (etiqueta **Geral**). Com `/pc`, no começo ou no fim, ganha a etiqueta **PC**; com `/cell`, a etiqueta **Celular**. Os comandos funcionam como os de tema: um comando novo troca o anterior, e o mesmo comando de novo volta para **Geral**. Isso vale também no texto de uma ideia já salva. A lista se organiza sozinha por etiqueta, e um toque na etiqueta de uma ideia troca o aparelho.
+Na aba **💡 Ideias**, escreva a ideia e aperte Enter. Sem comando, ela vale para os dois aparelhos (etiqueta **Geral**). Com `/pc`, no começo ou no fim, ganha a etiqueta **PC**; com `/cell`, a etiqueta **Celular**. Os comandos funcionam como os de tema: um comando novo troca o anterior, e o mesmo comando de novo volta para **Geral**. Isso vale também no texto de uma ideia já salva. A lista se organiza sozinha por etiqueta. Cada ideia é uma linha só: toque no texto para abrir o campo, a captura e o botão Apagar, e toque na etiqueta para trocar o aparelho.
 
 O rascunho é salvo sozinho a cada pausa, então você pode começar no computador e terminar no celular. Quando acabar, toque no botão verde **Enviar pacote de revisão**, que manda os dois aparelhos e as ideias de uma vez, e escreva no chat do projeto que enviou. O Claude lê o relatório direto da página. A aba **Histórico** mostra os testes de cada versão.
 
