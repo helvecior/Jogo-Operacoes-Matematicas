@@ -50,6 +50,8 @@ Cada item começa como ✅. Você troca só o que precisa:
 
 **Revisar antes de enviar:** ligue **Só o que marquei**, no topo da lista. A página esconde os ✅ e mostra só os ❌, 🟡 e ⏭, com um resumo dos dois aparelhos e das ideias.
 
+Ao enviar, se algum ❌ ou 🟡 estiver sem texto e sem captura, a página avisa e oferece **Revisar** (leva até o item) ou **Enviar assim mesmo**.
+
 O aviso **Tudo começa como ✅**, no topo, fecha com **Entendi** e volta pelo link **Como marcar**.
 
 Não é preciso escrever o aparelho nem o navegador: vale o de sempre. Se um dia testar em outro, toque em **Testei em outro aparelho**, no fim da aba.
