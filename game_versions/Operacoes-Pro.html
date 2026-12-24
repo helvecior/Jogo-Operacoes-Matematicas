@@ -692,8 +692,6 @@ details.fact .body{padding:0 4px 14px;color:var(--muted);font-size:.88rem;displa
 .fonts button b{display:block;font-size:1.25rem;letter-spacing:-.02em}
 .fonts button small{color:var(--muted);font-size:.78rem;font-family:var(--font)}
 .fonts button[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
-input[type=range]{width:100%;accent-color:var(--primary);height:28px}
-.rangeval{font-weight:800;font-size:1.3rem}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 @media (min-width:981px){.s-font{grid-row:span 2}.s-ghost{grid-column:1/-1}} /* sem vazio ao lado da caixa das fontes, que é a mais alta */
 .again{margin-top:20px;text-align:center}
@@ -1038,7 +1036,7 @@ main>.screen{flex:1 1 auto;min-height:0}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.14.3';
+const VERSION = '3.15';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1051,7 +1049,7 @@ const storage = {
 };
 /** Fontes de Configurações → Fonte, na ordem da tela. atkinson = Atkinson Hyperlegible. */
 const FONTS = ['system', 'humanist', 'serif', 'mono', 'atkinson'];
-const DEFAULT_PREFS = { theme: null, contrast: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
+const DEFAULT_PREFS = { theme: null, contrast: null, font: 'system', lang: null, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -1068,14 +1066,9 @@ function loadState() {
       s.matches = Array.isArray(raw.matches) ? raw.matches : [];
       s.ghosts = raw.ghosts && typeof raw.ghosts === 'object' ? raw.ghosts : {};
       s.active = raw.active || null;
-      // v1 → v2: a transição ficou mais rápida; quem mantinha a duração padrão antiga (3,2 s) passa para a nova
-      // quem nunca mexeu na duração recebe o padrão novo: 3,2 s (versão 1 do estado) e 2 s (versão 2) viram 1 s
-      const v0 = raw.v || 1, d0 = Number(s.prefs.dur);
-      if ((v0 < 2 && d0 === 3.2) || (v0 === 2 && d0 === 2)) s.prefs.dur = DEFAULT_PREFS.dur;
     }
   } catch (e) { /* dados corrompidos: começa limpo, sem quebrar o jogo */ }
-  const d = Number(s.prefs.dur);
-  s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
+  delete s.prefs.dur; // duração das transições, ajustável até a 3.14: agora é a mesma para todos (FADE.dur)
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
   delete s.prefs.resumeFx; delete s.prefs.bonusPos; // opções de teste da 3.7, já decididas
   if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
@@ -1139,10 +1132,10 @@ pt: {
   reset:'Reiniciar as Estatísticas', reset_d:'Apaga partidas, recordes, fantasmas, domínio e datas. Preferências são mantidas.',
   reset_1:'Tem certeza? Todas as partidas, recordes, fantasmas, o domínio da tabuada e as datas de treino serão apagados.', reset_2:'Esta ação não pode ser desfeita. Deseja mesmo continuar?', reset_3:'Última confirmação: apagar todo o histórico agora?',
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
-  cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
+  cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos. Atkinson Hyperlegible facilita a leitura para quem tem dislexia ou baixa visão.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada', font_atkinson:'Atkinson Hyperlegible',
   cfg_contrast:'Alto contraste', cfg_contrastD:'Texto e contornos mais fortes, nos dois temas, e fundo animado mais apagado.',
-  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
+  cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
@@ -1203,10 +1196,10 @@ en: {
   reset:'Reset Statistics', reset_d:'Erases games, records, ghosts, mastery and dates. Preferences are kept.',
   reset_1:'Are you sure? Every game, record, ghost, times-table mastery and training date will be erased.', reset_2:'This cannot be undone. Do you really want to continue?', reset_3:'Final confirmation: erase the whole history now?',
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
-  cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
+  cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign. Atkinson Hyperlegible makes reading easier for people with dyslexia or low vision.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace', font_atkinson:'Atkinson Hyperlegible',
   cfg_contrast:'High contrast', cfg_contrastD:'Stronger text and outlines, in both themes, and a fainter animated background.',
-  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
+  cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
@@ -1640,14 +1633,15 @@ function renderTop() {
 /* ============================ Navegação/Transição ======================== */
 /* As telas trocam com um esmaecer simples (fadeSwap). A explosão de pontos (runBoom) aparece só no fim da partida,
  * na passagem do jogo para o resumo. Nas duas, só a área das telas (#app) muda de opacidade: o fundo animado
- * continua se movendo por baixo. A duração vem de Configurações → Transições (padrão 1 s); a explosão dura
- * BOOM.stretch vezes esse valor (1,4 s no padrão). */
+ * continua se movendo por baixo. A duração é FADE.dur (1 s); a explosão dura
+ * BOOM.stretch vezes esse valor (1,4 s). */
 /* ======================= Explosão de pontos (fim da partida) =======================
  * Tutorial para modificar e testar: docs/tutorial-animacao-transicao.md
  * Tudo o que dá forma à animação está em BOOM. Para experimentar sem editar o arquivo,
  * abra o console do navegador (F12) e digite, por exemplo:  BOOM.count = 50; testBoom()
  * Para congelar um quadro e examiná-lo:  boomFrame(0.3)   (clique ou Esc para fechar)
  */
+const FADE = { dur: 1 }; // duração do esmaecer entre as telas, em segundos; a explosão dura BOOM.stretch vezes isso
 const BOOM = {
   glyphs: '+−×÷=√π∑%∞',  // símbolos do confete: cada caractere é um símbolo (ou use uma lista: ['x²', 'π'])
   count: 34,             // quantas peças de confete
@@ -1726,7 +1720,7 @@ function endBoom(anims) {
  *  BOOM.swapAt, onSwap troca o conteúdo; em BOOM.revealAt, onReveal é chamado e o resumo aparece enquanto o
  *  confete cai. Os instantes são marcados por animações vazias, que seguem o mesmo relógio das demais. */
 function runBoom(onSwap, onReveal, scoreText) {
-  const D = S.prefs.dur * 1000 * BOOM.stretch;
+  const D = FADE.dur * 1000 * BOOM.stretch;
   buildBoom(scoreText); boom.classList.add('on'); app.classList.add('fading');
   const anims = animateBoom(D); anims.push(animateApp(D));
   const once = fn => { let done = false; return () => { if (!done) { done = true; try { fn && fn(); } catch (err) { console.error(err); } } }; };
@@ -1740,7 +1734,7 @@ const boomScore = () => '+' + fmtPts(UI.last && UI.last.rec ? UI.last.rec.pts : 
 /** Esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda.
  *  A animação roda no compositor (Web Animations), sem disputar o processador com o fundo animado. */
 function fadeSwap(onSwap, onReveal) {
-  const half = S.prefs.dur * 500;
+  const half = FADE.dur * 500;
   app.classList.add('fading');
   const out = app.childElementCount ? app.animate([{ opacity: 1 }, { opacity: 0 }], { duration: half, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }) : null;
   return (out ? out.finished : Promise.resolve()).catch(() => {}).then(() => {
@@ -1751,14 +1745,14 @@ function fadeSwap(onSwap, onReveal) {
     return inn.finished.catch(() => {});
   }).then(() => app.classList.remove('fading'));
 }
-/** Testa a explosão sem trocar de tela (botão "Testar explosão" e console). */
+/** Testa a explosão sem trocar de tela (pelo console). */
 function testBoom() {
   if (UI.busy) return;
   if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
   UI.busy = true; app.inert = true;
   return runBoom(() => {}, () => {}, boomScore()).then(() => { UI.busy = false; app.inert = false; });
 }
-/** Testa o esmaecer sem trocar de tela (botão "Testar esmaecer" e console). */
+/** Testa o esmaecer sem trocar de tela (pelo console). */
 function testFade() {
   if (UI.busy) return;
   if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
@@ -2655,16 +2649,11 @@ function renderSettings() {
   paint(`<div class="screen fixed">
     <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2 class="fit">${t('cfg_title')}</h2></div>${S.active ? `<button class="btn primary backgame" data-act="resume">${ic('play')}${t('back_game')}</button>` : ''}</div>
     <div class="scr scrbox" data-scr="cfg"><div class="sgrid">
-      <section class="panel sbox"><h3>${t('cfg_theme')}</h3><p class="d">${t('cfg_themeD')}</p>${seg('settheme', P.theme, [['light', t('theme_light')], ['dark', t('theme_dark')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_contrast')}</h3><p class="d">${t('cfg_contrastD')}</p>${seg('setcontrast', P.contrast, [['on', t('on')], ['off', t('off')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_lang')}</h3><p class="d">PT-BR · EN-US</p>${seg('setlang', P.lang, [['pt', 'Português (BR)'], ['en', 'English (US)']])}</section>
-      <section class="panel sbox"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
+      <section class="panel sbox s-font"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
         <div class="fonts">${FONTS.map(f => `<button data-act="setfont" data-v="${f}" aria-pressed="${P.font === f}" style="font-family:${fontStack(f)}"><b>1 7 −3${DSEP()}25 ÷ ×</b><small>${t('font_' + f)}</small></button>`).join('')}</div></section>
-      <section class="panel sbox"><h3>${t('cfg_motion')}</h3><p class="d">${t('cfg_motionD')}</p>
-        <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><span class="tbtns"><button class="btn" data-act="testfade">${ic('play')}${t('cfg_testfade')}</button><button class="btn" data-act="testboom">${ic('play')}${t('cfg_test')}</button></span></div>
-        <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
-        ${reducedMotion() ? `<p class="note">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
-      <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}</section>
+      <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}
+        ${reducedMotion() ? `<p class="note" style="margin-top:12px">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
       <section class="panel sbox s-ghost"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
@@ -2814,9 +2803,7 @@ document.addEventListener('click', e => {
       $('#calinfo').textContent = t(calendarStats().days.has(v) ? 'cal_on' : 'cal_off', { d: fmtDate(v, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }); break;
     case 'reset': resetFlow(1); break;
     case 'resetnext': if (+v < 3) resetFlow(+v + 1); else { S.matches = []; S.ghosts = {}; S.active = null; G = null; save(); closeModal(); toast(t('reset_done')); renderStats(); } break;
-    case 'settheme': setTheme(v, el); break;
     case 'setcontrast': setContrast(v, el); fitText(); break;
-    case 'setlang': setLang(v, el); break;
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); fitText(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setmotion': S.prefs.motion = v; save(); applyPrefs(); renderSettings(); break;
@@ -2830,7 +2817,6 @@ document.addEventListener('click', e => {
       revealed(); // a tela já está à vista: a cena do nascimento começa na hora
       break;
     }
-    case 'testboom': testBoom(); break;
     case 'resview': {
       if (S.prefs.resView === v || !UI.last) break;
       S.prefs.resView = v; save();
@@ -2839,7 +2825,6 @@ document.addEventListener('click', e => {
       break;
     }
     case 'sbar': toggleBar(el); break;
-    case 'testfade': testFade(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;
     case 'bkcopy': copyBackup(); break;
@@ -2870,7 +2855,7 @@ function keypad(k) {
    que não cabe de jeito nenhum (celular deitado) libera. */
 document.addEventListener('touchmove', e => {
   if (e.touches.length > 1 || !e.cancelable) return;
-  if (e.target.closest && e.target.closest('.ribbon, #modals, input[type=range]')) return;
+  if (e.target.closest && e.target.closest('.ribbon, #modals')) return;
   // telas fixas: o dedo só rola uma caixa que tem o que rolar (lista, tabela, configurações). Fora dela, a tela fica parada.
   for (let el = e.target; el && el.nodeType === 1 && el !== document.body; el = el.parentElement) {
     if (el === app) { if (el.scrollHeight - el.clientHeight > 48) return; break; } // a tela inteira não cabe (celular deitado)
