@@ -4,11 +4,26 @@ Este documento resume as novidades de cada versão da edição Pro, da mais nova
 
 Os pedidos ficam nas [Issues](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues?q=is%3Aissue+-label%3Adevice-test), cada uma com a etiqueta da área (o módulo). Os pedidos numerados de antes dessa regra (Pedido 1 a Pedido 57) ficam no [Histórico de pedidos](historico-de-pedidos.md). As regras de como o jogo funciona ficam nos [módulos](../README.md#onde-fazer-cada-alteração), que descrevem sempre o jogo atual.
 
-**Versões:** [3.14](#novidades-da-versão-314), [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
+**Versões:** [3.15](#novidades-da-versão-315), [3.14](#novidades-da-versão-314), [3.13](#novidades-da-versão-313), [3.12](#novidades-da-versão-312), [3.11](#novidades-da-versão-311), [3.10](#novidades-da-versão-310), [3.9](#novidades-da-versão-39), [3.8](#novidades-da-versão-38), [3.7](#novidades-da-versão-37), [3.6](#novidades-da-versão-36), [3.5](#novidades-da-versão-35), [3.4](#novidades-da-versão-34), [3.3](#novidades-da-versão-33), [3.2](#novidades-da-versão-32), [3.1](#novidades-da-versão-31), [3.0](#versão-30--o-que-muda-em-relação-ao-protótipo).
 
 A edição Pro (`game_versions/Operacoes-Pro.html`) é a versão atual do jogo, escrita do zero a partir das regras dos módulos. Ela não reaproveita o código anterior. É um único arquivo HTML que funciona offline no computador e no celular. Usa as regras dos módulos como referência e adota uma identidade visual própria, sem seguir a paleta do protótipo. A paleta da edição Pro está na [seção de arte](arte/README.md#paleta).
 
 Cada versão traz um resumo das novidades e os pedidos que a geraram. As regras completas de cada área estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+
+## Novidades da versão 3.15
+
+**Pedidos:** [#53](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/53), [#54](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/54), [#55](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/55) e [#66](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/66).
+
+**Release v3.15** · Telas mais organizadas · Novidades da versão 3.15: Configurações mais curtas, com o tema e o idioma só nos botões do topo, backup no fim das Estatísticas, tempos acima de 60 segundos em minutos e a ajuda inteira na tela do computador, sem rolar.
+
+| Pedido | O que foi feito |
+| --- | --- |
+| Configurações mais curtas | Saíram o tema e o idioma, que já estão nos botões do topo, e as transições, que eram só para testar as velocidades. A transição dura 1 s para todos. O aviso de animações desligadas passou para o quadro **Animações**, e **Rever apresentação** fica no fim da tela. [#54](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/54) · [Detalhes](modulos/configuracoes.md) |
+| Backup nas Estatísticas | **Dados e backup** saiu das Configurações e fica no fim das quatro abas das Estatísticas, acima de **Reiniciar as Estatísticas**. Importar atualiza os números na hora. [#55](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/55) · [Detalhes](modulos/estatisticas.md#dados-e-backup) |
+| Tempos em minutos | A partir de 60 s, os tempos que apareciam em segundos passam para minutos: `1 min 16,9 s` nas frases e na média, e `1:16,9` na tabela e no gráfico. [#53](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/53) · [Detalhes](modulos/interface.md#como-os-tempos-aparecem) |
+| Ajuda na tela cheia | No computador, **Como funciona o jogo?** ficou mais larga, com três colunas, e cabe inteira na janela, sem rolar. [#66](https://github.com/helvecior/Jogo-Operacoes-Matematicas/issues/66) · [Detalhes](modulos/interface.md#primeiro-acesso-e-ajuda) |
+
+**Testes.** Novo `tests/telas-organizadas.js`, 95 de 95: tempos nos dois idiomas; Configurações, botões do topo, backup e resumo com tempos longos no computador, no iPhone 13, no iPhone SE e em 320 px, nos dois temas; e a ajuda em sete janelas de computador, nas cinco fontes e nos dois idiomas. Repetidos sem mudança: 793 testes dos outros quinze arquivos. No total, 888 de 888.
 
 ## Novidades da versão 3.14
 

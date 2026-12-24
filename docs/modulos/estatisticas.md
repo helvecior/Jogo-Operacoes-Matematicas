@@ -34,7 +34,7 @@ Ao abrir o painel pelo menu, apresentar o histórico das quatro operações.
 | Tempo médio por partida | Soma das durações das partidas dividida pelo número de partidas com duração registrada. |
 | Pontuação acumulada | Soma das pontuações finais, já com o bônus de velocidade atribuído pelo jogo. |
 
-Contadores e pontos acumulados começam em zero. Exibir **Sem dados** para precisão e médias sem observações e um traço para recordes ainda inexistentes. Mostrar o tamanho da amostra junto ao percentual quando ele se refere a um número ou fato. Comparar proporções antes de arredondar para exibição.
+Contadores e pontos acumulados começam em zero. Exibir **Sem dados** para precisão e médias sem observações e um traço para recordes ainda inexistentes. O tempo médio por questão aparece em segundos e, a partir de 60 s, em minutos. [Interface](interface.md#como-os-tempos-aparecem) Mostrar o tamanho da amostra junto ao percentual quando ele se refere a um número ou fato. Comparar proporções antes de arredondar para exibição.
 
 ## 2. Estatísticas por categoria
 
@@ -132,6 +132,10 @@ Exibir um calendário móvel de aproximadamente um ano, em semanas de domingo a 
 
 As datas devem continuar corretas após reabrir o jogo. Se um registro antigo carecer de data, preservar seus demais dados e deixar essa partida fora do calendário. Aplicar o mesmo princípio a tempos ou variações ausentes: aproveitar os campos conhecidos e identificar como **Sem informação** o que não puder ser recuperado. No caso de dados antigos, calcular cada taxa ou média apenas com registros que tenham os campos necessários para aquele cálculo.
 
+## Dados e backup
+
+No fim da tela, abaixo do conteúdo de cada uma das quatro abas, o quadro **Dados e backup** tem os botões **Exportar backup** e **Importar backup**. Ele fica logo acima de **Reiniciar as Estatísticas**, para o jogador poder guardar o histórico antes de apagá-lo. Ao importar, os números da tela se atualizam na hora. [Armazenamento](armazenamento.md#backup)
+
 ## Reiniciar as estatísticas
 
 A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Cancelar em qualquer etapa preserva o histórico inteiro. Após a terceira confirmação, limpar em conjunto os resultados usados pelo painel, os recordes, os fantasmas, uma partida em andamento, o domínio e as datas de treino. As preferências de tema, fonte, idioma e a informação de primeira abertura continuam disponíveis.
@@ -146,6 +150,7 @@ A ação **Reiniciar as Estatísticas** pede três confirmações sucessivas. Ca
 - [ ] Concluir uma partida no Corrente com `7 + 5` e outra no Foco com `8 × 7`. As duas aumentam as partidas gerais e os cartões **Modos novos**, sem alterar os cartões por operação. No mapa, `7 + 5` atualiza o fato 5 + 7 da adição e `8 × 7` atualiza o fato 7 × 8 da multiplicação.
 - [ ] No mapa de calor da multiplicação, dominar `7 × 8` e conferir o `✓` nas células (7, 8) e (8, 7). Tocar na linha 8 e conferir a tabuada do 8 aberta.
 - [ ] Errar `7 × 8` digitando `54` em duas partidas e `58` em uma. No painel da tabuada da multiplicação, **Trocas mais comuns** mostra `7 × 8 = 56 · digitou 54 · 2×` antes de `digitou 58 · 1×`, e o detalhe de `7 × 8` mostra `Trocas: 54 (2×), 58`. Uma troca em `48 × 32` não aparece, porque a conta está fora do mapa.
+- [ ] Rolar até o fim em cada uma das quatro abas: **Dados e backup** aparece acima de **Reiniciar as Estatísticas**. Exportar, reiniciar e importar o texto copiado: os números voltam na hora, sem sair da tela.
 - [ ] Cancelar na terceira confirmação e conferir os dados ao reabrir o jogo sem internet. Depois, confirmar as três etapas e verificar os cinco painéis no estado inicial, com as preferências preservadas.
 
 [Voltar ao mapa dos módulos](../../README.md)
