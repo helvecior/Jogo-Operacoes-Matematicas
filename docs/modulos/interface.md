@@ -6,12 +6,14 @@ O jogo é um único arquivo HTML, `game_versions/Operacoes-Pro.html`, que funcio
 
 ## Primeiro acesso e ajuda
 
-No primeiro acesso, a ajuda **Como funciona o jogo?** aparece antes do menu. A caixa ocupa cerca de 80% da tela no computador e quase a tela inteira no celular. Ela explica como jogar, os modos, as dificuldades, a pontuação, o fantasma e os atalhos. O botão **Entendi**, o **×** do canto, o toque fora da caixa ou a tecla **Escape** fecham a ajuda. O jogo registra a leitura ao fechar e só então leva ao menu principal com um esmaecer. Se a pessoa sair antes de fechar, a ajuda aparece de novo no próximo acesso.
+No primeiro acesso, a ajuda **Como funciona o jogo?** aparece antes do menu. No computador, a caixa é larga e mostra tudo de uma vez, sem rolar; no celular, ela ocupa quase a tela inteira e rola por dentro. Ela explica como jogar, os modos, as dificuldades, a pontuação, o fantasma e os atalhos. O botão **Entendi**, o **×** do canto, o toque fora da caixa ou a tecla **Escape** fecham a ajuda. O jogo registra a leitura ao fechar e só então leva ao menu principal com um esmaecer. Se a pessoa sair antes de fechar, a ajuda aparece de novo no próximo acesso.
 
-Nas aberturas seguintes, o jogo vai direto ao menu principal. O atalho **Como funciona o jogo?** e **Configurações → Rever a apresentação** reabrem a ajuda a qualquer momento. Fechar essa ajuda volta à tela em uso. Enquanto a ajuda está aberta durante uma partida, os relógios ficam parados.
+Nas aberturas seguintes, o jogo vai direto ao menu principal. O atalho **Como funciona o jogo?** e **Configurações → Rever apresentação** reabrem a ajuda a qualquer momento. Fechar essa ajuda volta à tela em uso. Enquanto a ajuda está aberta durante uma partida, os relógios ficam parados.
 
 - **Abertura animada.** A caixa começa com a ilustração de [abertura](../arte/README.md#abertura) animada: as quatro teclas caem no lugar e são pressionadas em sequência. A malha e a elipse tracejada se movem devagar ao fundo. A mesma ilustração aparece quando a ajuda é reaberta.
-- **Cantos e rolagem.** Os quatro cantos da caixa são arredondados. O conteúdo rola por dentro da caixa, de modo que a barra de rolagem não deixa nenhum canto reto. A caixa sempre abre no topo, com o título visível.
+- **Três colunas no computador.** A partir de 981 px de largura, os seis cartões ficam em três colunas da mesma altura: **Como jogar** e **Níveis**, **Modos de jogo** e **O fantasma**, **Pontuação** e **Atalhos**. A caixa cresce com a janela, até 95% da largura. Em janelas de até 900 px de altura, a ilustração e os textos ficam um pouco menores; até 820 px, a ilustração vai para o lado do título. Assim a ajuda e o botão **Entendi** cabem inteiros numa janela de 1366 × 657 ou maior, nas cinco fontes e nos dois idiomas. Numa janela mais baixa ou mais estreita, o que não couber rola por dentro.
+- **Uma coluna no celular.** Os cartões seguem a ordem de leitura: como jogar, modos, níveis, pontuação, fantasma e atalhos.
+- **Cantos e rolagem.** Os quatro cantos da caixa são arredondados. Quando o conteúdo rola, ele rola por dentro da caixa, de modo que a barra de rolagem não deixa nenhum canto reto. A caixa sempre abre no topo, com o título visível.
 - **Fórmula.** A fórmula do bônus aparece em forma de fração, com o divisor abaixo do traço. [Pontuação](pontuacao.md#onde-os-pontos-aparecem)
 
 ### Percursos com animação
@@ -29,7 +31,7 @@ Nas aberturas seguintes, o jogo vai direto ao menu principal. O atalho **Como fu
 
 No esmaecer, a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda metade. Durante a passagem, os controles esperam a nova tela aparecer para aceitar outro comando. Só a área das telas muda de opacidade; o fundo animado continua se movendo.
 
-O esmaecer dura 1 s por padrão, ajustável em [Configurações](configuracoes.md), e a explosão de pontos dura 40% a mais. Com as animações desligadas em **Configurações → Animações**, ou com **Seguir o sistema** num aparelho com movimento reduzido, a troca de tela é imediata. A aparência das duas transições está em [Arte](../arte/README.md#movimento-entre-as-telas).
+O esmaecer dura 1 s, e a explosão de pontos dura 40% a mais. Com as animações desligadas em **Configurações → Animações**, ou com **Seguir o sistema** num aparelho com movimento reduzido, a troca de tela é imediata. A aparência das duas transições está em [Arte](../arte/README.md#movimento-entre-as-telas).
 
 ## Menu principal
 
@@ -97,6 +99,18 @@ Em telas estreitas (até 980 px de largura, como uma janela pela metade da tela)
   - **Tabela.** Mostra, por questão, a conta, o tempo, a precisão, o bônus e os pontos. A base de cada questão não entra na tabela, porque não ajuda o jogador e alargava a tabela a ponto de a tela poder ser arrastada para os lados no celular; o total da base fica na caixa de pontuação. O número de cada questão aparece num selo da cor da operação, o sinal da conta é colorido, há um medidor ao lado do bônus, a precisão tem a barra colorida com o número, os números errados aparecem riscados embaixo da conta e a linha da resposta mais rápida fica dourada. No celular, o número da precisão fica em cima da barra, para a tabela caber na largura. A linha **Total** mostra a precisão da partida. [Arte](../arte/README.md#tabela-do-resumo)
   - **Velocidade.** Um gráfico de barras: uma barra por questão, na cor da operação, com a altura igual ao bônus de velocidade, de 0 a 10. Quanto mais alta a barra, mais rápida a resposta. Tocar numa barra mostra os dados dela abaixo do gráfico, com os números errados, como `Questão 3: 7 × 8 = 56 · 4,2 s · tentativas: 54 e 58 · velocidade 6,1 de 10` (sem erro, aparece **de primeira**); tocar de novo na mesma barra, ou fora da parte colorida das barras, desfaz a seleção e volta ao texto que explica o gráfico. Só a parte colorida da barra é clicável. No computador, a barra sob o cursor do mouse ganha a mesma borda escura da barra selecionada. Os tempos ficam centralizados sobre as barras, inclusive nas pontas, com fundo próprio para não embolar com a linha da média, e o da resposta mais rápida fica em ouro, com ★ e um brilho leve. [Arte](../arte/README.md#gráfico-de-velocidade)
 
+## Como os tempos aparecem
+
+Um tempo de até 60 s aparece em segundos, com um décimo, como `16,9 s`. A partir de 60 s, ele passa para minutos:
+
+| Onde | Exemplo |
+| --- | --- |
+| Frases e médias: a comparação com o fantasma, a média por questão, o detalhe do gráfico e o tempo que sobe a cada acerto | `1 min 16,9 s` |
+| Lugares estreitos: a coluna **Tempo** da tabela do resumo e os rótulos do gráfico de velocidade | `1:16,9` |
+| Relógios e tempos de partida: o tempo da questão durante a partida, o tempo total e os recordes | `01:16,9` ou `01:17`, sempre em minutos |
+
+No celular, um gráfico com algum tempo em minutos mostra só o rótulo da resposta mais rápida e o da barra tocada, para os números não ficarem um por cima do outro. Em inglês, a vírgula vira ponto.
+
 ## Telas fixas
 
 Todas as telas ficam presas na tela do aparelho, como a partida. A página nunca rola, nem "puxa" ao arrastar o dedo no Safari e no Brave do iPhone. A barra do topo fica em cima e cada tela ocupa o espaço abaixo dela. Não há rodapé fixo: **Iniciar jogo** e os botões do resumo ficam sozinhos no pé da tela. O nome do autor e a versão aparecem só no fim das Configurações, rolando com elas. [Configurações](configuracoes.md)
@@ -110,12 +124,12 @@ O que não cabe rola por dentro de uma caixa da própria tela, e os botões prin
 | Partida | Tudo | Nada (só a fita do Corrente rola para os lados) |
 | Resumo, no computador | **Repetir partida** e **Voltar ao menu**, no pé, e os botões abaixo da caixa de pontuação | A caixa de pontuação e a tabela, cada uma na sua coluna |
 | Resumo, no celular | **Repetir partida** e **Voltar ao menu**, presos embaixo | O resto do resumo |
-| Estatísticas | Título e abas | O conteúdo da aba e **Reiniciar as Estatísticas** |
+| Estatísticas | Título e abas | O conteúdo da aba, **Dados e backup** e **Reiniciar as Estatísticas** |
 | Configurações | Título | As caixas das configurações |
 
 - **Sinal de que há mais.** A caixa das estatísticas e das configurações se apaga em degradê na borda de baixo, sinal de que há mais conteúdo para rolar. No celular e nas janelas estreitas, os botões presos embaixo ficam numa faixa da largura toda, com o fundo da tela quase opaco, um leve desfoque e uma linha em cima; o conteúdo some por baixo dela de forma limpa, sem aparecer ao lado nem entre os botões. O brilho do botão principal preso no pé (**Repetir partida** ou **Iniciar jogo**) é mais curto que o dos outros botões principais e tem espaço embaixo, para aparecer inteiro, sem ser cortado pela borda da caixa.
 - **Mesmo ponto ao redesenhar.** Ao mudar uma escolha no menu, trocar o idioma ou mudar uma configuração, a caixa continua no ponto em que estava. Ao entrar numa tela, ela começa do topo.
-- **Toque no celular.** Arrastar o dedo só rola uma caixa que tem o que rolar. Fora dela (na barra do topo, num botão preso embaixo, na partida), a tela fica parada. A barra de **Transições** em Configurações continua deslizando normalmente.
+- **Toque no celular.** Arrastar o dedo só rola uma caixa que tem o que rolar. Fora dela (na barra do topo, num botão preso embaixo, na partida), a tela fica parada.
 - **Celular deitado.** Se a tela inteira não couber de jeito nenhum, com mais de 48 px de sobra, a área das telas volta a rolar, para nenhum controle ficar fora de alcance.
 
 ## Largura das telas
@@ -127,6 +141,8 @@ Em qualquer fonte, um rótulo de indicador das estatísticas com uma palavra que
 ## Como verificar
 
 - [ ] Na primeira abertura, fechar a ajuda pelo botão **Entendi**. Reabri-la pelo atalho, tocar fora e verificar o fechamento. Recarregar e confirmar que a ajuda não aparece sozinha de novo.
+- [ ] No computador, abrir **Como funciona o jogo?** com a janela do dia a dia (por exemplo, 1536 × 684) e na tela cheia (F11): os seis cartões e o botão **Entendi** aparecem inteiros, sem rolar. O teste automático `tests/telas-organizadas.js` mede isso em sete janelas, nas cinco fontes e nos dois idiomas.
+- [ ] Demorar mais de 60 s numa questão e terminar a partida: a média, a tabela, o gráfico e a comparação com o fantasma mostram o tempo em minutos.
 - [ ] No celular, começar uma partida e conferir que a conta (sem o `=`) fica no centro do campo **digite aqui**, com o sinal da operação alinhado ao texto, numa conta curta e numa longa. O teste automático `tests/ajustes-3-12-1.js` mede isso.
 - [ ] Na primeira abertura, observar as teclas da abertura caindo e sendo pressionadas antes de fechar a ajuda. Com uma janela baixa, rolar a ajuda até o fim e conferir os quatro cantos arredondados.
 - [ ] No computador, com a janela grande e depois com a janela baixa, iniciar uma partida e girar a rodinha do mouse: a tela não deve se mexer. Terminar a partida e girar a rodinha no resumo: a página não deve descer. O teste automático `tests/sem-rolagem-computador.js` faz essa medida em cinco tamanhos de janela.

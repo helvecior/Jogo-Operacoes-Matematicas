@@ -580,6 +580,8 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sbar.best .sv{color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 0 12px color-mix(in srgb,var(--gold) 45%,transparent);animation:svin .35s ease-out both,goldglow 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * var(--st) + .45s),calc(var(--i) * var(--st) + .8s)}
 @keyframes goldglow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 0 18px color-mix(in srgb,var(--gold) 65%,transparent)}}
 .sbars.dense .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}
+/* tempos em minutos (1:16,9) não cabem lado a lado no celular: só a mais rápida e a tocada mostram o tempo */
+@media (max-width:640px){.sbars.long .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}.sbars.long .sbar:last-child .sv{left:auto;right:-4px;translate:none}}
 .sbars.dense .sbar .sf{border-radius:4px 4px 0 0}
 .savg{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed color-mix(in srgb,var(--text) 55%,transparent);pointer-events:none;transform-origin:0 50%;animation:avgin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * var(--st) + .2s)}
 /* a linha da média fica atrás das barras (aparece nos vãos); o valor vai no cabeçalho, com a mesma linha tracejada */
@@ -690,10 +692,12 @@ details.fact .body{padding:0 4px 14px;color:var(--muted);font-size:.88rem;displa
 .fonts button b{display:block;font-size:1.25rem;letter-spacing:-.02em}
 .fonts button small{color:var(--muted);font-size:.78rem;font-family:var(--font)}
 .fonts button[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
-input[type=range]{width:100%;accent-color:var(--primary);height:28px}
-.rangeval{font-weight:800;font-size:1.3rem}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.tbtns{display:flex;gap:8px;flex-wrap:wrap}
+@media (min-width:981px){.s-font{grid-row:span 2}.s-ghost{grid-column:1/-1}} /* sem vazio ao lado da caixa das fontes, que é a mais alta */
+.again{margin-top:20px;text-align:center}
+/* dados e backup, no fim das estatísticas */
+.databox{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.databox p.d{margin-bottom:0}.dbtns{display:flex;gap:10px;flex-wrap:wrap}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#000 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .2s both}
@@ -720,6 +724,37 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 @keyframes kpress{45%{transform:translateY(4px);box-shadow:0 1px #607f9e,0 3px 6px #0003}}
 .intro-art .spark{position:absolute;font:italic 400 1.1rem/1 Georgia,serif;color:#c2e7da;opacity:0;animation:spark 2.6s ease-out var(--d) infinite}
 @keyframes spark{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.1)}}
+/* a ajuda cabe inteira na tela do computador: caixa larga, três colunas e, em janelas baixas, a abertura ao lado do título */
+@media (min-width:981px){
+  .mbox.help{width:min(94vw,1280px);height:auto;max-height:95vh}
+  .mbox.help .intro-art{height:clamp(84px,13vh,150px);margin-bottom:16px}
+  .mbox.help .mscroll{padding-bottom:18px}
+  .help .help-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 12px}
+  .help .hcol{display:flex;flex-direction:column;gap:12px}
+  .help .hcol .hcard{padding:13px 15px}.help .hcol .hcard:first-child{flex:1 1 auto}
+  .help .mfoot{margin-top:0}
+}
+@media (min-width:981px) and (max-height:900px){
+  .mbox.help{width:min(95vw,1400px)}
+  .mbox.help .intro-art{height:92px}
+  .mbox.help .intro-art b{width:48px;font-size:1.9rem}
+  .help .hcol .hcard{padding:11px 14px}.help .hcard p,.help .hcard li{font-size:.86rem;line-height:1.42}
+}
+@media (min-width:981px) and (max-height:820px){
+  .mbox.help{width:min(95vw,1440px);max-height:97vh}
+  .mbox.help .mscroll{padding:16px 20px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center}
+  .mbox.help .intro-art{height:88px;width:min(26vw,360px);margin:0;border:1px solid #6290c3;border-radius:16px}
+  .mbox.help .intro-art b{width:42px;font-size:1.6rem}
+  .mbox.help .intro-art::before{width:120px;height:120px}
+  .help .hhead h2{font-size:1.4rem;margin-bottom:2px}.help .hhead .eyebrow{margin-bottom:2px}
+  .help .help-grid,.help .mfoot{grid-column:1/-1}
+  .help .help-grid{gap:10px;margin:12px 0 10px}.help .hcol{gap:10px}
+  .help .hcol .hcard{padding:10px 13px}.help .hcard h3{font-size:.92rem;margin-bottom:3px}
+  .help .hcard p,.help .hcard li{font-size:.83rem;line-height:1.4}.help .hcard ul{margin-top:3px}
+  .help .formula{margin:6px 0;font-size:1.1rem}
+  .help .mfoot .btn{min-height:42px}
+}
+@media (min-width:981px) and (max-width:1100px) and (max-height:820px){.help .hcard p,.help .hcard li{font-size:.8rem;line-height:1.35}}
 /* fórmula escrita como fração */
 .formula{display:flex;align-items:center;gap:.45em;margin:12px 0;font:400 1.25rem/1.15 Georgia,"Cambria Math","Times New Roman",serif;color:var(--text)}
 .formula i{font-style:italic}
@@ -731,6 +766,8 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 .mbox .x{position:absolute;right:14px;top:14px;z-index:3;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--text);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mbox h2{font-size:1.6rem;letter-spacing:-.03em;margin-bottom:6px;padding-right:44px}
 .help-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0}
+/* três colunas no computador; em telas menores as colunas se desfazem e os cartões seguem a ordem de leitura */
+.hcol{display:contents}.h-p{order:1}.h-m{order:2}.h-l{order:3}.h-s{order:4}.h-g{order:5}.h-k{order:6}
 .hcard{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
 .hcard h3{font-size:.98rem;margin-bottom:6px;display:flex;gap:8px;align-items:center}
 .hcard p,.hcard li{color:var(--muted);font-size:.9rem}
@@ -999,7 +1036,7 @@ main>.screen{flex:1 1 auto;min-height:0}
    ========================================================================= */
 /* fora da página do Claude (aberto direto ou pelo GitHub Pages), o manifesto permite instalar o jogo em tela cheia no Android */
 if (window.top === window.self && location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'operacoes-pro.webmanifest'; document.head.appendChild(l); }
-const VERSION = '3.14.3';
+const VERSION = '3.15';
 const KEY = 'operacoes-pro:v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1012,7 +1049,7 @@ const storage = {
 };
 /** Fontes de Configurações → Fonte, na ordem da tela. atkinson = Atkinson Hyperlegible. */
 const FONTS = ['system', 'humanist', 'serif', 'mono', 'atkinson'];
-const DEFAULT_PREFS = { theme: null, contrast: null, font: 'system', lang: null, dur: 1, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
+const DEFAULT_PREFS = { theme: null, contrast: null, font: 'system', lang: null, sound: true, keypad: 'auto', resView: 'table', ghost: false, motion: 'on' };
 const DEFAULT_CFG = { mode: 'classic', op: 'add', diff: 'ini', vari: { int: 1, esp: 1 }, chainLvl: 'int', count: 10 };
 function freshState() {
   return { v: 3, prefs: { ...DEFAULT_PREFS }, cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), introSeen: false, matches: [], ghosts: {}, active: null };
@@ -1029,14 +1066,9 @@ function loadState() {
       s.matches = Array.isArray(raw.matches) ? raw.matches : [];
       s.ghosts = raw.ghosts && typeof raw.ghosts === 'object' ? raw.ghosts : {};
       s.active = raw.active || null;
-      // v1 → v2: a transição ficou mais rápida; quem mantinha a duração padrão antiga (3,2 s) passa para a nova
-      // quem nunca mexeu na duração recebe o padrão novo: 3,2 s (versão 1 do estado) e 2 s (versão 2) viram 1 s
-      const v0 = raw.v || 1, d0 = Number(s.prefs.dur);
-      if ((v0 < 2 && d0 === 3.2) || (v0 === 2 && d0 === 2)) s.prefs.dur = DEFAULT_PREFS.dur;
     }
   } catch (e) { /* dados corrompidos: começa limpo, sem quebrar o jogo */ }
-  const d = Number(s.prefs.dur);
-  s.prefs.dur = isFinite(d) ? Math.min(5, Math.max(.5, Math.round(d * 10) / 10)) : DEFAULT_PREFS.dur;
+  delete s.prefs.dur; // duração das transições, ajustável até a 3.14: agora é a mesma para todos (FADE.dur)
   if (s.prefs.resView !== 'speed') s.prefs.resView = 'table'; // como ver as questões no resumo: tabela ou gráfico
   delete s.prefs.resumeFx; delete s.prefs.bonusPos; // opções de teste da 3.7, já decididas
   if (!['on', 'auto', 'off'].includes(s.prefs.motion)) s.prefs.motion = 'on'; // animações: sempre, seguir o sistema ou desligadas
@@ -1075,7 +1107,7 @@ pt: {
   ghost_none:'Sem recorde nesta configuração. Seu primeiro tempo vira o <b>fantasma</b>.', ghost_has:'Fantasma: <b>{t}</b> · {p} pts em {d}', ghost_focus:'No Foco as contas mudam a cada partida, então não há fantasma.', ghost_off:'Fantasma desligado. Seus melhores tempos continuam guardados.', ghost_sw:'Mostrar o fantasma na partida',
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
   rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
-  sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
+  sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo.',
   sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão e de novo para voltar. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
   sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'de primeira', sp_tries:'tentativas: {v}', sp_acc:'precisão {p}', and:' e ',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
@@ -1100,10 +1132,10 @@ pt: {
   reset:'Reiniciar as Estatísticas', reset_d:'Apaga partidas, recordes, fantasmas, domínio e datas. Preferências são mantidas.',
   reset_1:'Tem certeza? Todas as partidas, recordes, fantasmas, o domínio da tabuada e as datas de treino serão apagados.', reset_2:'Esta ação não pode ser desfeita. Deseja mesmo continuar?', reset_3:'Última confirmação: apagar todo o histórico agora?',
   reset_step:'Confirmação {i} de 3', cancel:'Cancelar', confirm:'Confirmar', erase:'Apagar tudo', reset_done:'Estatísticas reiniciadas.',
-  cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.', cfg_theme:'Tema', cfg_themeD:'A troca é suave e mantém o texto legível.', theme_light:'Claro', theme_dark:'Escuro',
+  cfg_title:'Configurações', cfg_sub:'As preferências são salvas automaticamente.',
   cfg_font:'Fonte', cfg_fontD:'Compare o 1 e o 7, a vírgula e o sinal de menos. Atkinson Hyperlegible facilita a leitura para quem tem dislexia ou baixa visão.', font_system:'Sistema', font_humanist:'Humanista', font_serif:'Serifada', font_mono:'Monoespaçada', font_atkinson:'Atkinson Hyperlegible',
   cfg_contrast:'Alto contraste', cfg_contrastD:'Texto e contornos mais fortes, nos dois temas, e fundo animado mais apagado.',
-  cfg_lang:'Idioma', cfg_motion:'Transições', cfg_motionD:'Duração das transições: esmaecer entre as telas e explosão de pontos no fim da partida, que dura 40% a mais (0,5 a 5 s).', cfg_test:'Testar explosão', cfg_testfade:'Testar esmaecer', cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado em Animações.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
+  cfg_reduced:'Seu sistema pede movimento reduzido: as telas trocam instantaneamente. Para ver as animações, escolha Ligado.', cfg_motoff:'Animações desligadas: as telas trocam instantaneamente.', cfg_anim:'Animações', cfg_animD:'Fundo animado, trocas de tela, de tema e de idioma, e explosão de pontos. Seguir o sistema desliga tudo se o Windows ou o macOS estiver com as animações desativadas.', mo_auto:'Seguir o sistema',
   cfg_sound:'Sons', cfg_soundD:'Sino no acerto e zumbido no erro.', on:'Ligado', off:'Desligado',
   cfg_kp:'Teclado na tela', cfg_kpD:'Automático mostra o teclado numérico em telas de toque.', kp_auto:'Automático', kp_on:'Sempre', kp_off:'Nunca',
   cfg_ghost:'Fantasma', cfg_ghostD:'Ligado, o seu melhor tempo corre ao seu lado na barra de progresso e o resumo compara as duas partidas. Desligado, os recordes continuam sendo guardados e a comparação fica num botão do resumo.',
@@ -1139,7 +1171,7 @@ en: {
   ghost_none:'No record for this setup yet. Your first time becomes the <b>ghost</b>.', ghost_has:'Ghost: <b>{t}</b> · {p} pts on {d}', ghost_focus:'Focus problems change every game, so there is no ghost.', ghost_off:'Ghost off. Your best times are still saved.', ghost_sw:'Show the ghost during games',
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
   rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
-  sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
+  sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time is on top.',
   sp_avg:'average {v}', sp_tap:'Tap a bar to see the question, and again to go back. ★ marks the fastest; a red top means a wrong attempt.',
   sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'first try', sp_tries:'attempts: {v}', sp_acc:'accuracy {p}', and:' and ',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
@@ -1164,10 +1196,10 @@ en: {
   reset:'Reset Statistics', reset_d:'Erases games, records, ghosts, mastery and dates. Preferences are kept.',
   reset_1:'Are you sure? Every game, record, ghost, times-table mastery and training date will be erased.', reset_2:'This cannot be undone. Do you really want to continue?', reset_3:'Final confirmation: erase the whole history now?',
   reset_step:'Confirmation {i} of 3', cancel:'Cancel', confirm:'Confirm', erase:'Erase everything', reset_done:'Statistics reset.',
-  cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.', cfg_theme:'Theme', cfg_themeD:'The switch is smooth and keeps text readable.', theme_light:'Light', theme_dark:'Dark',
+  cfg_title:'Settings', cfg_sub:'Preferences are saved automatically.',
   cfg_font:'Font', cfg_fontD:'Compare 1 and 7, the decimal point and the minus sign. Atkinson Hyperlegible makes reading easier for people with dyslexia or low vision.', font_system:'System', font_humanist:'Humanist', font_serif:'Serif', font_mono:'Monospace', font_atkinson:'Atkinson Hyperlegible',
   cfg_contrast:'High contrast', cfg_contrastD:'Stronger text and outlines, in both themes, and a fainter animated background.',
-  cfg_lang:'Language', cfg_motion:'Transitions', cfg_motionD:'Duration of the transitions: fade between screens and points burst at the end of a match, which lasts 40% longer (0.5 to 5 s).', cfg_test:'Test burst', cfg_testfade:'Test fade', cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On under Animations.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
+  cfg_reduced:'Your system asks for reduced motion: screens switch instantly. To see the animations, choose On.', cfg_motoff:'Animations off: screens switch instantly.', cfg_anim:'Animations', cfg_animD:'Animated background, screen, theme and language changes, and the points burst. Follow system turns everything off if Windows or macOS has animations disabled.', mo_auto:'Follow system',
   cfg_sound:'Sounds', cfg_soundD:'Bell on correct answers, buzz on mistakes.', on:'On', off:'Off',
   cfg_kp:'On-screen keypad', cfg_kpD:'Automatic shows the number pad on touch screens.', kp_auto:'Automatic', kp_on:'Always', kp_off:'Never',
   cfg_ghost:'Ghost', cfg_ghostD:'When on, your best time races beside you on the progress bar and the summary compares both games. When off, records are still saved and the comparison sits behind a button in the summary.',
@@ -1213,7 +1245,16 @@ function accBar(p, cls = '') { return `<span class="acc ${cls}" style="--ap:${(p
 function fmtFixed(x, d) { return Number(x).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }); }
 const fmtPts = tenths => fmtFixed(tenths / 10, 1);
 const fmtInt = n => Number(n).toLocaleString(locale());
-function fmtSec(ms) { return fmtFixed(ms / 1000, 1) + ' s'; }
+/** Tempo escrito: 16,9 s; a partir de 60 s, em minutos: 1 min 16,9 s (com espaços que não quebram a linha). */
+function fmtSec(ms) {
+  const d = Math.round(ms / 100); // décimos de segundo
+  return d < 600 ? fmtFixed(ms / 1000, 1) + ' s' : `${Math.floor(d / 600)}\u00a0min\u00a0${fmtFixed(d % 600 / 10, 1)}\u00a0s`;
+}
+/** Tempo curto, para lugares estreitos (tabela e gráfico do resumo): 16,9; a partir de 60 s, 1:16,9. */
+function fmtShort(ms) {
+  const d = Math.round(ms / 100), s = d % 600;
+  return d < 600 ? fmtFixed(ms / 1000, 1) : `${Math.floor(d / 600)}:${s < 100 ? '0' : ''}${fmtFixed(s / 10, 1)}`;
+}
 function fmtClock(ms) { const s = Math.round(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function fmtClockTenth(ms) { const d = Math.floor(ms / 100); const s = Math.floor(d / 10); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') + DSEP() + (d % 10); }
 function fmtPct(r) { if (r == null) return t('noData'); const p = r * 100; return (Math.abs(p - Math.round(p)) < 1e-9 ? fmtInt(Math.round(p)) : fmtFixed(p, 1)) + '%'; }
@@ -1592,14 +1633,15 @@ function renderTop() {
 /* ============================ Navegação/Transição ======================== */
 /* As telas trocam com um esmaecer simples (fadeSwap). A explosão de pontos (runBoom) aparece só no fim da partida,
  * na passagem do jogo para o resumo. Nas duas, só a área das telas (#app) muda de opacidade: o fundo animado
- * continua se movendo por baixo. A duração vem de Configurações → Transições (padrão 1 s); a explosão dura
- * BOOM.stretch vezes esse valor (1,4 s no padrão). */
+ * continua se movendo por baixo. A duração é FADE.dur (1 s); a explosão dura
+ * BOOM.stretch vezes esse valor (1,4 s). */
 /* ======================= Explosão de pontos (fim da partida) =======================
  * Tutorial para modificar e testar: docs/tutorial-animacao-transicao.md
  * Tudo o que dá forma à animação está em BOOM. Para experimentar sem editar o arquivo,
  * abra o console do navegador (F12) e digite, por exemplo:  BOOM.count = 50; testBoom()
  * Para congelar um quadro e examiná-lo:  boomFrame(0.3)   (clique ou Esc para fechar)
  */
+const FADE = { dur: 1 }; // duração do esmaecer entre as telas, em segundos; a explosão dura BOOM.stretch vezes isso
 const BOOM = {
   glyphs: '+−×÷=√π∑%∞',  // símbolos do confete: cada caractere é um símbolo (ou use uma lista: ['x²', 'π'])
   count: 34,             // quantas peças de confete
@@ -1678,7 +1720,7 @@ function endBoom(anims) {
  *  BOOM.swapAt, onSwap troca o conteúdo; em BOOM.revealAt, onReveal é chamado e o resumo aparece enquanto o
  *  confete cai. Os instantes são marcados por animações vazias, que seguem o mesmo relógio das demais. */
 function runBoom(onSwap, onReveal, scoreText) {
-  const D = S.prefs.dur * 1000 * BOOM.stretch;
+  const D = FADE.dur * 1000 * BOOM.stretch;
   buildBoom(scoreText); boom.classList.add('on'); app.classList.add('fading');
   const anims = animateBoom(D); anims.push(animateApp(D));
   const once = fn => { let done = false; return () => { if (!done) { done = true; try { fn && fn(); } catch (err) { console.error(err); } } }; };
@@ -1692,7 +1734,7 @@ const boomScore = () => '+' + fmtPts(UI.last && UI.last.rec ? UI.last.rec.pts : 
 /** Esmaecer: a tela atual some na primeira metade do tempo, o conteúdo troca e a nova tela aparece na segunda.
  *  A animação roda no compositor (Web Animations), sem disputar o processador com o fundo animado. */
 function fadeSwap(onSwap, onReveal) {
-  const half = S.prefs.dur * 500;
+  const half = FADE.dur * 500;
   app.classList.add('fading');
   const out = app.childElementCount ? app.animate([{ opacity: 1 }, { opacity: 0 }], { duration: half, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }) : null;
   return (out ? out.finished : Promise.resolve()).catch(() => {}).then(() => {
@@ -1703,14 +1745,14 @@ function fadeSwap(onSwap, onReveal) {
     return inn.finished.catch(() => {});
   }).then(() => app.classList.remove('fading'));
 }
-/** Testa a explosão sem trocar de tela (botão "Testar explosão" e console). */
+/** Testa a explosão sem trocar de tela (pelo console). */
 function testBoom() {
   if (UI.busy) return;
   if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
   UI.busy = true; app.inert = true;
   return runBoom(() => {}, () => {}, boomScore()).then(() => { UI.busy = false; app.inert = false; });
 }
-/** Testa o esmaecer sem trocar de tela (botão "Testar esmaecer" e console). */
+/** Testa o esmaecer sem trocar de tela (pelo console). */
 function testFade() {
   if (UI.busy) return;
   if (reducedMotion()) { console.info('Movimento reduzido ativo no sistema: a transição não é exibida.'); return; }
@@ -2321,7 +2363,7 @@ function resTable(r) {
     const b = q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b);
     return `<tr${i === best ? ' class="best"' : ''} style="--c:var(--c-${q.op})"><td><span class="qn tnum">${i === best ? '★ ' : ''}${i + 1}</span></td>
     <td class="tnum qx">${fmtOperand(q.a)} <span class="o">${SYM[q.op]}</span> ${b} = <b>${fmtMilli(q.ansM, q.dec)}</b>${wrongList(q)}</td>
-    <td class="tnum tm">${fmtSec(q.t)}</td><td class="tnum">${accBar(1 / (1 + (q.e || 0)))}</td>
+    <td class="tnum tm">${q.t >= 59950 ? fmtShort(q.t) : fmtSec(q.t)}</td><td class="tnum">${accBar(1 / (1 + (q.e || 0)))}</td>
     <td class="tnum"><span class="bo"><span class="mt" aria-hidden="true"><i style="--w:${q.bT}%"></i></span>${fmtPts(q.bT)}</span></td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`;
   }).join('');
   return `<section class="panel tablewrap"><table class="qtab">
@@ -2348,14 +2390,14 @@ function speedChart(r) {
   const best = qs.reduce((b, q, i) => q.bT > qs[b].bT ? i : b, 0), dense = n > 10;
   const st = Math.round(Math.min(70, 700 / n)); // atraso entre uma barra e a seguinte, em ms (a cascata toda dura até 0,7 s)
   const bars = qs.map((q, i) => `<button type="button" class="sbar${i === best ? ' best' : ''}${q.e ? ' err' : ''}" data-act="sbar" data-i="${i}"
-      style="--h:${Math.max(2, q.bT)}%;--c:var(--c-${q.op});--i:${i}" aria-label="${speedInfo(q, i)}"><span class="sf"></span><span class="sv tnum" aria-hidden="true">${i === best ? '★ ' : ''}${fmtFixed(q.t / 1000, 1)}</span></button>`).join('');
+      style="--h:${Math.max(2, q.bT)}%;--c:var(--c-${q.op});--i:${i}" aria-label="${speedInfo(q, i)}"><span class="sf"></span><span class="sv tnum" aria-hidden="true">${i === best ? '★ ' : ''}${fmtShort(q.t)}</span></button>`).join('');
   const nums = qs.map((q, i) => `<span${!dense || i === 0 || (i + 1) % 5 === 0 ? '' : ' class="hide"'}>${i + 1}</span>`).join('');
   return `<section class="panel speed" style="--n:${n};--st:${st}ms">
       <header><h3>${ic('chart')}${t('sp_title')}<span class="savgk tnum">${t('sp_avg', { v: fmtFixed(avg, 1) })}</span></h3><p>${t('sp_note')}</p></header>
       <div class="splot">
         <span class="sgl" style="--y:100%"><b>10</b></span><span class="sgl" style="--y:50%"><b>5</b></span><span class="sgl base" style="--y:0%"><b>0</b></span>
         <span class="savg" style="--y:${(avg * 10).toFixed(1)}%"></span>
-        <div class="sbars${dense ? ' dense' : ''}">${bars}</div>
+        <div class="sbars${dense ? ' dense' : ''}${qs.some(q => q.t >= 59950) ? ' long' : ''}">${bars}</div>
       </div>
       <div class="sxl" aria-hidden="true">${nums}</div>
       <p class="sinfo" id="spi" aria-live="polite">${t('sp_tap')}</p>
@@ -2449,8 +2491,12 @@ function renderStats() {
     <div class="sec-head"><div><p class="eyebrow">${t('st_sub')}</p><h2 class="fit">${t('st_title')}</h2></div>
       <div class="tabs" role="tablist">${tabs.map(x => `<button role="tab" data-act="stab" data-v="${x}" aria-selected="${UI.statsTab === x}">${t('tab_' + x)}</button>`).join('')}</div></div>
     <div class="scr scrbox" data-scr="st-${UI.statsTab}"><div id="stbody">${body}</div>
+    <section class="panel sbox databox"><div><h3>${t('cfg_data')}</h3><p class="d">${t('cfg_dataD')}</p></div>
+      <div class="dbtns"><button class="btn" data-act="export">${ic('down')}${t('export')}</button><button class="btn" data-act="import">${ic('up')}${t('import')}</button></div>
+      <input type="file" id="impf" accept="application/json,.json" hidden></section>
     <div class="danger-zone"><span>${t('reset_d')}</span><button class="btn danger" data-act="reset">${ic('trash')}${t('reset')}</button></div></div>
   </div>`);
+  $('#impf').addEventListener('change', importBackup);
   if (UI.statsTab === 'calendar') { const w = $('.cal-wrap'); if (w) w.scrollLeft = w.scrollWidth; }
 }
 function statsOverview() {
@@ -2603,27 +2649,16 @@ function renderSettings() {
   paint(`<div class="screen fixed">
     <div class="sec-head"><div><p class="eyebrow">${t('cfg_sub')}</p><h2 class="fit">${t('cfg_title')}</h2></div>${S.active ? `<button class="btn primary backgame" data-act="resume">${ic('play')}${t('back_game')}</button>` : ''}</div>
     <div class="scr scrbox" data-scr="cfg"><div class="sgrid">
-      <section class="panel sbox"><h3>${t('cfg_theme')}</h3><p class="d">${t('cfg_themeD')}</p>${seg('settheme', P.theme, [['light', t('theme_light')], ['dark', t('theme_dark')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_contrast')}</h3><p class="d">${t('cfg_contrastD')}</p>${seg('setcontrast', P.contrast, [['on', t('on')], ['off', t('off')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_lang')}</h3><p class="d">PT-BR · EN-US</p>${seg('setlang', P.lang, [['pt', 'Português (BR)'], ['en', 'English (US)']])}</section>
-      <section class="panel sbox"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
+      <section class="panel sbox s-font"><h3>${t('cfg_font')}</h3><p class="d">${t('cfg_fontD')}</p>
         <div class="fonts">${FONTS.map(f => `<button data-act="setfont" data-v="${f}" aria-pressed="${P.font === f}" style="font-family:${fontStack(f)}"><b>1 7 −3${DSEP()}25 ÷ ×</b><small>${t('font_' + f)}</small></button>`).join('')}</div></section>
-      <section class="panel sbox"><h3>${t('cfg_motion')}</h3><p class="d">${t('cfg_motionD')}</p>
-        <div class="srow"><span class="rangeval tnum" id="durv">${fmtFixed(P.dur, 1)} s</span><span class="tbtns"><button class="btn" data-act="testfade">${ic('play')}${t('cfg_testfade')}</button><button class="btn" data-act="testboom">${ic('play')}${t('cfg_test')}</button></span></div>
-        <input type="range" id="dur" min="0.5" max="5" step="0.1" value="${P.dur}" aria-label="${t('cfg_motion')}">
-        ${reducedMotion() ? `<p class="note">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
-      <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}</section>
+      <section class="panel sbox"><h3>${t('cfg_anim')}</h3><p class="d">${t('cfg_animD')}</p>${seg('setmotion', P.motion, [['on', t('on')], ['auto', t('mo_auto')], ['off', t('off')]])}
+        ${reducedMotion() ? `<p class="note" style="margin-top:12px">${t(P.motion === 'off' ? 'cfg_motoff' : 'cfg_reduced')}</p>` : ''}</section>
       <section class="panel sbox"><h3>${t('cfg_sound')}</h3><p class="d">${t('cfg_soundD')}</p>${seg('setsound', P.sound ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
       <section class="panel sbox"><h3>${t('cfg_kp')}</h3><p class="d">${t('cfg_kpD')}</p>${seg('setkp', P.keypad, [['auto', t('kp_auto')], ['on', t('kp_on')], ['off', t('kp_off')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
-      <section class="panel sbox"><h3>${t('cfg_data')}</h3><p class="d">${t('cfg_dataD')}</p>
-        <div class="srow" style="justify-content:flex-start"><button class="btn" data-act="export">${ic('down')}${t('export')}</button><button class="btn" data-act="import">${ic('up')}${t('import')}</button>
-        <button class="btn ghost" data-act="intro">${ic('help')}${t('cfg_intro')}</button></div>
-        <input type="file" id="impf" accept="application/json,.json" hidden></section>
-    </div><p class="credit"><b>Helvecio Resende Chaves</b> · v${VERSION}</p></div></div>`);
-  const r = $('#dur');
-  r.addEventListener('input', () => { S.prefs.dur = Math.round(parseFloat(r.value) * 10) / 10; $('#durv').textContent = fmtFixed(S.prefs.dur, 1) + ' s'; save(); });
-  $('#impf').addEventListener('change', importBackup);
+      <section class="panel sbox s-ghost"><h3>${t('cfg_ghost')}</h3><p class="d">${t('cfg_ghostD')}</p>${seg('setghost', P.ghost ? 'on' : 'off', [['on', t('on')], ['off', t('off')]])}</section>
+    </div><p class="again"><button class="btn ghost" data-act="intro">${ic('help')}${t('cfg_intro')}</button></p>
+    <p class="credit"><b>Helvecio Resende Chaves</b> · v${VERSION}</p></div></div>`);
 }
 function fontStack(f) {
   return { system: 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', humanist: '"Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",Calibri,sans-serif', serif: '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif', mono: 'ui-monospace,"SF Mono",Menlo,Consolas,monospace', atkinson: '"Atkinson Hyperlegible",system-ui,sans-serif' }[f];
@@ -2672,7 +2707,7 @@ function applyBackup(text) {
       const matches = d.matches.map(cleanMatch).filter(Boolean);
       const ghosts = {};
       for (const [k, g] of Object.entries(d.ghosts || {})) if (g && Array.isArray(g.cum)) ghosts[String(k)] = { dur: +g.dur || 0, cum: g.cum.map(Number), pts: +g.pts || 0, date: String(g.date || dayStr()) };
-      confirmModal(t('imp_confirm'), () => { S.matches = matches; S.ghosts = ghosts; save(); toast(t('imported')); });
+      confirmModal(t('imp_confirm'), () => { S.matches = matches; S.ghosts = ghosts; save(); toast(t('imported')); if (UI.screen === 'stats') renderStats(); });
     } catch (err) { toast(t('importErr')); }
   }
 }
@@ -2709,14 +2744,20 @@ function confirmModal(text, yes) {
 function openHelp(onClose) {
   const sparks = ['+', '×', '÷', '−', '=', 'π'].map((c, i) => `<span class="spark" style="left:${12 + i * 15}%;top:${i % 2 ? 70 : 22}%;--d:${(.4 + i * .45).toFixed(2)}s;--sx:${i % 2 ? -18 : 16}px;--sy:${i % 2 ? 14 : -18}px">${c}</span>`).join('');
   openModal(`<div class="intro-art" aria-hidden="true">${sparks}<div class="keys">${['+', '−', '×', '÷'].map((k, i) => `<span class="kw" style="--d:${(.15 + i * .12).toFixed(2)}s"><b>${k}</b></span>`).join('')}</div></div>
-    <p class="eyebrow">${t('appName')} · v${VERSION}</p><h2>${t('help_title')}</h2><p style="color:var(--muted)">${t('help_sub')}</p>
+    <div class="hhead"><p class="eyebrow">${t('appName')} · v${VERSION}</p><h2>${t('help_title')}</h2><p style="color:var(--muted)">${t('help_sub')}</p></div>
     <div class="help-grid">
-      <div class="hcard"><h3>${ic('play')}${t('h_play')}</h3><ul><li>${t('h_play1')}</li><li>${t('h_play2')}</li><li>${t('h_play3')}</li><li>${t('h_play4')}</li></ul></div>
-      <div class="hcard"><h3>${ic('bolt')}${t('h_modes')}</h3><ul><li>${t('h_m1')}</li><li>${t('h_m2')}</li><li>${t('h_m3')}</li></ul></div>
-      <div class="hcard"><h3>${ic('chart')}${t('h_levels')}</h3><ul><li>${t('h_l1')}</li><li>${t('h_l2')}</li><li>${t('h_l3')}</li></ul></div>
-      <div class="hcard"><h3>${ic('trophy')}${t('h_score')}</h3><p>${t('h_s1')}</p><div class="formula" role="math" aria-label="${t('h_formula')}"><span><i>B</i>(<i>t</i>) =</span><span class="frac"><span class="fn">10</span><span class="fd">1 + <span class="frac sm"><span class="fn"><i>t</i></span><span class="fd">5</span></span></span></span></div><p>${t('h_s2')}</p></div>
-      <div class="hcard"><h3>${ic('ghost')}${t('h_ghost')}</h3><p>${t('h_g1')}</p></div>
-      <div class="hcard"><h3>${ic('sliders')}${t('h_keys')}</h3><p>${t('h_k1')}</p></div>
+      <div class="hcol">
+        <div class="hcard h-p"><h3>${ic('play')}${t('h_play')}</h3><ul><li>${t('h_play1')}</li><li>${t('h_play2')}</li><li>${t('h_play3')}</li><li>${t('h_play4')}</li></ul></div>
+        <div class="hcard h-l"><h3>${ic('chart')}${t('h_levels')}</h3><ul><li>${t('h_l1')}</li><li>${t('h_l2')}</li><li>${t('h_l3')}</li></ul></div>
+      </div>
+      <div class="hcol">
+        <div class="hcard h-m"><h3>${ic('bolt')}${t('h_modes')}</h3><ul><li>${t('h_m1')}</li><li>${t('h_m2')}</li><li>${t('h_m3')}</li></ul></div>
+        <div class="hcard h-g"><h3>${ic('ghost')}${t('h_ghost')}</h3><p>${t('h_g1')}</p></div>
+      </div>
+      <div class="hcol">
+        <div class="hcard h-s"><h3>${ic('trophy')}${t('h_score')}</h3><p>${t('h_s1')}</p><div class="formula" role="math" aria-label="${t('h_formula')}"><span><i>B</i>(<i>t</i>) =</span><span class="frac"><span class="fn">10</span><span class="fd">1 + <span class="frac sm"><span class="fn"><i>t</i></span><span class="fd">5</span></span></span></span></div><p>${t('h_s2')}</p></div>
+        <div class="hcard h-k"><h3>${ic('sliders')}${t('h_keys')}</h3><p>${t('h_k1')}</p></div>
+      </div>
     </div>
     <div class="mfoot"><button class="btn primary big" data-act="mclose">${ic('check')}${t('gotIt')}</button></div>`, { cls: 'help', onClose });
 }
@@ -2762,9 +2803,7 @@ document.addEventListener('click', e => {
       $('#calinfo').textContent = t(calendarStats().days.has(v) ? 'cal_on' : 'cal_off', { d: fmtDate(v, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }); break;
     case 'reset': resetFlow(1); break;
     case 'resetnext': if (+v < 3) resetFlow(+v + 1); else { S.matches = []; S.ghosts = {}; S.active = null; G = null; save(); closeModal(); toast(t('reset_done')); renderStats(); } break;
-    case 'settheme': setTheme(v, el); break;
     case 'setcontrast': setContrast(v, el); fitText(); break;
-    case 'setlang': setLang(v, el); break;
     case 'setfont': S.prefs.font = v; save(); applyPrefs(); renderSettings(); fitText(); break;
     case 'setsound': S.prefs.sound = v === 'on'; save(); renderSettings(); if (S.prefs.sound) bell(); break;
     case 'setmotion': S.prefs.motion = v; save(); applyPrefs(); renderSettings(); break;
@@ -2778,7 +2817,6 @@ document.addEventListener('click', e => {
       revealed(); // a tela já está à vista: a cena do nascimento começa na hora
       break;
     }
-    case 'testboom': testBoom(); break;
     case 'resview': {
       if (S.prefs.resView === v || !UI.last) break;
       S.prefs.resView = v; save();
@@ -2787,7 +2825,6 @@ document.addEventListener('click', e => {
       break;
     }
     case 'sbar': toggleBar(el); break;
-    case 'testfade': testFade(); break;
     case 'export': exportBackup(); break;
     case 'import': importDialog(); break;
     case 'bkcopy': copyBackup(); break;
@@ -2818,7 +2855,7 @@ function keypad(k) {
    que não cabe de jeito nenhum (celular deitado) libera. */
 document.addEventListener('touchmove', e => {
   if (e.touches.length > 1 || !e.cancelable) return;
-  if (e.target.closest && e.target.closest('.ribbon, #modals, input[type=range]')) return;
+  if (e.target.closest && e.target.closest('.ribbon, #modals')) return;
   // telas fixas: o dedo só rola uma caixa que tem o que rolar (lista, tabela, configurações). Fora dela, a tela fica parada.
   for (let el = e.target; el && el.nodeType === 1 && el !== document.body; el = el.parentElement) {
     if (el === app) { if (el.scrollHeight - el.clientHeight > 48) return; break; } // a tela inteira não cabe (celular deitado)

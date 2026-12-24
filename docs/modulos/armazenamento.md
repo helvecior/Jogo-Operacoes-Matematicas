@@ -8,7 +8,7 @@ O jogo salva automaticamente no aparelho os resultados e as preferências. Ao fe
 | --- | --- | --- |
 | Partida concluída | Modo de jogo (Clássico, Corrente ou Foco), operação, dificuldade escolhida e efetiva, quantidade de questões, duração, pontuação total com as parcelas de base e de velocidade e data local de conclusão | Resultado, estatísticas e cartões dos modos |
 | Questão resolvida | Operandos na ordem exibida, operação, nível, resposta, tentativas incorretas, os números errados (cada um uma vez, na ordem digitada), tempo até o acerto, base, bônus e pontos | Tempos individuais, médias, precisão, tabuada, trocas mais comuns e o Foco |
-| Preferências | Tema, alto contraste, idioma, fonte, duração das transições, animações, sons, teclado na tela, visualização do resumo (**Tabela** ou **Velocidade**) e se o fantasma aparece (desligado por padrão) | Interface e configurações |
+| Preferências | Tema, alto contraste, idioma, fonte, animações, sons, teclado na tela, visualização do resumo (**Tabela** ou **Velocidade**) e se o fantasma aparece (desligado por padrão) | Interface e configurações |
 | Apresentação inicial | Indicador de que a ajuda do primeiro acesso já foi fechada | Inicialização |
 | Fantasmas | Para cada configuração, o tempo total, os pontos, a data e o tempo acumulado até cada acerto da partida mais rápida. São gravados mesmo com o fantasma desligado. | Barra de progresso e resumo da partida |
 | Partida em andamento | Questões já resolvidas, questão atual com seus erros e números errados, tempos acumulados e configuração | Cartão **Partida em andamento** no menu |
@@ -24,10 +24,10 @@ O jogo não lê o histórico do protótipo (`game_versions/Codigo-do-jogo.html`)
 
 ## Backup
 
-Em **Configurações → Dados e backup**, o jogador leva o histórico para outro aparelho.
+No fim da tela de [Estatísticas](estatisticas.md#dados-e-backup), em **Dados e backup**, o jogador leva o histórico para outro aparelho.
 
 - **Exportar backup** abre uma janela com o histórico em texto JSON. Ela oferece **Copiar** e **Baixar arquivo**. Onde o download estiver bloqueado, como dentro de uma página incorporada, a cópia continua funcionando.
-- **Importar backup** aceita um arquivo `.json` ou o texto colado. O jogo confere cada campo, pede confirmação e só então substitui as partidas e os fantasmas.
+- **Importar backup** aceita um arquivo `.json` ou o texto colado. O jogo confere cada campo, pede confirmação e só então substitui as partidas e os fantasmas. As estatísticas na tela se atualizam na hora.
 - Um texto ou arquivo inválido não altera nada, e o jogo avisa o erro.
 - As preferências do aparelho que recebe o backup continuam as mesmas.
 

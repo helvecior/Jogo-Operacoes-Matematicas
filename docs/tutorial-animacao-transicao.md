@@ -31,7 +31,7 @@ A explosão é uma camada transparente por cima da tela, com três peças:
 
 Enquanto isso, a tela do jogo esmaece e recua um pouco. No meio da explosão, o conteúdo troca e o resumo aparece por baixo do confete que ainda cai. O fundo animado da página nunca é coberto e continua se movendo.
 
-A explosão dura **40% a mais** que a duração escolhida em Configurações. Com a duração padrão de 1 s, ela dura 1,4 s, e a linha do tempo é esta:
+A explosão dura **40% a mais** que o esmaecer entre as telas. Com o esmaecer de 1 s, ela dura 1,4 s, e a linha do tempo é esta:
 
 | Momento | Fração do tempo | O que acontece |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ const BOOM = {
   ribbonEvery: 3,        // a cada quantas peças uma vira fita colorida
   inks: ['--c-add', '--c-sub', '--c-mul', '--c-div'], // cores em rodízio
   ...
-  stretch: 1.4,          // quanto a explosão dura em relação à duração de Configurações
+  stretch: 1.4,          // quanto a explosão dura em relação ao esmaecer (FADE.dur)
   swapAt: .45,           // instante em que a tela do jogo já sumiu
   revealAt: .52          // instante em que o resumo começa a aparecer
 };
@@ -77,17 +77,17 @@ Logo abaixo ficam as funções que usam esses valores. Para mudar a aparência, 
 
 A aparência de cada peça fica no CSS, dentro da tag `<style>`. Procure por `#boom`: `#boom .big` é a pontuação, `#boom .ring` é a onda, `#boom .p` são os símbolos e `#boom .p.fita` são as fitas.
 
-A **duração** não fica no `BOOM`. Ela é uma preferência do jogador, em **Configurações → Transições**, de 0,5 a 5 s. O valor inicial de quem abre o jogo pela primeira vez está em `DEFAULT_PREFS`, no campo `dur`. A explosão multiplica essa duração por `stretch`.
+A **duração** não fica no `BOOM`. Ela fica na linha logo acima dele, `const FADE = { dur: 1 }`, em segundos, e vale para todos os jogadores. A explosão multiplica essa duração por `stretch`. Até a versão 3.14, a duração era um ajuste das Configurações; ele saiu porque servia só para testar as velocidades.
 
 ## 4. Como testar
 
 ### 4.1 Pelo próprio jogo
 
 1. Abra `game_versions/Operacoes-Pro.html` com um duplo clique. Ele abre no navegador, sem internet.
-2. Vá em **Configurações** (ícone de controles, no topo).
-3. Em **Transições**, toque em **Testar explosão**. O botão **Testar esmaecer** mostra a transição das outras telas.
+2. Abra o console do navegador (seção 4.2).
+3. Digite `testBoom()` para ver a explosão ou `testFade()` para ver a transição das outras telas.
 
-Para ver a animação em câmera lenta, arraste a duração até 5 s antes de testar. A explosão vai durar 7 s.
+Para ver a animação em câmera lenta, digite antes `FADE.dur = 5`. A explosão vai durar 7 s. Ao recarregar a página, a duração volta para 1 s.
 
 ### 4.2 Pelo console, sem editar o arquivo
 
@@ -107,7 +107,7 @@ O console do navegador permite mudar a animação na hora e ver o resultado. É 
 | `BOOM.glyphs = '+−×÷'` | Usa só os quatro sinais das operações. |
 | `BOOM.ribbonEvery = 0` | Tira as fitas: o confete fica só de símbolos. |
 | `BOOM.ring = false` | Tira a onda. |
-| `S.prefs.dur = 4` | Deixa as transições com 4 s (a explosão com 5,6 s), só até recarregar. |
+| `FADE.dur = 4` | Deixa as transições com 4 s (a explosão com 5,6 s), só até recarregar. |
 | `boomFrame(0.5)` | Congela o quadro de 50%, quando o confete está mais longe do centro. Clique ou tecle Esc para fechar. |
 | `boomFrame(0.15)` | Congela o começo, com a pontuação saltando. |
 | `BOOM` | Mostra todos os valores atuais. |
@@ -123,7 +123,7 @@ O Chrome pode pedir que você digite `allow pasting` antes de aceitar um comando
 1. No editor, troque o valor dentro de `const BOOM = { ... }`. Por exemplo, `count: 34,` vira `count: 50,`.
 2. Salve o arquivo (Ctrl+S ou Cmd+S).
 3. Recarregue a página no navegador (Ctrl+R ou Cmd+R).
-4. Teste de novo com **Testar explosão** ou `testBoom()`.
+4. Teste de novo com `testBoom()`.
 
 Se a página ficar em branco ou parar de responder, há um erro de digitação. Abra o console: o erro aparece em vermelho, com o número da linha. Na maioria das vezes falta uma vírgula no fim da linha ou sobrou uma aspa.
 
@@ -133,7 +133,7 @@ Antes de dar a mudança por pronta, confira:
 
 - [ ] **Tema escuro e tema claro.** Use o botão de sol e lua no topo e teste nos dois.
 - [ ] **Celular.** No Chrome, abra as ferramentas (F12) e ative o modo de aparelho (Ctrl+Shift+M, ou Cmd+Shift+M no Mac). Escolha um iPhone e rode `testBoom()`. Numa tela estreita, parte do confete sai pelas laterais; a maior parte deve continuar à vista.
-- [ ] **Durações extremas.** Teste com 0,5 s e com 5 s.
+- [ ] **Durações extremas.** Teste com `FADE.dur = 0.5` e com `FADE.dur = 5`.
 - [ ] **Pontuação legível.** Confira com `boomFrame(0.3)`.
 - [ ] **Fim da partida.** Jogue uma partida curta, ou rode `demoGhost()`, e veja a passagem para o resumo.
 
@@ -223,10 +223,10 @@ inks: ['#0ea5e9', '#22c55e', '#eab308'], // três cores fixas
 | `flatten` | Achatamento vertical. 1 é um círculo perfeito; menor fica mais largo que alto. | `.8` | `1` círculo, `.5` explosão bem larga. |
 | `spin` | Quanto cada peça gira até o fim, em graus. Metade gira para cada lado. | `[120, 360]` | `[0, 0]` sem giro, `[360, 720]` rodopio. |
 | `fall` | Quanto cada peça cai depois de explodir, em pixels. | `[90, 210]` | `[0, 0]` flutua, `[200, 400]` cai rápido. |
-| `stretch` | Quanto a explosão dura em relação à duração de Configurações. | `1.4` | `1` igual ao esmaecer, `2` duas vezes mais lenta. |
+| `stretch` | Quanto a explosão dura em relação ao esmaecer (`FADE.dur`). | `1.4` | `1` igual ao esmaecer, `2` duas vezes mais lenta. |
 | `swapAt` | Instante (0 a 1) em que a tela do jogo já sumiu e o conteúdo troca. | `.45` | Valores menores trocam mais cedo. Deixe sempre menor que `revealAt`. |
 | `revealAt` | Instante (0 a 1) em que o resumo começa a aparecer. | `.52` | `.7` deixa o confete sozinho por mais tempo. |
-| Duração | Tempo base, em **Configurações**. Vale também para o esmaecer. Para mudar o padrão, edite `dur` em `DEFAULT_PREFS`. | `1` s | `.7` mais rápida, `1.5` mais calma. |
+| Duração | Tempo base, em `const FADE = { dur: 1 }`, logo acima do `BOOM`. Vale também para o esmaecer. | `1` s | `.7` mais rápida, `1.5` mais calma. |
 
 ### Como o movimento é calculado
 
@@ -292,7 +292,7 @@ BOOM.stretch = 1.8
 | Mudei no console e a mudança sumiu. | O console vale só até recarregar. | Passe o valor para o arquivo (seção 4.3). |
 | O resumo aparece antes de a tela do jogo sumir. | `revealAt` menor que `swapAt`. | Deixe `swapAt` menor que `revealAt`. |
 | Muito confete sai pelas laterais do celular. | O alcance usa a menor dimensão da tela, mas `flatten` alarga a explosão. | Reduza `reach` ou aumente `flatten` para perto de 1. |
-| A duração não mudou depois de editar `DEFAULT_PREFS`. | O navegador guardou a sua preferência anterior. | Mude em **Configurações** ou rode `S.prefs.dur = 1; save()` no console. |
+| A duração não mudou depois de editar `FADE`. | O arquivo não foi salvo ou a página não foi recarregada. | Salve o arquivo e recarregue a página (seção 4.3). |
 
 ## 9. Depois de gostar do resultado
 

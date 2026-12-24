@@ -39,12 +39,13 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 **Brave**
 - [ ] O jogo abre sem erro com o Brave Shields ligado (o leão na barra de endereço)
 - [ ] Ao fechar e abrir o Brave, as estatísticas, os recordes e as configurações continuam lá
-- [ ] Backup: exportar e importar funcionam (ou o botão "Copiar", quando o download não funcionar)
+- [ ] Backup, no fim das Estatísticas: exportar e importar funcionam (ou o botão "Copiar", quando o download não funcionar)
 
 **Jogo**
 - [ ] Animações aparecem (Configurações → Animações → Ligado)
 - [ ] Fundo animado com os desenhos misturados aos símbolos
-- [ ] Troca de tema e de idioma, sem travar o fundo
+- [ ] Troca de tema e de idioma, pelos botões do topo, sem travar o fundo
+- [ ] **Como funciona o jogo?** (botão **?** do topo) cabe inteira na janela, sem rolar
 - [ ] Espaço pausa e retoma de qualquer lugar da tela
 - [ ] Esc fecha as janelas abertas (ajuda, confirmações) e, sem janela aberta, volta ao menu inicial
 - [ ] Telas fixas: nenhuma página rola com a roda do mouse; o menu cabe inteiro na janela, com **Iniciar jogo** à vista; nas estatísticas e nas configurações só a caixa de baixo rola, com o título parado
@@ -100,7 +101,8 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - [ ] Nenhuma tela arrasta para os lados, nas cinco fontes
 - [ ] No menu, os nomes das operações (Multiplicação, Subtração...) ficam inteiros dentro dos botões, nas cinco fontes e nos dois idiomas
 - [ ] Pausa e retomada (tocar no campo ou em ▶)
-- [ ] Troca de tema e de idioma, sem travar o fundo animado
+- [ ] Troca de tema e de idioma, pelos botões do topo, sem travar o fundo animado
+- [ ] Backup, no fim das Estatísticas: exportar (com **Copiar**) e importar funcionam
 - [ ] Fundo animado com os desenhos misturados aos símbolos
 - [ ] Explosão de pontos no fim da partida
 - [ ] Gráfico Velocidade no resumo (tocar na barra): o detalhe mostra "tentativas: 54 e 58"

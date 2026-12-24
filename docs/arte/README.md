@@ -203,7 +203,7 @@ O resumo da partida mostra as questões de dois jeitos, à escolha do jogador nu
 | Elemento | Aparência |
 | --- | --- |
 | Barras | Uma por questão, na cor da operação da questão. A altura é a velocidade da resposta: o bônus de velocidade da questão, de 0 a 10 pontos. Quanto mais rápida a resposta, mais alta a barra. |
-| Rótulo | Em cima de cada barra, o tempo da resposta em segundos, centralizado sobre a barra, também nas barras das pontas. O rótulo tem um fundo da cor do painel, então a linha da média passa por trás dele sem embolar com o número. |
+| Rótulo | Em cima de cada barra, o tempo da resposta em segundos (ou em minutos, como `1:16,9`, a partir de 60 s), centralizado sobre a barra, também nas barras das pontas. O rótulo tem um fundo da cor do painel, então a linha da média passa por trás dele sem embolar com o número. |
 | Mais rápida | A estrela (★) e o tempo da resposta mais rápida ficam em ouro, num selo com fundo dourado claro e um brilho que pulsa devagar. |
 | Erros | Uma questão com tentativa errada ganha uma faixa vermelha no topo da barra. |
 | Grade | Linhas tracejadas em 0, 5 e 10, com os valores à esquerda. |
