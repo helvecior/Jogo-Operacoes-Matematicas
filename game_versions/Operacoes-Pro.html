@@ -580,6 +580,8 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--surface-2)}
 .sbar.best .sv{color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 0 12px color-mix(in srgb,var(--gold) 45%,transparent);animation:svin .35s ease-out both,goldglow 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * var(--st) + .45s),calc(var(--i) * var(--st) + .8s)}
 @keyframes goldglow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 0 18px color-mix(in srgb,var(--gold) 65%,transparent)}}
 .sbars.dense .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}
+/* tempos em minutos (1:16,9) não cabem lado a lado no celular: só a mais rápida e a tocada mostram o tempo */
+@media (max-width:640px){.sbars.long .sbar:not(.sel):not(.best):not(:hover):not(:focus-visible) .sv{visibility:hidden}.sbars.long .sbar:last-child .sv{left:auto;right:-4px;translate:none}}
 .sbars.dense .sbar .sf{border-radius:4px 4px 0 0}
 .savg{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed color-mix(in srgb,var(--text) 55%,transparent);pointer-events:none;transform-origin:0 50%;animation:avgin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * var(--st) + .2s)}
 /* a linha da média fica atrás das barras (aparece nos vãos); o valor vai no cabeçalho, com a mesma linha tracejada */
@@ -1075,7 +1077,7 @@ pt: {
   ghost_none:'Sem recorde nesta configuração. Seu primeiro tempo vira o <b>fantasma</b>.', ghost_has:'Fantasma: <b>{t}</b> · {p} pts em {d}', ghost_focus:'No Foco as contas mudam a cada partida, então não há fantasma.', ghost_off:'Fantasma desligado. Seus melhores tempos continuam guardados.', ghost_sw:'Mostrar o fantasma na partida',
   q_n:'Questão', q_hits:'Acertos', q_time:'Tempo', q_pts:'Pontos', you:'Você', ghost:'Fantasma', noGhost:'sem fantasma',
   rv_label:'Ver as questões como', rv_table:'Tabela', rv_speed:'Velocidade',
-  sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo em segundos.',
+  sp_title:'Velocidade de cada resposta', sp_note:'Quanto mais alta a barra, mais rápida a resposta. A altura é o bônus de velocidade da questão (0 a 10); em cima, o tempo.',
   sp_avg:'média {v}', sp_tap:'Toque numa barra para ver a questão e de novo para voltar. ★ marca a mais rápida; o topo vermelho indica uma resposta com erro.',
   sp_info:'Questão {n}: {q} · {t} · {e} · velocidade {v} de 10', sp_e0:'de primeira', sp_tries:'tentativas: {v}', sp_acc:'precisão {p}', and:' e ',
   check:'Conferir resposta', answer:'Sua resposta', answer_ph:'digite aqui', hint_enter:'<kbd>Enter</kbd> confere · <kbd>Espaço</kbd> pausa',
@@ -1139,7 +1141,7 @@ en: {
   ghost_none:'No record for this setup yet. Your first time becomes the <b>ghost</b>.', ghost_has:'Ghost: <b>{t}</b> · {p} pts on {d}', ghost_focus:'Focus problems change every game, so there is no ghost.', ghost_off:'Ghost off. Your best times are still saved.', ghost_sw:'Show the ghost during games',
   q_n:'Question', q_hits:'Correct', q_time:'Time', q_pts:'Points', you:'You', ghost:'Ghost', noGhost:'no ghost',
   rv_label:'View questions as', rv_table:'Table', rv_speed:'Speed',
-  sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time in seconds is on top.',
+  sp_title:'Speed of each answer', sp_note:'The taller the bar, the faster the answer. Height is the question\'s speed bonus (0 to 10); the time is on top.',
   sp_avg:'average {v}', sp_tap:'Tap a bar to see the question, and again to go back. ★ marks the fastest; a red top means a wrong attempt.',
   sp_info:'Question {n}: {q} · {t} · {e} · speed {v} of 10', sp_e0:'first try', sp_tries:'attempts: {v}', sp_acc:'accuracy {p}', and:' and ',
   check:'Check answer', answer:'Your answer', answer_ph:'type here', hint_enter:'<kbd>Enter</kbd> checks · <kbd>Space</kbd> pauses',
@@ -1213,7 +1215,16 @@ function accBar(p, cls = '') { return `<span class="acc ${cls}" style="--ap:${(p
 function fmtFixed(x, d) { return Number(x).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }); }
 const fmtPts = tenths => fmtFixed(tenths / 10, 1);
 const fmtInt = n => Number(n).toLocaleString(locale());
-function fmtSec(ms) { return fmtFixed(ms / 1000, 1) + ' s'; }
+/** Tempo escrito: 16,9 s; a partir de 60 s, em minutos: 1 min 16,9 s (com espaços que não quebram a linha). */
+function fmtSec(ms) {
+  const d = Math.round(ms / 100); // décimos de segundo
+  return d < 600 ? fmtFixed(ms / 1000, 1) + ' s' : `${Math.floor(d / 600)}\u00a0min\u00a0${fmtFixed(d % 600 / 10, 1)}\u00a0s`;
+}
+/** Tempo curto, para lugares estreitos (tabela e gráfico do resumo): 16,9; a partir de 60 s, 1:16,9. */
+function fmtShort(ms) {
+  const d = Math.round(ms / 100), s = d % 600;
+  return d < 600 ? fmtFixed(ms / 1000, 1) : `${Math.floor(d / 600)}:${s < 100 ? '0' : ''}${fmtFixed(s / 10, 1)}`;
+}
 function fmtClock(ms) { const s = Math.round(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function fmtClockTenth(ms) { const d = Math.floor(ms / 100); const s = Math.floor(d / 10); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') + DSEP() + (d % 10); }
 function fmtPct(r) { if (r == null) return t('noData'); const p = r * 100; return (Math.abs(p - Math.round(p)) < 1e-9 ? fmtInt(Math.round(p)) : fmtFixed(p, 1)) + '%'; }
@@ -2321,7 +2332,7 @@ function resTable(r) {
     const b = q.b < 0 ? '(' + fmtOperand(q.b) + ')' : fmtOperand(q.b);
     return `<tr${i === best ? ' class="best"' : ''} style="--c:var(--c-${q.op})"><td><span class="qn tnum">${i === best ? '★ ' : ''}${i + 1}</span></td>
     <td class="tnum qx">${fmtOperand(q.a)} <span class="o">${SYM[q.op]}</span> ${b} = <b>${fmtMilli(q.ansM, q.dec)}</b>${wrongList(q)}</td>
-    <td class="tnum tm">${fmtSec(q.t)}</td><td class="tnum">${accBar(1 / (1 + (q.e || 0)))}</td>
+    <td class="tnum tm">${q.t >= 59950 ? fmtShort(q.t) : fmtSec(q.t)}</td><td class="tnum">${accBar(1 / (1 + (q.e || 0)))}</td>
     <td class="tnum"><span class="bo"><span class="mt" aria-hidden="true"><i style="--w:${q.bT}%"></i></span>${fmtPts(q.bT)}</span></td><td class="tnum pt">${fmtPts(q.pT)}</td></tr>`;
   }).join('');
   return `<section class="panel tablewrap"><table class="qtab">
@@ -2348,14 +2359,14 @@ function speedChart(r) {
   const best = qs.reduce((b, q, i) => q.bT > qs[b].bT ? i : b, 0), dense = n > 10;
   const st = Math.round(Math.min(70, 700 / n)); // atraso entre uma barra e a seguinte, em ms (a cascata toda dura até 0,7 s)
   const bars = qs.map((q, i) => `<button type="button" class="sbar${i === best ? ' best' : ''}${q.e ? ' err' : ''}" data-act="sbar" data-i="${i}"
-      style="--h:${Math.max(2, q.bT)}%;--c:var(--c-${q.op});--i:${i}" aria-label="${speedInfo(q, i)}"><span class="sf"></span><span class="sv tnum" aria-hidden="true">${i === best ? '★ ' : ''}${fmtFixed(q.t / 1000, 1)}</span></button>`).join('');
+      style="--h:${Math.max(2, q.bT)}%;--c:var(--c-${q.op});--i:${i}" aria-label="${speedInfo(q, i)}"><span class="sf"></span><span class="sv tnum" aria-hidden="true">${i === best ? '★ ' : ''}${fmtShort(q.t)}</span></button>`).join('');
   const nums = qs.map((q, i) => `<span${!dense || i === 0 || (i + 1) % 5 === 0 ? '' : ' class="hide"'}>${i + 1}</span>`).join('');
   return `<section class="panel speed" style="--n:${n};--st:${st}ms">
       <header><h3>${ic('chart')}${t('sp_title')}<span class="savgk tnum">${t('sp_avg', { v: fmtFixed(avg, 1) })}</span></h3><p>${t('sp_note')}</p></header>
       <div class="splot">
         <span class="sgl" style="--y:100%"><b>10</b></span><span class="sgl" style="--y:50%"><b>5</b></span><span class="sgl base" style="--y:0%"><b>0</b></span>
         <span class="savg" style="--y:${(avg * 10).toFixed(1)}%"></span>
-        <div class="sbars${dense ? ' dense' : ''}">${bars}</div>
+        <div class="sbars${dense ? ' dense' : ''}${qs.some(q => q.t >= 59950) ? ' long' : ''}">${bars}</div>
       </div>
       <div class="sxl" aria-hidden="true">${nums}</div>
       <p class="sinfo" id="spi" aria-live="polite">${t('sp_tap')}</p>
