@@ -1,6 +1,6 @@
 # Testes em aparelho de verdade
 
-Este documento traz o que o Claude usa para montar cada Issue de teste: o texto principal, os dois comentários com as listas e o modelo de resposta. Uma Issue é uma página de pendência no GitHub, com comentários e caixas de marcar.
+Este documento traz o que o Claude usa para montar cada Issue de teste: o texto principal, os dois comentários com as listas, a página de teste e o modelo de resposta. Uma Issue é uma página de pendência no GitHub, com comentários e caixas de marcar.
 
 Quem testa lê o [tutorial de testes](tutorial-de-testes.md), que explica uma vez só como testar e como responder. Por isso a Issue não repete essas instruções.
 
@@ -21,7 +21,7 @@ O texto principal não explica como testar, não repete os testes automáticos e
 
 ## Comentários das listas
 
-Logo depois de abrir a Issue, o Claude posta os dois comentários abaixo: um para o computador e outro para o celular. Ao postar, ele preenche em cada comentário as "Novidades desta versão" com os itens que precisam de conferência, mais detalhados que no texto principal. O usuário não edita os comentários: ele testa seguindo as listas e conta no chat do projeto só o que deu errado ou deve ficar diferente, de preferência pelo [modelo de resposta](#modelo-de-resposta). **O que ele não citar conta como testado e correto.** O Claude anota tudo no comentário certo: marca as caixas do que funcionou, deixa vazias as do que falhou ou não foi testado e lista os problemas no fim, cada um com o número da Issue que ele abriu.
+Logo depois de abrir a Issue, o Claude posta os dois comentários abaixo: um para o computador e outro para o celular. Ao postar, ele preenche em cada comentário as "Novidades desta versão" com os itens que precisam de conferência, mais detalhados que no texto principal. O usuário não edita os comentários: ele testa seguindo as listas e marca na [página de teste](#página-de-teste) só o que deu errado, deve ficar diferente ou não foi testado (ou conta no chat, pelo [modelo de resposta](#modelo-de-resposta)). **O que ele não citar conta como testado e correto.** O Claude anota tudo no comentário certo: marca as caixas do que funcionou, deixa vazias as do que falhou ou não foi testado e lista os problemas no fim, cada um com o número da Issue que ele abriu.
 
 Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada um está no [tutorial de testes](tutorial-de-testes.md#2-antes-de-começar).
 
@@ -118,11 +118,28 @@ Os itens de **Brave** existem porque o usuário joga no Brave. O porquê de cada
 - 
 ```
 
+## Página de teste
+
+A [Página de teste](https://claude.ai/artifact/GmMFC924YEsPXPDUGayuif) é a forma principal de responder. É uma página privada do Claude (artifact `7faa4832-09ea-40d2-8b0b-15f927f961b0`), com um banco de dados próprio que o Claude lê e escreve. O código dela fica em [`assets/pagina-de-teste.html`](../assets/pagina-de-teste.html); quando ele muda, a página é atualizada no mesmo artifact.
+
+**Ao abrir uma Issue de teste**, logo depois de postar os dois comentários, o Claude cria o teste na página: um documento na coleção `testes`, com o número da versão como nome (por exemplo, `testes/v3.15`). Ele traz:
+
+| Campo | O que é |
+| --- | --- |
+| `titulo`, `versao`, `issue`, `pr`, `repo`, `link` | O título ("Teste da versão 3.15"), a versão, o número da Issue de teste, o número do pull request (ou uma lista deles), o repositório e o link para testar. |
+| `criadoEm` | Data e hora, que ordena o histórico (o mais novo primeiro). |
+| `secoes` | Uma seção por aparelho (`computador` e `celular`), que vira uma aba da página, cada uma com os grupos (cada grupo vira um botão de área que abre a lista dela, uma área por vez, e "Outro problema" é acrescentado sozinho) **Novidades desta versão**, **Brave** e **Jogo**. Cada item tem um `id` curto (`n1`, `b1`, `j1`...) e o texto `t`, igual ao do comentário da Issue. |
+| `criadas` | Preenchido depois do teste: para cada item com problema (`computador.n2`, `x.computador.<k>` para outro problema, `i.<k>` para ideia), `{"n": número da Issue, "estado": "aberta"}`. A página mostra "#N · aberta" ao lado do item. Quando a Issue for resolvida, o Claude troca o estado para `resolvida` (verde); se ela for fechada sem mudança no jogo, para `fechada`. Um número sozinho também vale e aparece como aberta. |
+
+**O relatório** do usuário fica em `relatorios/<o mesmo nome>`: `sec` (o tema usado em cada seção e, só quando ele testou em outro aparelho, `aparelho` e `navegador`; vazio quer dizer o de sempre), `it` (os itens que ele trocou, com `s` = `erro`, `dif`, `pulei` ou `ok`, o texto do item `t`, o comentário `txt`, as capturas `fotos` e, quando o problema é de um tema só, `tema` = `claro` ou `escuro`; sem `tema`, vale para os dois), `extras` (os problemas fora da lista, também com `tema`), `ideias` (cada uma com `tag`: `geral`, `pc` ou `cell`), `enviado` e `enviadoEm`. Item que não aparece em `it`, ou que voltou para `ok`, conta como testado e correto. As capturas são arquivos da página: o endereço de cada uma é o link da página seguido de `/_blob/<id>`.
+
+**Quando o usuário avisa que enviou**, o Claude lê o relatório e anota a Issue de teste pela tabela do [modelo de resposta](#modelo-de-resposta): `erro` é ❌, `dif` é 🟡, `pulei` é ⏭, e cada ideia é 💡, com o aparelho da etiqueta. Um problema com `tema` leva "Só no tema claro" ou "Só no tema escuro" na Issue que ele gerar. Depois ele grava em `criadas` o número de cada Issue aberta.
+
 ## Modelo de resposta
 
 O modelo é o mesmo em toda versão. O usuário escreve só o que deu errado ou deve ficar diferente. **Tudo o que não estiver escrito conta como testado e correto.** Por isso, o que ele não testou entra em "Não testei", para não ser marcado como certo. Ele também escreve à mão a versão e o número da Issue de teste, porque o modelo não sabe de qual teste se trata.
 
-O modelo também fica numa página com botão **Copiar**: [Modelo de resposta do teste](https://claude.ai/artifact/At4K3L1Pf42Hg3BzNWXpkt).
+O modelo serve para quem prefere responder no chat. O botão **Copiar em texto** da [página de teste](#página-de-teste) gera o relatório já neste formato.
 
 ```
 TESTE DA VERSÃO:
@@ -166,4 +183,4 @@ O que o Claude faz na Issue de teste com cada parte da resposta:
 
 Se não der para saber a que item da lista um problema se refere, o Claude pergunta no chat antes de marcar.
 
-Quando uma regra do jogo muda, as listas e o modelo de resposta mudam juntos, no mesmo trabalho. As regras de cada item estão nos [módulos](../README.md#onde-fazer-cada-alteração).
+Quando uma regra do jogo muda, as listas, o modelo de resposta e o teste aberto na página de teste mudam juntos, no mesmo trabalho. As regras de cada item estão nos [módulos](../README.md#onde-fazer-cada-alteração).
