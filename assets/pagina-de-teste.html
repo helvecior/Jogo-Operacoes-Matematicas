@@ -128,7 +128,15 @@ button.tag{min-height:30px}
 .hist b{font-size:16px}
 .hist small{color:var(--mute);font-size:14px}
 .hist .cont{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.vir{font-size:13px;font-weight:600}
+.vir{display:inline-flex;align-items:center;gap:6px;margin-inline-start:6px;padding:1px 9px 1px 7px;border-radius:12px;font-size:12px;font-weight:700;text-decoration:none;vertical-align:1px;white-space:nowrap;background:var(--acb);color:var(--ac)}
+.vir::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.vir:hover{text-decoration:underline}
+.vir.resolvida{background:var(--okb);color:var(--ok)}
+.vir.fechada{background:var(--gerb);color:var(--ger)}
+.atalhos{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 4px;font-size:12px;color:var(--mute)}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card);color:var(--ink);font:600 11px/1 Inter,system-ui,sans-serif}
+.it:focus-within{border-color:var(--mute)}
+@media(hover:none),(max-width:640px){.atalhos{display:none}}
 #aviso{padding:40px 0;color:var(--mute)}
 #aviso[hidden]{display:none}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:12px;border-radius:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
@@ -328,17 +336,19 @@ function aberta(sec,gi){return sec in abertos?abertos[sec]===String(gi):gi===0}
 function secHtml(s){
  const sc=R.sec[s.id]||(R.sec[s.id]={});const ex=R.extras[s.id]||[];const outro=!!(sc.aparelho||sc.navegador);const gs=(s.grupos||[]).map((g,i)=>i);
  return '<div class="linha"><span class="rot">Áreas para testar</span><span class="dica dicaAreas">Toque numa área para abrir a lista dela.</span><button type="button" class="switch" role="switch" data-a="filtro" aria-checked="'+filtro+'"><span class="trilho" aria-hidden="true"><span class="bolinha"></span></span>Só o que marquei</button></div><div class="resfiltro" role="status" id="rf-'+esc(s.id)+'"></div>'+
- '<div class="areas">'+gs.concat('outro').map(gi=>areaBtn(s,gi)).join('')+'</div>'+
- gs.map(gi=>{const g=s.grupos[gi],id=s.id+'-'+gi;return '<div class="grupo" id="gr-'+esc(id)+'"'+(aberta(s.id,gi)?'':' hidden')+'><h3>'+esc(g.nome)+'</h3>'+(g.itens||[]).map(it=>{const k=s.id+'.'+it.id,e=R.it[k],st=e?.s||'ok',cr=Number(T.criadas?.[k]);return '<div class="it" id="it-'+esc(k)+'" data-s="'+st+'"><div class="row"><p class="tx">'+rich(it.t)+(cr>0&&repo?' <a class="vir" href="https://github.com/'+repo+'/issues/'+cr+'" target="_blank" rel="noopener">virou #'+cr+'</a>':'')+'</p>'+segHtml(k,st)+'</div>'+detHtml(k,e,PH[st]||'',st!=='ok'||!!e?.txt)+'</div>'}).join('')+'</div>'}).join('')+
+ '<div class="areas">'+gs.concat('outro').map(gi=>areaBtn(s,gi)).join('')+'</div>'+'<div class="atalhos" aria-hidden="true">Atalhos do teclado: <kbd>↑</kbd><kbd>↓</kbd> andar entre os itens · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> marcar ✅ ❌ 🟡 ⏭ · <kbd>Esc</kbd> sair do texto</div>'+
+ gs.map(gi=>{const g=s.grupos[gi],id=s.id+'-'+gi;return '<div class="grupo" id="gr-'+esc(id)+'"'+(aberta(s.id,gi)?'':' hidden')+'><h3>'+esc(g.nome)+'</h3>'+(g.itens||[]).map(it=>{const k=s.id+'.'+it.id,e=R.it[k],st=e?.s||'ok',cr=0;return '<div class="it" id="it-'+esc(k)+'" data-s="'+st+'"><div class="row"><p class="tx">'+rich(it.t)+virouHtml(k)+'</p>'+segHtml(k,st)+'</div>'+detHtml(k,e,PH[st]||'',st!=='ok'||!!e?.txt)+'</div>'}).join('')+'</div>'}).join('')+
  '<div class="grupo" id="gr-'+esc(s.id)+'-outro"'+(aberta(s.id,'outro')?'':' hidden')+'><h3>Outro problema, fora da lista</h3><div id="ex-'+esc(s.id)+'">'+ex.map(x=>extraHtml(s.id,x)).join('')+'</div><button class="btn2 add" type="button" data-a="novoextra" data-sec="'+esc(s.id)+'">+ Outro problema</button></div>'+
  '<div class="outroap"><p><button type="button" class="link" data-a="outro" data-sec="'+esc(s.id)+'" aria-expanded="'+outro+'">Testei em outro aparelho</button></p>'+
  '<div class="campos" id="outro-'+esc(s.id)+'"'+(outro?'':' hidden')+'><label class="c">Aparelho<input id="ap-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="aparelho" value="'+esc(sc.aparelho||'')+'" placeholder="'+esc(s.exAparelho||'')+'"></label><label class="c">Navegador<input id="nv-'+esc(s.id)+'" data-sec="'+esc(s.id)+'" data-f="navegador" value="'+esc(sc.navegador||'')+'" placeholder="ex.: Safari"></label></div></div>';
 }
-function extraHtml(sec,x){const k='x.'+sec+'.'+x.k;return '<div class="it" id="it-'+esc(k)+'" data-s="'+esc(x.s)+'"><div class="row"><p class="tx"><b>Outro problema</b></p><div style="display:flex;gap:6px;align-items:center">'+segHtml(k,x.s,true)+'<button type="button" class="btn2" data-a="tiraextra" data-k="'+esc(k)+'">Apagar</button></div></div>'+detHtml(k,x,'Descreva o problema ou o que deve ficar diferente.',true)+'</div>'}
+function extraHtml(sec,x){const k='x.'+sec+'.'+x.k;return '<div class="it" id="it-'+esc(k)+'" data-s="'+esc(x.s)+'"><div class="row"><p class="tx"><b>Outro problema</b>'+virouHtml(k)+'</p><div style="display:flex;gap:6px;align-items:center">'+segHtml(k,x.s,true)+'<button type="button" class="btn2" data-a="tiraextra" data-k="'+esc(k)+'">Apagar</button></div></div>'+detHtml(k,x,'Descreva o problema ou o que deve ficar diferente.',true)+'</div>'}
 function tagHtml(t,k){return k?'<button type="button" class="tag '+t+'" data-a="tag" data-k="'+esc(k)+'" title="Trocar a etiqueta">'+TAG[t]+'</button>':'<span class="tag '+t+'">'+TAG[t]+'</span>'}
+const EST={aberta:'aberta',resolvida:'resolvida',fechada:'fechada sem mudança'};
+function virouHtml(k){const c=T.criadas?.[k];if(!c||!repo)return '';const n=Number(typeof c==='object'?c.n:c);if(!(n>0))return '';const e=EST[c.estado]?c.estado:'aberta';return ' <a class="vir '+e+'" href="https://github.com/'+repo+'/issues/'+n+'" target="_blank" rel="noopener" title="Issue #'+n+': '+EST[e]+'">#'+n+' · '+EST[e]+'</a>'}
 const resumo=t=>String(t||'').replace(/\s+/g,' ').trim();
 function ideiaHtml(x){const k='i.'+x.k,t=TAG[x.tag]?x.tag:'geral',ab=ideiaAberta.has(k),nf=(x.fotos||[]).length;
- return '<div class="it ideia '+t+(k===ultimaNova?' nova':'')+'" id="it-'+esc(k)+'"><div class="irow">'+tagHtml(t,k)+'<button type="button" class="iresumo" data-a="abreideia" data-k="'+esc(k)+'" aria-expanded="'+ab+'" aria-controls="det-'+esc(k)+'"><span class="itx" id="itx-'+esc(k)+'">'+esc(resumo(x.txt))+'</span>'+(nf?'<span class="ifo">📷 '+nf+'</span>':'')+'<span class="chev">'+CHEV+'</span></button></div>'+detHtml(k,x,'Escreva a ideia.',ab)+'</div>'}
+ return '<div class="it ideia '+t+(k===ultimaNova?' nova':'')+'" id="it-'+esc(k)+'"><div class="irow">'+tagHtml(t,k)+'<button type="button" class="iresumo" data-a="abreideia" data-k="'+esc(k)+'" aria-expanded="'+ab+'" aria-controls="det-'+esc(k)+'"><span class="itx" id="itx-'+esc(k)+'">'+esc(resumo(x.txt))+'</span>'+(nf?'<span class="ifo">📷 '+nf+'</span>':'')+'<span class="chev">'+CHEV+'</span></button>'+virouHtml(k)+'</div>'+detHtml(k,x,'Escreva a ideia.',ab)+'</div>'}
 function ideias(){
  const l=R.ideias.map(x=>({...x,tag:TAG[x.tag]?x.tag:'geral'})).sort((a,b)=>ORDEM.indexOf(a.tag)-ORDEM.indexOf(b.tag)||String(b.k).localeCompare(String(a.k)));
  const n=t=>l.filter(x=>x.tag===t).length;
@@ -411,6 +421,18 @@ function aviso(fechar){avisoFechado=fechar;try{localStorage.setItem('aviso-fecha
 $('comoMarcar').hidden=avisoFechado;
 $('fecharAviso').addEventListener('click',()=>aviso(true));
 document.addEventListener('click',e=>{if(e.target.closest('#abrirAviso'))aviso(false)});
+/* atalhos no computador: setas andam entre os itens, 1 a 4 marcam, Esc sai do texto */
+function itensVisiveis(){const p=$('p-'+aba);return p?[...p.querySelectorAll('.it:not(.ideia)')].filter(x=>x.offsetParent&&x.querySelector('.seg')):[]}
+function focaItem(it){const b=it.querySelector('.seg button[aria-pressed=true]')||it.querySelector('.seg button');b?.focus({preventScroll:true});it.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+document.addEventListener('keydown',e=>{
+ if(!R||e.ctrlKey||e.metaKey||e.altKey||!['computador','celular'].includes(aba))return;const t=e.target;
+ if(t.closest?.('.tabs'))return;
+ if(/^(TEXTAREA|INPUT)$/.test(t.tagName)){if(e.key==='Escape'&&t.tagName==='TEXTAREA'&&!t.closest('.det')?.querySelector('.ajudabox:not([hidden])')){const it=t.closest('.it');if(it){e.preventDefault();focaItem(it)}}return}
+ const l=itensVisiveis();if(!l.length)return;const at=t.closest?.('.it');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){const i=at?l.indexOf(at):-1;const n=e.key==='ArrowDown'?(i<0?0:Math.min(i+1,l.length-1)):(i<0?0:Math.max(i-1,0));e.preventDefault();focaItem(l[n]);return}
+ const v={'1':'ok','2':'erro','3':'dif','4':'pulei'}[e.key];
+ if(v&&at){const b=at.querySelector('.seg button[data-v='+v+']');if(b){e.preventDefault();b.click();if(v==='ok'||v==='pulei')b.focus({preventScroll:true})}}
+});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const bx=e.target.closest?.('.det')?.querySelector('.ajudabox:not([hidden])');if(bx){bx.hidden=true;const b=document.querySelector('[aria-controls="'+CSS.escape(bx.id)+'"]');b?.setAttribute('aria-expanded','false');b?.focus()}});
 function cabe(){const e=$('estado'),c=document.body.classList,tb=document.querySelector('.tabs'),bt=$('enviar');c.remove('aperto','aperto2','aperto3');if(matchMedia('(max-width:640px)').matches)return;
  const ruim=()=>bt.getBoundingClientRect().left<tb.getBoundingClientRect().right+8||(getComputedStyle(e).display!=='none'&&e.textContent&&e.scrollWidth>e.clientWidth+1);

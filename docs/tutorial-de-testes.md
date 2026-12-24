@@ -50,6 +50,10 @@ Cada item começa como ✅. Você troca só o que precisa:
 
 **Revisar antes de enviar:** ligue **Só o que marquei**, no topo da lista. A página esconde os ✅ e mostra só os ❌, 🟡 e ⏭, com um resumo dos dois aparelhos e das ideias.
 
+No computador, dá para marcar pelo teclado: as setas **↑** e **↓** andam entre os itens, as teclas **1**, **2**, **3** e **4** marcam ✅, ❌, 🟡 e ⏭, e **Esc** sai do campo de texto.
+
+Depois que o Claude abre as Issues, cada item com problema mostra o número da Issue e o estado dela: **aberta**, **resolvida** ou **fechada sem mudança**. Assim você acompanha o teste pela própria página.
+
 Ao enviar, se algum ❌ ou 🟡 estiver sem texto e sem captura, a página avisa e oferece **Revisar** (leva até o item) ou **Enviar assim mesmo**.
 
 O aviso **Tudo começa como ✅**, no topo, fecha com **Entendi** e volta pelo link **Como marcar**.
