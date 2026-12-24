@@ -722,6 +722,37 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 @keyframes kpress{45%{transform:translateY(4px);box-shadow:0 1px #607f9e,0 3px 6px #0003}}
 .intro-art .spark{position:absolute;font:italic 400 1.1rem/1 Georgia,serif;color:#c2e7da;opacity:0;animation:spark 2.6s ease-out var(--d) infinite}
 @keyframes spark{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.1)}}
+/* a ajuda cabe inteira na tela do computador: caixa larga, três colunas e, em janelas baixas, a abertura ao lado do título */
+@media (min-width:981px){
+  .mbox.help{width:min(94vw,1280px);height:auto;max-height:95vh}
+  .mbox.help .intro-art{height:clamp(84px,13vh,150px);margin-bottom:16px}
+  .mbox.help .mscroll{padding-bottom:18px}
+  .help .help-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 12px}
+  .help .hcol{display:flex;flex-direction:column;gap:12px}
+  .help .hcol .hcard{padding:13px 15px}.help .hcol .hcard:first-child{flex:1 1 auto}
+  .help .mfoot{margin-top:0}
+}
+@media (min-width:981px) and (max-height:900px){
+  .mbox.help{width:min(95vw,1400px)}
+  .mbox.help .intro-art{height:92px}
+  .mbox.help .intro-art b{width:48px;font-size:1.9rem}
+  .help .hcol .hcard{padding:11px 14px}.help .hcard p,.help .hcard li{font-size:.86rem;line-height:1.42}
+}
+@media (min-width:981px) and (max-height:820px){
+  .mbox.help{width:min(95vw,1440px);max-height:97vh}
+  .mbox.help .mscroll{padding:16px 20px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center}
+  .mbox.help .intro-art{height:88px;width:min(26vw,360px);margin:0;border:1px solid #6290c3;border-radius:16px}
+  .mbox.help .intro-art b{width:42px;font-size:1.6rem}
+  .mbox.help .intro-art::before{width:120px;height:120px}
+  .help .hhead h2{font-size:1.4rem;margin-bottom:2px}.help .hhead .eyebrow{margin-bottom:2px}
+  .help .help-grid,.help .mfoot{grid-column:1/-1}
+  .help .help-grid{gap:10px;margin:12px 0 10px}.help .hcol{gap:10px}
+  .help .hcol .hcard{padding:10px 13px}.help .hcard h3{font-size:.92rem;margin-bottom:3px}
+  .help .hcard p,.help .hcard li{font-size:.83rem;line-height:1.4}.help .hcard ul{margin-top:3px}
+  .help .formula{margin:6px 0;font-size:1.1rem}
+  .help .mfoot .btn{min-height:42px}
+}
+@media (min-width:981px) and (max-width:1100px) and (max-height:820px){.help .hcard p,.help .hcard li{font-size:.8rem;line-height:1.35}}
 /* fórmula escrita como fração */
 .formula{display:flex;align-items:center;gap:.45em;margin:12px 0;font:400 1.25rem/1.15 Georgia,"Cambria Math","Times New Roman",serif;color:var(--text)}
 .formula i{font-style:italic}
@@ -733,6 +764,8 @@ input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 .mbox .x{position:absolute;right:14px;top:14px;z-index:3;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--text);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mbox h2{font-size:1.6rem;letter-spacing:-.03em;margin-bottom:6px;padding-right:44px}
 .help-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0}
+/* três colunas no computador; em telas menores as colunas se desfazem e os cartões seguem a ordem de leitura */
+.hcol{display:contents}.h-p{order:1}.h-m{order:2}.h-l{order:3}.h-s{order:4}.h-g{order:5}.h-k{order:6}
 .hcard{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
 .hcard h3{font-size:.98rem;margin-bottom:6px;display:flex;gap:8px;align-items:center}
 .hcard p,.hcard li{color:var(--muted);font-size:.9rem}
@@ -2720,14 +2753,20 @@ function confirmModal(text, yes) {
 function openHelp(onClose) {
   const sparks = ['+', '×', '÷', '−', '=', 'π'].map((c, i) => `<span class="spark" style="left:${12 + i * 15}%;top:${i % 2 ? 70 : 22}%;--d:${(.4 + i * .45).toFixed(2)}s;--sx:${i % 2 ? -18 : 16}px;--sy:${i % 2 ? 14 : -18}px">${c}</span>`).join('');
   openModal(`<div class="intro-art" aria-hidden="true">${sparks}<div class="keys">${['+', '−', '×', '÷'].map((k, i) => `<span class="kw" style="--d:${(.15 + i * .12).toFixed(2)}s"><b>${k}</b></span>`).join('')}</div></div>
-    <p class="eyebrow">${t('appName')} · v${VERSION}</p><h2>${t('help_title')}</h2><p style="color:var(--muted)">${t('help_sub')}</p>
+    <div class="hhead"><p class="eyebrow">${t('appName')} · v${VERSION}</p><h2>${t('help_title')}</h2><p style="color:var(--muted)">${t('help_sub')}</p></div>
     <div class="help-grid">
-      <div class="hcard"><h3>${ic('play')}${t('h_play')}</h3><ul><li>${t('h_play1')}</li><li>${t('h_play2')}</li><li>${t('h_play3')}</li><li>${t('h_play4')}</li></ul></div>
-      <div class="hcard"><h3>${ic('bolt')}${t('h_modes')}</h3><ul><li>${t('h_m1')}</li><li>${t('h_m2')}</li><li>${t('h_m3')}</li></ul></div>
-      <div class="hcard"><h3>${ic('chart')}${t('h_levels')}</h3><ul><li>${t('h_l1')}</li><li>${t('h_l2')}</li><li>${t('h_l3')}</li></ul></div>
-      <div class="hcard"><h3>${ic('trophy')}${t('h_score')}</h3><p>${t('h_s1')}</p><div class="formula" role="math" aria-label="${t('h_formula')}"><span><i>B</i>(<i>t</i>) =</span><span class="frac"><span class="fn">10</span><span class="fd">1 + <span class="frac sm"><span class="fn"><i>t</i></span><span class="fd">5</span></span></span></span></div><p>${t('h_s2')}</p></div>
-      <div class="hcard"><h3>${ic('ghost')}${t('h_ghost')}</h3><p>${t('h_g1')}</p></div>
-      <div class="hcard"><h3>${ic('sliders')}${t('h_keys')}</h3><p>${t('h_k1')}</p></div>
+      <div class="hcol">
+        <div class="hcard h-p"><h3>${ic('play')}${t('h_play')}</h3><ul><li>${t('h_play1')}</li><li>${t('h_play2')}</li><li>${t('h_play3')}</li><li>${t('h_play4')}</li></ul></div>
+        <div class="hcard h-l"><h3>${ic('chart')}${t('h_levels')}</h3><ul><li>${t('h_l1')}</li><li>${t('h_l2')}</li><li>${t('h_l3')}</li></ul></div>
+      </div>
+      <div class="hcol">
+        <div class="hcard h-m"><h3>${ic('bolt')}${t('h_modes')}</h3><ul><li>${t('h_m1')}</li><li>${t('h_m2')}</li><li>${t('h_m3')}</li></ul></div>
+        <div class="hcard h-g"><h3>${ic('ghost')}${t('h_ghost')}</h3><p>${t('h_g1')}</p></div>
+      </div>
+      <div class="hcol">
+        <div class="hcard h-s"><h3>${ic('trophy')}${t('h_score')}</h3><p>${t('h_s1')}</p><div class="formula" role="math" aria-label="${t('h_formula')}"><span><i>B</i>(<i>t</i>) =</span><span class="frac"><span class="fn">10</span><span class="fd">1 + <span class="frac sm"><span class="fn"><i>t</i></span><span class="fd">5</span></span></span></span></div><p>${t('h_s2')}</p></div>
+        <div class="hcard h-k"><h3>${ic('sliders')}${t('h_keys')}</h3><p>${t('h_k1')}</p></div>
+      </div>
     </div>
     <div class="mfoot"><button class="btn primary big" data-act="mclose">${ic('check')}${t('gotIt')}</button></div>`, { cls: 'help', onClose });
 }
